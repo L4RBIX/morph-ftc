@@ -2,6 +2,7 @@
   height: 100svh;
   min-height: 680px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr) auto;
   padding-top: var(--nav);
 }
@@ -11,10 +12,9 @@
 }
 .question select {
   height: 44px;
-  margin-left: -4px;
   max-width: 100%;
   font-size: var(--t-body);
-  background: transparent;
+  background-color: transparent;
 }
 .compare option {
   color: #151514;
@@ -30,6 +30,7 @@
   position: relative;
   min-height: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr) auto;
 }
 .name {
@@ -41,13 +42,12 @@
 .name select {
   pointer-events: auto;
   max-width: 100%;
-  margin-left: -4px;
   font-size: clamp(1.625rem, 2.7vw, 2.625rem);
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.03em;
   font-variation-settings: "SHRP" 100;
-  background: transparent;
+  background-color: transparent;
   text-overflow: ellipsis;
 }
 .view {
@@ -144,15 +144,29 @@
 
 @media (max-width: 760px) {
   .compare {
-    height: auto;
-    min-height: 100svh;
+    min-height: 600px;
   }
+  /* Both mechanisms and the line stay on one screen, or there is nothing to compare. */
   .sides {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 46svh 46svh;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+  .question {
+    padding-block: 0;
+  }
+  .legend {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+    pointer-events: auto;
+    margin-right: calc(var(--edge) * -1);
+  }
+  .legend li {
+    flex: none;
   }
   .name {
-    padding-top: 12px;
+    padding-top: 8px;
   }
   .name p {
     display: none;
@@ -161,7 +175,7 @@
     font-size: 1.375rem;
   }
   .view {
-    inset: 44px 0 64px;
+    inset: 32px 0 56px;
   }
   .now {
     gap: 4px;
@@ -170,13 +184,20 @@
     line-height: 1.35;
   }
   .controls {
-    position: sticky;
-    bottom: 0;
-    z-index: 4;
-    background: var(--bg);
+    padding-top: 0;
   }
   .tools {
-    margin-top: 0;
+    flex-wrap: nowrap;
+    gap: 16px;
+    margin: 0 calc(var(--edge) * -1);
+    padding-inline: var(--edge);
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+  .tools > * {
+    flex: none;
+    flex-wrap: nowrap;
   }
   .line,
   .heads {

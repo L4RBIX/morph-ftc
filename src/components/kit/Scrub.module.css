@@ -126,7 +126,7 @@
 }
 .tool select {
   height: 44px;
-  background: transparent;
+  background-color: transparent;
   color: inherit;
   font-variant-numeric: tabular-nums;
 }

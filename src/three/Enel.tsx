@@ -53,6 +53,9 @@ const GROUP_OF: Record<string, EnelGroup> = {
   Chassis: "chassis",
 };
 
+/** Strength of the groups that are not being discussed. */
+const GHOST = 0.045;
+
 /** Node whose origin anchors each group's leader line. */
 const ANCHORS: Record<EnelGroup, [string, [number, number, number]]> = {
   drivetrain: ["Wheel3", [0, 0, 0.03]],
@@ -117,6 +120,7 @@ class EnelRig {
     const geo = new THREE.PlaneGeometry(0.135, 0.039);
     const mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.4, metalness: 0.1 });
     this.disposables.push(tex, geo, mat);
+    this.ghosts.get("chassis")?.push(mat);
     const chassis = this.nodes.get("Chassis");
     for (const s of [-1, 1]) {
       const plate = new THREE.Mesh(geo, mat);
@@ -152,7 +156,7 @@ class EnelRig {
     for (const [group, mats] of this.ghosts) {
       const dim = p.focus !== null && p.focus !== group && !(p.focus === "turret" && group === "shooter");
       for (const m of mats) {
-        const want = dim ? 0.13 : 1;
+        const want = dim ? GHOST : 1;
         if (m.opacity === want) continue;
         m.opacity = THREE.MathUtils.lerp(m.opacity, want, 0.2);
         if (Math.abs(m.opacity - want) < 0.01) m.opacity = want;
@@ -167,7 +171,7 @@ class EnelRig {
   }
 
   get settling() {
-    for (const mats of this.ghosts.values()) for (const m of mats) if (m.opacity !== 1 && Math.abs(m.opacity - 0.13) > 0.001) return true;
+    for (const mats of this.ghosts.values()) for (const m of mats) if (m.opacity !== 1 && Math.abs(m.opacity - GHOST) > 0.001) return true;
     return false;
   }
 

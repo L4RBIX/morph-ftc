@@ -1,11 +1,18 @@
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { ARCHITECTURES, PAIRS, byId } from "@/content/architectures";
 import { SOURCES } from "@/content/sources";
 import { ARCHITECTURE_IDS } from "@/content/types";
 import { UI } from "@/content/ui";
+import { NEXT_STEPS } from "@/content/build";
 import * as B from "@/lib/builder";
-import { matchLocale, resolve } from "@/lib/i18n";
+import { DEFAULT_ANSWERS, OPTIONS, recommend, SLOTS, type Answers } from "@/lib/builder";
+import { formatNumber, LOCALES, matchLocale, resolve } from "@/lib/i18n";
 import * as P from "@/lib/physics";
+import { store } from "@/lib/store";
+import { decodeAnswers, encodeAnswers, summaryMarkdown } from "@/lib/summary";
 
 describe("physics", () => {
   it("halves surface speed for a static hood", () => {
@@ -140,5 +147,49 @@ describe("i18n", () => {
   });
   it("resolves nested structures", () => {
     expect(resolve({ a: [{ en: "x", ru: "y", kk: "z" }], n: 2 }, "ru")).toEqual({ a: ["y"], n: 2 });
+  });
+});
+
+describe("summary and links", () => {
+  it("writes a complete summary in every language", () => {
+    for (const lang of LOCALES) {
+      const { config } = recommend(DEFAULT_ANSWERS);
+      const text = summaryMarkdown(config, DEFAULT_ANSWERS, lang, "https://example.test/x");
+      expect(text).not.toMatch(/undefined|\[object/);
+      expect(text.match(/^## /gm)).toHaveLength(9);
+      expect(text).toContain("https://example.test/x");
+    }
+  });
+  it("has a question and a test for every option", () => {
+    for (const slot of SLOTS) for (const id of OPTIONS[slot]) expect(NEXT_STEPS[id].test.kk.length).toBeGreaterThan(20);
+  });
+  it("round-trips answers and rejects nonsense", () => {
+    const a = { ...DEFAULT_ANSWERS, goals: ["tips", "flower"], parts: ["camera"] } as Answers;
+    expect(decodeAnswers(encodeAnswers(a))).toEqual(a);
+    expect(decodeAnswers("a.b.c")).toBeNull();
+    expect(decodeAnswers("first.hand.basic.low.short.hacked..")).toBeNull();
+  });
+});
+
+describe("formatNumber", () => {
+  it("does not depend on the platform's locale data", () => {
+    expect(formatNumber(12345.6, "en", 1)).toBe("12,345.6");
+    expect(formatNumber(12345.6, "kk", 1)).toBe("12\u00a0345,6");
+    expect(formatNumber(-0.04, "en", 1)).toBe("0.0");
+    expect(formatNumber(-2.5, "ru")).toBe("-2,5");
+  });
+});
+
+describe("store", () => {
+  it("writes only when configured", async () => {
+    delete process.env.MORPH_WEBHOOK_URL;
+    delete process.env.MORPH_DATA_DIR;
+    expect(await store("events", { event: "lab_open" })).toBe(false);
+    const dir = await mkdtemp(join(tmpdir(), "morph-"));
+    process.env.MORPH_DATA_DIR = dir;
+    expect(await store("events", { event: "lab_open" })).toBe(true);
+    expect(JSON.parse(await readFile(join(dir, "events.jsonl"), "utf8"))).toMatchObject({ event: "lab_open" });
+    delete process.env.MORPH_DATA_DIR;
+    await rm(dir, { recursive: true });
   });
 });

@@ -44,3 +44,15 @@ export function matchLocale(header: string | null): Locale {
   for (const { tag } of wanted) if (isLocale(tag)) return tag;
   return DEFAULT_LOCALE;
 }
+
+/**
+ * Number for display. Written out by hand because Node knows Kazakh number
+ * formatting and Chrome does not, which would break hydration.
+ */
+export function formatNumber(value: number, locale: Locale, digits?: number): string {
+  const text = digits === undefined ? String(Math.round(Math.abs(value) * 1000) / 1000) : Math.abs(value).toFixed(digits);
+  const [whole, part] = text.split(".");
+  const [group, point] = locale === "en" ? [",", "."] : ["\u00a0", ","];
+  const sign = value < 0 && Number(text) !== 0 ? "-" : "";
+  return `${sign}${whole.replace(/\B(?=(\d{3})+$)/g, group)}${part ? point + part : ""}`;
+}

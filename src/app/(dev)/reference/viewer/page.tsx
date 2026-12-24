@@ -26,7 +26,7 @@ export default function Page() {
   return (
     <div style={{ height: "100vh", background: q.get("bg") === "none" ? "transparent" : tone === "dark" ? "#0e0e0d" : "#dcdad4" }}>
       <style>{`.c{height:100%}`}</style>
-      <Studio className="c" label="test" tone={tone} orbit camera={m?.view.camera ?? [n("x", 9), n("y", 4), n("z", 9)]} target={m?.view.target ?? [0, 1.3, 0]} fov={n("fov", 24)}>
+      <Studio className="c" label="test" tone={tone} orbit camera={m?.view.camera ?? [n("x", 9), n("y", 4), n("z", 9)]} target={m?.view.target ?? [0, n("ty", 1.3), 0]} fit={m ? 1.3 : 0} fov={n("fov", 24)}>
         <Suspense fallback={null}>{m ? <MechanismModel mech={m} head={head} /> : <Enel pose={pose} url={ENEL_FINE} />}</Suspense>
       </Studio>
     </div>

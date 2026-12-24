@@ -45,7 +45,9 @@ export function Leaders({ container, anchor }: { container: RefObject<HTMLElemen
         };
       });
       list.sort((a, b) => a.px - b.px);
-      const half = Math.ceil(list.length / 2);
+      // Follow the model's own left and right, but keep the columns within one label of even.
+      const mid = list.length / 2;
+      const half = Math.min(Math.ceil(mid) + 1, Math.max(Math.floor(mid) - 1, list.filter((r) => r.px < -0.02).length));
       const place = (side: "left" | "right", rows: typeof list) => {
         rows.sort((a, b) => a.py - b.py);
         const h = rows.map((r) => r.entry.el.offsetHeight);

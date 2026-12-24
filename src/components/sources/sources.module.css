@@ -1,0 +1,132 @@
+.head {
+  padding-top: calc(var(--nav) + clamp(48px, 7vw, 112px));
+  padding-bottom: clamp(48px, 6vw, 96px);
+}
+.kinds {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 32px;
+}
+.kinds li {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-2);
+}
+.kinds li > span {
+  color: var(--fg);
+  font-size: var(--t-body);
+  font-weight: 500;
+}
+.items {
+  display: grid;
+  gap: 14px;
+  max-width: 64ch;
+}
+.list {
+  display: grid;
+}
+.list li {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2px 24px;
+  padding-block: 10px;
+  border-top: 1px solid var(--line);
+  font-size: var(--t-sm);
+}
+.list li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.form {
+  display: grid;
+  gap: 20px;
+  max-width: 36rem;
+}
+.form label {
+  display: grid;
+  gap: 8px;
+  font-size: var(--t-sm);
+}
+.form :is(select, input, textarea) {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 1rem;
+  background-color: var(--bg-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.form select {
+  background-position: right 14px center;
+  background-size: 12px;
+}
+.form [aria-invalid="true"] {
+  box-shadow: inset 0 0 0 1px var(--bad);
+}
+.form option {
+  color: #151514;
+  background: #e6e4df;
+}
+.note {
+  font-size: var(--t-sm);
+  color: var(--bad);
+}
+.note:empty {
+  display: none;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+}
+.switch input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+/* The same carriage as on the scrub line, with two positions. */
+.switch i {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  background: linear-gradient(var(--line-2), var(--line-2)) 0 50% / 100% 1px no-repeat;
+}
+.switch i::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 24px;
+  border-radius: 2px;
+  background: var(--fg-3);
+  transition:
+    transform var(--fast) var(--ease),
+    background-color var(--fast) var(--ease);
+}
+.switch input:checked + i::after {
+  transform: translateX(32px);
+  background: var(--brass);
+}
+.switch input:focus-visible + i {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+@media (max-width: 860px) {
+  .kinds {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .list li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

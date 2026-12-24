@@ -2,6 +2,7 @@
 
 import { useId, type ReactNode } from "react";
 import { useLocale } from "@/components/kit/Locale";
+import { formatNumber } from "@/lib/i18n";
 import { count } from "@/lib/usage";
 import s from "./lab.module.css";
 
@@ -9,7 +10,7 @@ import s from "./lab.module.css";
 export function Dial({ label, value, min, max, step, unit, onChange, format }: { label: string; value: number; min: number; max: number; step: number; unit?: string; onChange: (v: number) => void; format?: (v: number) => string }) {
   const id = useId();
   const { locale } = useLocale();
-  const text = format ? format(value) : value.toLocaleString(locale === "kk" ? "kk-KZ" : locale);
+  const text = format ? format(value) : formatNumber(value, locale);
   return (
     <div className={s.dial} style={{ "--p": (value - min) / (max - min) } as React.CSSProperties}>
       <label htmlFor={id}>{label}</label>

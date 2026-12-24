@@ -279,3 +279,10 @@
     min-height: 0;
   }
 }
+
+/* Knocks the datum line out behind a label. */
+.halo {
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 8;
+}

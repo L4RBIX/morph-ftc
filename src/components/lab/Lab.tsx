@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { useLocale } from "@/components/kit/Locale";
 import { LAB } from "@/content/lab";
-import { resolve } from "@/lib/i18n";
+import { formatNumber, resolve } from "@/lib/i18n";
 import { CELL, centreOfMass, compression, deg, desaturate, exitSpeed, gearedMotor, mecanumWheels, MOTOR_5203, radToRpm, rpmToRad, slopeAt, speedFor, tipping } from "@/lib/physics";
 import { Dial, Module, Readout } from "./Module";
 import { crossing, RELEASE, ShotFigure } from "./ShotFigure";
@@ -15,7 +15,7 @@ const useLab = () => {
 };
 const useNum = () => {
   const { locale } = useLocale();
-  return (v: number, d = 0) => v.toLocaleString(locale === "kk" ? "kk-KZ" : locale, { minimumFractionDigits: d, maximumFractionDigits: d });
+  return (v: number, d = 0) => formatNumber(v, locale, d);
 };
 
 const SHOT = { rpm: 3100, angle: 62, distance: 2.4, wheel: 96, transfer: 80 };
@@ -128,7 +128,8 @@ export function Motor() {
           ))}
           <text x="70" y="18" className={s.txt}>{`${t.motor.speed}, ${t.units.rpm}`}</text>
           <line x1={X(startT)} y1={Y(m.freeRpm * (1 - startT / stall))} x2={X(endT)} y2={Y(m.freeRpm * (1 - endT / stall))} className={s.ink2} />
-          <text x="70" y="352" className={s.txt}>{`${t.motor.power}, ${t.units.w}`}</text>
+          <line x1={X(load)} x2={X(load)} y1="26" y2={YP(0)} className={s.datum} />
+          <text x="70" y="345" className={`${s.txt} ${s.halo}`}>{`${t.motor.power}, ${t.units.w}`}</text>
           <line x1="70" x2="850" y1={YP(0)} y2={YP(0)} className={s.gridl} />
           <text x="60" y={YP(peak) + 4} textAnchor="end" className={s.txt}>{n(peak)}</text>
           <polyline points={curve} className={s.ink2} />
@@ -136,7 +137,6 @@ export function Motor() {
             <text key={v} x={X(v)} y="492" textAnchor="middle" className={s.txt}>{v}</text>
           ))}
           <text x="850" y="514" textAnchor="end" className={s.txt}>{`${t.motor.axis}, ${t.units.nm}`}</text>
-          <line x1={X(load)} x2={X(load)} y1="26" y2={YP(0)} className={s.datum} />
           {!m.stalled && Y(m.rpm) > 30 && <circle cx={X(load)} cy={Y(m.rpm)} r="7" className={s.point} />}
           {!m.stalled && <circle cx={X(load)} cy={YP(m.powerW)} r="7" className={s.point} />}
         </svg>
