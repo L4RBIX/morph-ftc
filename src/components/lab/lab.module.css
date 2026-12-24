@@ -1,0 +1,281 @@
+.head {
+  padding-top: calc(var(--nav) + clamp(48px, 7vw, 112px));
+}
+.jump {
+  position: sticky;
+  top: var(--nav);
+  z-index: 5;
+  display: flex;
+  gap: 4px 28px;
+  margin-top: clamp(40px, 5vw, 72px);
+  padding-inline: var(--edge);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.jump a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-size: var(--t-sm);
+  color: var(--fg-2);
+}
+.jump a:hover {
+  color: var(--fg);
+}
+.module {
+  scroll-margin-top: calc(var(--nav) + 48px);
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(280px, 4fr);
+  gap: 32px 56px;
+  align-items: center;
+  min-height: calc(100svh - var(--nav) - 48px);
+  padding: clamp(40px, 5vw, 72px) var(--edge);
+  border-bottom: 1px solid var(--line);
+}
+.panel {
+  display: grid;
+  gap: 24px;
+  align-content: center;
+}
+.verdict {
+  min-height: 3em;
+  color: var(--fg-2);
+}
+.reads {
+  display: grid;
+  gap: 0;
+}
+.read {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-block: 9px;
+  border-top: 1px solid var(--line);
+  font-size: var(--t-sm);
+}
+.read dt {
+  color: var(--fg-3);
+}
+.read dd {
+  text-align: right;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.set {
+  margin-left: 6px;
+  font-weight: 400;
+}
+.controls {
+  display: grid;
+  gap: 8px;
+}
+.dial {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 16px;
+  font-size: var(--t-sm);
+}
+.dial input {
+  grid-column: 1 / -1;
+  appearance: none;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  background:
+    linear-gradient(var(--accent), var(--accent)) 0 50% / calc(var(--p) * 100%) 2px no-repeat,
+    linear-gradient(var(--line-2), var(--line-2)) 0 50% / 100% 1px no-repeat;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.dial input::-webkit-slider-thumb {
+  appearance: none;
+  width: 10px;
+  height: 22px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #a8853f, #dcc07f 45%, #b8944b);
+}
+.dial input::-moz-range-thumb {
+  width: 10px;
+  height: 22px;
+  border: 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #a8853f, #dcc07f 45%, #b8944b);
+}
+.reset {
+  justify-self: start;
+  min-height: 32px;
+  font-size: var(--t-sm);
+  color: var(--fg-2);
+}
+.notes {
+  font-size: var(--t-note);
+  color: var(--fg-2);
+  border-top: 1px solid var(--line);
+}
+.notes summary {
+  padding-block: 12px;
+}
+.notes p {
+  padding-bottom: 12px;
+}
+.notes p span {
+  display: block;
+}
+
+/* Figures read as technical drawings: ink lines, brass for the value that decides. */
+.figure {
+  min-width: 0;
+}
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.dragX {
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.dragXY {
+  cursor: grab;
+  touch-action: none;
+}
+.dragXY:active {
+  cursor: grabbing;
+}
+.svg .ink {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 1.5;
+}
+.svg .ink2 {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 2;
+}
+.svg .thin,
+.svg .dim path {
+  fill: none;
+  stroke: var(--line-2);
+  stroke-width: 1;
+}
+.svg .gridl {
+  stroke: var(--line);
+}
+.svg .txt {
+  font-family: var(--font-mono), monospace;
+  font-stretch: 75%;
+  font-size: 13px;
+  fill: var(--fg-2);
+}
+.svg .solid,
+.svg rect.solid {
+  fill: #1c1c1b;
+}
+.svg .wheel {
+  fill: #3a3a37;
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+.svg .battery {
+  fill: #5a5851;
+}
+.svg .outline {
+  fill: var(--bg-2);
+  stroke: var(--fg);
+  stroke-width: 1.5;
+}
+.svg .rollerl {
+  stroke: #8d8c87;
+  stroke-width: 3;
+}
+.svg .cell {
+  fill: var(--bg-3);
+  stroke: var(--fg);
+  stroke-width: 1.5;
+}
+.svg .open {
+  stroke: var(--fg);
+  stroke-width: 4;
+}
+.svg .open[data-ok="true"] {
+  stroke: var(--brass);
+}
+.svg .path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.svg .ball,
+.svg .pollen {
+  fill: #e3ab12;
+}
+.svg .ball {
+  stroke: var(--bg);
+}
+.svg .nectar {
+  fill: #b3271e;
+}
+.svg .roller {
+  fill: #2a2a28;
+}
+.svg .rollerRim {
+  fill: none;
+  stroke: #2a2a28;
+  stroke-width: 2;
+}
+.svg .overlap {
+  fill: var(--bg);
+  opacity: 0.72;
+}
+.svg .hub {
+  fill: #bcc0c0;
+}
+.svg .datum {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.svg .point {
+  fill: var(--brass);
+  stroke: var(--fg);
+  stroke-width: 2;
+}
+.svg .vec {
+  stroke: var(--fg);
+  stroke-width: 2;
+}
+.svg .vecHead {
+  fill: var(--fg);
+}
+.svg .vecMain {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.svg .dotInk {
+  fill: var(--fg);
+}
+.svg .comBg {
+  fill: var(--brass);
+  stroke: var(--fg);
+  stroke-width: 2;
+}
+.svg .comFg {
+  fill: var(--fg);
+}
+@media (max-width: 860px) {
+  .module {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .svg .txt {
+    font-size: 22px;
+  }
+  .verdict {
+    min-height: 0;
+  }
+}
