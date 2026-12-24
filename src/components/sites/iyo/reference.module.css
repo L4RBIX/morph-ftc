@@ -1,0 +1,225 @@
+/* Proportions measured on iyo.ai/iyo-one at 1440x900: 48px margins, 900px sections,
+   headline 115px, panel headline 27px, notes 13px, bar 376px wide and centred. */
+.nav {
+  position: fixed;
+  z-index: 20;
+  top: 32px;
+  left: 50%;
+  translate: -50% 0;
+  width: min(376px, calc(100vw - 32px));
+  height: 56px;
+  padding: 0 8px 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 12px;
+  background: #3a3a37;
+  color: #e9e7e1;
+}
+.nav a {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  padding-inline: 32px;
+  border-radius: 8px;
+  background: #e9e7e1;
+  color: #151514;
+  font-size: 13px;
+  font-weight: 500;
+}
+.hero {
+  height: 100svh;
+  position: relative;
+  overflow: clip;
+}
+.hero h1 {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 27%;
+  text-align: center;
+  font-size: clamp(3rem, 8vw, 115px);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variation-settings: "SHRP" 100;
+}
+.heroScene {
+  position: absolute;
+  inset: 18% 0 -18%;
+}
+.full {
+  position: absolute;
+  inset: 0;
+}
+.statement {
+  min-height: 100svh;
+  padding: 22vh 48px 12vh;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+}
+.big {
+  font-size: clamp(1.5rem, 2.8vw, 40px);
+  line-height: 1.17;
+  letter-spacing: -0.02em;
+  max-width: 16em;
+}
+.features {
+  margin-top: 14vh;
+  margin-left: -36%;
+  display: flex;
+  align-items: start;
+  gap: 8px;
+}
+.features button {
+  width: 284px;
+  padding: 20px;
+  text-align: left;
+  border-radius: 8px;
+  background: var(--bg-2);
+  display: grid;
+  gap: 40px;
+  font-size: 15px;
+}
+.features .more {
+  color: var(--fg-3);
+  font-size: 13px;
+}
+.features button[aria-expanded="false"] {
+  gap: 0;
+  color: var(--fg-2);
+}
+.features button[aria-expanded="false"] .more {
+  display: none;
+}
+.story {
+  height: 260vh;
+}
+.pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+.panel {
+  position: relative;
+  height: 100svh;
+}
+.panel h2 {
+  position: absolute;
+  left: 48px;
+  bottom: 48px;
+  font-size: clamp(1.75rem, 3.2vw, 46px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+.panel p {
+  position: absolute;
+  right: 48px;
+  bottom: 48px;
+  width: 300px;
+  font-size: 14px;
+}
+.choose {
+  position: relative;
+  height: 100svh;
+  text-align: center;
+  padding-top: 8vh;
+}
+.chooseScene {
+  position: absolute;
+  inset: 14% 0 10%;
+}
+.options {
+  position: absolute;
+  left: 50%;
+  bottom: 7%;
+  translate: -50% 0;
+  display: flex;
+  gap: 24px;
+}
+.options button {
+  min-height: 44px;
+  color: var(--fg-3);
+}
+.options button[aria-pressed="true"] {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+.spec {
+  min-height: 100svh;
+  padding: 12vh 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+.spec dl {
+  margin-top: 16vh;
+}
+.spec dl div {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.specScene {
+  position: relative;
+  min-height: 420px;
+}
+.faq {
+  min-height: 80svh;
+  padding: 18vh 17%;
+}
+.faq summary {
+  display: grid;
+  grid-template-columns: 9% 1fr 24px;
+  align-items: center;
+  padding: 24px 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.faq summary i {
+  width: 13px;
+  height: 13px;
+  background:
+    linear-gradient(currentColor, currentColor) 50% / 13px 1px no-repeat,
+    linear-gradient(currentColor, currentColor) 50% / 1px 13px no-repeat;
+}
+.faq details[open] summary i {
+  background: linear-gradient(currentColor, currentColor) 50% / 13px 1px no-repeat;
+}
+.faq details p {
+  padding: 0 24px 24px 9%;
+  max-width: 60ch;
+}
+@media (max-width: 760px) {
+  .statement,
+  .spec {
+    grid-template-columns: 1fr;
+    padding-inline: 16px;
+    gap: 24px;
+  }
+  .features {
+    margin-left: 0;
+    flex-direction: column;
+  }
+  .features button {
+    width: 100%;
+  }
+  .panel h2 {
+    left: 16px;
+    bottom: 128px;
+  }
+  .panel p {
+    left: 16px;
+    right: 16px;
+    width: auto;
+    bottom: 32px;
+  }
+  .faq {
+    padding-inline: 16px;
+  }
+}

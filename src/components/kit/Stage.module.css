@@ -1,0 +1,137 @@
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: clip;
+  container-type: size;
+}
+.poster,
+.canvas {
+  position: absolute !important;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.poster {
+  object-fit: contain;
+  scale: 0.8;
+  transition: opacity 360ms var(--ease);
+}
+.canvas {
+  opacity: 0;
+  transition: opacity 360ms var(--ease);
+  touch-action: pan-y;
+}
+.canvas canvas {
+  cursor: grab;
+  touch-action: pan-y !important;
+}
+.canvas canvas:active {
+  cursor: grabbing;
+}
+.stage[data-state="ready"] .poster {
+  opacity: 0;
+}
+.stage[data-state="ready"] .canvas {
+  opacity: 1;
+}
+.leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 360ms var(--ease);
+}
+.stage[data-state="ready"][data-labels="true"] .leaders {
+  opacity: 1;
+}
+.leaders path {
+  fill: none;
+  stroke: #a07a2c;
+  stroke-width: 1;
+}
+.leaders circle {
+  fill: var(--brass);
+  stroke: #0e0e0d;
+}
+.leaders text {
+  display: none;
+  font-size: 11px;
+  font-weight: 500;
+  text-anchor: middle;
+  fill: #0e0e0d;
+}
+.area {
+  position: absolute;
+  inset: var(--labels-inset, 14% var(--edge) 8%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 360ms var(--ease);
+}
+.stage[data-state="ready"][data-labels="true"] .area {
+  opacity: 1;
+}
+.label {
+  position: absolute;
+  width: clamp(132px, 15cqw, 208px);
+  font-size: var(--t-note);
+  line-height: 1.4;
+}
+.label[data-side="right"] {
+  right: 0;
+}
+.label b {
+  display: block;
+  font-weight: 500;
+  font-size: var(--t-sm);
+  color: var(--fg);
+}
+.label span {
+  color: var(--fg-3);
+}
+.status {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  max-width: 36ch;
+  text-align: center;
+  font-size: var(--t-sm);
+  color: var(--fg-2);
+}
+
+/* Not enough room for text beside the model: numbered dots, with the list below the stage. */
+@container (max-width: 700px) {
+  .area {
+    display: none;
+  }
+  .leaders circle {
+    r: 9px;
+  }
+  .leaders text {
+    display: block;
+  }
+}
+.stage[data-compact="true"] .area,
+.stage[data-compact="true"] .leaders path {
+  display: none;
+}
+.stage[data-compact="true"] .leaders circle {
+  r: 9px;
+}
+.stage[data-compact="true"] .leaders text {
+  display: block;
+}
+@media (pointer: coarse) {
+  .canvas canvas {
+    cursor: auto;
+  }
+}
+.stage[data-compact="true"] .poster {
+  scale: 0.82;
+}

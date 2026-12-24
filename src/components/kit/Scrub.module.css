@@ -1,0 +1,153 @@
+.scrub {
+  --p: 0;
+  width: 100%;
+}
+.track {
+  position: relative;
+  height: 44px;
+}
+.line,
+.done {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--line-2);
+}
+.done {
+  height: 2px;
+  margin-top: -0.5px;
+  background: var(--accent);
+  transform: scaleX(var(--p));
+  transform-origin: 0 0;
+}
+.tick {
+  position: absolute;
+  top: calc(50% - 4px);
+  width: 1px;
+  height: 9px;
+  background: var(--line-2);
+}
+/* The carriage: a flat brass slider, as on a height gauge. */
+.car {
+  position: absolute;
+  top: calc(50% - 14px);
+  left: calc(var(--p) * 100%);
+  width: 12px;
+  height: 28px;
+  margin-left: -6px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #a8853f, #dcc07f 45%, #b8944b);
+  transition: scale var(--fast) var(--ease);
+}
+.car::after {
+  content: "";
+  position: absolute;
+  left: 5.5px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: rgb(14 14 13 / 0.6);
+}
+.input {
+  position: absolute;
+  inset: 0 -8px;
+  width: calc(100% + 16px);
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.track:has(.input:hover) .car,
+.track:has(.input:active) .car {
+  scale: 1.15 1.08;
+}
+.track:has(.input:focus-visible) .car {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+.stages {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+.stages button {
+  width: 100%;
+  min-height: 32px;
+  padding: 4px 8px 4px 0;
+  text-align: left;
+  font-size: var(--t-note);
+  line-height: 1.25;
+  color: var(--fg-3);
+  transition: color var(--fast) var(--ease);
+}
+.stages button:hover,
+.stages button[aria-current] {
+  color: var(--fg);
+}
+.transport {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+}
+.play {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  background: var(--fg);
+  color: var(--bg);
+  fill: currentColor;
+  transition: background-color var(--fast) var(--ease);
+}
+.play:hover {
+  background: var(--accent);
+}
+.tool {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--t-sm);
+  color: var(--fg-2);
+  transition: color var(--fast) var(--ease);
+}
+.tool:hover {
+  color: var(--fg);
+}
+.tool[aria-pressed="true"] {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+}
+.tool select {
+  height: 44px;
+  background: transparent;
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.tool option {
+  color: #151514;
+  background: #e6e4df;
+}
+@media (max-width: 640px) {
+  .stages button {
+    font-size: 0.75rem;
+    padding-right: 4px;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  .transport {
+    gap: 0 16px;
+  }
+}
+.ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--t-note);
+  color: var(--fg-3);
+}

@@ -1,0 +1,312 @@
+import * as THREE from "three";
+import { createFinishes, type Finish } from "./materials";
+
+/** Scoring element radii in scene units (1 unit = 100 mm). Manual section 9.8: 2.8 in. and 3.6 in. */
+export const POLLEN_R = 0.3556;
+export const NECTAR_R = 0.4572;
+
+export const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+/** Smoothstep progress of `p` across [a, b]. */
+export const seg = (p: number, a: number, b: number) => {
+  const t = clamp01((p - a) / (b - a));
+  return t * t * (3 - 2 * t);
+};
+export const lin = (p: number, a: number, b: number) => clamp01((p - a) / (b - a));
+export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+
+export type BallKind = "pollen" | "nectarRed" | "nectarBlue";
+type XY = [number, number];
+
+/** 26 perforations: face, edge and corner directions of a cube. */
+const HOLES: THREE.Vector3[] = [];
+for (let x = -1; x <= 1; x++)
+  for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) if (x || y || z) HOLES.push(new THREE.Vector3(x, y, z).normalize());
+
+/** Builds machine parts and owns everything it allocates. Rotating parts spin about z. */
+export class Kit {
+  readonly m: Finish = createFinishes();
+  private geos: THREE.BufferGeometry[] = [];
+
+  private g<T extends THREE.BufferGeometry>(geo: T) {
+    this.geos.push(geo);
+    return geo;
+  }
+
+  mesh(geo: THREE.BufferGeometry, mat: THREE.Material) {
+    return new THREE.Mesh(this.g(geo), mat);
+  }
+
+  box(w: number, h: number, d: number, mat: THREE.Material = this.m.frame) {
+    return this.mesh(new THREE.BoxGeometry(w, h, d), mat);
+  }
+
+  /** Flat plate from an XY outline, extruded through z and centred on it. */
+  plate(outline: XY[], depth = 0.04, mat: THREE.Material = this.m.frame, holes: [number, number, number][] = []) {
+    const s = new THREE.Shape(outline.map(([x, y]) => new THREE.Vector2(x, y)));
+    for (const [x, y, r] of holes) s.holes.push(new THREE.Path().absarc(x, y, r, 0, Math.PI * 2, true));
+    const geo = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelSize: 0.008, bevelThickness: 0.008, bevelSegments: 1, curveSegments: 20 });
+    geo.translate(0, 0, -depth / 2);
+    return this.mesh(geo, mat);
+  }
+
+  /** Round or hex bar along z. */
+  bar(len: number, r = 0.04, mat: THREE.Material = this.m.brushed, sides = 6) {
+    const geo = new THREE.CylinderGeometry(r, r, len, sides);
+    geo.rotateX(Math.PI / 2);
+    return this.mesh(geo, mat);
+  }
+
+  disc(r: number, w: number, mat: THREE.Material, bore = 0, holes = 0) {
+    const s = new THREE.Shape().absarc(0, 0, r, 0, Math.PI * 2, false) as THREE.Shape;
+    if (bore) s.holes.push(new THREE.Path().absarc(0, 0, bore, 0, Math.PI * 2, true));
+    for (let i = 0; i < holes; i++) {
+      const a = (i / holes) * Math.PI * 2;
+      s.holes.push(new THREE.Path().absarc(Math.cos(a) * r * 0.62, Math.sin(a) * r * 0.62, r * 0.17, 0, Math.PI * 2, true));
+    }
+    const geo = new THREE.ExtrudeGeometry(s, { depth: w, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.012, bevelSegments: 2, curveSegments: 40 });
+    geo.translate(0, 0, -w / 2);
+    return this.mesh(geo, mat);
+  }
+
+  gear(r: number, teeth: number, w = 0.08, mat: THREE.Material = this.m.brass, bore = 0.05, windows = 5) {
+    const pts: THREE.Vector2[] = [];
+    const d = (Math.PI * r) / teeth / 1.6;
+    for (let i = 0; i < teeth; i++) {
+      const a = (i / teeth) * Math.PI * 2;
+      const s = (Math.PI * 2) / teeth;
+      for (const [k, rr] of [[0, r - d], [0.18, r - d], [0.34, r + d * 0.7], [0.62, r + d * 0.7], [0.78, r - d]] as const)
+        pts.push(new THREE.Vector2(Math.cos(a + s * k) * rr, Math.sin(a + s * k) * rr));
+    }
+    const shape = new THREE.Shape(pts);
+    shape.holes.push(new THREE.Path().absarc(0, 0, bore, 0, Math.PI * 2, true));
+    for (let i = 0; i < windows; i++) {
+      const a = (i / windows) * Math.PI * 2;
+      shape.holes.push(new THREE.Path().absarc(Math.cos(a) * r * 0.55, Math.sin(a) * r * 0.55, r * 0.17, 0, Math.PI * 2, true));
+    }
+    const geo = new THREE.ExtrudeGeometry(shape, { depth: w, bevelEnabled: false, curveSegments: 16 });
+    geo.translate(0, 0, -w / 2);
+    return this.mesh(geo, mat);
+  }
+
+  /** Large ring gear lying flat (axis y), for turrets. */
+  ring(r: number, bore: number, teeth = 80) {
+    const g = this.gear(r, teeth, 0.09, this.m.brass, bore, 0);
+    g.geometry.rotateX(-Math.PI / 2);
+    return g;
+  }
+
+  /** Compliant wheel: soft fins around a hub. */
+  compliant(r: number, w = 0.24) {
+    const group = new THREE.Group();
+    const fins = 10;
+    const s = new THREE.Shape();
+    for (let i = 0; i <= fins * 8; i++) {
+      const a = (i / (fins * 8)) * Math.PI * 2;
+      const rr = r * (0.93 + 0.07 * Math.cos(a * fins));
+      if (i) s.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+      else s.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
+    }
+    for (let i = 0; i < fins; i++) {
+      const a = ((i + 0.5) / fins) * Math.PI * 2;
+      s.holes.push(new THREE.Path().absellipse(Math.cos(a) * r * 0.62, Math.sin(a) * r * 0.62, r * 0.2, r * 0.095, 0, Math.PI * 2, true, a));
+    }
+    const geo = new THREE.ExtrudeGeometry(s, { depth: w, bevelEnabled: true, bevelSize: 0.01, bevelThickness: 0.01, bevelSegments: 1, curveSegments: 10 });
+    geo.translate(0, 0, -w / 2);
+    group.add(this.mesh(geo, this.m.rubber), this.disc(r * 0.27, w + 0.05, this.m.brushed));
+    return group;
+  }
+
+  /** Shaft along z carrying compliant wheels. */
+  roller(len: number, r: number, at: number[], w = 0.24) {
+    const group = new THREE.Group();
+    group.add(this.bar(len));
+    for (const z of at) {
+      const c = this.compliant(r, w);
+      c.position.z = z;
+      group.add(c);
+    }
+    return group;
+  }
+
+  flywheel(r: number, w: number) {
+    const group = new THREE.Group();
+    group.add(this.disc(r, w, this.m.rubber));
+    for (const s of [-1, 1]) {
+      const d = this.disc(r * 0.86, 0.07, this.m.brushed, 0, 6);
+      d.position.z = s * (w / 2 + 0.05);
+      group.add(d);
+    }
+    return group;
+  }
+
+  /** Gearmotor along z, output shaft towards +z. */
+  motor(len = 0.95, r = 0.185) {
+    const g = new THREE.Group();
+    const cyl = (l: number, rr: number, z: number, mat: THREE.Material) => {
+      const c = this.bar(l, rr, mat, 36);
+      c.position.z = z;
+      g.add(c);
+    };
+    cyl(len * 0.55, r, -len * 0.42, this.m.housing);
+    cyl(len * 0.34, r * 1.01, len * 0.03, this.m.brushed);
+    cyl(len * 0.08, r * 1.04, len * 0.24, this.m.gunmetal);
+    cyl(len * 0.08, r * 0.92, -len * 0.73, this.m.housing);
+    cyl(0.24, 0.035, len * 0.38, this.m.brushed);
+    return g;
+  }
+
+  servo() {
+    const g = new THREE.Group();
+    const horn = this.bar(0.06, 0.09, this.m.brass, 24);
+    horn.position.set(0.1, 0, 0.16);
+    g.add(this.box(0.4, 0.2, 0.36, this.m.housing), this.box(0.55, 0.2, 0.04, this.m.housing), horn);
+    return g;
+  }
+
+  /** Camera with a translucent field-of-view wedge pointing +x. */
+  camera(range = 2.4, half = 0.42) {
+    const g = new THREE.Group();
+    const lens = this.bar(0.08, 0.09, this.m.lens, 28);
+    lens.rotation.y = Math.PI / 2;
+    lens.position.x = 0.14;
+    const s = new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(range, -range * half), new THREE.Vector2(range, range * half)]);
+    const cone = this.mesh(new THREE.ShapeGeometry(s), this.m.signal);
+    cone.rotation.x = -Math.PI / 2;
+    cone.position.x = 0.18;
+    cone.name = "fov";
+    g.add(this.box(0.22, 0.24, 0.42, this.m.housing), lens, cone);
+    return g;
+  }
+
+  ball(kind: BallKind = "pollen") {
+    const r = kind === "pollen" ? POLLEN_R : NECTAR_R;
+    const g = new THREE.Group();
+    g.add(this.mesh(new THREE.SphereGeometry(r, 40, 28), this.m[kind]));
+    const hole = this.g(new THREE.CircleGeometry(kind === "pollen" ? 0.051 : 0.076, 18));
+    const inst = new THREE.InstancedMesh(hole, this.m.hole, HOLES.length);
+    const o = new THREE.Object3D();
+    HOLES.forEach((h, i) => {
+      o.position.copy(h).multiplyScalar(r * 1.0015);
+      o.lookAt(h.x * 9, h.y * 9, h.z * 9);
+      o.updateMatrix();
+      inst.setMatrixAt(i, o.matrix);
+    });
+    g.add(inst);
+    return g;
+  }
+
+  /** Mecanum wheel, axis z. `hand` sets the roller diagonal. */
+  mecanum(hand: 1 | -1, r = 0.52, w = 0.4) {
+    const g = new THREE.Group();
+    const n = 9;
+    const geo = this.g(new THREE.CapsuleGeometry(0.105, w * 0.78, 6, 14));
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2;
+      const hold = new THREE.Group();
+      hold.rotation.z = a;
+      const roll = new THREE.Mesh(geo, this.m.rubber);
+      roll.position.x = r - 0.115;
+      roll.rotation.x = Math.PI / 2 + (hand * Math.PI) / 4;
+      hold.add(roll);
+      g.add(hold);
+    }
+    for (const s of [-1, 1]) {
+      const d = this.disc(r * 0.72, 0.03, this.m.gunmetal, 0.08, 6);
+      d.position.z = (s * w) / 2;
+      g.add(d);
+    }
+    g.add(this.bar(w + 0.1, 0.09, this.m.brass, 24));
+    return g;
+  }
+
+  /** Solid-tread traction wheel, axis z. */
+  traction(r = 0.52, w = 0.3) {
+    const g = new THREE.Group();
+    g.add(this.disc(r, w, this.m.rubber));
+    for (const s of [-1, 1]) {
+      const d = this.disc(r * 0.8, 0.02, this.m.gunmetal, 0.08, 6);
+      d.position.z = s * (w / 2 + 0.015);
+      g.add(d);
+    }
+    g.add(this.bar(w + 0.14, 0.08, this.m.brass, 24));
+    return g;
+  }
+
+  /** Flat arrow in the xz plane pointing +x, unit length. */
+  arrow(mat: THREE.Material = this.m.signal) {
+    const s = new THREE.Shape(
+      ([[0, -0.03], [0.76, -0.03], [0.76, -0.1], [1, 0], [0.76, 0.1], [0.76, 0.03], [0, 0.03]] as XY[]).map(([x, y]) => new THREE.Vector2(x, y)),
+    );
+    const a = this.mesh(new THREE.ShapeGeometry(s), mat);
+    a.geometry.rotateX(-Math.PI / 2);
+    return a;
+  }
+
+  dispose() {
+    this.geos.forEach((g) => g.dispose());
+    Object.values(this.m).forEach((m) => m.dispose());
+  }
+}
+
+/** A named, explodable piece of a mechanism. */
+export type Part = { id: string; node: THREE.Object3D; explode: THREE.Vector3; home: THREE.Vector3; anchor: THREE.Vector3 };
+
+export type MechanismView = { camera: [number, number, number]; target: [number, number, number] };
+
+/** Base class: subclasses add parts in the constructor and pose them in `animate`. */
+export abstract class Mechanism {
+  readonly kit = new Kit();
+  readonly root = new THREE.Group();
+  readonly parts: Part[] = [];
+  /** Near-side covers that fade out for the cutaway view. */
+  protected covers: THREE.Mesh[] = [];
+  private coverMat: THREE.MeshPhysicalMaterial | null = null;
+  view: MechanismView = { camera: [6.2, 3.8, 7.6], target: [0, 1.35, 0] };
+
+  protected part(id: string, node: THREE.Object3D, at: XYZ, explode: XYZ, anchor: XYZ = [0, 0, 0], parent: THREE.Object3D = this.root) {
+    node.position.set(...at);
+    parent.add(node);
+    this.parts.push({ id, node, explode: new THREE.Vector3(...explode), home: new THREE.Vector3(...at), anchor: new THREE.Vector3(...anchor) });
+    return node;
+  }
+
+  protected cover(mesh: THREE.Mesh) {
+    this.coverMat ??= (mesh.material as THREE.MeshPhysicalMaterial).clone();
+    mesh.material = this.coverMat;
+    this.covers.push(mesh);
+    return mesh;
+  }
+
+  /** Pose for cycle progress p in [0, 1]. */
+  protected abstract animate(p: number): void;
+
+  update(p: number, explode: number, cutaway: number) {
+    for (const a of this.parts) a.node.position.copy(a.home);
+    this.animate(clamp01(p));
+    for (const a of this.parts) a.node.position.addScaledVector(a.explode, explode);
+    if (this.coverMat) {
+      const m = this.coverMat;
+      m.opacity = 1 - 0.88 * cutaway;
+      const clear = cutaway > 0.01;
+      if (m.transparent !== clear) {
+        m.transparent = clear;
+        m.depthWrite = !clear;
+        m.needsUpdate = true;
+      }
+    }
+  }
+
+  anchor = (id: string, out: THREE.Vector3) => {
+    const part = this.parts.find((x) => x.id === id);
+    if (!part || !part.node.visible) return false;
+    out.copy(part.anchor);
+    part.node.localToWorld(out);
+    return true;
+  };
+
+  dispose() {
+    this.kit.dispose();
+    this.coverMat?.dispose();
+  }
+}
+export type XYZ = [number, number, number];
