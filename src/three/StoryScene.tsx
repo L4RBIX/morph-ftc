@@ -15,8 +15,8 @@ type Key = { cam: XYZ; at: XYZ; zoom: number; explode: number; lift: number; tur
 export const KEYS: Key[] = [
   { cam: [8.4, 2.3, 7.6], at: [0, 1.62, 0], zoom: 0.8, explode: 0, lift: 0, turret: 0, focus: null, shift: 0.1 },
   { cam: [8.0, 4.6, 9.4], at: [0.3, 2.75, 0], zoom: 0.64, explode: 1, lift: 0, turret: 0, focus: null, shift: 0.75 },
-  { cam: [6.4, 2.6, 9.8], at: [0, 0.9, 0], zoom: 0.84, explode: 1, lift: 0, turret: 0, focus: "drivetrain", shift: 1 },
-  { cam: [10.6, 2.8, 5.4], at: [2.2, 1.6, 0], zoom: 0.74, explode: 1, lift: 0.55, turret: 0, focus: "intake", shift: 0.35 },
+  { cam: [6.4, 2.6, 9.8], at: [0, 0.9, 0], zoom: 0.76, explode: 1, lift: 0, turret: 0, focus: "drivetrain", shift: 0.95 },
+  { cam: [10.6, 2.8, 5.4], at: [2.2, 1.6, 0], zoom: 0.68, explode: 1, lift: 0.55, turret: 0, focus: "intake", shift: 0.15 },
   { cam: [6.8, 5.2, 8.2], at: [1.2, 2.5, 0], zoom: 0.86, explode: 1, lift: 0.55, turret: 0, focus: "feed", shift: 1.2 },
   { cam: [5.6, 6.0, 9.0], at: [-0.6, 4.7, 0], zoom: 1.15, explode: 1, lift: 0.2, turret: 0.9, focus: "turret", shift: 1 },
   { cam: [6.6, 6.2, 7.2], at: [-0.5, 5.5, 0], zoom: 1.35, explode: 1, lift: 0, turret: 0.35, focus: "shooter", shift: 1.2 },
@@ -40,7 +40,7 @@ function Rig({ goal, pose, reduced, onChapter, onSettle }: { goal: RefObject<num
     const want = reduced ? Math.round(goal.current) : plateau(goal.current);
     const gap = want - now.current;
     // Critically damped follow, independent of frame rate.
-    now.current = reduced || Math.abs(gap) < 0.0005 ? want : now.current + gap * (1 - Math.exp(-Math.min(delta, 0.05) * 7));
+    now.current = reduced || Math.abs(gap) < 0.0005 ? want : now.current + gap * (1 - Math.exp(-Math.min(delta, 0.25) * 7));
     const t = now.current;
     const i = Math.min(CHAPTERS - 1, Math.floor(t));
     const f = t - i;
@@ -58,7 +58,7 @@ function Rig({ goal, pose, reduced, onChapter, onSettle }: { goal: RefObject<num
     const shift = mix(a.shift, b.shift);
     // Text sits left on wide screens and below on narrow ones, so the robot moves the other way.
     c.zoom = mix(a.zoom, b.zoom) * (narrow ? Math.max(0.36, aspect / 1.2) : Math.min(1, aspect / 1.5));
-    c.setViewOffset(size.width, size.height, narrow ? 0 : -shift * 0.17 * size.width, narrow ? (0.03 + shift * 0.13) * size.height : -0.1 * size.height * (1 - Math.min(1, t)), size.width, size.height);
+    c.setViewOffset(size.width, size.height, narrow ? 0 : -shift * 0.17 * size.width, narrow ? (0.03 + shift * 0.13) * size.height : -0.112 * size.height * (1 - Math.min(1, t)), size.width, size.height);
     const near = b.focus && f > 0.5 ? b.focus : a.focus;
     Object.assign(pose.current, { explode: mix(a.explode, b.explode), lift: mix(a.lift, b.lift), turret: mix(a.turret, b.turret), spin: t * 5, focus: f > 0.5 ? b.focus : near });
     const chapter = Math.round(t);

@@ -1,9 +1,12 @@
 "use client";
 
 import { ContactShadows, Environment, Lightformer, OrbitControls, PerformanceMonitor } from "@react-three/drei";
-import { Canvas, useThree } from "@react-three/fiber";
+import { Canvas, invalidate, useThree } from "@react-three/fiber";
 import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import * as THREE from "three";
+import { onRequestDraw } from "./playhead";
+
+onRequestDraw(() => invalidate());
 
 export type StudioTone = "dark" | "light";
 

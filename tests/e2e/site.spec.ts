@@ -59,6 +59,22 @@ test.describe("routes and language", () => {
   });
 });
 
+test.describe("scroll position", () => {
+  test("a new page starts at the top, Back returns to where you were, reload keeps the place", async ({ page }) => {
+    await page.goto("/en/sources");
+    await page.waitForLoadState("networkidle");
+    await page.evaluate(() => scrollTo({ top: 1200, behavior: "instant" }));
+    await page.locator("#menu").getByRole("link", { name: "Lab", exact: true }).click();
+    await expect(page).toHaveURL(/lab/);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+    await page.goBack();
+    await expect(page).toHaveURL(/sources/);
+    await expect.poll(() => page.evaluate(() => Math.abs(scrollY - 1200))).toBeLessThan(60);
+    await page.reload();
+    await expect.poll(() => page.evaluate(() => Math.abs(scrollY - 1200))).toBeLessThan(60);
+  });
+});
+
 test.describe("home", () => {
   test("ENEL loads and comes apart with the scroll", async ({ page }) => {
     await page.goto("/en");

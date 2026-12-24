@@ -28,7 +28,9 @@ export function SmoothScroll() {
   }, []);
   useEffect(() => {
     lenis.current?.resize();
-    if (!location.hash) lenis.current?.scrollTo(0, { immediate: true, force: true });
+    // Drop leftover momentum but keep the position: Next.js and the browser decide it,
+    // so an early scroll, a reload and the Back button are all respected.
+    lenis.current?.scrollTo(scrollY, { immediate: true, force: true });
     ScrollTrigger.refresh();
   }, [path]);
   return null;

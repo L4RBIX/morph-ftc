@@ -45,7 +45,7 @@
 .poster {
   object-fit: contain;
   scale: 0.8;
-  translate: 1.7% 10%;
+  translate: 1.7% 11.2%;
   transition: opacity 500ms var(--ease);
 }
 .canvas {
@@ -97,6 +97,22 @@
 }
 .story:not([data-state="loading"]) .load {
   opacity: 0;
+}
+
+/* Page colour behind the text column, so parts never run under the words. */
+.pin::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--bg) 20%, rgb(from var(--bg) r g b / 0) 36%);
+  mask: linear-gradient(transparent 34%, #000 56%);
+  opacity: 0;
+  transition: opacity 400ms var(--ease);
+}
+.pin[data-theme="light"]::after {
+  opacity: 1;
 }
 
 .chapters {
@@ -380,6 +396,10 @@
   .rail,
   .area {
     display: none;
+  }
+  .pin::after {
+    background: linear-gradient(0deg, var(--bg) 26%, rgb(from var(--bg) r g b / 0) 42%);
+    mask: none;
   }
   .leaders path {
     display: none;

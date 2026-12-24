@@ -9,6 +9,8 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: [["list"]],
   timeout: 45_000,
+  // Software rendering or a busy GPU can take a few seconds to draw a pose.
+  expect: { timeout: 10_000 },
   use: {
     baseURL: process.env.BASE ?? `http://localhost:${PORT}`,
     channel: "chrome",

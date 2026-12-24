@@ -1,15 +1,15 @@
 "use client";
 
-import { invalidate } from "@react-three/fiber";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale } from "@/components/kit/Locale";
 import { SceneBoundary, useWebgl } from "@/components/kit/Stage";
 import { useScrollProgress } from "@/components/kit/useScrollProgress";
 import { SLOT_NAMES } from "@/content/build";
 import { UI } from "@/content/ui";
+import { requestDraw } from "@/three/playhead";
 import s from "./home.module.css";
 
 const StoryScene = dynamic(() => import("@/three/StoryScene"), { ssr: false });
@@ -26,21 +26,26 @@ export function Story() {
   const pin = useRef<HTMLDivElement>(null);
   const goal = useRef(0);
   const webgl = useWebgl();
-  const [chapter, setChapter] = useState(0);
+  // The scene reports the chapter it is showing. Without a scene, scroll position decides.
+  const [shown, setShown] = useState(0);
+  const [scrolled, setScrolled] = useState(0);
   const [settled, setSettled] = useState(true);
   const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
+  const chapter = webgl && state === "ready" ? shown : scrolled;
 
   useScrollProgress(root, (p) => {
     goal.current = p * CHAPTERS;
     root.current?.style.setProperty("--t", (p * CHAPTERS).toFixed(4));
-    if (!webgl || state === "failed") setChapter(Math.round(p * CHAPTERS));
-    invalidate();
+    setScrolled(Math.round(p * CHAPTERS));
+    requestDraw();
   });
   const onChapter = useCallback((i: number) => {
-    setChapter(i);
-    // The bar at the top reads the theme below it.
-    requestAnimationFrame(() => dispatchEvent(new Event("morph:theme")));
+    setShown(i);
   }, []);
+  // The bar at the top reads the theme below it.
+  useEffect(() => {
+    dispatchEvent(new Event("morph:theme"));
+  }, [chapter]);
   const onReady = useCallback(() => setState("ready"), []);
   const onFail = useCallback(() => setState("failed"), []);
   const onLoad = useCallback((p: number) => root.current?.style.setProperty("--load", String(p)), []);

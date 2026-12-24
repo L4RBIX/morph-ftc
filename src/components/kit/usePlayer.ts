@@ -1,9 +1,8 @@
 "use client";
 
-import { invalidate } from "@react-three/fiber";
 import gsap from "gsap";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Playhead } from "@/three/playhead";
+import { requestDraw, type Playhead } from "@/three/playhead";
 
 export const STAGES = 5;
 export const SPEEDS = [0.25, 0.5, 1, 2] as const;
@@ -34,7 +33,7 @@ export function usePlayer(onComplete?: () => void) {
     head.current.p = p;
     listeners.current.forEach((f) => f(p));
     setStage(stageOf(p));
-    invalidate();
+    requestDraw();
   }, []);
 
   const listen = useCallback((fn: (p: number) => void) => {
@@ -83,7 +82,7 @@ export function usePlayer(onComplete?: () => void) {
   }, [write]);
 
   const ease = (key: "explode" | "cutaway", on: boolean) =>
-    gsap.to(head.current, { [key]: on ? 1 : 0, duration: reducedMotion() ? 0 : 0.9, ease: "power3.inOut", overwrite: "auto", onUpdate: () => invalidate(), onComplete: () => invalidate() });
+    gsap.to(head.current, { [key]: on ? 1 : 0, duration: reducedMotion() ? 0 : 0.9, ease: "power3.inOut", overwrite: "auto", onUpdate: () => requestDraw(), onComplete: () => requestDraw() });
   const setExplode = (on: boolean) => {
     setExplodeState(on);
     ease("explode", on);
