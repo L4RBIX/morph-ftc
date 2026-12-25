@@ -51,6 +51,8 @@ export const SUMMARY = {
   pros: l("Advantages", "Преимущества", "Артықшылықтары"),
   cons: l("Limitations", "Ограничения", "Шектеулері"),
   conflicts: l("Conflicts to solve", "Конфликты", "Қайшылықтар"),
+  real: l("Real robots that use them", "Реальные роботы с этими механизмами", "Осы механизмдері бар нақты роботтар"),
+  notes: l("What other teams found out", "Что выяснили другие команды", "Басқа командалар не түйді"),
   ask: l("Questions to answer", "Вопросы, на которые нужен ответ", "Жауап керек сұрақтар"),
   test: l("Suggested experiments", "Предлагаемые эксперименты", "Ұсынылатын тәжірибелер"),
   sources: l("Sources", "Источники", "Дереккөздер"),

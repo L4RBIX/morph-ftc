@@ -301,6 +301,13 @@ export const UI = {
     print: l("Print or save as PDF", "Печать или PDF", "Басып шығару не PDF"),
     back: l("Back to suggestion", "Вернуть рекомендацию", "Ұсынысқа оралу"),
     noSorting: l("No sorter", "Без сортировки", "Сұрыптаусыз"),
+    fits: l("For your team", "Для вашей команды", "Сіздің команда үшін"),
+    hard: l("The hard part", "Что будет сложно", "Қиын жері"),
+    test: l("Test first", "Сначала проверьте", "Алдымен сынаңыз"),
+    nearest: l("The closest real robot", "Ближайший реальный робот", "Ең жақын нақты робот"),
+    same: l("Same as your plan", "Совпадает с вашим планом", "Жоспарыңызбен бірдей"),
+    differs: l("Different", "Отличается", "Өзгеше"),
+    openRobot: l("Take it apart", "Разобрать его", "Оны бөлшектеу"),
     noSortingNote: l("Balls leave in the order they came in", "Мячи выходят в порядке входа", "Доптар кірген ретімен шығады"),
   },
   sources: {

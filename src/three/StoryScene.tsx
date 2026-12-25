@@ -32,7 +32,7 @@ export const KEYS: Key[] = [
   { az: 16, el: 9, look: [0.06, 0, 0.15], size: [0.54, 0.42], apart: 0, open: 0, focus: ["intake"] },
   { az: 78, el: 5, look: [0.005, 0, 0.16], size: [0.56, 0.38], apart: 0, open: 1, focus: ["feed", "intake"] },
   { az: -40, el: 27, look: [-0.02, 0, 0.2], size: [0.56, 0.44], apart: 0, open: 0, focus: ["turret"] },
-  { az: 9, el: 18, look: [-0.05, 0, 0.27], size: [0.46, 0.4], apart: 0, open: 0, focus: ["shooter", "turret"] },
+  { az: 7, el: 17, look: [-0.05, 0.016, 0.262], size: [0.49, 0.42], apart: 0, open: 0, focus: ["shooter", "turret"] },
 ];
 export const CHAPTERS = KEYS.length - 1;
 /** Scroll position (in chapters) to progress through the robot's cycle. */

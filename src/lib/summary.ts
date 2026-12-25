@@ -4,11 +4,12 @@ import { MANUAL_VERSION, SOURCES, type SourceId } from "@/content/sources";
 import { UI } from "@/content/ui";
 import { actuatorTotal, check, LIMITS, recommend, SLOTS, type Answers, type Choice, type Config } from "./builder";
 import type { Locale } from "./i18n";
+import type { Proof } from "./proof";
 
 export const choiceName = (c: Choice, lang: Locale) => (c === "no-sorting" ? UI.build.noSorting[lang] : byId(c)!.name[lang]);
 
 /** The downloadable summary, as Markdown. Pure, so it can be tested. */
-export function summaryMarkdown(config: Config, answers: Answers, lang: Locale, url: string): string {
+export function summaryMarkdown(config: Config, answers: Answers, lang: Locale, url: string, proof?: Proof): string {
   const { ranked } = recommend(answers);
   const out: string[] = [];
   const h = (t: string) => out.push("", `## ${t}`, "");
@@ -48,6 +49,22 @@ export function summaryMarkdown(config: Config, answers: Answers, lang: Locale, 
   const issues = check(config, answers);
   if (!issues.length) out.push(UI.build.none[lang]);
   issues.forEach((i) => out.push(`- ${UI.build[i.level][lang]}: ${i.text[lang]}`));
+
+  if (proof) {
+    h(SUMMARY.real[lang]);
+    for (const s of SLOTS)
+      for (const x of proof.on[config[s]] ?? []) {
+        const r = proof.robots.find((p) => p.slug === x.slug)!;
+        out.push(`- ${choiceName(config[s], lang)}: ${r.name}, ${r.team}, ${r.season}. ${x.note}.${r.cad ? ` ${r.cad}` : ""}`);
+      }
+    h(SUMMARY.notes[lang]);
+    const said = new Set<string>();
+    for (const s of SLOTS)
+      for (const n of (proof.notes[config[s]] ?? []).filter((x) => !said.has(x.text)).slice(0, 2)) {
+        said.add(n.text);
+        out.push(`- ${n.text} (${n.team}, ${n.url})`);
+      }
+  }
 
   h(SUMMARY.ask[lang]);
   SLOTS.forEach((s) => out.push(`- ${NEXT_STEPS[config[s]].ask[lang]}`));
