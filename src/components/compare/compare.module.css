@@ -179,8 +179,23 @@
 .line > div {
   max-width: 56ch;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   align-content: start;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.choices {
+  display: grid;
+  gap: 32px;
+}
+.choices,
+.choices > div {
+  grid-template-columns: minmax(0, 1fr);
+}
+.choices > div {
+  display: grid;
+  gap: 12px;
 }
 .heads {
   position: sticky;
@@ -239,7 +254,7 @@
     font-size: 1.375rem;
   }
   .view {
-    inset: 28px 0 48px;
+    inset: 22px 0 74px;
   }
   .now {
     gap: 4px;
@@ -269,5 +284,9 @@
   }
   .line {
     font-size: var(--t-sm);
+  }
+  /* Two columns on a phone: a long Kazakh word has to fit into 150 pixels. */
+  .choices h3 {
+    font-size: 1.0625rem;
   }
 }

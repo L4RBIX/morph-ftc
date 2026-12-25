@@ -106,9 +106,9 @@ export default async function Page({ params, searchParams }: Props) {
     [
       ui.compare.chose,
       ({ robot }) => (
-        <div style={{ display: "grid", gap: 32 }}>
+        <div className={s.choices}>
           {robot!.decisions.map((d) => (
-            <div key={d.chose.en} style={{ display: "grid", gap: 12 }}>
+            <div key={d.chose.en}>
               <h3 className="t-md">{d.chose[lang]}</h3>
               {claims(d.facts, robot)}
             </div>

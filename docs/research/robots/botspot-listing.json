@@ -1,0 +1,107 @@
+{
+ "source": "https://www.botspot.kz/en/cad",
+ "runBy": "FTC teams Quant 21062 (Astana) and MLP 19163 (Almaty), Kazakhstan",
+ "retrieved": "2026-12-25",
+ "rights": "Every page says that designs belong to their respective teams. No licence is named, so nothing here was converted from BotSpot.",
+ "models": [
+  {
+   "team": 19705,
+   "teamName": "WXYZ",
+   "season": "BIOBUZZ 2026-27",
+   "model": "Robot in 3 Days",
+   "kind": "robot",
+   "formats": "ZIP / STEP",
+   "page": "https://www.botspot.kz/en/cad/biobuzz/biobuzz-wxyz-ri3d"
+  },
+  {
+   "team": 24809,
+   "teamName": "MINERVA",
+   "season": "BIOBUZZ 2026-27",
+   "model": "Shooter assembly v2",
+   "kind": "mechanism",
+   "formats": "STEP",
+   "page": "https://www.botspot.kz/en/cad/biobuzz/biobuzz-minerva-shooter-v2"
+  },
+  {
+   "team": 22586,
+   "teamName": "CNapSys",
+   "season": "BIOBUZZ 2026-27",
+   "model": "Turret assembly",
+   "kind": "mechanism",
+   "formats": "STEP",
+   "page": "https://www.botspot.kz/en/cad/biobuzz/biobuzz-cnapsys-turret"
+  },
+  {
+   "team": 21094,
+   "teamName": "SWB",
+   "season": "BIOBUZZ 2026-27",
+   "model": "Bumble V and Silver Bullet Blaster",
+   "kind": "robot",
+   "formats": "F3Z",
+   "page": "https://www.botspot.kz/en/cad/biobuzz/biobuzz-swb"
+  },
+  {
+   "team": 19705,
+   "teamName": "WXYZ",
+   "season": "DECODE 2025-26",
+   "model": "ARTEMIS",
+   "kind": "robot",
+   "formats": "ZIP / STEP",
+   "page": "https://www.botspot.kz/en/cad/decode/decode-wxyz-artemis"
+  },
+  {
+   "team": 30380,
+   "teamName": "BITFLIP",
+   "season": "DECODE 2025-26",
+   "model": "Shooter assembly",
+   "kind": "mechanism",
+   "formats": "STEP",
+   "page": "https://www.botspot.kz/en/cad/decode/decode-bitflip-shooter"
+  },
+  {
+   "team": 25444,
+   "teamName": "THE RECKLESS",
+   "season": "DECODE 2025-26",
+   "model": "DECODE robot",
+   "kind": "robot",
+   "formats": "ZIP / STEP",
+   "page": "https://www.botspot.kz/en/cad/decode/decode-the-reckless"
+  },
+  {
+   "team": 17590,
+   "teamName": "TESLA",
+   "season": "DECODE 2025-26",
+   "model": "DECODE final assembly",
+   "kind": "robot",
+   "formats": "ZIP / STEP",
+   "page": "https://www.botspot.kz/en/cad/decode/decode-tesla-final"
+  },
+  {
+   "team": null,
+   "teamName": "HELIOS",
+   "season": "DECODE 2025-26",
+   "model": "DECODE robot",
+   "kind": "robot",
+   "formats": "ZIP",
+   "page": "https://www.botspot.kz/en/cad/decode/decode-helios"
+  },
+  {
+   "team": 4366,
+   "teamName": "WESTSIDE GOLD",
+   "season": "DECODE 2025-26",
+   "model": "DECODE robot",
+   "kind": "robot",
+   "formats": "ZIP",
+   "page": "https://www.botspot.kz/en/cad/decode/decode-westside-gold"
+  },
+  {
+   "team": 19705,
+   "teamName": "WXYZ",
+   "season": "INTO THE DEEP 2024-25",
+   "model": "POSEIDON",
+   "kind": "robot",
+   "formats": "ZIP / STEP",
+   "page": "https://www.botspot.kz/en/cad/into-the-deep/into-the-deep-wxyz-poseidon"
+  }
+ ]
+}
