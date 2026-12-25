@@ -243,7 +243,7 @@ test.describe("conditions", () => {
     await expect(page.locator('article[data-on="true"]')).toContainText("Four mecanum");
   });
   test("a model that fails to load offers a retry", async ({ page, quiet }) => {
-    await page.route("**/models/**", (r) => r.abort());
+    await page.route("**/*.glb*", (r) => r.abort());
     await page.goto("/en");
     await expect(page.locator('section[data-state="failed"]')).toHaveCount(1, { timeout: 15_000 });
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();

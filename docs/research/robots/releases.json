@@ -2,12 +2,12 @@
  {
   "team": 23511,
   "teamName": "Seattle Solvers",
-  "school": "Community team (independent 501(c)(3))",
+  "school": "Community team, independent 501(c)(3)",
   "country": "USA",
   "city": "Sammamish, WA",
   "season": "DECODE 2025-26",
   "robot": "Cypher",
-  "revision": "v2 (v1 fall 2025, v2 January 2026)",
+  "revision": "v2 (v1 in fall 2025, v2 in January 2026, OctoQuad added for Worlds)",
   "cad": [
    {
     "url": "https://cad.onshape.com/documents/c021b03986672773c2100272/w/74f0a8f10b4c93fb8fe556c1/e/b8bffd930c2a2d8248794936",
@@ -38,8 +38,8 @@
    },
    {
     "kind": "website",
-    "url": "https://www.roboftc.org/robots/cypher.html",
-    "published": null
+    "url": "https://roboftc.github.io/robots/cypher.html",
+    "published": "2025-12-29"
    },
    {
     "kind": "build thread",
@@ -54,29 +54,29 @@
    {
     "kind": "code",
     "url": "https://github.com/FTC-23511/Decode-2026",
-    "published": null
+    "published": "2025-09-06"
    },
    {
     "kind": "reveal video",
     "url": "https://www.youtube.com/watch?v=3FkFxwGTW1k",
-    "published": null
+    "published": "2025-12-26"
    },
    {
     "kind": "reveal video",
     "url": "https://www.youtube.com/watch?v=GFXoEtIMY48",
-    "published": null
+    "published": "2026-05-12"
    },
    {
     "kind": "reveal video",
     "url": "https://www.youtube.com/watch?v=LoU7EZCF1cM",
-    "published": null
+    "published": "2025-10-29"
    }
   ],
   "architecture": {
    "drivetrain": {
-    "text": "Coaxial swerve, the team's first season on it, driven by bare 6000 RPM motors with Axon steering servos. 14 x 14.5 in, about 25 lb, aluminium side plates on a carbon-fibre bellypan.",
+    "text": "Coaxial swerve: 6000 RPM drive motors, with Axon servos steering the wheels.",
     "basis": "verified",
-    "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
+    "source": "https://roboftc.github.io/robots/cypher.html"
    },
    "intake": {
     "text": "v1 pivoted, with compliant and vectored wheels. v2 is fixed in place, changed for reliability.",
@@ -84,14 +84,14 @@
     "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
    },
    "storage": {
-    "text": "No indexer. Balls sit on the ramp between the intake and the launcher.",
+    "text": "No spindexer. Balls ride a ramp between the intake and the launcher; the team put a spindexer on its second robot, Enigma, instead.",
     "basis": "verified",
     "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
    },
    "transfer": {
-    "text": "A ramp carries balls straight from the intake to the launcher; v1 used a linkage-pivoted ramp to hold them back until firing.",
+    "text": "A servo moves the ramp into place, then the intake and a separate transfer motor push the balls into the flywheel. Rapid fire does not wait for wheel speed; a precise mode does.",
     "basis": "verified",
-    "source": "https://www.chiefdelphi.com/t/ftc-23511-seattle-solvers-decode-oa-season-thread/506155"
+    "source": "https://github.com/FTC-23511/Decode-2026/blob/master/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/commandbase/commands/ClearLaunch.java"
    },
    "sorting": {
     "text": "None. The team left it out so driving time came first.",
@@ -99,17 +99,17 @@
     "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
    },
    "shooter": {
-    "text": "Single flywheel, 76 mm wheels, two motors, servo-adjusted hood. v2 added counter-rollers to cut backspin.",
+    "text": "Flywheel launcher with 76 mm wheels, an adjustable hood, and counter-rollers added in v2 to cut backspin. The team's code runs it on two motors and moves the hood between 20 and 45 degrees.",
     "basis": "verified",
     "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
    },
    "aiming": {
-    "text": "Turret turned by two Axon MINI+ servos, up to 300 degrees in v2 (270 in v1). Limelight camera plus Pinpoint odometry, OctoQuad added for Worlds.",
+    "text": "Turret turned by two Axon MINI+ servos, up to 300 degrees (270 in v1). v1 used a Limelight camera and Pinpoint odometry; the final code uses a USB camera and an OctoQuad.",
     "basis": "verified",
     "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
    },
    "strategy": {
-    "text": "Shoot on the move from anywhere on the field with fast cycles, then a tilt mechanism for parking.",
+    "text": "Rapid fire from anywhere on the field, then a tilt mechanism to park. The code also corrects the aim for the robot's own speed.",
     "basis": "verified",
     "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
    }
@@ -121,88 +121,504 @@
     "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
    },
    {
-    "text": "Small and light: 14 x 14.5 in and about 25 lb.",
+    "text": "Small and light: 14 x 14.5 in and about 25 lb, with pocketed aluminium side plates on a carbon-fibre bellypan.",
     "basis": "verified",
     "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
    },
    {
-    "text": "Turret keeps the shot on target while the swerve drives any direction, so no 180-degree turns between intake and shot.",
+    "text": "The team's kickoff analysis says a robot that can only shoot one way loses time turning 180 degrees in some cycles; a turret avoids that.",
     "basis": "verified",
-    "source": "https://www.chiefdelphi.com/t/ftc-23511-seattle-solvers-decode-oa-season-thread/506155"
+    "source": "https://www.chiefdelphi.com/t/506155/3"
    }
   ],
   "disadvantages": [
    {
-    "text": "Cannot sort colours, so it gives up pattern points that a sorter would collect.",
+    "text": "Cannot sort colours. For Worlds the team built Enigma with a spindexer because sorting and parking would count for more.",
     "basis": "verified",
     "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
    },
    {
-    "text": "A team mentor said the servo turret showed its downsides at Championship and some designers wished they had used a motor.",
+    "text": "Someone who mentors the team wrote that the Axon servo turret showed downsides at Championship and some designers wished for a motor or a cheaper servo.",
     "basis": "verified",
-    "source": "https://www.chiefdelphi.com/t/an-ftc-students-program-retrospective/520303"
+    "source": "https://www.chiefdelphi.com/t/520303/72"
    }
   ],
   "lessons": [
    {
-    "text": "Prototype foam on a spinning wheel tore off even at 6000 RPM; moving the foam to the fixed backing solved it.",
+    "text": "Foam on a spinning wheel tore even at 6000 RPM. Fixing the foam to the launcher backing worked.",
     "basis": "verified",
-    "source": "https://www.chiefdelphi.com/t/ftc-23511-seattle-solvers-decode-oa-season-thread/506155"
+    "source": "https://www.chiefdelphi.com/t/506155/7"
    },
    {
-    "text": "More than 90 degrees of ball contact with the wheel gave higher and steadier shot speed.",
+    "text": "More than 90 degrees of ball contact with the wheel gave the ball time to reach higher speed.",
     "basis": "verified",
-    "source": "https://www.chiefdelphi.com/t/ftc-23511-seattle-solvers-decode-oa-season-thread/506155"
+    "source": "https://www.chiefdelphi.com/t/506155/7"
+   },
+   {
+    "text": "The one-motor prototype launcher spun up and recovered too slowly between shots, so the team planned for two motors.",
+    "basis": "verified",
+    "source": "https://www.chiefdelphi.com/t/506155/7"
    },
    {
     "text": "A floppy, unpowered pivot on the front roller hurt intaking; it needed rigidity.",
     "basis": "verified",
-    "source": "https://www.chiefdelphi.com/t/ftc-23511-seattle-solvers-decode-oa-season-thread/506155"
+    "source": "https://www.chiefdelphi.com/t/506155/13"
    },
    {
-    "text": "One flywheel motor recovered too slowly between shots, so the final launcher uses two.",
+    "text": "Rule of thumb: intake surface speed at least twice the drivetrain speed, or the robot pushes balls away.",
     "basis": "verified",
-    "source": "https://www.chiefdelphi.com/t/ftc-23511-seattle-solvers-decode-oa-season-thread/506155"
+    "source": "https://www.chiefdelphi.com/t/506155/13"
    },
    {
-    "text": "The pivoting intake was made fixed in v2 for reliability.",
+    "text": "The pivoting intake became a fixed one in v2 for reliability.",
     "basis": "verified",
     "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
    }
   ],
   "performance": [
    {
-    "what": "Washington State Championship, qualification",
-    "value": "Ranked 1st, 5-1-0; Think Award 2nd; 1st alliance captain",
-    "date": "2026-01-31",
-    "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
+    "what": "Brattain League Meet 1",
+    "value": "Ranked 1st, 6-0-0; npOPR 79.55",
+    "date": "2025-11-02",
+    "source": "https://ftcscout.org/teams/23511?season=2025"
    },
    {
-    "what": "Capek Super Qualifier",
-    "value": "Winning alliance (2nd team); Sustain Award 1st",
-    "date": "2026-01-18",
+    "what": "Brattain League Meet 2",
+    "value": "Ranked 1st, 5-1-0; npOPR 92.38",
+    "date": "2025-11-23",
     "source": "https://ftcscout.org/teams/23511?season=2025"
    },
    {
     "what": "Tesla League Tournament",
-    "value": "Inspire Award 2nd; finalist alliance captain",
+    "value": "Ranked 15th, 2-3-0; npOPR 49.99; Inspire Award 2nd; finalist alliance (alliance captain)",
     "date": "2025-12-14",
-    "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
+    "source": "https://ftcscout.org/teams/23511?season=2025"
    },
    {
-    "what": "FIRST World Championship, Lovelace Division",
-    "value": "Ranked 4th, 7-2-1; Inspire Award 2nd",
+    "what": "Capek Super Qualifier",
+    "value": "Ranked 15th, 3-2-0; npOPR 97.41; winning alliance (2nd team); Sustain Award 1st",
+    "date": "2026-01-18",
+    "source": "https://ftcscout.org/teams/23511?season=2025"
+   },
+   {
+    "what": "Washington Championship",
+    "value": "Ranked 1st, 5-1-0; npOPR 136.73; Think Award 2nd",
+    "date": "2026-01-31",
+    "source": "https://ftcscout.org/teams/23511?season=2025"
+   },
+   {
+    "what": "FIRST World Championship - Lovelace Division",
+    "value": "Ranked 4th, 7-2-1; npOPR 125.61; Inspire Award 2nd",
     "date": "2026-05-02",
-    "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
+    "source": "https://ftcscout.org/teams/23511?season=2025"
    },
    {
-    "what": "FTCScout season best OPR (total points, no penalties)",
-    "value": "136.7",
+    "what": "West Coast Invitational",
+    "value": "Ranked 4th, 5-3-0; npOPR 120.70",
+    "date": "2026-07-11",
+    "source": "https://ftcscout.org/teams/23511?season=2025"
+   },
+   {
+    "what": "FTCScout \"Best OPR\", Total NP (set at Washington Championship)",
+    "value": "136.73, 263rd of 8368 teams",
     "date": "2026-01-31",
     "source": "https://ftcscout.org/teams/23511?season=2025"
    }
   ],
-  "notes": "Strongest permission in the set from a team page. The statement covers FTC teams studying, copying and building on the CAD; it says nothing about re-hosting the files, so link to the original. Document is still edited (last change seen 2026-12-24), so geometry can move. A second Worlds robot, Enigma, was built but Cypher is the robot that competed."
+  "notes": "Strongest written permission from a team page in this set. It covers FTC teams studying, copying and building on the CAD. It does not mention re-hosting the files, so link to the original. The Onshape document is live and still changes (last change in metadata already saved in this project: 2026-12-24), so write down which version you model. The team says Cypher, not Enigma, is the robot it played in Houston. Commits show the Limelight removed on 2026-04-11 and the OctoQuad set up on 2026-04-22, one week before Worlds. The code repository's BSD licence covers code, not CAD."
+ },
+ {
+  "team": 19705,
+  "teamName": "WXYZ",
+  "school": "Family/Community",
+  "country": "China",
+  "city": "Beijing",
+  "season": "BIOBUZZ 2026-27",
+  "robot": "VESPA",
+  "revision": "Competition robot as published in November 2026",
+  "cad": [
+   {
+    "url": "https://wxyz19705.xyz/downloads/2027-cad.zip",
+    "platform": "Website",
+    "published": null,
+    "formats": [
+     "ZIP with STEP files, per the page"
+    ],
+    "sizeMB": 17.3,
+    "access": "public download",
+    "reuse": {
+     "status": "team statement",
+     "wording": "We've open-sourced this season's design files. Welcome to exchange.",
+     "url": "https://wxyz19705.xyz/seasons/2027-en.html"
+    }
+   },
+   {
+    "url": "https://cad.onshape.com/documents/66b4766ed85cf02a76237542/w/646bde103caf8651794ac380/e/4813c7bedbb1ddda5360f24a",
+    "platform": "Onshape",
+    "published": null,
+    "formats": [
+     "Onshape native"
+    ],
+    "sizeMB": null,
+    "access": "public link",
+    "reuse": {
+     "status": "team statement",
+     "wording": "We've open-sourced this season's design files. Welcome to exchange.",
+     "url": "https://wxyz19705.xyz/seasons/2027-en.html"
+    }
+   }
+  ],
+  "docs": [
+   {
+    "kind": "website",
+    "url": "https://wxyz19705.xyz/seasons/2027-en.html",
+    "published": null
+   }
+  ],
+  "architecture": {
+   "drivetrain": {
+    "text": "Light drivetrain on bare motors with a two-stage belt reduction. Theoretical wheel speed 461 RPM. The page does not name the wheel type.",
+    "basis": "verified",
+    "source": "https://wxyz19705.xyz/seasons/2027-en.html"
+   },
+   "intake": {
+    "text": "Custom silicone rollers that carry scoring elements of different sizes. The page gives an intake speed of 0.2 s per set.",
+    "basis": "verified",
+    "source": "https://wxyz19705.xyz/seasons/2027-en.html"
+   },
+   "storage": {
+    "text": "Not described on the page.",
+    "basis": "unknown",
+    "source": "https://wxyz19705.xyz/seasons/2027-en.html"
+   },
+   "transfer": {
+    "text": "Not described on the page.",
+    "basis": "unknown",
+    "source": "https://wxyz19705.xyz/seasons/2027-en.html"
+   },
+   "sorting": {
+    "text": "Not described on the page.",
+    "basis": "unknown",
+    "source": "https://wxyz19705.xyz/seasons/2027-en.html"
+   },
+   "shooter": {
+    "text": "Two fixed flywheels, modular so their rotational inertia can be adjusted. The page gives a launch speed of 0.2 s per set.",
+    "basis": "verified",
+    "source": "https://wxyz19705.xyz/seasons/2027-en.html"
+   },
+   "aiming": {
+    "text": "360-degree turret without cables: only a deflector plate turns, while the two flywheels stay fixed. The robot tracks the target automatically.",
+    "basis": "verified",
+    "source": "https://wxyz19705.xyz/seasons/2027-en.html"
+   },
+   "strategy": {
+    "text": "Not described on the page.",
+    "basis": "unknown",
+    "source": "https://wxyz19705.xyz/seasons/2027-en.html"
+   }
+  },
+  "advantages": [
+   {
+    "text": "No wires cross the turret joint, so it never has to unwind.",
+    "basis": "verified",
+    "source": "https://wxyz19705.xyz/seasons/2027-en.html"
+   },
+   {
+    "text": "Weighs 10.2 kg and measures 41 x 35 x 40 cm.",
+    "basis": "verified",
+    "source": "https://wxyz19705.xyz/seasons/2027-en.html"
+   },
+   {
+    "text": "Flywheel inertia is adjustable.",
+    "basis": "verified",
+    "source": "https://wxyz19705.xyz/seasons/2027-en.html"
+   }
+  ],
+  "disadvantages": [],
+  "lessons": [],
+  "performance": [
+   {
+    "what": "China Shanghai #2 Qualifier",
+    "value": "Ranked 4th, 4-2-0; npOPR 134.97; Inspire Award 2nd; finalist alliance (alliance captain)",
+    "date": "2026-11-15",
+    "source": "https://ftcscout.org/teams/19705?season=2026"
+   },
+   {
+    "what": "China Changsha #2 Qualifier",
+    "value": "Ranked 11th, 3-3-0; npOPR 71.76; Design Award 2nd",
+    "date": "2026-12-20",
+    "source": "https://ftcscout.org/teams/19705?season=2026"
+   },
+   {
+    "what": "FTCScout \"Best OPR\", Total NP (set at China Shanghai #2 Qualifier)",
+    "value": "134.97, 25th of 6385 teams",
+    "date": "2026-11-15",
+    "source": "https://ftcscout.org/teams/19705?season=2026"
+   }
+  ],
+  "notes": "Not on the original list; found on 2026-12-25 through the team's own site. The site also says robot CAD files are \"available for download and learning\" (https://wxyz19705.xyz/resources-en.html). \"Open-sourced\" is the team's word and no licence is named, so credit the team, link to its page, and ask before re-hosting files or building something you sell: the contact address is on the site. The server dates the file 2026-11-26, which may only be the last site update. The team lists no problems for this robot. Its results fell from 134.97 npOPR in November to 71.76 in December; no reason is given."
+ },
+ {
+  "team": 19705,
+  "teamName": "WXYZ",
+  "school": "Family/Community",
+  "country": "China",
+  "city": "Beijing",
+  "season": "BIOBUZZ 2026-27",
+  "robot": "WXYZ Ri3D 2026-27",
+  "revision": "Robot in 3 Days",
+  "cad": [
+   {
+    "url": "https://wxyz19705.xyz/downloads/2027-ri3d.zip",
+    "platform": "Website",
+    "published": null,
+    "formats": [
+     "ZIP with STEP files, per the page"
+    ],
+    "sizeMB": 15.6,
+    "access": "public download",
+    "reuse": {
+     "status": "team statement",
+     "wording": "We've open-sourced the complete Ri3D design files to help more teams.",
+     "url": "https://wxyz19705.xyz/seasons/2027-en.html"
+    }
+   },
+   {
+    "url": "https://cad.onshape.com/documents/4247920abb66e691adf15ee0/w/2ab93e2f57ea6fcc18249fd4/e/bf14b7e5bb84765824be77c2",
+    "platform": "Onshape",
+    "published": null,
+    "formats": [
+     "Onshape native"
+    ],
+    "sizeMB": null,
+    "access": "public link",
+    "reuse": {
+     "status": "team statement",
+     "wording": "We've open-sourced the complete Ri3D design files to help more teams.",
+     "url": "https://wxyz19705.xyz/seasons/2027-en.html"
+    }
+   }
+  ],
+  "docs": [
+   {
+    "kind": "website",
+    "url": "https://wxyz19705.xyz/seasons/2027-en.html",
+    "published": null
+   },
+   {
+    "kind": "reveal video",
+    "url": "https://www.youtube.com/watch?v=Cw-tVeKDDIo",
+    "published": null
+   },
+   {
+    "kind": "reveal video",
+    "url": "https://www.youtube.com/watch?v=DOWwamIKOog",
+    "published": null
+   },
+   {
+    "kind": "blog",
+    "url": "https://www.chiefdelphi.com/t/fun-ftc-biobuzz-content-thread/524050/20",
+    "published": "2026-09-19"
+   }
+  ],
+  "architecture": {
+   "drivetrain": {
+    "text": "The team's page shares the files and a video but does not describe the mechanisms.",
+    "basis": "unknown",
+    "source": "https://wxyz19705.xyz/seasons/2027-en.html"
+   },
+   "intake": {
+    "text": "Custom molded intake, according to FUN Robotics Network's announcement of its interview with the team.",
+    "basis": "inferred",
+    "source": "https://www.chiefdelphi.com/t/fun-ftc-biobuzz-content-thread/524050/20"
+   },
+   "storage": {
+    "text": "The team's page shares the files and a video but does not describe the mechanisms.",
+    "basis": "unknown",
+    "source": "https://wxyz19705.xyz/seasons/2027-en.html"
+   },
+   "transfer": {
+    "text": "The team's page shares the files and a video but does not describe the mechanisms.",
+    "basis": "unknown",
+    "source": "https://wxyz19705.xyz/seasons/2027-en.html"
+   },
+   "sorting": {
+    "text": "The team's page shares the files and a video but does not describe the mechanisms.",
+    "basis": "unknown",
+    "source": "https://wxyz19705.xyz/seasons/2027-en.html"
+   },
+   "shooter": {
+    "text": "Shooter with two flywheels, according to the same announcement.",
+    "basis": "inferred",
+    "source": "https://www.chiefdelphi.com/t/fun-ftc-biobuzz-content-thread/524050/20"
+   },
+   "aiming": {
+    "text": "The team's page shares the files and a video but does not describe the mechanisms.",
+    "basis": "unknown",
+    "source": "https://wxyz19705.xyz/seasons/2027-en.html"
+   },
+   "strategy": {
+    "text": "Scoring in the HIVE, according to the same announcement.",
+    "basis": "inferred",
+    "source": "https://www.chiefdelphi.com/t/fun-ftc-biobuzz-content-thread/524050/20"
+   }
+  },
+  "advantages": [],
+  "disadvantages": [],
+  "lessons": [],
+  "performance": [],
+  "notes": "Not on the original list; found on 2026-12-25 through the team's own site. The site also says robot CAD files are \"available for download and learning\" (https://wxyz19705.xyz/resources-en.html). \"Open-sourced\" is the team's word and no licence is named, so credit the team, link to its page, and ask before re-hosting files or building something you sell: the contact address is on the site. The server dates the file 2026-11-26, which may only be the last site update. The page says the files are meant as \"a reference starting point\" for other teams. The Onshape link is labelled editable by the team. No event result belongs to this robot."
+ },
+ {
+  "team": 19705,
+  "teamName": "WXYZ",
+  "school": "Family/Community",
+  "country": "China",
+  "city": "Beijing",
+  "season": "DECODE 2025-26",
+  "robot": "ARTEMIS",
+  "revision": "After four iterations",
+  "cad": [
+   {
+    "url": "https://wxyz19705.xyz/downloads/2026-cad.zip",
+    "platform": "Website",
+    "published": null,
+    "formats": [
+     "ZIP (contents not opened)"
+    ],
+    "sizeMB": 13.2,
+    "access": "public download",
+    "reuse": {
+     "status": "team statement",
+     "wording": "We've open-sourced this season's design files. Welcome to exchange.",
+     "url": "https://wxyz19705.xyz/seasons/2026-en.html"
+    }
+   }
+  ],
+  "docs": [
+   {
+    "kind": "website",
+    "url": "https://wxyz19705.xyz/seasons/2026-en.html",
+    "published": null
+   },
+   {
+    "kind": "reveal video",
+    "url": "https://www.youtube.com/watch?v=ahfMyOpMsho",
+    "published": null
+   },
+   {
+    "kind": "reveal video",
+    "url": "https://www.youtube.com/watch?v=q1SNS2VHpi4",
+    "published": null
+   }
+  ],
+  "architecture": {
+   "drivetrain": {
+    "text": "The page gives no drivetrain type.",
+    "basis": "unknown",
+    "source": "https://wxyz19705.xyz/seasons/2026-en.html"
+   },
+   "intake": {
+    "text": "Custom silicone wheels, which the team calls high-speed and high-tolerance. The page gives an intake speed of 0.2 s per set.",
+    "basis": "verified",
+    "source": "https://wxyz19705.xyz/seasons/2026-en.html"
+   },
+   "storage": {
+    "text": "Not described on the page.",
+    "basis": "unknown",
+    "source": "https://wxyz19705.xyz/seasons/2026-en.html"
+   },
+   "transfer": {
+    "text": "Not described on the page.",
+    "basis": "unknown",
+    "source": "https://wxyz19705.xyz/seasons/2026-en.html"
+   },
+   "sorting": {
+    "text": "Not described on the page.",
+    "basis": "unknown",
+    "source": "https://wxyz19705.xyz/seasons/2026-en.html"
+   },
+   "shooter": {
+    "text": "Started as a fixed launcher and became a turret over four iterations. The page gives a launch speed of 0.38 s per set.",
+    "basis": "verified",
+    "source": "https://wxyz19705.xyz/seasons/2026-en.html"
+   },
+   "aiming": {
+    "text": "Tracking turret with 370 degrees of travel and what the team calls a dual-mode hybrid aiming system.",
+    "basis": "verified",
+    "source": "https://wxyz19705.xyz/seasons/2026-en.html"
+   },
+   "strategy": {
+    "text": "Rapid scoring, then a quick lift driven by a power take-off for the ascent.",
+    "basis": "verified",
+    "source": "https://wxyz19705.xyz/seasons/2026-en.html"
+   }
+  },
+  "advantages": [
+   {
+    "text": "Weighs 11 kg.",
+    "basis": "verified",
+    "source": "https://wxyz19705.xyz/seasons/2026-en.html"
+   },
+   {
+    "text": "Turret travel of 370 degrees covers every direction.",
+    "basis": "verified",
+    "source": "https://wxyz19705.xyz/seasons/2026-en.html"
+   }
+  ],
+  "disadvantages": [],
+  "lessons": [
+   {
+    "text": "The team needed four iterations to go from a fixed launcher to a tracking turret.",
+    "basis": "verified",
+    "source": "https://wxyz19705.xyz/seasons/2026-en.html"
+   }
+  ],
+  "performance": [
+   {
+    "what": "China FTC Chongqing Qualifier",
+    "value": "Ranked 4th, 5-1-0; npOPR 93.84; Inspire Award 1st",
+    "date": "2025-11-16",
+    "source": "https://ftcscout.org/teams/19705?season=2025"
+   },
+   {
+    "what": "China FTC Beijing #2 Qualifier",
+    "value": "Ranked 2nd, 5-1-0; npOPR 91.65; winning alliance (alliance captain); Control Award 1st",
+    "date": "2025-12-21",
+    "source": "https://ftcscout.org/teams/19705?season=2025"
+   },
+   {
+    "what": "China Championship - 鲁班 Luban Division",
+    "value": "Ranked 17th, 2-4-0; npOPR 99.79; finalist alliance (2nd team); division-winning alliance (2nd team); Design Award 1st",
+    "date": "2026-02-08",
+    "source": "https://ftcscout.org/teams/19705?season=2025"
+   },
+   {
+    "what": "FIRST World Championship - Jackson Division",
+    "value": "Ranked 1st, 8-2-0; npOPR 200.77",
+    "date": "2026-05-02",
+    "source": "https://ftcscout.org/teams/19705?season=2025"
+   },
+   {
+    "what": "The CaoLu Cup Teenage Robot Design and Build Invitational Tournament #2",
+    "value": "Ranked 2nd, 4-1-0; npOPR 125.42; Inspire Award 1st; winning alliance (2nd team)",
+    "date": "2026-05-31",
+    "source": "https://ftcscout.org/teams/19705?season=2025"
+   },
+   {
+    "what": "World Robot Contest South China Championships 2026 - Sanya FTC program & China Off-Season Event",
+    "value": "Ranked 27th, 3-3-0; npOPR 95.95; winning alliance (2nd team)",
+    "date": "2026-07-24",
+    "source": "https://ftcscout.org/teams/19705?season=2025"
+   },
+   {
+    "what": "FTCScout \"Best OPR\", Total NP (set at FIRST World Championship - Jackson Division)",
+    "value": "200.77, 37th of 8368 teams",
+    "date": "2026-05-02",
+    "source": "https://ftcscout.org/teams/19705?season=2025"
+   }
+  ],
+  "notes": "Not on the original list; found on 2026-12-25 through the team's own site. The site also says robot CAD files are \"available for download and learning\" (https://wxyz19705.xyz/resources-en.html). \"Open-sourced\" is the team's word and no licence is named, so credit the team, link to its page, and ask before re-hosting files or building something you sell: the contact address is on the site. The server dates the file 2026-11-26, which may only be the last site update. First-ranked robot of the Jackson Division at the 2026 World Championship. Which iteration is in the ZIP is not stated."
  },
  {
   "team": 24310,
@@ -240,9 +656,9 @@
     "sizeMB": null,
     "access": "public link",
     "reuse": {
-     "status": "licence",
-     "wording": "available for personal, educational, research, and non-commercial use",
-     "url": "https://github.com/adisimaimulte1/ftc-cad-archive/blob/main/LICENSE.md"
+     "status": "shared, no terms",
+     "wording": null,
+     "url": "https://adriancontras.dev/"
     }
    }
   ],
@@ -253,56 +669,56 @@
     "published": null
    },
    {
-    "kind": "website",
+    "kind": "portfolio",
     "url": "https://canva.link/r0n7cg3halsxqgx",
     "published": null
    }
   ],
   "architecture": {
    "drivetrain": {
-    "text": "Began as mecanum, converted to swerve during development.",
+    "text": "Started on mecanum, then switched to swerve during development for better positioning and packaging.",
     "basis": "verified",
     "source": "https://adriancontras.dev/"
    },
    "intake": {
-    "text": "Not established from a first-party source.",
+    "text": "The page names an intake and lists its geometry as a problem, but does not describe it.",
     "basis": "unknown",
-    "source": null
+    "source": "https://adriancontras.dev/"
    },
    "storage": {
-    "text": "Three-position rotating spindexer with passive ball retention.",
+    "text": "Three-position rotating spindexer that holds the balls passively.",
     "basis": "verified",
     "source": "https://adriancontras.dev/"
    },
    "transfer": {
-    "text": "Not established from a first-party source.",
-    "basis": "unknown",
-    "source": null
-   },
-   "sorting": {
-    "text": "The spindexer sorts by position.",
+    "text": "The spindexer feeds the shooter.",
     "basis": "verified",
     "source": "https://adriancontras.dev/"
    },
+   "sorting": {
+    "text": "Listed as one of the robot's systems but not explained; the three-slot spindexer is the likely sorter.",
+    "basis": "inferred",
+    "source": "https://adriancontras.dev/"
+   },
    "shooter": {
-    "text": "Single flywheel on a turret with an adjustable hood.",
+    "text": "Single flywheel with an adjustable hood, mounted on a turret.",
     "basis": "verified",
     "source": "https://adriancontras.dev/"
    },
    "aiming": {
-    "text": "Turret.",
+    "text": "Turret. The page names no camera or sensor for V1.",
     "basis": "verified",
     "source": "https://adriancontras.dev/"
    },
    "strategy": {
-    "text": "Tilting over-center endgame.",
+    "text": "Compact over-center tilting endgame.",
     "basis": "verified",
     "source": "https://adriancontras.dev/"
    }
   },
   "advantages": [
    {
-    "text": "First full system: drive, intake, sorting, shooting and endgame on one robot.",
+    "text": "First complete robot concept of the line: drive, intake, sorting, shooter and endgame together.",
     "basis": "verified",
     "source": "https://adriancontras.dev/"
    },
@@ -314,35 +730,35 @@
   ],
   "disadvantages": [
    {
-    "text": "Too heavy, with tight extension margins.",
+    "text": "Weight and tight extension margins.",
     "basis": "verified",
     "source": "https://adriancontras.dev/"
    },
    {
-    "text": "Intake geometry and spindexer reliability were weak points.",
+    "text": "Intake geometry and spindexer reliability.",
     "basis": "verified",
     "source": "https://adriancontras.dev/"
    },
    {
-    "text": "Shooter recovered too slowly between shots.",
+    "text": "Shooter recovery between shots.",
     "basis": "verified",
     "source": "https://adriancontras.dev/"
    }
   ],
   "lessons": [
    {
-    "text": "Its weight, intake, spindexer, shooter recovery and extension problems are listed by the designer as the reasons V2 exists.",
+    "text": "The designer names those issues as what drove V2.",
     "basis": "verified",
     "source": "https://adriancontras.dev/"
    },
    {
-    "text": "Started on mecanum, then switched to swerve for positioning and packaging.",
+    "text": "Swerve replaced mecanum for better positioning and packaging.",
     "basis": "verified",
     "source": "https://adriancontras.dev/"
    }
   ],
   "performance": [],
-  "notes": "Custom licence by Adrian Contraș: modify, manufacture and show modified versions for non-commercial use, with credit, changes marked, the licence referenced and no implied endorsement. No resale. Prototype: the archive lists it as a concept, not a competition robot, so it has no results of its own."
+  "notes": "Custom licence by Adrian Contraș. You may modify, build and show modified versions for non-commercial use, with credit. Passing on a modified version also needs the changes marked, the licence referenced and no implied endorsement. No selling, and no passing off the originals as your own. The licence names the GitHub repository and its Releases; the Fusion web viewer on his site is not named, so take files from GitHub. File sizes: STEP 592.6 MB, Fusion archive 395.54 MB. The archive lists V1 as a prototype, so it has no competition results."
  },
  {
   "team": 24310,
@@ -380,9 +796,9 @@
     "sizeMB": null,
     "access": "public link",
     "reuse": {
-     "status": "licence",
-     "wording": "available for personal, educational, research, and non-commercial use",
-     "url": "https://github.com/adisimaimulte1/ftc-cad-archive/blob/main/LICENSE.md"
+     "status": "shared, no terms",
+     "wording": null,
+     "url": "https://adriancontras.dev/"
     }
    }
   ],
@@ -393,14 +809,14 @@
     "published": null
    },
    {
-    "kind": "website",
+    "kind": "portfolio",
     "url": "https://canva.link/r0n7cg3halsxqgx",
     "published": null
    }
   ],
   "architecture": {
    "drivetrain": {
-    "text": "Swerve, about 862 RPM at the wheel. About 14 kg robot.",
+    "text": "Swerve, about 862 RPM. The robot weighs about 14 kg.",
     "basis": "verified",
     "source": "https://adriancontras.dev/"
    },
@@ -415,34 +831,34 @@
     "source": "https://adriancontras.dev/"
    },
    "transfer": {
-    "text": "The spindexer feeds the shooter directly.",
-    "basis": "verified",
+    "text": "Not described. The page only says V2 was built for fast intake-to-shoot transfer; the spindexer probably feeds the shooter as on V1.",
+    "basis": "inferred",
     "source": "https://adriancontras.dev/"
    },
    "sorting": {
-    "text": "By spindexer position.",
-    "basis": "verified",
+    "text": "The V2 page does not mention sorting or colour sensors.",
+    "basis": "unknown",
     "source": "https://adriancontras.dev/"
    },
    "shooter": {
-    "text": "Fixed shooter: dual-motor flywheel with about 861 g of rotating mass.",
+    "text": "Fixed shooter: two-motor flywheel with about 861 g of rotating mass.",
     "basis": "verified",
     "source": "https://adriancontras.dev/"
    },
    "aiming": {
-    "text": "The swerve drivetrain aims the whole robot instead of a turret. HuskyLens vision.",
+    "text": "No turret. The swerve drivetrain turns the whole robot to aim, with a HuskyLens camera.",
     "basis": "verified",
     "source": "https://adriancontras.dev/"
    },
    "strategy": {
-    "text": "Belt-driven over-center endgame.",
+    "text": "Compact belt-driven over-center endgame.",
     "basis": "verified",
     "source": "https://adriancontras.dev/"
    }
   },
   "advantages": [
    {
-    "text": "Dropped the turret: the swerve base turns the whole robot to aim, which removes a mechanism.",
+    "text": "Built around simpler packaging, reliability and fast intake-to-shoot transfer.",
     "basis": "verified",
     "source": "https://adriancontras.dev/"
    },
@@ -454,20 +870,20 @@
   ],
   "disadvantages": [
    {
-    "text": "Heavy at about 14 kg; V3 cut roughly 21%.",
+    "text": "About 14 kg; V3 came out about 21% lighter.",
     "basis": "verified",
     "source": "https://adriancontras.dev/"
    }
   ],
   "lessons": [
    {
-    "text": "Rebuilt around simpler packaging and reliability after V1.",
+    "text": "Dropped V1's turret and let the swerve base do the aiming.",
     "basis": "verified",
     "source": "https://adriancontras.dev/"
    }
   ],
   "performance": [],
-  "notes": "Custom licence by Adrian Contraș: modify, manufacture and show modified versions for non-commercial use, with credit, changes marked, the licence referenced and no implied endorsement. No resale. No result on the page is tied to V2 by date, so none is recorded here. STEP file is 1.2 GB."
+  "notes": "Custom licence by Adrian Contraș. You may modify, build and show modified versions for non-commercial use, with credit. Passing on a modified version also needs the changes marked, the licence referenced and no implied endorsement. No selling, and no passing off the originals as your own. The licence names the GitHub repository and its Releases; the Fusion web viewer on his site is not named, so take files from GitHub. File sizes: STEP 1224.25 MB, Fusion archive 419.01 MB. The archive calls V2 competition-tested, but no source ties a dated result to V2, so none is listed."
  },
  {
   "team": 24310,
@@ -505,9 +921,9 @@
     "sizeMB": null,
     "access": "public link",
     "reuse": {
-     "status": "licence",
-     "wording": "available for personal, educational, research, and non-commercial use",
-     "url": "https://github.com/adisimaimulte1/ftc-cad-archive/blob/main/LICENSE.md"
+     "status": "shared, no terms",
+     "wording": null,
+     "url": "https://adriancontras.dev/"
     }
    }
   ],
@@ -518,7 +934,7 @@
     "published": null
    },
    {
-    "kind": "website",
+    "kind": "portfolio",
     "url": "https://canva.link/r0n7cg3halsxqgx",
     "published": null
    },
@@ -530,49 +946,54 @@
   ],
   "architecture": {
    "drivetrain": {
-    "text": "Custom 3D-printed coaxial swerve, 900 RPM. Pocketed carbon-fibre chassis, 11 kg.",
+    "text": "Custom 3D-printed coaxial swerve at 900 RPM on a pocketed carbon-fibre chassis. 11 kg, 13 x 13 in.",
     "basis": "verified",
     "source": "https://adriancontras.dev/"
    },
    "intake": {
-    "text": "Roller intake at 1500 RPM.",
+    "text": "Intake runs at 1500 RPM, about 30% faster than V2.",
     "basis": "verified",
     "source": "https://adriancontras.dev/"
    },
    "storage": {
-    "text": "Spindexer on a bearing stack, 500 RPM.",
+    "text": "Three-slot spindexer on a bearing stack, 500 RPM.",
     "basis": "verified",
     "source": "https://adriancontras.dev/"
    },
    "transfer": {
-    "text": "The spindexer feeds the shooter directly.",
+    "text": "A servo lowers a transfer arm to load, the spindexer then turns through all three slots to feed the shooter, and the arm lifts again.",
     "basis": "verified",
-    "source": "https://adriancontras.dev/"
+    "source": "https://github.com/exorosFTC/DeCodE/blob/HEAD/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/CommandBase/Robot/Scoring/ScoringSystem.java"
    },
    "sorting": {
-    "text": "Three colour sensors and a magnetic sensor track what is in each slot.",
+    "text": "Yes. Three colour sensors read the slots, and the code turns the spindexer so the green ball matches the match pattern.",
     "basis": "verified",
-    "source": "https://adriancontras.dev/"
+    "source": "https://github.com/exorosFTC/DeCodE/blob/HEAD/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/CommandBase/Robot/Scoring/Subsystems/Indexer.java"
    },
    "shooter": {
-    "text": "Fixed flywheel shooter carried over from V2; the V3 page does not restate it.",
-    "basis": "inferred",
-    "source": "https://adriancontras.dev/"
+    "text": "Two-motor flywheel with a servo hood. The code looks up power and hood angle from the distance to the goal.",
+    "basis": "verified",
+    "source": "https://github.com/exorosFTC/DeCodE/blob/HEAD/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/CommandBase/Robot/Scoring/Subsystems/Shooter.java"
    },
    "aiming": {
-    "text": "Two odometry pods with a Pinpoint computer; the swerve base turns the robot to aim.",
+    "text": "No turret in the hardware list; the swerve base turns the robot. Two odometry pods, a Pinpoint computer and a Limelight camera give position.",
     "basis": "verified",
-    "source": "https://adriancontras.dev/"
+    "source": "https://github.com/exorosFTC/DeCodE/blob/HEAD/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/CommandBase/Robot/Hardware.java"
    },
    "strategy": {
-    "text": "Endgame lift on MGN rails, 38 cm in about 1.5 s.",
+    "text": "Shoots three balls in about 0.3 s. The endgame extension runs on MGN rails and reaches 38 cm above the ground in about 1.5 s.",
     "basis": "verified",
     "source": "https://adriancontras.dev/"
    }
   },
   "advantages": [
    {
-    "text": "11 kg and 13 x 13 in, down from about 14 kg on V2.",
+    "text": "11 kg and 13 x 13 in, about 21% lighter than V2.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   },
+   {
+    "text": "Spindexer about 72% faster than V2 (500 against 290 RPM).",
     "basis": "verified",
     "source": "https://adriancontras.dev/"
    },
@@ -580,62 +1001,64 @@
     "text": "Shoots three balls in about 0.3 s.",
     "basis": "verified",
     "source": "https://adriancontras.dev/"
-   },
-   {
-    "text": "Spindexer about 72% faster than V2 (500 vs 290 RPM).",
-    "basis": "verified",
-    "source": "https://adriancontras.dev/"
    }
   ],
   "disadvantages": [
    {
-    "text": "A cable snapped and the robot died completely in a Regionals playoff match.",
+    "text": "Regionals, day 2, match M7: \"Robot fully died: snapped cable.\"",
     "basis": "verified",
     "source": "https://adriancontras.dev/"
-   },
-   {
-    "text": "Rank 33 of its division at the Romania Championship (2-4-0) despite the hardware gains.",
-    "basis": "verified",
-    "source": "https://ftcscout.org/teams/24310?season=2025"
    }
   ],
   "lessons": [
    {
-    "text": "Weight came out through a pocketed carbon-fibre chassis, bare motors and carbon-fibre shafts.",
+    "text": "The weight came out through a pocketed carbon-fibre chassis, bare motors and carbon-fibre shafts.",
     "basis": "verified",
     "source": "https://adriancontras.dev/"
    },
    {
-    "text": "Wire routing is a match-loss risk: one snapped cable ended a playoff match.",
-    "basis": "verified",
+    "text": "Cable routing can lose a match: one snapped cable stopped the whole robot.",
+    "basis": "inferred",
     "source": "https://adriancontras.dev/"
    }
   ],
   "performance": [
    {
+    "what": "Sandscript (revision not certain)",
+    "value": "Ranked 4th, 4-2-0; npOPR 64.45",
+    "date": "2026-01-10",
+    "source": "https://ftcscout.org/teams/24310?season=2025"
+   },
+   {
+    "what": "Meet the Techs (revision not certain)",
+    "value": "Ranked 2nd, 5-1-0; npOPR 72.56",
+    "date": "2026-01-31",
+    "source": "https://ftcscout.org/teams/24310?season=2025"
+   },
+   {
     "what": "Romania North League Tournament",
-    "value": "Ranked 6th, 5-1-0; Innovate Award 1st",
+    "value": "Ranked 6th, 5-1-0; npOPR 86.96; Innovate Award 1st",
     "date": "2026-02-22",
     "source": "https://ftcscout.org/teams/24310?season=2025"
    },
    {
-    "what": "Romania Championship, Coanda Division",
-    "value": "Ranked 33rd, 2-4-0",
+    "what": "Romania Championship - COANDA Division",
+    "value": "Ranked 33rd, 2-4-0; npOPR 92.50",
     "date": "2026-03-15",
     "source": "https://ftcscout.org/teams/24310?season=2025"
    },
    {
-    "what": "FTCScout season best OPR (total points, no penalties)",
-    "value": "92.5",
+    "what": "FTCScout \"Best OPR\", Total NP (set at Romania Championship - COANDA Division)",
+    "value": "92.50, 774th of 8368 teams",
     "date": "2026-03-15",
     "source": "https://ftcscout.org/teams/24310?season=2025"
    }
   ],
-  "notes": "Custom licence by Adrian Contraș: modify, manufacture and show modified versions for non-commercial use, with credit, changes marked, the licence referenced and no implied endorsement. No resale. The designer's page calls V3 the final competition robot; which revision ran at each league meet is not stated."
+  "notes": "Custom licence by Adrian Contraș. You may modify, build and show modified versions for non-commercial use, with credit. Passing on a modified version also needs the changes marked, the licence referenced and no implied endorsement. No selling, and no passing off the originals as your own. The licence names the GitHub repository and its Releases; the Fusion web viewer on his site is not named, so take files from GitHub. File sizes: STEP 406.03 MB, Fusion archive 183.1 MB. The page ties V3 to \"Regionals\" and \"Nationals\", taken here as the league tournament and the national championship (inferred); it links the league meets as early robot matches, so the revision used there is not certain. Same licence, extra mechanism: a post-season differential turret for EXOROS, where two bare motors drive both turret and flywheel and the hood is string-actuated, https://github.com/adisimaimulte1/ftc-cad-archive/releases/tag/diffy-turret (STEP 197.37 MB)."
  },
  {
   "team": 31678,
-  "teamName": "Cicada Robotics Team with 19348 LYBOTICS Matrix Roboteam",
+  "teamName": "Cicada Robotics team, with 19348 LYBOTICS Matrix Roboteam",
   "school": "LYBOTICS",
   "country": "Libya",
   "city": "Tripoli",
@@ -654,7 +1077,7 @@
     "access": "public download",
     "reuse": {
      "status": "licence",
-     "wording": "free and unencumbered software released into the public domain",
+     "wording": "Anyone is free to copy, modify, publish, use, compile, sell, or distribute",
      "url": "https://github.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-/blob/main/LICENSE"
     }
    }
@@ -663,6 +1086,882 @@
    {
     "kind": "website",
     "url": "https://www.lybotics.com/",
+    "published": null
+   }
+  ],
+  "architecture": {
+   "drivetrain": {
+    "text": "No README, drawing or description. The ZIP was not opened.",
+    "basis": "unknown",
+    "source": "https://github.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-"
+   },
+   "intake": {
+    "text": "No README, drawing or description. The ZIP was not opened.",
+    "basis": "unknown",
+    "source": "https://github.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-"
+   },
+   "storage": {
+    "text": "No README, drawing or description. The ZIP was not opened.",
+    "basis": "unknown",
+    "source": "https://github.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-"
+   },
+   "transfer": {
+    "text": "No README, drawing or description. The ZIP was not opened.",
+    "basis": "unknown",
+    "source": "https://github.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-"
+   },
+   "sorting": {
+    "text": "No README, drawing or description. The ZIP was not opened.",
+    "basis": "unknown",
+    "source": "https://github.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-"
+   },
+   "shooter": {
+    "text": "No README, drawing or description. The ZIP was not opened.",
+    "basis": "unknown",
+    "source": "https://github.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-"
+   },
+   "aiming": {
+    "text": "No README, drawing or description. The ZIP was not opened.",
+    "basis": "unknown",
+    "source": "https://github.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-"
+   },
+   "strategy": {
+    "text": "No README, drawing or description. The ZIP was not opened.",
+    "basis": "unknown",
+    "source": "https://github.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-"
+   }
+  },
+  "advantages": [],
+  "disadvantages": [],
+  "lessons": [],
+  "performance": [
+   {
+    "what": "Gheryan Qualifying Tournament (team 31678, robot not stated)",
+    "value": "Ranked 6th, 2-3-0; npOPR 27.20; winning alliance (2nd team); Design Award 1st",
+    "date": "2025-12-27",
+    "source": "https://ftcscout.org/teams/31678?season=2025"
+   },
+   {
+    "what": "Libya Championship (team 31678, robot not stated)",
+    "value": "Ranked 17th, 1-4-0; npOPR 35.26; Connect Award 1st",
+    "date": "2026-02-07",
+    "source": "https://ftcscout.org/teams/31678?season=2025"
+   },
+   {
+    "what": "Sabha Qualifying Tournament (team 19348, robot not stated)",
+    "value": "Ranked 3rd, 3-2-0; npOPR 35.38; finalist alliance (alliance captain); Design Award 1st",
+    "date": "2026-01-10",
+    "source": "https://ftcscout.org/teams/19348?season=2025"
+   }
+  ],
+  "notes": "Freest terms in the set: the Unlicense, plus the repository description \"ri30h cad challenge open source feel free to download\". The Unlicense text speaks of software; the only other file in the repository is \"cicada and matrix robot.zip\", so the intent to cover the CAD is clear, but have a professional check it before relying on it commercially. It was a 30-hour CAD challenge at the start of the season, so this robot may never have been built. The listed results belong to the two teams, not proven to belong to this design."
+ },
+ {
+  "team": 16010,
+  "teamName": "Astra Machina",
+  "school": "Creighton Preparatory School",
+  "country": "USA",
+  "city": "Omaha, NE",
+  "season": "BIOBUZZ 2026-27",
+  "robot": "Astra Machina Ri3D (BIOBUZZ)",
+  "revision": "Robot in 3 Days",
+  "cad": [
+   {
+    "url": "https://a360.co/4xZz0o4",
+    "platform": "Fusion",
+    "published": "2026-09-19",
+    "formats": [
+     "Fusion web share"
+    ],
+    "sizeMB": null,
+    "access": "public link",
+    "reuse": {
+     "status": "team statement",
+     "wording": "some ideas you can create or replicate with your robot",
+     "url": "https://roboftc.github.io/robots/2astrari3d.html"
+    }
+   }
+  ],
+  "docs": [
+   {
+    "kind": "website",
+    "url": "https://roboftc.github.io/robots/2astrari3d.html",
+    "published": "2026-09-19"
+   },
+   {
+    "kind": "reveal video",
+    "url": "https://www.youtube.com/watch?v=FqK4_qYN9fA",
+    "published": "2026-11-11"
+   }
+  ],
+  "architecture": {
+   "drivetrain": {
+    "text": "Mecanum: four GripForce wheels, bare motors on a 9:108 ratio, 500 RPM at the wheel. 11 x 14 in.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/2astrari3d.html"
+   },
+   "intake": {
+    "text": "Four sets of 48 mm Gecko wheels pull the pollen in, and vector wheels guide it from the sides to the centre. One 1150 RPM motor through plastic chain.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/2astrari3d.html"
+   },
+   "storage": {
+    "text": "Not described on the page.",
+    "basis": "unknown",
+    "source": "https://roboftc.github.io/robots/2astrari3d.html"
+   },
+   "transfer": {
+    "text": "A tangential ramp under the chassis lifts the pollen from the floor to the transfer opening.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/2astrari3d.html"
+   },
+   "sorting": {
+    "text": "Not described on the page.",
+    "basis": "unknown",
+    "source": "https://roboftc.github.io/robots/2astrari3d.html"
+   },
+   "shooter": {
+    "text": "Fixed-angle flywheel: one bare motor, 20:30 ratio, 4000 RPM, GT2 belt.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/2astrari3d.html"
+   },
+   "aiming": {
+    "text": "No turret or hood is described, so the whole robot has to turn to aim.",
+    "basis": "inferred",
+    "source": "https://roboftc.github.io/robots/2astrari3d.html"
+   },
+   "strategy": {
+    "text": "Made to give rookie and existing teams ideas they can copy.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/2astrari3d.html"
+   }
+  },
+  "advantages": [
+   {
+    "text": "Small: 11 x 14 in.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/2astrari3d.html"
+   },
+   {
+    "text": "Simple power transmission in the shooter, intake and drivetrain.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/2astrari3d.html"
+   },
+   {
+    "text": "Fast acceleration and high top speed.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/2astrari3d.html"
+   }
+  ],
+  "disadvantages": [
+   {
+    "text": "The page warns that the CAD may contain small mistakes.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/2astrari3d.html"
+   },
+   {
+    "text": "Fixed shot angle and no turret, so range has to come from wheel speed and robot position.",
+    "basis": "inferred",
+    "source": "https://roboftc.github.io/robots/2astrari3d.html"
+   }
+  ],
+  "lessons": [],
+  "performance": [],
+  "notes": "The RoboFTC page is credited in its title to a member of 16010, so it is treated as the team speaking. The statement tells teams they can replicate ideas from it; it is not a licence for the file. The page gives a Fusion link only; whether it allows download was not tested. No result can be tied to this robot. The team's later BIOBUZZ competition robot is a different subject: FUN Robotics Network describes it as a top-spin shooter with a bare-motor drivetrain (2026-11-11), and FTCScout shows the team's best BIOBUZZ npOPR as 168.89 at a non-advancing event on 2026-12-12."
+ },
+ {
+  "team": 16010,
+  "teamName": "Astra Machina",
+  "school": "Creighton Preparatory School",
+  "country": "USA",
+  "city": "Omaha, NE",
+  "season": "DECODE 2025-26",
+  "robot": "Astra Machina Ri3D (DECODE)",
+  "revision": "Robot in 3 Days",
+  "cad": [
+   {
+    "url": "https://a360.co/42pdviC",
+    "platform": "Fusion",
+    "published": "2025-09-26",
+    "formats": [
+     "Fusion web share"
+    ],
+    "sizeMB": null,
+    "access": "public link",
+    "reuse": {
+     "status": "team statement",
+     "wording": "some ideas you can create or replicate with your robot",
+     "url": "https://roboftc.github.io/robots/astrari3d.html"
+    }
+   }
+  ],
+  "docs": [
+   {
+    "kind": "website",
+    "url": "https://roboftc.github.io/robots/astrari3d.html",
+    "published": "2025-09-26"
+   }
+  ],
+  "architecture": {
+   "drivetrain": {
+    "text": "15 x 14 in, motors in the centre, dead-axle wheels, two dead-wheel odometry pods. The page does not name the wheel type.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/astrari3d.html"
+   },
+   "intake": {
+    "text": "Two sets of 96 mm Boot wheels on one 1150 RPM motor through HTD5 belts.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/astrari3d.html"
+   },
+   "storage": {
+    "text": "Not described on the page.",
+    "basis": "unknown",
+    "source": "https://roboftc.github.io/robots/astrari3d.html"
+   },
+   "transfer": {
+    "text": "A low-angle ramp under the chassis lifts the balls to the shooter opening.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/astrari3d.html"
+   },
+   "sorting": {
+    "text": "Not described on the page.",
+    "basis": "unknown",
+    "source": "https://roboftc.github.io/robots/astrari3d.html"
+   },
+   "shooter": {
+    "text": "Fixed-angle flywheel on two 6000 RPM motors through chain.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/astrari3d.html"
+   },
+   "aiming": {
+    "text": "No turret or hood is described, so the whole robot has to turn to aim.",
+    "basis": "inferred",
+    "source": "https://roboftc.github.io/robots/astrari3d.html"
+   },
+   "strategy": {
+    "text": "Made to give rookie and existing teams ideas they can copy.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/astrari3d.html"
+   }
+  },
+  "advantages": [
+   {
+    "text": "Small: 15 x 14 in.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/astrari3d.html"
+   },
+   {
+    "text": "Simple power transmission in the shooter, intake and drivetrain.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/astrari3d.html"
+   }
+  ],
+  "disadvantages": [
+   {
+    "text": "The page warns that the CAD may contain small mistakes.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/astrari3d.html"
+   }
+  ],
+  "lessons": [
+   {
+    "text": "The shooter used chain so the team could swap ratios and see how much spin-up time and power each one needed.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/astrari3d.html"
+   }
+  ],
+  "performance": [],
+  "notes": "The RoboFTC page is credited in its title to a member of 16010, so it is treated as the team speaking. The statement tells teams they can replicate ideas from it; it is not a licence for the file. No result can be tied to this robot."
+ },
+ {
+  "team": 16010,
+  "teamName": "Astra Machina",
+  "school": "Creighton Preparatory School",
+  "country": "USA",
+  "city": "Omaha, NE",
+  "season": "DECODE 2025-26",
+  "robot": "Explorer",
+  "revision": null,
+  "cad": [
+   {
+    "url": "https://a360.co/4qBwyjp",
+    "platform": "Fusion",
+    "published": "2025-12-29",
+    "formats": [
+     "Fusion web share"
+    ],
+    "sizeMB": null,
+    "access": "public link",
+    "reuse": {
+     "status": "shared, no terms",
+     "wording": null,
+     "url": "https://roboftc.github.io/robots/explorer.html"
+    }
+   }
+  ],
+  "docs": [
+   {
+    "kind": "website",
+    "url": "https://roboftc.github.io/robots/explorer.html",
+    "published": "2025-12-29"
+   },
+   {
+    "kind": "reveal video",
+    "url": "https://www.youtube.com/watch?v=6p3KPNP_Vk0",
+    "published": "2025-11-26"
+   }
+  ],
+  "architecture": {
+   "drivetrain": {
+    "text": "Parallel-plate, dead-axle drivetrain geared up from 312 RPM at 24:18. The page does not name the wheel type.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/explorer.html"
+   },
+   "intake": {
+    "text": "Three stages of compliant wheels on one 435 RPM motor, geared 14:10.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/explorer.html"
+   },
+   "storage": {
+    "text": "Colour sensors at the back detect when a ball is in place and ready to shoot.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/explorer.html"
+   },
+   "transfer": {
+    "text": "A kicker arm on an Axon servo feeds the balls, for controlled scoring.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/explorer.html"
+   },
+   "sorting": {
+    "text": "Colour sensors are described only for detecting a ball in place; sorting is not claimed.",
+    "basis": "unknown",
+    "source": "https://roboftc.github.io/robots/explorer.html"
+   },
+   "shooter": {
+    "text": "Flywheel on two 6000 RPM motors with a counter-roller that cancels spin and cuts bounce-outs.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/explorer.html"
+   },
+   "aiming": {
+    "text": "Turret on an off-the-shelf lazy-susan bearing, one 435 RPM motor at 16:84.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/explorer.html"
+   },
+   "strategy": {
+    "text": "Consistent shooting from all areas of the field.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/explorer.html"
+   }
+  },
+  "advantages": [
+   {
+    "text": "Power-efficient dead-axle drivetrain.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/explorer.html"
+   },
+   {
+    "text": "Quick intake and consistent transfer.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/explorer.html"
+   },
+   {
+    "text": "The turret bearing is an off-the-shelf part, easy to mount and replace.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/explorer.html"
+   }
+  ],
+  "disadvantages": [
+   {
+    "text": "The page warns that the CAD may not match the real robot exactly.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/explorer.html"
+   }
+  ],
+  "lessons": [],
+  "performance": [
+   {
+    "what": "SAC Museum Qualifier (team result, robot not stated)",
+    "value": "Ranked 1st, 5-0-0; npOPR 103.64; Inspire Award 1st; winning alliance (alliance captain)",
+    "date": "2026-01-10",
+    "source": "https://ftcscout.org/teams/16010?season=2025"
+   },
+   {
+    "what": "Creighton Prep Nebraska (team result, robot not stated)",
+    "value": "Ranked 1st, 5-0-0; npOPR 146.24; winning alliance (alliance captain); Think Award 1st",
+    "date": "2026-02-14",
+    "source": "https://ftcscout.org/teams/16010?season=2025"
+   },
+   {
+    "what": "Nebraska Championship (team result, robot not stated)",
+    "value": "Ranked 2nd, 5-0-0; npOPR 124.63; Inspire Award 2nd; winning alliance (2nd team)",
+    "date": "2026-02-28",
+    "source": "https://ftcscout.org/teams/16010?season=2025"
+   }
+  ],
+  "notes": "The RoboFTC page is credited in its title to a member of 16010, so it is treated as the team speaking. The page says the robot is viewable and downloadable but states no reuse terms. Results are per team; these three fall between the Explorer page (2025-12-29) and the later robot's page (2026-06-26), so the match to Explorer is likely, not proven."
+ },
+ {
+  "team": 16010,
+  "teamName": "Astra Machina",
+  "school": "Creighton Preparatory School",
+  "country": "USA",
+  "city": "Omaha, NE",
+  "season": "DECODE 2025-26",
+  "robot": "Can't Out Astra The Machina",
+  "revision": null,
+  "cad": [
+   {
+    "url": "https://a360.co/4uVotrO",
+    "platform": "Fusion",
+    "published": "2026-06-26",
+    "formats": [
+     "Fusion web share"
+    ],
+    "sizeMB": null,
+    "access": "public link",
+    "reuse": {
+     "status": "shared, no terms",
+     "wording": null,
+     "url": "https://roboftc.github.io/robots/cant.html"
+    }
+   }
+  ],
+  "docs": [
+   {
+    "kind": "website",
+    "url": "https://roboftc.github.io/robots/cant.html",
+    "published": "2026-06-26"
+   }
+  ],
+  "architecture": {
+   "drivetrain": {
+    "text": "Parallel-plate, dead-axle drivetrain geared up from 435 to about 500 RPM at 17:15. The page does not name the wheel type.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/cant.html"
+   },
+   "intake": {
+    "text": "Four stages of compliant wheels on two 6000 RPM motors at 3:1, 2000 RPM. The first motor runs three stages.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/cant.html"
+   },
+   "storage": {
+    "text": "Not described on the page.",
+    "basis": "unknown",
+    "source": "https://roboftc.github.io/robots/cant.html"
+   },
+   "transfer": {
+    "text": "The second intake motor drives only the last stage, for a quick transfer.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/cant.html"
+   },
+   "sorting": {
+    "text": "Not described on the page.",
+    "basis": "unknown",
+    "source": "https://roboftc.github.io/robots/cant.html"
+   },
+   "shooter": {
+    "text": "Flywheel on two 6000 RPM motors with several sets of counter-rollers that cut backspin and bounce-outs.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/cant.html"
+   },
+   "aiming": {
+    "text": "Turret on an X-contact bearing held by a 1/4 in carbon-fibre plate, turned by two Axon Max servos at 1:1.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/cant.html"
+   },
+   "strategy": {
+    "text": "Consistent shooting from all areas of the field, with quick aim corrections under defence.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/cant.html"
+   }
+  },
+  "advantages": [
+   {
+    "text": "Power-efficient dead-axle drivetrain.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/cant.html"
+   },
+   {
+    "text": "Quick intake and quick transfer.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/cant.html"
+   }
+  ],
+  "disadvantages": [
+   {
+    "text": "The page warns that the CAD may not match the real robot exactly.",
+    "basis": "verified",
+    "source": "https://roboftc.github.io/robots/cant.html"
+   }
+  ],
+  "lessons": [
+   {
+    "text": "Compared with Explorer: the turret went from one motor on a lazy susan to two servos on an X-contact bearing, one counter-roller became several sets, and the last intake stage got its own motor.",
+    "basis": "inferred",
+    "source": "https://roboftc.github.io/robots/cant.html"
+   }
+  ],
+  "performance": [
+   {
+    "what": "FIRST World Championship - Goodall Division (team result, robot not stated)",
+    "value": "Ranked 46th, 4-6-0; npOPR 100.17",
+    "date": "2026-05-02",
+    "source": "https://ftcscout.org/teams/16010?season=2025"
+   },
+   {
+    "what": "Michiana Premier Event Presented by GEARS - Jones Division (team result, robot not stated)",
+    "value": "Ranked 5th, 9-0-1; npOPR 146.10; division finalist alliance (alliance captain); Control Award 1st",
+    "date": "2026-06-21",
+    "source": "https://ftcscout.org/teams/16010?season=2025"
+   },
+   {
+    "what": "FTCScout \"Best OPR\", Total NP (set at Creighton Prep Nebraska)",
+    "value": "146.24, 195th of 8368 teams",
+    "date": "2026-02-14",
+    "source": "https://ftcscout.org/teams/16010?season=2025"
+   }
+  ],
+  "notes": "The RoboFTC page is credited in its title to a member of 16010, so it is treated as the team speaking. Found while checking the brief's 16010 pages; it was not on the original list. The page prints an access word for the file; it was not used. Results are per team; the page went up five days after Michiana, so the match to this robot is likely, not proven."
+ },
+ {
+  "team": 18221,
+  "teamName": "Meta^Infinity",
+  "school": "Family/Community",
+  "country": "USA",
+  "city": "Highland Park, IL",
+  "season": "DECODE 2025-26",
+  "robot": null,
+  "revision": "Public release, October 2026",
+  "cad": [
+   {
+    "url": "https://cad.onshape.com/documents/344d02ecb1340ed36c536a93/w/5f2faf234f9997a5a0ff2537/e/07b61df70521ddde8023743d",
+    "platform": "Onshape",
+    "published": null,
+    "formats": [
+     "Onshape native"
+    ],
+    "sizeMB": null,
+    "access": "public link",
+    "reuse": {
+     "status": "team statement",
+     "wording": "Meta Decode Public Release",
+     "url": "https://www.cadbaseftc.com/"
+    }
+   }
+  ],
+  "docs": [
+   {
+    "kind": "code",
+    "url": "https://github.com/Meta-Infinity/DecodePublicRelease",
+    "published": "2026-10-06"
+   },
+   {
+    "kind": "website",
+    "url": "https://metainfinity.org/",
+    "published": null
+   }
+  ],
+  "architecture": {
+   "drivetrain": {
+    "text": "Mecanum with a Pinpoint odometry computer. The path-following settings give the robot 12.2 kg.",
+    "basis": "verified",
+    "source": "https://github.com/Meta-Infinity/DecodePublicRelease/blob/main/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedroPathing/Constants.java"
+   },
+   "intake": {
+    "text": "One intake motor.",
+    "basis": "verified",
+    "source": "https://github.com/Meta-Infinity/DecodePublicRelease/blob/main/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Intake.java"
+   },
+   "storage": {
+    "text": "Holds three balls, with a break-beam sensor for each. The intake stops by itself when all three are blocked.",
+    "basis": "verified",
+    "source": "https://github.com/Meta-Infinity/DecodePublicRelease/blob/main/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Intake.java"
+   },
+   "transfer": {
+    "text": "A separate transfer motor and a latch servo hold the balls back until the robot fires.",
+    "basis": "verified",
+    "source": "https://github.com/Meta-Infinity/DecodePublicRelease/blob/main/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Intake.java"
+   },
+   "sorting": {
+    "text": "No colour sensor or sorting routine in the released code.",
+    "basis": "inferred",
+    "source": "https://github.com/Meta-Infinity/DecodePublicRelease/blob/main/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Intake.java"
+   },
+   "shooter": {
+    "text": "Flywheel on two motors with one hood servo. Wheel speed and hood position come from a distance table.",
+    "basis": "verified",
+    "source": "https://github.com/Meta-Infinity/DecodePublicRelease/blob/main/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Shooter.java"
+   },
+   "aiming": {
+    "text": "Turret on three continuous-rotation servos, with software limits of -455 to +95 degrees. A Limelight corrects the position.",
+    "basis": "verified",
+    "source": "https://github.com/Meta-Infinity/DecodePublicRelease/blob/main/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/util/RobotConstants.java"
+   },
+   "strategy": {
+    "text": "Autonomous routines are named 24 close and 18 far, which reads as the number of balls scored.",
+    "basis": "inferred",
+    "source": "https://github.com/Meta-Infinity/DecodePublicRelease"
+   }
+  },
+  "advantages": [
+   {
+    "text": "550 degrees of turret travel in software (540 after the safety margins), so it can pass a full turn before it has to unwind.",
+    "basis": "calculated",
+    "source": "https://github.com/Meta-Infinity/DecodePublicRelease/blob/main/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/util/RobotConstants.java"
+   }
+  ],
+  "disadvantages": [],
+  "lessons": [],
+  "performance": [
+   {
+    "what": "North Shore Meet 1",
+    "value": "Ranked 1st, 5-0-0; npOPR 113.55",
+    "date": "2025-11-15",
+    "source": "https://ftcscout.org/teams/18221?season=2025"
+   },
+   {
+    "what": "North Shore Meet 2",
+    "value": "Ranked 2nd, 4-1-0; npOPR 106.72",
+    "date": "2025-12-06",
+    "source": "https://ftcscout.org/teams/18221?season=2025"
+   },
+   {
+    "what": "North Shore Meet 3",
+    "value": "Ranked 1st, 5-0-0; npOPR 117.65",
+    "date": "2026-01-17",
+    "source": "https://ftcscout.org/teams/18221?season=2025"
+   },
+   {
+    "what": "Suburban Northeast League Tournament",
+    "value": "Ranked 1st, 5-0-0; npOPR 143.66",
+    "date": "2026-02-21",
+    "source": "https://ftcscout.org/teams/18221?season=2025"
+   },
+   {
+    "what": "Illinois Championship - Cooper Division",
+    "value": "Ranked 1st, 6-0-1; npOPR 138.22; finalist alliance (alliance captain); division-winning alliance (alliance captain); Reach Award 1st",
+    "date": "2026-03-07",
+    "source": "https://ftcscout.org/teams/18221?season=2025"
+   },
+   {
+    "what": "FIRST World Championship - Franklin Division",
+    "value": "Ranked 5th, 8-2-0; npOPR 165.33; Inspire Award 3rd; division-winning alliance (2nd team)",
+    "date": "2026-05-02",
+    "source": "https://ftcscout.org/teams/18221?season=2025"
+   },
+   {
+    "what": "Michiana Premier Event Presented by GEARS - Croft Division",
+    "value": "Ranked 3rd, 9-1-0; npOPR 219.52; division-winning alliance (2nd team); Connect Award 3rd; winning alliance (2nd team)",
+    "date": "2026-06-21",
+    "source": "https://ftcscout.org/teams/18221?season=2025"
+   },
+   {
+    "what": "Bucharest Twin Cup",
+    "value": "Ranked 18th, 5-4-0; npOPR 190.61",
+    "date": "2026-08-01",
+    "source": "https://ftcscout.org/teams/18221?season=2025"
+   },
+   {
+    "what": "FTCScout \"Best OPR\", Total NP (set at Michiana Premier Event Presented by GEARS - Croft Division)",
+    "value": "219.52, 18th of 8368 teams",
+    "date": "2026-06-21",
+    "source": "https://ftcscout.org/teams/18221?season=2025"
+   }
+  ],
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. The title is the only statement found; it announces a release but grants nothing explicit, so ask the team before copying geometry. Ownership: the number plate on the CADBase picture reads 18221 (inferred), and the team's own GitHub repository \"DecodePublicRelease\" was created on 2026-10-06, the day the CAD was listed. The repository's BSD licence is for code only. The robots page on the team's site is still an unfilled template, so there is no design text and no published list of problems."
+ },
+ {
+  "team": 30030,
+  "teamName": "Exodus",
+  "school": "Family/Community",
+  "country": "USA",
+  "city": "Austin, TX",
+  "season": "DECODE 2025-26",
+  "robot": "Rohan",
+  "revision": "V3",
+  "cad": [
+   {
+    "url": "https://cad.onshape.com/documents/68c34f2bee6f1d5591d531b4/w/0fc12d1b3cc3abd2046e3a05/e/8198f278050ab47d57ed6ae1",
+    "platform": "Onshape",
+    "published": null,
+    "formats": [
+     "Onshape native"
+    ],
+    "sizeMB": null,
+    "access": "public link",
+    "reuse": {
+     "status": "team statement",
+     "wording": "30030 Decode CAD Release",
+     "url": "https://www.cadbaseftc.com/"
+    }
+   }
+  ],
+  "docs": [
+   {
+    "kind": "reveal video",
+    "url": "https://www.youtube.com/watch?v=gaTss6W49CQ",
+    "published": "2026-03-18"
+   },
+   {
+    "kind": "reveal video",
+    "url": "https://www.youtube.com/watch?v=NtZWHN9pPWI",
+    "published": "2026-05-03"
+   },
+   {
+    "kind": "blog",
+    "url": "https://www.chiefdelphi.com/t/520303/50",
+    "published": "2026-05-07"
+   }
+  ],
+  "architecture": {
+   "drivetrain": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "intake": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "storage": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "transfer": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "sorting": {
+    "text": "FUN Robotics Network describes a \"unique sensor driven sorting system\"; the team has not published how it works.",
+    "basis": "inferred",
+    "source": "https://www.youtube.com/watch?v=gaTss6W49CQ"
+   },
+   "shooter": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "aiming": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "strategy": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   }
+  },
+  "advantages": [
+   {
+    "text": "Won the World Championship without buying a single Axon servo that year, according to a team member.",
+    "basis": "verified",
+    "source": "https://www.chiefdelphi.com/t/520303/50"
+   },
+   {
+    "text": "Built in a garage by fewer than ten students, according to the same member.",
+    "basis": "verified",
+    "source": "https://www.chiefdelphi.com/t/520303/50"
+   }
+  ],
+  "disadvantages": [],
+  "lessons": [],
+  "performance": [
+   {
+    "what": "FiT-Central SWAT League Intel Meet 1",
+    "value": "Ranked 1st, 5-0-0; npOPR 109.54",
+    "date": "2025-11-15",
+    "source": "https://ftcscout.org/teams/30030?season=2025"
+   },
+   {
+    "what": "FiT-Central SWAT League Intel Meet 2",
+    "value": "Ranked 1st, 6-0-0; npOPR 134.02",
+    "date": "2025-12-13",
+    "source": "https://ftcscout.org/teams/30030?season=2025"
+   },
+   {
+    "what": "FiT-Central SWAT League Intel Meet 3",
+    "value": "Ranked 1st, 5-1-0; npOPR 110.78",
+    "date": "2026-01-17",
+    "source": "https://ftcscout.org/teams/30030?season=2025"
+   },
+   {
+    "what": "FiT-Central SWAT League Tournament",
+    "value": "Ranked 1st, 5-0-0; npOPR 161.94; winning alliance (alliance captain); Innovate Award 1st",
+    "date": "2026-02-07",
+    "source": "https://ftcscout.org/teams/30030?season=2025"
+   },
+   {
+    "what": "FiT-Central Texas Regional Championship - Terra Division",
+    "value": "Ranked 1st, 6-0-0; npOPR 158.93; winning alliance (alliance captain); division-winning alliance (alliance captain); Control Award 1st",
+    "date": "2026-03-07",
+    "source": "https://ftcscout.org/teams/30030?season=2025"
+   },
+   {
+    "what": "Texas State Cup - Mockingbird Division",
+    "value": "Ranked 7th, 5-3-0; npOPR 126.65; finalist alliance (alliance captain); division-winning alliance (alliance captain)",
+    "date": "2026-03-22",
+    "source": "https://ftcscout.org/teams/30030?season=2025"
+   },
+   {
+    "what": "FIRST World Championship - Lovelace Division",
+    "value": "Ranked 1st, 9-1-0; npOPR 188.14; division-winning alliance (alliance captain); World Championship winning alliance (alliance captain)",
+    "date": "2026-05-02",
+    "source": "https://ftcscout.org/teams/30030?season=2025"
+   },
+   {
+    "what": "Multinational Tech Invitational",
+    "value": "Ranked 2nd, 6-2-0; npOPR 236.52; winning alliance (alliance captain)",
+    "date": "2026-06-28",
+    "source": "https://ftcscout.org/teams/30030?season=2025"
+   },
+   {
+    "what": "FTCScout \"Best OPR\", Total NP (set at Multinational Tech Invitational)",
+    "value": "236.52, 11th of 8368 teams",
+    "date": "2026-06-28",
+    "source": "https://ftcscout.org/teams/30030?season=2025"
+   }
+  ],
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. The title is the only statement found; it announces a release but grants nothing explicit, so ask the team before copying geometry. The strongest result in the set and the least documented: no team text, code or portfolio was found. FIRST confirms the title: https://www.firstinspires.org/community-blog/congratulations-to-our-decode-first-championship-teams . The RoboFTC page called \"Exodus\" is a different robot."
+ },
+ {
+  "team": 12682,
+  "teamName": "The Golden Ratio",
+  "school": "Family/Community",
+  "country": "USA",
+  "city": "Cary, IL",
+  "season": "DECODE 2025-26",
+  "robot": "Blitz (name inferred)",
+  "revision": "State and League Champs version",
+  "cad": [
+   {
+    "url": "https://cad.onshape.com/documents/a0b70ff93e859bb39a4d1492/w/8047b2a50e25045280984935/e/fb89803e8b710c9e4cc37080",
+    "platform": "Onshape",
+    "published": null,
+    "formats": [
+     "Onshape native"
+    ],
+    "sizeMB": null,
+    "access": "public link",
+    "reuse": {
+     "status": "team statement",
+     "wording": "FTC 12682 Decode State & League Champs PUBLIC RELEASE",
+     "url": "https://www.cadbaseftc.com/"
+    }
+   }
+  ],
+  "docs": [
+   {
+    "kind": "website",
+    "url": "https://goldenratiorobotics.com/blitz-and-pacman-decode/",
+    "published": null
+   },
+   {
+    "kind": "website",
+    "url": "https://goldenratiorobotics.com/2025-2026-competition-decode/",
     "published": null
    }
   ],
@@ -693,14 +1992,14 @@
     "source": null
    },
    "shooter": {
-    "text": "Not established from a first-party source.",
-    "basis": "unknown",
-    "source": null
+    "text": "Read off the CAD picture: a triangular shooter head on top of the robot, two motors at its low end and one set of orange-red rollers at the exit.",
+    "basis": "inferred",
+    "source": "https://www.cadbaseftc.com/thumbs/728a2a18-25e4-4301-9c92-01110c40f31c.png"
    },
    "aiming": {
-    "text": "Not established from a first-party source.",
-    "basis": "unknown",
-    "source": null
+    "text": "The head sits on a round base above the frame, which looks like a turret.",
+    "basis": "inferred",
+    "source": "https://www.cadbaseftc.com/thumbs/728a2a18-25e4-4301-9c92-01110c40f31c.png"
    },
    "strategy": {
     "text": "Not established from a first-party source.",
@@ -713,24 +2012,1495 @@
   "lessons": [],
   "performance": [
    {
-    "what": "31678: Gheryan Qualifying Tournament",
-    "value": "Ranked 6th, 2-3-0; winning alliance (2nd team); Design Award 1st",
-    "date": "2025-12-27",
-    "source": "https://ftcscout.org/teams/31678?season=2025"
+    "what": "Fox Valley North Meet 1",
+    "value": "Ranked 1st, 5-0-0; npOPR 112.91",
+    "date": "2025-11-15",
+    "source": "https://ftcscout.org/teams/12682?season=2025"
    },
    {
-    "what": "31678: Libya Championship",
-    "value": "Ranked 17th, 1-4-0; Connect Award 1st",
-    "date": "2026-02-07",
-    "source": "https://ftcscout.org/teams/31678?season=2025"
+    "what": "Fox Valley North Meet 2",
+    "value": "Ranked 2nd, 4-1-0; npOPR 113.63",
+    "date": "2025-12-06",
+    "source": "https://ftcscout.org/teams/12682?season=2025"
    },
    {
-    "what": "19348: Sabha Qualifying Tournament",
-    "value": "Ranked 3rd, 3-2-0; finalist alliance captain; Design Award 1st",
-    "date": "2026-01-10",
-    "source": "https://ftcscout.org/teams/19348?season=2025"
+    "what": "Fox Valley North Meet 3",
+    "value": "Ranked 1st, 5-0-0; npOPR 124.48",
+    "date": "2026-01-17",
+    "source": "https://ftcscout.org/teams/12682?season=2025"
+   },
+   {
+    "what": "League Championship",
+    "value": "League ranking 1; champion alliance captain; Inspire Award 2nd; \"OPR\" 74.84 (team's label)",
+    "date": "2026-02-21",
+    "source": "https://goldenratiorobotics.com/2025-2026-competition-decode/"
+   },
+   {
+    "what": "State Championship",
+    "value": "Champion alliance partner; Inspire Award 2nd; \"OPR\" 114.73 (team's label)",
+    "date": "2026-03-07",
+    "source": "https://goldenratiorobotics.com/2025-2026-competition-decode/"
    }
   ],
-  "notes": "Unlicense: anyone may copy, modify, publish and sell. Repository description also says 'open source feel free to download'. Built for a robot-in-30-hours challenge at the start of the season; whether this exact robot was used at the listed events is not stated. No README, so mechanisms are not described by the team."
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. The title is the only statement found; it announces a release but grants nothing explicit, so ask the team before copying geometry. Robot name inferred: the CAD pictures match the frame and skirts of Blitz in the team's gallery; the team's other DECODE robot, Pacman, looks different. The team publishes photos and results only, with no design text, and its public code covers only driving. FTCScout calls the same two numbers npOPR."
+ },
+ {
+  "team": 12682,
+  "teamName": "The Golden Ratio",
+  "school": "Family/Community",
+  "country": "USA",
+  "city": "Cary, IL",
+  "season": "DECODE 2025-26",
+  "robot": "Blitz (name inferred)",
+  "revision": "World Champs version",
+  "cad": [
+   {
+    "url": "https://cad.onshape.com/documents/404abd935a6517b17a9fd3f2/w/069c6f7f7b4de13faf52e88f/e/73b45e4dda499874eea772c4",
+    "platform": "Onshape",
+    "published": null,
+    "formats": [
+     "Onshape native"
+    ],
+    "sizeMB": null,
+    "access": "public link",
+    "reuse": {
+     "status": "team statement",
+     "wording": "FTC 12682 Decode World Champs PUBLIC RELEASE",
+     "url": "https://www.cadbaseftc.com/"
+    }
+   }
+  ],
+  "docs": [
+   {
+    "kind": "website",
+    "url": "https://goldenratiorobotics.com/blitz-and-pacman-decode/",
+    "published": null
+   },
+   {
+    "kind": "website",
+    "url": "https://goldenratiorobotics.com/2025-2026-competition-decode/",
+    "published": null
+   },
+   {
+    "kind": "reveal video",
+    "url": "https://www.youtube.com/watch?v=EyMp2OKFmDQ",
+    "published": "2026-05-22"
+   }
+  ],
+  "architecture": {
+   "drivetrain": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "intake": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "storage": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "transfer": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "sorting": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "shooter": {
+    "text": "Read off the CAD picture: four orange-red rollers in a row across the shooter head, two motors facing each other below them.",
+    "basis": "inferred",
+    "source": "https://www.cadbaseftc.com/thumbs/24b3141d-41dd-4722-857f-f8f66e1d0c37.png"
+   },
+   "aiming": {
+    "text": "Wide ring turret that fills most of the robot's top. A FUN Robotics Network clip is titled \"Turret E-Chain\", so the turret's wiring runs through a cable chain.",
+    "basis": "inferred",
+    "source": "https://www.cadbaseftc.com/thumbs/24b3141d-41dd-4722-857f-f8f66e1d0c37.png"
+   },
+   "strategy": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   }
+  },
+  "advantages": [],
+  "disadvantages": [],
+  "lessons": [
+   {
+    "text": "Between State and Worlds the frame stayed and the whole top was replaced: small shooter head to wide ring turret with more rollers.",
+    "basis": "inferred",
+    "source": "https://www.cadbaseftc.com/thumbs/24b3141d-41dd-4722-857f-f8f66e1d0c37.png"
+   }
+  ],
+  "performance": [
+   {
+    "what": "FIRST World Championship, Goodall Division",
+    "value": "Qualifying rank 6th; playoffs alliance captain; Design Award 3rd; \"OPR\" 228.4 (team's label)",
+    "date": "2026-05-02",
+    "source": "https://goldenratiorobotics.com/2025-2026-competition-decode/"
+   },
+   {
+    "what": "FIRST World Championship - Goodall Division",
+    "value": "Ranked 6th, 8-2-0; npOPR 213.83; Design Award 3rd",
+    "date": "2026-05-02",
+    "source": "https://ftcscout.org/teams/12682?season=2025"
+   },
+   {
+    "what": "Michiana Premier Event Presented by GEARS - Jones Division",
+    "value": "Ranked 3rd, 9-1-0; npOPR 161.05; Inspire Award 1st",
+    "date": "2026-06-21",
+    "source": "https://ftcscout.org/teams/12682?season=2025"
+   },
+   {
+    "what": "FTCScout \"Best OPR\", Total NP (set at FIRST World Championship - Goodall Division)",
+    "value": "213.83, 23rd of 8368 teams",
+    "date": "2026-05-02",
+    "source": "https://ftcscout.org/teams/12682?season=2025"
+   }
+  ],
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. The title is the only statement found; it announces a release but grants nothing explicit, so ask the team before copying geometry. Robot name inferred: the CAD pictures match the frame and skirts of Blitz in the team's gallery; the team's other DECODE robot, Pacman, looks different. The team publishes photos and results only, with no design text, and its public code covers only driving. Do not mix the two Worlds numbers: the team prints OPR 228.4, FTCScout prints npOPR 213.83 for the same event."
+ },
+ {
+  "team": 4410,
+  "teamName": "ARC Lightning",
+  "school": "Andover Senior High School",
+  "country": "USA",
+  "city": "Andover, MA",
+  "season": "DECODE 2025-26",
+  "robot": null,
+  "revision": "V3",
+  "cad": [
+   {
+    "url": "https://cad.onshape.com/documents/3c64272b9f6ee02d003cadb8/w/26d08a18f003668ff8acb955/e/46a57143f1a5bffe45e4daf5",
+    "platform": "Onshape",
+    "published": null,
+    "formats": [
+     "Onshape native"
+    ],
+    "sizeMB": null,
+    "access": "public link",
+    "reuse": {
+     "status": "team statement",
+     "wording": "[PUBLIC] V3 Robot - 4410 ARC Lightning - DECODE",
+     "url": "https://www.cadbaseftc.com/"
+    }
+   }
+  ],
+  "docs": [
+   {
+    "kind": "code",
+    "url": "https://github.com/Andover-Robotics/4410-Decode/tree/v3-pre-worlds",
+    "published": null
+   },
+   {
+    "kind": "website",
+    "url": "https://www.andoverrobotics.com/our-teams_1/4410-arc-lightning",
+    "published": null
+   },
+   {
+    "kind": "reveal video",
+    "url": "https://www.youtube.com/watch?v=2p25AhpJHW4",
+    "published": "2026-02-19"
+   }
+  ],
+  "architecture": {
+   "drivetrain": {
+    "text": "Mecanum with a Pinpoint odometry computer.",
+    "basis": "verified",
+    "source": "https://github.com/Andover-Robotics/4410-Decode/blob/v3-pre-worlds/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auto/tuning/MecanumDrive.java"
+   },
+   "intake": {
+    "text": "One 1150 RPM motor. The code watches its current to catch jams.",
+    "basis": "verified",
+    "source": "https://github.com/Andover-Robotics/4410-Decode/blob/v3-pre-worlds/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/teleop/subsystems/Intake.java"
+   },
+   "storage": {
+    "text": "Three fixed holders, left, right and back, each with its own kicker servo and two colour sensors.",
+    "basis": "verified",
+    "source": "https://github.com/Andover-Robotics/4410-Decode/blob/v3-pre-worlds/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/teleop/subsystems/Indexer.java"
+   },
+   "transfer": {
+    "text": "Each kicker servo pushes its own ball into the shooter: 0.035 s apart in rapid fire, 0.40 s apart in pattern order.",
+    "basis": "verified",
+    "source": "https://github.com/Andover-Robotics/4410-Decode/blob/v3-pre-worlds/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/teleop/subsystems/Indexer.java"
+   },
+   "sorting": {
+    "text": "Yes. The balls stay put; the code picks the order in which the kickers fire to match the pattern, even in rapid fire.",
+    "basis": "verified",
+    "source": "https://github.com/Andover-Robotics/4410-Decode/blob/v3-pre-worlds/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/teleop/subsystems/Indexer.java"
+   },
+   "shooter": {
+    "text": "Flywheel on two bare motors with a servo hood from 35 to 50 degrees. The distance table runs from 2650 RPM at 30 in to 4510 RPM at 155 in.",
+    "basis": "verified",
+    "source": "https://github.com/Andover-Robotics/4410-Decode/blob/v3-pre-worlds/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/teleop/subsystems/Turret.java"
+   },
+   "aiming": {
+    "text": "Turret on one 1150 RPM motor at 104:10, limited to -160 to +210 degrees, with a Limelight camera.",
+    "basis": "verified",
+    "source": "https://github.com/Andover-Robotics/4410-Decode/blob/v3-pre-worlds/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/teleop/subsystems/Turret.java"
+   },
+   "strategy": {
+    "text": "FUN Robotics Network: fast indexing into a turreted shooter, plus a climb for endgame points. The clip predates V3.",
+    "basis": "inferred",
+    "source": "https://www.youtube.com/watch?v=2p25AhpJHW4"
+   }
+  },
+  "advantages": [
+   {
+    "text": "Any of the three balls can be fired first without turning a carousel, because each holder has its own kicker.",
+    "basis": "calculated",
+    "source": "https://github.com/Andover-Robotics/4410-Decode/blob/v3-pre-worlds/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/teleop/subsystems/Indexer.java"
+   },
+   {
+    "text": "370 degrees of turret travel, so every direction is covered.",
+    "basis": "calculated",
+    "source": "https://github.com/Andover-Robotics/4410-Decode/blob/v3-pre-worlds/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/teleop/subsystems/Turret.java"
+   }
+  ],
+  "disadvantages": [
+   {
+    "text": "Commit, 2026-01-03: one colour sensor was broken.",
+    "basis": "verified",
+    "source": "https://github.com/Andover-Robotics/4410-Decode/commit/5875c2d1"
+   },
+   {
+    "text": "Commit, 2026-01-27: \"why can't we reach the far-far zone velocity\".",
+    "basis": "verified",
+    "source": "https://github.com/Andover-Robotics/4410-Decode/commit/c6d8df8e"
+   }
+  ],
+  "lessons": [
+   {
+    "text": "Jam tracking on the intake was added on 2026-04-08, before Worlds.",
+    "basis": "verified",
+    "source": "https://github.com/Andover-Robotics/4410-Decode/commit/b5743bf4"
+   },
+   {
+    "text": "A change to how the turret reads its angle was undone on 2026-04-22: back to the motor's own encoder.",
+    "basis": "verified",
+    "source": "https://github.com/Andover-Robotics/4410-Decode/commit/1ff0400b"
+   }
+  ],
+  "performance": [
+   {
+    "what": "Ryken Robobowl (earlier revision, inferred)",
+    "value": "Ranked 2nd, 4-1-0; npOPR 69.02; Inspire Award 1st; finalist alliance (2nd team)",
+    "date": "2025-12-14",
+    "source": "https://ftcscout.org/teams/4410?season=2025"
+   },
+   {
+    "what": "Brookline Robo Rally 2 (earlier revision, inferred)",
+    "value": "Ranked 1st, 5-0-0; npOPR 114.88; Inspire Award 2nd; winning alliance (alliance captain)",
+    "date": "2026-02-01",
+    "source": "https://ftcscout.org/teams/4410?season=2025"
+   },
+   {
+    "what": "United States Governors Cup (earlier revision, inferred)",
+    "value": "Ranked 4th, 4-1-0; npOPR 138.79; finalist alliance (2nd team)",
+    "date": "2026-02-21",
+    "source": "https://ftcscout.org/teams/4410?season=2025"
+   },
+   {
+    "what": "Massachusetts Championship (earlier revision, inferred)",
+    "value": "Ranked 11th, 3-2-0; npOPR 123.31; Inspire Award 3rd",
+    "date": "2026-03-15",
+    "source": "https://ftcscout.org/teams/4410?season=2025"
+   },
+   {
+    "what": "FIRST World Championship - Jackson Division",
+    "value": "Ranked 20th, 6-4-0; npOPR 154.55; Inspire Award 2nd",
+    "date": "2026-05-02",
+    "source": "https://ftcscout.org/teams/4410?season=2025"
+   },
+   {
+    "what": "FIRST World Championship, Jackson Division playoffs",
+    "value": "Division semi-finalists",
+    "date": "2026-05-02",
+    "source": "https://www.andoverrobotics.com/our-teams_1/4410-arc-lightning"
+   },
+   {
+    "what": "FTCScout \"Best OPR\", Total NP (set at FIRST World Championship - Jackson Division)",
+    "value": "154.55, 162nd of 8368 teams",
+    "date": "2026-05-02",
+    "source": "https://ftcscout.org/teams/4410?season=2025"
+   }
+  ],
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. The title is the only statement found; it announces a release but grants nothing explicit, so ask the team before copying geometry. V3 is the Worlds robot, inferred from the branch name v3-pre-worlds; the branches v1-competition (2025-12-23) and V2 (2026-01-16) are older. The broken sensor and the far-zone speed problem were logged before V3. The repository's licence covers code only."
+ },
+ {
+  "team": 18603,
+  "teamName": "TeraBridges",
+  "school": "Upper St Clair High School",
+  "country": "USA",
+  "city": "Pittsburgh, PA",
+  "season": "DECODE 2025-26",
+  "robot": "ORACLE",
+  "revision": "V3",
+  "cad": [
+   {
+    "url": "https://cad.onshape.com/documents/eac524bc050f71647f3350ea/w/a4cf335b8f495daf694e8aec/e/298a7b6743386c8e5bc114af",
+    "platform": "Onshape",
+    "published": null,
+    "formats": [
+     "Onshape native"
+    ],
+    "sizeMB": null,
+    "access": "public link",
+    "reuse": {
+     "status": "shared, no terms",
+     "wording": null,
+     "url": "https://www.cadbaseftc.com/"
+    }
+   }
+  ],
+  "docs": [
+   {
+    "kind": "website",
+    "url": "https://www.ftc18603.org/about/robot/",
+    "published": null
+   },
+   {
+    "kind": "code",
+    "url": "https://github.com/Terabridges/2025_Decode/tree/VF3LIX",
+    "published": null
+   }
+  ],
+  "architecture": {
+   "drivetrain": {
+    "text": "Mecanum with a Pinpoint odometry computer.",
+    "basis": "verified",
+    "source": "https://github.com/Terabridges/2025_Decode/blob/VF3LIX/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/config/subsystems/Robot.java"
+   },
+   "intake": {
+    "text": "Collects from both ends of the robot. Distance sensors at the front and back notice a ball, and the spindexer turns an empty slot to that side by itself.",
+    "basis": "verified",
+    "source": "https://github.com/Terabridges/2025_Decode/blob/VF3LIX/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/config/subsystems/Intake/Intake.java"
+   },
+   "storage": {
+    "text": "Three-slot spindexer turned by servos, 120 degrees per slot.",
+    "basis": "verified",
+    "source": "https://github.com/Terabridges/2025_Decode/blob/VF3LIX/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/config/subsystems/Intake/Spindex.java"
+   },
+   "transfer": {
+    "text": "A clutch, lowered by a servo and spun by its own motor, works with a kicker on two continuous-rotation servos.",
+    "basis": "verified",
+    "source": "https://github.com/Terabridges/2025_Decode/blob/VF3LIX/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/config/subsystems/Intake/Clutch.java"
+   },
+   "sorting": {
+    "text": "Yes. Three colour sensors, front, middle and back, read the balls; the driver can switch sorting on or shoot all three.",
+    "basis": "verified",
+    "source": "https://github.com/Terabridges/2025_Decode/blob/VF3LIX/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/config/textFiles/GAMEPADCONTROLS"
+   },
+   "shooter": {
+    "text": "Flywheel on two motors with a servo hood. The distance table runs from 2225 RPM at 37 in to 3350 RPM at 150 in.",
+    "basis": "verified",
+    "source": "https://github.com/Terabridges/2025_Decode/blob/VF3LIX/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/config/utility/ShooterData.java"
+   },
+   "aiming": {
+    "text": "Turret with two servo outputs, limited to 16.4 to 328.4 degrees, with a Limelight camera.",
+    "basis": "verified",
+    "source": "https://github.com/Terabridges/2025_Decode/blob/VF3LIX/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/config/subsystems/Outtake/Turret.java"
+   },
+   "strategy": {
+    "text": "Shoot-all for speed, sorted shots when the pattern counts.",
+    "basis": "verified",
+    "source": "https://github.com/Terabridges/2025_Decode/blob/VF3LIX/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/config/textFiles/GAMEPADCONTROLS"
+   }
+  },
+  "advantages": [
+   {
+    "text": "Collecting from either end saves turning the robot around.",
+    "basis": "inferred",
+    "source": "https://github.com/Terabridges/2025_Decode/blob/VF3LIX/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/config/subsystems/Intake/Intake.java"
+   }
+  ],
+  "disadvantages": [
+   {
+    "text": "Team wiring note: the left spindexer servo \"got messed up while changing mode\"; a second note says only the right one is used.",
+    "basis": "verified",
+    "source": "https://github.com/Terabridges/2025_Decode/blob/VF3LIX/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/config/textFiles/Ports"
+   },
+   {
+    "text": "Team wiring note: \"right turret is only servo now\", so the turret ran on one servo.",
+    "basis": "verified",
+    "source": "https://github.com/Terabridges/2025_Decode/blob/VF3LIX/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/config/textFiles/TurretWiring"
+   },
+   {
+    "text": "Team to-do list: spin out before shooting \"to prevent 4 ball jam?\"",
+    "basis": "verified",
+    "source": "https://github.com/Terabridges/2025_Decode/blob/VF3LIX/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/config/textFiles/TODO"
+   }
+  ],
+  "lessons": [
+   {
+    "text": "Automatic brown-out protection was added on 2026-05-23, days before the Western Edge event.",
+    "basis": "verified",
+    "source": "https://github.com/Terabridges/2025_Decode/commit/da0518ee"
+   },
+   {
+    "text": "An unjam routine was added on 2026-03-13, just before the state championship.",
+    "basis": "verified",
+    "source": "https://github.com/Terabridges/2025_Decode/commit/5b81ed34"
+   }
+  ],
+  "performance": [
+   {
+    "what": "Lancaster Area Qualifier (earlier version, inferred)",
+    "value": "Ranked 4th, 4-1-0; npOPR 73.47; Inspire Award 1st",
+    "date": "2025-12-06",
+    "source": "https://ftcscout.org/teams/18603?season=2025"
+   },
+   {
+    "what": "Raiders Qualifier (earlier version, inferred)",
+    "value": "Ranked 2nd, 4-1-0; npOPR 80.87; Inspire Award 2nd; finalist alliance (alliance captain)",
+    "date": "2026-01-11",
+    "source": "https://ftcscout.org/teams/18603?season=2025"
+   },
+   {
+    "what": "Panther Power Qualifier (earlier version, inferred)",
+    "value": "Ranked 8th, 3-2-0; npOPR 84.93; Inspire Award 2nd",
+    "date": "2026-02-22",
+    "source": "https://ftcscout.org/teams/18603?season=2025"
+   },
+   {
+    "what": "Pennsylvania Championship",
+    "value": "Ranked 12th, 2-3-0; npOPR 109.65; Control Award 1st",
+    "date": "2026-03-15",
+    "source": "https://ftcscout.org/teams/18603?season=2025"
+   },
+   {
+    "what": "Western Edge Premier Event - Sea Division",
+    "value": "Ranked 5th, 8-2-0; npOPR 155.63; division-winning alliance (2nd team); Connect Award 1st; winning alliance (2nd team)",
+    "date": "2026-05-31",
+    "source": "https://ftcscout.org/teams/18603?season=2025"
+   },
+   {
+    "what": "FTCScout \"Best OPR\", Total NP (set at Western Edge Premier Event - Sea Division)",
+    "value": "155.63, 157th of 8368 teams",
+    "date": "2026-05-31",
+    "source": "https://ftcscout.org/teams/18603?season=2025"
+   }
+  ],
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. No reuse terms found anywhere, so ask the team before copying geometry. The listing title is only \"ORACLE 18603 V3\". Code facts come from the competition branch VF3LIX and its robot configuration oraclev3git.xml; the master branch is half finished. A commit of 2026-03-06 already says v3.1, so V3 ran from about the state championship on (inferred); the December to February results are earlier versions of ORACLE."
+ },
+ {
+  "team": 11444,
+  "teamName": "Garnet Squadron",
+  "school": "Family/Community",
+  "country": "USA",
+  "city": "Columbia, SC",
+  "season": "DECODE 2025-26",
+  "robot": null,
+  "revision": "States robot",
+  "cad": [
+   {
+    "url": "https://cad.onshape.com/documents/9f6bf00afa4ed4a5c20a3833/w/8361a7679cdc144834787c40/e/2713da6c43f075f3e58dfe73",
+    "platform": "Onshape",
+    "published": null,
+    "formats": [
+     "Onshape native"
+    ],
+    "sizeMB": null,
+    "access": "public link",
+    "reuse": {
+     "status": "team statement",
+     "wording": "11444 DECODE States Robot - Open Source",
+     "url": "https://www.cadbaseftc.com/"
+    }
+   }
+  ],
+  "docs": [
+   {
+    "kind": "reveal video",
+    "url": "https://www.youtube.com/watch?v=lo8UIfuKYCM",
+    "published": "2026-03-28"
+   }
+  ],
+  "architecture": {
+   "drivetrain": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "intake": {
+    "text": "FUN Robotics Network's summary of the team interview: a compliant, sprung intake. The CAD picture shows it across the front.",
+    "basis": "inferred",
+    "source": "https://www.youtube.com/watch?v=lo8UIfuKYCM"
+   },
+   "storage": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "transfer": {
+    "text": "The same summary mentions an efficient transfer system without explaining it.",
+    "basis": "inferred",
+    "source": "https://www.youtube.com/watch?v=lo8UIfuKYCM"
+   },
+   "sorting": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "shooter": {
+    "text": "Read off the CAD picture: one large dark flywheel on top with two motors in front of it, behind a curved shield.",
+    "basis": "inferred",
+    "source": "https://www.cadbaseftc.com/thumbs/b4e8a9ba-5ede-4f09-b8fe-fc592510ddc5.png"
+   },
+   "aiming": {
+    "text": "The same summary names a turret on a bearing stack.",
+    "basis": "inferred",
+    "source": "https://www.youtube.com/watch?v=lo8UIfuKYCM"
+   },
+   "strategy": {
+    "text": "The same summary gives 0.25 second cycles and a kickstand mechanism.",
+    "basis": "inferred",
+    "source": "https://www.youtube.com/watch?v=lo8UIfuKYCM"
+   }
+  },
+  "advantages": [
+   {
+    "text": "Very fast cycles: 0.25 seconds, according to FUN Robotics Network.",
+    "basis": "inferred",
+    "source": "https://www.youtube.com/watch?v=lo8UIfuKYCM"
+   }
+  ],
+  "disadvantages": [],
+  "lessons": [],
+  "performance": [
+   {
+    "what": "Midlands Qualifier",
+    "value": "Ranked 2nd, 5-0-0; npOPR 79.37",
+    "date": "2026-02-21",
+    "source": "https://ftcscout.org/teams/11444?season=2025"
+   },
+   {
+    "what": "South Carolina Championship",
+    "value": "Ranked 1st, 6-0-0; npOPR 125.21",
+    "date": "2026-02-28",
+    "source": "https://ftcscout.org/teams/11444?season=2025"
+   },
+   {
+    "what": "FIRST World Championship - Edison Division",
+    "value": "Ranked 46th, 4-6-0; npOPR 125.76",
+    "date": "2026-05-02",
+    "source": "https://ftcscout.org/teams/11444?season=2025"
+   },
+   {
+    "what": "FTCScout \"Best OPR\", Total NP (set at FIRST World Championship - Edison Division)",
+    "value": "125.76, 342nd of 8368 teams",
+    "date": "2026-05-02",
+    "source": "https://ftcscout.org/teams/11444?season=2025"
+   }
+  ],
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. The title says \"Open Source\", the clearest title wording in the set, but no licence or conditions are named, so ask the team before copying geometry. No first-party design text, code or list of problems was found. In the 17-minute video the team explains each mechanism itself; a person should watch it, because only its description was read here. FUN calls the team the South Carolina winning alliance captain; FTCScout lists no award for that event."
+ },
+ {
+  "team": 31663,
+  "teamName": "RSR Cuttlefish",
+  "school": "Renert School",
+  "country": "Canada",
+  "city": "Calgary, AB",
+  "season": "DECODE 2025-26",
+  "robot": null,
+  "revision": "League tournament version, later relabelled full robot",
+  "cad": [
+   {
+    "url": "https://cad.onshape.com/documents/47ca6e8f34bfeede509312d9/w/3fdf7b2f2fbe58fc379ea05e/e/7a407a6b6335bb65ed7a40c8",
+    "platform": "Onshape",
+    "published": null,
+    "formats": [
+     "Onshape native"
+    ],
+    "sizeMB": null,
+    "access": "public link",
+    "reuse": {
+     "status": "shared, no terms",
+     "wording": null,
+     "url": "https://www.cadbaseftc.com/"
+    }
+   },
+   {
+    "url": "https://cad.onshape.com/documents/b67d43fa5105473601cd4008/w/21ca1d0275e6574b7c92d32f/e/4df53f5d43e36e04d45bcb83",
+    "platform": "Onshape",
+    "published": null,
+    "formats": [
+     "Onshape native"
+    ],
+    "sizeMB": null,
+    "access": "public link",
+    "reuse": {
+     "status": "shared, no terms",
+     "wording": null,
+     "url": "https://www.cadbaseftc.com/"
+    }
+   }
+  ],
+  "docs": [],
+  "architecture": {
+   "drivetrain": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "intake": {
+    "text": "Dark rollers at one end of a closed, box-shaped body.",
+    "basis": "inferred",
+    "source": "https://www.cadbaseftc.com/thumbs/32a74a3f-3ae1-4e8c-a29b-d6aaa9e26906.png"
+   },
+   "storage": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "transfer": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "sorting": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "shooter": {
+    "text": "Read off the CAD picture: hooded flywheel driven through belts by two motors.",
+    "basis": "inferred",
+    "source": "https://www.cadbaseftc.com/thumbs/32a74a3f-3ae1-4e8c-a29b-d6aaa9e26906.png"
+   },
+   "aiming": {
+    "text": "The shooter sits on a turret with an exposed gear drive.",
+    "basis": "inferred",
+    "source": "https://www.cadbaseftc.com/thumbs/32a74a3f-3ae1-4e8c-a29b-d6aaa9e26906.png"
+   },
+   "strategy": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   }
+  },
+  "advantages": [],
+  "disadvantages": [],
+  "lessons": [],
+  "performance": [
+   {
+    "what": "Flint Meet 1",
+    "value": "Ranked 3rd, 4-2-0; npOPR 55.87",
+    "date": "2025-11-08",
+    "source": "https://ftcscout.org/teams/31663?season=2025"
+   },
+   {
+    "what": "Flint Meet 2",
+    "value": "Ranked 1st, 4-2-0; npOPR 87.78",
+    "date": "2025-11-29",
+    "source": "https://ftcscout.org/teams/31663?season=2025"
+   },
+   {
+    "what": "Nii’miis’stii Interleague Tournament",
+    "value": "Ranked 2nd, 4-1-0; npOPR 88.23; winning alliance (2nd team); Think Award 1st",
+    "date": "2026-02-08",
+    "source": "https://ftcscout.org/teams/31663?season=2025"
+   },
+   {
+    "what": "Alberta Championship",
+    "value": "Ranked 7th, 5-3-0; npOPR 94.05",
+    "date": "2026-03-01",
+    "source": "https://ftcscout.org/teams/31663?season=2025"
+   },
+   {
+    "what": "FIRST World Championship - Lovelace Division",
+    "value": "Ranked 47th, 2-8-0; npOPR 80.27",
+    "date": "2026-05-02",
+    "source": "https://ftcscout.org/teams/31663?season=2025"
+   },
+   {
+    "what": "FTCScout \"Best OPR\", Total NP (set at Alberta Championship)",
+    "value": "94.05, 746th of 8368 teams",
+    "date": "2026-03-01",
+    "source": "https://ftcscout.org/teams/31663?season=2025"
+   }
+  ],
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. No reuse terms found anywhere, so ask the team before copying geometry. Two CAD documents: the first link is listed on CADBase both as \"League Tournament Robot ('25-26)\" and as \"Full Robot CAD ('25-26)\"; the second is the earlier \"Flint Meets\" version. No website, code, video or release post by the team was found, so the mechanism notes come only from a picture."
+ },
+ {
+  "team": 23849,
+  "teamName": "Droid Force",
+  "school": "Northwest TechFuture Foundation",
+  "country": "USA",
+  "city": "Kirkland, WA",
+  "season": "DECODE 2025-26",
+  "robot": null,
+  "revision": "V2",
+  "cad": [
+   {
+    "url": "https://cad.onshape.com/documents/739cbc37d8c0f0ad7b95c0eb/w/fc70919e3f63577f145199d1/e/615c0c03deda030e370d37d2",
+    "platform": "Onshape",
+    "published": null,
+    "formats": [
+     "Onshape native"
+    ],
+    "sizeMB": null,
+    "access": "public link",
+    "reuse": {
+     "status": "shared, no terms",
+     "wording": null,
+     "url": "https://www.cadbaseftc.com/"
+    }
+   },
+   {
+    "url": "https://cad.onshape.com/documents/9209bee78cb658cd8ebcb034/w/395c62d576519ae090829005/e/d957a553aec0ad375155f5",
+    "platform": "Onshape",
+    "published": null,
+    "formats": [
+     "Onshape native"
+    ],
+    "sizeMB": null,
+    "access": "public link",
+    "reuse": {
+     "status": "shared, no terms",
+     "wording": null,
+     "url": "https://www.cadbaseftc.com/"
+    }
+   }
+  ],
+  "docs": [
+   {
+    "kind": "code",
+    "url": "https://github.com/FTC-23849/FTC-23849-DECODE/tree/Worlds",
+    "published": null
+   },
+   {
+    "kind": "reveal video",
+    "url": "https://www.youtube.com/watch?v=YcDSQwvHU4c",
+    "published": "2026-01-22"
+   },
+   {
+    "kind": "reveal video",
+    "url": "https://www.youtube.com/watch?v=2oEmKMneCx0",
+    "published": "2026-01-21"
+   },
+   {
+    "kind": "reveal video",
+    "url": "https://www.youtube.com/watch?v=RC5NR6CL1Nk",
+    "published": "2026-03-30"
+   }
+  ],
+  "architecture": {
+   "drivetrain": {
+    "text": "Four drive motors mixed the way mecanum is, with a Pinpoint odometry computer. The team does not name the wheels.",
+    "basis": "inferred",
+    "source": "https://github.com/FTC-23849/FTC-23849-DECODE/blob/Worlds/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/opmode/TeleOp/FinalTeleopFixedRecyclingAutoStopIntake.java"
+   },
+   "intake": {
+    "text": "A front and a back intake motor. They stop when the third ball is confirmed.",
+    "basis": "verified",
+    "source": "https://github.com/FTC-23849/FTC-23849-DECODE/blob/Worlds/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/opmode/TeleOp/FinalTeleopFixedRecyclingAutoStopIntake.java"
+   },
+   "storage": {
+    "text": "Holds three balls, watched by four colour sensors and two laser sensors.",
+    "basis": "verified",
+    "source": "https://github.com/FTC-23849/FTC-23849-DECODE/blob/Worlds/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/opmode/TeleOp/FinalTeleopFixedRecyclingAutoStopIntake.java"
+   },
+   "transfer": {
+    "text": "Two servo gates, which the code calls tongues, hold the balls; a roller kicker on two continuous-rotation servos feeds the shooter.",
+    "basis": "verified",
+    "source": "https://github.com/FTC-23849/FTC-23849-DECODE/blob/Worlds/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/opmode/TeleOp/FinalTeleopFixedRecyclingAutoStopIntake.java"
+   },
+   "sorting": {
+    "text": "Yes, with what the team calls a recycler: the kicker runs backwards to push a ball out of the firing spot, then the intake pulls the balls in again, which changes their order.",
+    "basis": "verified",
+    "source": "https://github.com/FTC-23849/FTC-23849-DECODE/blob/Worlds/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/opmode/TeleOp/FinalTeleopFixedRecyclingAutoStopIntake.java"
+   },
+   "shooter": {
+    "text": "Flywheel on two motors with a hood moved by two servos.",
+    "basis": "verified",
+    "source": "https://github.com/FTC-23849/FTC-23849-DECODE/blob/Worlds/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/opmode/TeleOp/FinalTeleopFixedRecyclingAutoStopIntake.java"
+   },
+   "aiming": {
+    "text": "Turret on three servos with its own encoder, plus a Limelight camera.",
+    "basis": "verified",
+    "source": "https://github.com/FTC-23849/FTC-23849-DECODE/blob/Worlds/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/opmode/TeleOp/FinalTeleopFixedRecyclingAutoStopIntake.java"
+   },
+   "strategy": {
+    "text": "Team video title: \"12 Artifact Full Sorted Auto\".",
+    "basis": "verified",
+    "source": "https://www.youtube.com/watch?v=2oEmKMneCx0"
+   }
+  },
+  "advantages": [
+   {
+    "text": "Sorts without giving up rapid fire when sorting is not needed.",
+    "basis": "verified",
+    "source": "https://www.youtube.com/watch?v=YcDSQwvHU4c"
+   }
+  ],
+  "disadvantages": [
+   {
+    "text": "Kicker jams: commits on 2025-12-10 and 2025-12-12 try to fix them.",
+    "basis": "verified",
+    "source": "https://github.com/FTC-23849/FTC-23849-DECODE/commit/3b69a0b6"
+   },
+   {
+    "text": "Recycling costs time: the code allows 0.4 s to move the gates and up to 2 s for the balls to come round.",
+    "basis": "calculated",
+    "source": "https://github.com/FTC-23849/FTC-23849-DECODE/blob/Worlds/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/opmode/TeleOp/FinalTeleopFixedRecyclingAutoStopIntake.java"
+   }
+  ],
+  "lessons": [
+   {
+    "text": "One attempted fix was to pause the kicker when it jammed.",
+    "basis": "verified",
+    "source": "https://github.com/FTC-23849/FTC-23849-DECODE/commit/a6a14e68"
+   }
+  ],
+  "performance": [
+   {
+    "what": "Turing League Meet 1 (V1, inferred)",
+    "value": "Ranked 1st, 6-0-0; npOPR 117.53",
+    "date": "2025-11-02",
+    "source": "https://ftcscout.org/teams/23849?season=2025"
+   },
+   {
+    "what": "Hawking League Tournament",
+    "value": "Ranked 5th, 4-1-0; npOPR 72.40; winning alliance (alliance captain); Innovate Award 1st",
+    "date": "2025-12-14",
+    "source": "https://ftcscout.org/teams/23849?season=2025"
+   },
+   {
+    "what": "Capek Super Qualifier",
+    "value": "Ranked 3rd, 5-0-0; npOPR 96.90; winning alliance (alliance captain); Innovate Award 1st",
+    "date": "2026-01-18",
+    "source": "https://ftcscout.org/teams/23849?season=2025"
+   },
+   {
+    "what": "Washington Championship",
+    "value": "Ranked 16th, 2-4-0; npOPR 103.99; finalist alliance (2nd team); Innovate Award 1st",
+    "date": "2026-01-31",
+    "source": "https://ftcscout.org/teams/23849?season=2025"
+   },
+   {
+    "what": "FIRST World Championship - Goodall Division",
+    "value": "Ranked 26th, 6-4-0; npOPR 132.30; Innovate Award 3rd",
+    "date": "2026-05-02",
+    "source": "https://ftcscout.org/teams/23849?season=2025"
+   },
+   {
+    "what": "West Coast Invitational",
+    "value": "Ranked 2nd, 6-2-0; npOPR 144.22",
+    "date": "2026-07-11",
+    "source": "https://ftcscout.org/teams/23849?season=2025"
+   },
+   {
+    "what": "FTCScout \"Best OPR\", Total NP (set at West Coast Invitational)",
+    "value": "144.22, 204th of 8368 teams",
+    "date": "2026-07-11",
+    "source": "https://ftcscout.org/teams/23849?season=2025"
+   }
+  ],
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. No reuse terms found anywhere, so ask the team before copying geometry. The first link is V2, the second is the team's V1. Ownership: the plate on the CADBase picture reads 23849 (inferred), and CADBase tags the V1 listing with 23849. V1 ended about 2025-11-12, when its separate code repository stopped (inferred). Parts of the repository are leftovers from INTO THE DEEP; the facts here come from the live match program only."
+ },
+ {
+  "team": 22105,
+  "teamName": "Runtime Terror",
+  "school": "Family/Community",
+  "country": "USA",
+  "city": "San Diego, CA",
+  "season": "DECODE 2025-26",
+  "robot": null,
+  "revision": null,
+  "cad": [
+   {
+    "url": "https://cad.onshape.com/documents/fbf5f644193fb48f84061189/w/049b9a07ad6abe18f0ec57cb/e/f14f1bbfd54340dc9a5fc215",
+    "platform": "Onshape",
+    "published": null,
+    "formats": [
+     "Onshape native"
+    ],
+    "sizeMB": null,
+    "access": "public link",
+    "reuse": {
+     "status": "team statement",
+     "wording": "Runtime Terror DECODE CAD Release",
+     "url": "https://www.cadbaseftc.com/"
+    }
+   }
+  ],
+  "docs": [],
+  "architecture": {
+   "drivetrain": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "intake": {
+    "text": "Read off the CAD picture: a full-width front roller with flexible wheels.",
+    "basis": "inferred",
+    "source": "https://www.cadbaseftc.com/thumbs/b80e60f6-5783-4c80-bb5a-39c694ce1807.png"
+   },
+   "storage": {
+    "text": "Several balls sit behind the intake roller; how they are held is not visible.",
+    "basis": "inferred",
+    "source": "https://www.cadbaseftc.com/thumbs/b80e60f6-5783-4c80-bb5a-39c694ce1807.png"
+   },
+   "transfer": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "sorting": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "shooter": {
+    "text": "Flywheel and hood in a head on top of the robot.",
+    "basis": "inferred",
+    "source": "https://www.cadbaseftc.com/thumbs/b80e60f6-5783-4c80-bb5a-39c694ce1807.png"
+   },
+   "aiming": {
+    "text": "The head stands on a large toothed ring, so it is a turret.",
+    "basis": "inferred",
+    "source": "https://www.cadbaseftc.com/thumbs/b80e60f6-5783-4c80-bb5a-39c694ce1807.png"
+   },
+   "strategy": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   }
+  },
+  "advantages": [],
+  "disadvantages": [],
+  "lessons": [],
+  "performance": [
+   {
+    "what": "SDML Meet #2 - Sunday",
+    "value": "Ranked 10th, 4-2-0; npOPR 33.96",
+    "date": "2025-12-21",
+    "source": "https://ftcscout.org/teams/22105?season=2025"
+   },
+   {
+    "what": "Gauss League Tournament",
+    "value": "Ranked 1st, 5-1-0; npOPR 100.33; Inspire Award 1st; winning alliance (2nd team)",
+    "date": "2026-02-07",
+    "source": "https://ftcscout.org/teams/22105?season=2025"
+   },
+   {
+    "what": "California - San Diego Championship",
+    "value": "Ranked 14th, 3-3-0; npOPR 99.85; Inspire Award 2nd",
+    "date": "2026-03-07",
+    "source": "https://ftcscout.org/teams/22105?season=2025"
+   },
+   {
+    "what": "FIRST World Championship - Edison Division",
+    "value": "Ranked 11th, 7-3-0; npOPR 119.07",
+    "date": "2026-05-02",
+    "source": "https://ftcscout.org/teams/22105?season=2025"
+   },
+   {
+    "what": "FTCScout \"Best OPR\", Total NP (set at FIRST World Championship - Edison Division)",
+    "value": "119.07, 396th of 8368 teams",
+    "date": "2026-05-02",
+    "source": "https://ftcscout.org/teams/22105?season=2025"
+   }
+  ],
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. The title is the only statement found; it announces a release but grants nothing explicit, so ask the team before copying geometry. Ownership: the plate on the CADBase picture reads 22105 (inferred); two other teams share the name. The team wrote on 2024-09-12, about an earlier robot, that it would \"probably publicly release our CAD at some point\": https://www.chiefdelphi.com/t/470618/15 . No design text, code or video for this robot was found."
+ },
+ {
+  "team": 30380,
+  "teamName": "Bitflip",
+  "school": "Family/Community",
+  "country": "USA",
+  "city": "Charleston, SC",
+  "season": "BIOBUZZ 2026-27",
+  "robot": null,
+  "revision": "V1",
+  "cad": [
+   {
+    "url": "https://cad.onshape.com/documents/311e7074d942f0567dca8747/w/0ca9b9601718a20f3ceddd6b/e/9e32ef4765607d91f417e043",
+    "platform": "Onshape",
+    "published": null,
+    "formats": [
+     "Onshape native"
+    ],
+    "sizeMB": null,
+    "access": "public link",
+    "reuse": {
+     "status": "team statement",
+     "wording": "Bitflip V1 Release",
+     "url": "https://www.cadbaseftc.com/"
+    }
+   }
+  ],
+  "docs": [
+   {
+    "kind": "code",
+    "url": "https://github.com/BitflipFTC/BioBuzz/tree/93913314367d7f022d622f857d26351d091ad5aa",
+    "published": "2026-12-23"
+   },
+   {
+    "kind": "website",
+    "url": "https://www.bitflip.club/",
+    "published": null
+   }
+  ],
+  "architecture": {
+   "drivetrain": {
+    "text": "Four drive motors, tagged mecanum on CADBase.",
+    "basis": "inferred",
+    "source": "https://github.com/BitflipFTC/BioBuzz/blob/93913314367d7f022d622f857d26351d091ad5aa/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Drivetrain.kt"
+   },
+   "intake": {
+    "text": "Two motors, left and right, run together.",
+    "basis": "verified",
+    "source": "https://github.com/BitflipFTC/BioBuzz/blob/93913314367d7f022d622f857d26351d091ad5aa/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Intake.kt"
+   },
+   "storage": {
+    "text": "Not described in the code.",
+    "basis": "unknown",
+    "source": "https://github.com/BitflipFTC/BioBuzz/blob/93913314367d7f022d622f857d26351d091ad5aa/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Intake.kt"
+   },
+   "transfer": {
+    "text": "One gate servo opens to let the balls through to the shooter.",
+    "basis": "verified",
+    "source": "https://github.com/BitflipFTC/BioBuzz/blob/93913314367d7f022d622f857d26351d091ad5aa/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Gate.kt"
+   },
+   "sorting": {
+    "text": "Not described in the code.",
+    "basis": "unknown",
+    "source": "https://github.com/BitflipFTC/BioBuzz/blob/93913314367d7f022d622f857d26351d091ad5aa/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Intake.kt"
+   },
+   "shooter": {
+    "text": "One motor, a 72 mm flywheel and a fixed 14-degree hood. Wheel speed comes from a distance table.",
+    "basis": "verified",
+    "source": "https://github.com/BitflipFTC/BioBuzz/blob/93913314367d7f022d622f857d26351d091ad5aa/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Shooter.kt"
+   },
+   "aiming": {
+    "text": "Turret on a 320-degree servo at almost 1:1. The code can also correct for the robot's own movement, but that is switched off by default in V1.",
+    "basis": "verified",
+    "source": "https://github.com/BitflipFTC/BioBuzz/blob/93913314367d7f022d622f857d26351d091ad5aa/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Turret.kt"
+   },
+   "strategy": {
+    "text": "A separate servo arm the team calls Flowertake works the flower.",
+    "basis": "verified",
+    "source": "https://github.com/BitflipFTC/BioBuzz/blob/93913314367d7f022d622f857d26351d091ad5aa/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Flowertake.kt"
+   }
+  },
+  "advantages": [
+   {
+    "text": "Few moving parts in the shooter: one motor, one wheel and no moving hood.",
+    "basis": "calculated",
+    "source": "https://github.com/BitflipFTC/BioBuzz/blob/93913314367d7f022d622f857d26351d091ad5aa/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Shooter.kt"
+   }
+  ],
+  "disadvantages": [],
+  "lessons": [],
+  "performance": [],
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. The title is the only statement found; it announces a release but grants nothing explicit, so ask the team before copying geometry. Listed on CADBase on 2026-11-03 (calculated from the listing ID). The team's commit \"final v1!\" is dated 2026-12-23, and on 2026-12-25 it began a \"new robot\", so the V1 facts come from that one commit. FTCScout shows no scored BIOBUZZ event yet. The code licence does not cover the CAD."
+ },
+ {
+  "team": 18365,
+  "teamName": "RoboNoodles",
+  "school": "Family/Community",
+  "country": "USA",
+  "city": "San Diego, CA",
+  "season": "BIOBUZZ 2026-27",
+  "robot": null,
+  "revision": "V1",
+  "cad": [
+   {
+    "url": "https://cad.onshape.com/documents/4dd01dd6042d4fc462d78595/w/c42abfaad1c87561d13deb55/e/98f836d8f01cbba581ad950f",
+    "platform": "Onshape",
+    "published": null,
+    "formats": [
+     "Onshape native"
+    ],
+    "sizeMB": null,
+    "access": "public link",
+    "reuse": {
+     "status": "shared, no terms",
+     "wording": null,
+     "url": "https://www.cadbaseftc.com/"
+    }
+   }
+  ],
+  "docs": [
+   {
+    "kind": "code",
+    "url": "https://github.com/dapperrobonoodles18365/RoboNoodles26-27",
+    "published": "2026-11-15"
+   }
+  ],
+  "architecture": {
+   "drivetrain": {
+    "text": "Four drive motors in the test program, tagged mecanum on CADBase.",
+    "basis": "inferred",
+    "source": "https://github.com/dapperrobonoodles18365/RoboNoodles26-27"
+   },
+   "intake": {
+    "text": "Read off the CAD picture: front rollers with a fold-down arm ahead of them.",
+    "basis": "inferred",
+    "source": "https://www.cadbaseftc.com/thumbs/sub-muwrflj9-x3m7oy.png"
+   },
+   "storage": {
+    "text": "Not described.",
+    "basis": "unknown",
+    "source": "https://github.com/dapperrobonoodles18365/RoboNoodles26-27"
+   },
+   "transfer": {
+    "text": "Two index motors, top and bottom, and a blocker servo.",
+    "basis": "verified",
+    "source": "https://github.com/dapperrobonoodles18365/RoboNoodles26-27"
+   },
+   "sorting": {
+    "text": "Not described.",
+    "basis": "unknown",
+    "source": "https://github.com/dapperrobonoodles18365/RoboNoodles26-27"
+   },
+   "shooter": {
+    "text": "Flywheel on one motor.",
+    "basis": "verified",
+    "source": "https://github.com/dapperrobonoodles18365/RoboNoodles26-27"
+   },
+   "aiming": {
+    "text": "Turret on two continuous-rotation servos, steered by hand in the test program.",
+    "basis": "verified",
+    "source": "https://github.com/dapperrobonoodles18365/RoboNoodles26-27"
+   },
+   "strategy": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   }
+  },
+  "advantages": [],
+  "disadvantages": [],
+  "lessons": [],
+  "performance": [
+   {
+    "what": "SDFTC Bombus Week 1",
+    "value": "Ranked 2nd, 5-1-0; npOPR 31.73",
+    "date": "2026-11-21",
+    "source": "https://ftcscout.org/teams/18365?season=2026"
+   },
+   {
+    "what": "SDFTC Bombus Meet 2",
+    "value": "Ranked 3rd, 4-1-1; npOPR 45.18",
+    "date": "2026-12-12",
+    "source": "https://ftcscout.org/teams/18365?season=2026"
+   },
+   {
+    "what": "FTCScout \"Best OPR\", Total NP (set at SDFTC Bombus Meet 2)",
+    "value": "45.18, 1228th of 6385 teams",
+    "date": "2026-12-12",
+    "source": "https://ftcscout.org/teams/18365?season=2026"
+   }
+  ],
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. No reuse terms found anywhere, so ask the team before copying geometry. The listing title is only \"18365 Biobuzz V1 Robot\". Listed on CADBase on 2026-10-06 (calculated from the listing ID). The only code is one test program from 2026-11-15, so it may describe a later state than the CAD. Which version played the two meets is not stated."
+ },
+ {
+  "team": null,
+  "teamName": null,
+  "school": null,
+  "country": null,
+  "city": null,
+  "season": "BIOBUZZ 2026-27",
+  "robot": "Undershooter",
+  "revision": null,
+  "cad": [
+   {
+    "url": "https://cad.onshape.com/documents/965b8384dc27bc27ebb5c92d/w/a3812c5ab6e93aeb85ff4c47/e/db680d6b4bdd71c5704e35f0",
+    "platform": "Onshape",
+    "published": null,
+    "formats": [
+     "Onshape native"
+    ],
+    "sizeMB": null,
+    "access": "public link",
+    "reuse": {
+     "status": "shared, no terms",
+     "wording": null,
+     "url": "https://www.cadbaseftc.com/"
+    }
+   }
+  ],
+  "docs": [],
+  "architecture": {
+   "drivetrain": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "intake": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "storage": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "transfer": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "sorting": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "shooter": {
+    "text": "Read off the CAD picture: the ball passes under one wide flywheel, chain-driven, with a heavy second wheel for inertia.",
+    "basis": "inferred",
+    "source": "https://www.cadbaseftc.com/thumbs/add-vumr0z73mw13bwyu.png"
+   },
+   "aiming": {
+    "text": "A large toothed ring underneath suggests it mounts on a turret.",
+    "basis": "inferred",
+    "source": "https://www.cadbaseftc.com/thumbs/add-vumr0z73mw13bwyu.png"
+   },
+   "strategy": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   }
+  },
+  "advantages": [],
+  "disadvantages": [],
+  "lessons": [],
+  "performance": [],
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. No reuse terms found anywhere, so ask the team before copying geometry. This is one shooter mechanism, not a full robot. Owner not proven: CADBase's page data tags the listing with team 25070 (TALOS EduRobots, Ierapetra, Greece), but nothing by that team confirms it. \"Undershooter\" is also a general BIOBUZZ word for a shooter where the ball goes under the wheel."
+ },
+ {
+  "team": null,
+  "teamName": null,
+  "school": null,
+  "country": null,
+  "city": null,
+  "season": "BIOBUZZ 2026-27",
+  "robot": "Polaris",
+  "revision": null,
+  "cad": [
+   {
+    "url": "https://cad.onshape.com/documents/b5a139068ac8353239181286/w/dbe9e4718d26dd67d91d1af5/e/2e6d0962debec50d03a9560e",
+    "platform": "Onshape",
+    "published": null,
+    "formats": [
+     "Onshape native"
+    ],
+    "sizeMB": null,
+    "access": "public link",
+    "reuse": {
+     "status": "shared, no terms",
+     "wording": null,
+     "url": "https://www.cadbaseftc.com/"
+    }
+   }
+  ],
+  "docs": [],
+  "architecture": {
+   "drivetrain": {
+    "text": "Tagged mecanum on CADBase.",
+    "basis": "inferred",
+    "source": "https://www.cadbaseftc.com/"
+   },
+   "intake": {
+    "text": "Read off the CAD picture: full-width front roller.",
+    "basis": "inferred",
+    "source": "https://www.cadbaseftc.com/thumbs/sub-mw0znjug-869szn.png"
+   },
+   "storage": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "transfer": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "sorting": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "shooter": {
+    "text": "Narrow head with one dark flywheel and a motor above it.",
+    "basis": "inferred",
+    "source": "https://www.cadbaseftc.com/thumbs/sub-mw0znjug-869szn.png"
+   },
+   "aiming": {
+    "text": "Tagged turret on CADBase; the head stands alone on top of a truss frame.",
+    "basis": "inferred",
+    "source": "https://www.cadbaseftc.com/thumbs/sub-mw0znjug-869szn.png"
+   },
+   "strategy": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   }
+  },
+  "advantages": [],
+  "disadvantages": [],
+  "lessons": [],
+  "performance": [],
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. No reuse terms found anywhere, so ask the team before copying geometry. Owner unknown: the listing has no team number, the picture has no number plate, and about a dozen teams use the name Polaris. No first-party post was found. Listed on CADBase on 2026-11-03 (calculated from the listing ID)."
+ },
+ {
+  "team": null,
+  "teamName": null,
+  "school": null,
+  "country": null,
+  "city": null,
+  "season": "BIOBUZZ 2026-27",
+  "robot": "Crêpe",
+  "revision": null,
+  "cad": [
+   {
+    "url": "https://cad.onshape.com/documents/143cb861045cbdddd8c0feba/w/6d66aab782fd75f5b6057b17/e/0a7d39cc104c5c9f0680d6e8",
+    "platform": "Onshape",
+    "published": null,
+    "formats": [
+     "Onshape native"
+    ],
+    "sizeMB": null,
+    "access": "public link",
+    "reuse": {
+     "status": "team statement",
+     "wording": "Crêpe Release",
+     "url": "https://www.cadbaseftc.com/"
+    }
+   }
+  ],
+  "docs": [],
+  "architecture": {
+   "drivetrain": {
+    "text": "Tagged mecanum on CADBase.",
+    "basis": "inferred",
+    "source": "https://www.cadbaseftc.com/"
+   },
+   "intake": {
+    "text": "Read off the CAD picture: a fold-down arm at the front.",
+    "basis": "inferred",
+    "source": "https://www.cadbaseftc.com/thumbs/sub-mw0z91ww-2f3mvl.png"
+   },
+   "storage": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "transfer": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "sorting": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "shooter": {
+    "text": "The shooter sits inside the turret ring, which keeps the robot very low.",
+    "basis": "inferred",
+    "source": "https://www.cadbaseftc.com/thumbs/sub-mw0z91ww-2f3mvl.png"
+   },
+   "aiming": {
+    "text": "Very large ring turret, almost as wide as the robot.",
+    "basis": "inferred",
+    "source": "https://www.cadbaseftc.com/thumbs/sub-mw0z91ww-2f3mvl.png"
+   },
+   "strategy": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   }
+  },
+  "advantages": [],
+  "disadvantages": [],
+  "lessons": [],
+  "performance": [],
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. Weakest form of statement: the title says \"Release\" and nothing more, and there is no known owner to ask. The name plate reads Crêpe and shows no team number. FTC 18711 is called O Crepe, but nothing links it to this CAD. Listed on CADBase on 2026-11-03 (calculated from the listing ID)."
+ },
+ {
+  "team": null,
+  "teamName": null,
+  "school": null,
+  "country": null,
+  "city": null,
+  "season": "BIOBUZZ 2026-27",
+  "robot": "Biobuzz robot by Drizzy",
+  "revision": null,
+  "cad": [
+   {
+    "url": "https://cad.onshape.com/documents/374cd425e3bf5a9555f301d2/w/c979da7eea24c80e7e30bff8/e/9b950a4672c3d58434dad9e2",
+    "platform": "Onshape",
+    "published": null,
+    "formats": [
+     "Onshape native"
+    ],
+    "sizeMB": null,
+    "access": "public link",
+    "reuse": {
+     "status": "shared, no terms",
+     "wording": null,
+     "url": "https://www.cadbaseftc.com/"
+    }
+   }
+  ],
+  "docs": [],
+  "architecture": {
+   "drivetrain": {
+    "text": "Tagged mecanum on CADBase.",
+    "basis": "inferred",
+    "source": "https://www.cadbaseftc.com/"
+   },
+   "intake": {
+    "text": "Read off the CAD picture: a fold-down arm at the front.",
+    "basis": "inferred",
+    "source": "https://www.cadbaseftc.com/thumbs/sub-muxhu2f8-xq77h0.png"
+   },
+   "storage": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "transfer": {
+    "text": "Several rows of star-shaped rollers carry the balls up a tower.",
+    "basis": "inferred",
+    "source": "https://www.cadbaseftc.com/thumbs/sub-muxhu2f8-xq77h0.png"
+   },
+   "sorting": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "shooter": {
+    "text": "Flywheel head on top of the tower.",
+    "basis": "inferred",
+    "source": "https://www.cadbaseftc.com/thumbs/sub-muxhu2f8-xq77h0.png"
+   },
+   "aiming": {
+    "text": "The head stands on a toothed ring, so it is a turret.",
+    "basis": "inferred",
+    "source": "https://www.cadbaseftc.com/thumbs/sub-muxhu2f8-xq77h0.png"
+   },
+   "strategy": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   }
+  },
+  "advantages": [],
+  "disadvantages": [],
+  "lessons": [],
+  "performance": [],
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. No reuse terms found anywhere, so ask the team before copying geometry. Owner unknown: \"Drizzy\" is a nickname, and the listing and picture show no team number. No first-party post was found. Listed on CADBase on 2026-10-07 (calculated from the listing ID)."
  }
 ]

@@ -219,7 +219,7 @@ export default function StoryScene({ className, label, onReady, onProgress, onEr
   useEffect(() => {
     let mine: Cast | null = null;
     let live = true;
-    loadRobot(modelUrl(slug, false), (v) => live && report.current.onProgress(v))
+    loadRobot(modelUrl(slug, "std")!, (v) => live && report.current.onProgress(v))
       .then((scene) => {
         if (!live) return;
         mine = { rig: new RobotRig(scene, "dark"), balls: new Balls(MOTIONS[slug].balls) };

@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import type { Home } from "../Director";
 import type { Gears, Wheels } from "./drive";
+import models from "./models.json";
 import { SCALE } from "./Rig";
 import { STILL } from "./still";
 
@@ -41,7 +42,12 @@ export const SETUP: Record<string, RobotSetup> = {
   },
 };
 
-export const modelUrl = (slug: string, fine: boolean) => `/robots/${slug}/robot-${fine ? "fine" : "std"}.glb`;
+type Model = { v: string; bytes: number };
+/** Address of a model, with its version so that browsers may keep it for good. Null when there is no such detail level. */
+export function modelUrl(slug: string, level: "std" | "fine"): string | null {
+  const m = (models as Record<string, Partial<Record<string, Model>>>)[slug]?.[level];
+  return m ? `/robots/${slug}/robot-${level}.glb?v=${m.v}` : null;
+}
 
 /** Share of the frame a photograph may fill. The CSS of the still uses the same number. */
 export const STILL_FIT = 0.9;

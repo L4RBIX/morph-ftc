@@ -3,6 +3,7 @@
 // Parts nobody can see, even with the robot taken apart, are left out. Two occlusion values are baked per vertex:
 // one for the assembled robot, one for each mechanism on its own, so an exploded view carries no shadows from absent parts.
 // _TINT = colour (sRGB) + roughness, _FORM = metalness, occlusion assembled, occlusion alone, unused: src/three/robot reads them.
+import { createHash } from "node:crypto";
 import { mkdirSync, openSync, readFileSync, readSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { Document, NodeIO } from "@gltf-transform/core";
@@ -288,6 +289,13 @@ async function pack(level) {
 
 const stats = {};
 for (const level of wanted.length ? wanted : ["std", "fine"]) stats[level] = await pack(level);
+// The site asks for a model by its version, so a browser can keep it for good and still never show an old one.
+const index = join(root, "src/three/robot/models.json"), models = JSON.parse(readFileSync(index, "utf8"));
+for (const level of Object.keys(stats)) {
+  const data = readFileSync(join(out, `robot-${level}.glb`));
+  (models[slug] ??= {})[level] = { v: createHash("sha256").update(data).digest("hex").slice(0, 10), bytes: data.length };
+}
+writeFileSync(index, JSON.stringify(models, null, 2) + "\n");
 const log = join(work, "pack.json");
 let before = {};
 try { before = JSON.parse(readFileSync(log, "utf8")); } catch {}

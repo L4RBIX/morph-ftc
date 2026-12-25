@@ -6,8 +6,8 @@ const nextConfig: NextConfig = {
   distDir: process.env.MORPH_DIST || ".next",
   turbopack: { root: import.meta.dirname },
   async headers() {
-    // Model file names change when the model changes, so they can be cached for good.
-    return [{ source: "/models/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }];
+    // The address of a model carries its version (src/three/robot/models.json), so it can be cached for good.
+    return [{ source: "/robots/:slug/:file(robot-.*)", has: [{ type: "query", key: "v" }], headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }];
   },
 };
 

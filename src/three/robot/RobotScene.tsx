@@ -109,12 +109,13 @@ export default function RobotScene({ slug, id, head, container, tone, label, cla
       // The old one is still on screen until React has swapped them.
       if (old) requestAnimationFrame(() => requestAnimationFrame(() => drop(old)));
     };
-    loadRobot(modelUrl(slug, false), (s) => live && report.current.onProgress?.(s))
+    loadRobot(modelUrl(slug, "std")!, (s) => live && report.current.onProgress?.(s))
       .then((scene) => {
         if (!live) return;
         show(scene);
-        if (!fine || !strong()) return;
-        const later = () => loadRobot(modelUrl(slug, true)).then((s) => live && show(s)).catch(nothing);
+        const better = fine && strong() && modelUrl(slug, "fine");
+        if (!better) return;
+        const later = () => loadRobot(better).then((s) => live && show(s)).catch(nothing);
         if ("requestIdleCallback" in window) requestIdleCallback(later, { timeout: 1500 });
         else setTimeout(later, 600);
       })
