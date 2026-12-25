@@ -9,10 +9,10 @@ import { Leaders } from "../Leaders";
 import type { Playhead } from "../playhead";
 import { Studio, type StudioTone } from "../Studio";
 import { Balls } from "./Balls";
-import { modelUrl, SETUP, stillHome } from "./config";
+import { modelUrl, stillHome } from "./config";
 import { DriveDemo } from "./drive";
 import { loadRobot, releaseGpu } from "./load";
-import { FAMILY_SPAN, MOTIONS, spanned } from "./motion";
+import { FAMILY_SPAN, MOTIONS, SETUP, spanned } from "./moves";
 import { RobotRig, SCALE } from "./Rig";
 
 type Cast = { rig: RobotRig; balls: Balls | null; drive: DriveDemo | null };

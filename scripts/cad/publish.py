@@ -5,7 +5,7 @@
 Writes public/robots/<slug>/<shot>.webp (transparent), and collects camera positions and conversion facts into
 src/three/robot/cameras.json and src/content/robots/facts.json. Numbers on the site come from here, not from typing.
 """
-import hashlib, json, pathlib, sys
+import fcntl, json, pathlib, sys
 
 import numpy as np
 from PIL import Image
@@ -18,10 +18,13 @@ spec = json.loads((ROOT / "cad/robots" / f"{slug}.json").read_text())
 
 
 def merge(path, key, value):
+    """Several robots may be published at once, and they share these files."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    data = json.loads(path.read_text()) if path.exists() else {}
-    data[key] = value
-    path.write_text(json.dumps(dict(sorted(data.items())), indent=1) + "\n")
+    with open(ROOT / "cad/work/.lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        data = json.loads(path.read_text()) if path.exists() else {}
+        data[key] = value
+        path.write_text(json.dumps(dict(sorted(data.items())), indent=1) + "\n")
 
 
 def soften(im, reach=0.14):

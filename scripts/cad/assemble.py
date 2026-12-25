@@ -118,6 +118,25 @@ def digits():
         yield o, {"v": v, "n": n, "f": f, "c": np.zeros(len(f), int)}
 
 
+def poses(nodes):
+    """A mechanism the team happened to draw half-way through its travel can be put at rest: "pose": [{node, axis, deg, why}].
+    Everything the node carries turns with it about the node's own axis. Shapes and sizes stay as drawn. Node -> 4x4 in metres."""
+    ways = {"front": (1, 0, 0), "side": (0, 1, 0), "up": (0, 0, 1)}
+    made = {}
+    for e in spec.get("pose", []):
+        at = Matrix.Translation(nodes[e["node"]].location)
+        made.setdefault(e["node"], []).append(np.array(at @ Matrix.Rotation(math.radians(e["deg"]), 4, Vector(ways[e["axis"]])) @ at.inverted()))
+    out = {}
+    for name in nodes:
+        turn, n = np.eye(4), name
+        while n:
+            for m in made.get(n, []):
+                turn = m @ turn
+            n = spec.get("nodes", {}).get(n, {}).get("parent")
+        out[name] = turn
+    return out
+
+
 def dump(placed, nodes, box):
     """What pack.mjs needs: placements in robot metres, and every unique mesh once, in millimetres."""
     index, at, extra = {}, 0, {}
@@ -170,6 +189,9 @@ def main():
         nodes[name] = o
         if "pivot" in node:
             o.location = Vector((base @ np.array([*node["pivot"], 1]))[:3])
+    posed = poses(nodes)
+    for name, o in nodes.items():
+        o.location = (Matrix(posed[name].tolist()) @ o.location.to_4d()).to_3d()
     bpy.context.view_layer.update()
     for name, node in spec.get("nodes", {}).items():
         if node.get("parent"):
@@ -187,7 +209,7 @@ def main():
         if not hit({"i": spec.get("size", {}).get("without", [])}, i, p):
             lows.append(p["lo"])
             highs.append(p["hi"])
-        world = base @ np.array(p["m"])
+        world = posed[node] @ base @ np.array(p["m"])
         flip = np.linalg.det(world[:3, :3]) < 0
         kind = over or kind_of(p["path"][-1], p["path"])
 

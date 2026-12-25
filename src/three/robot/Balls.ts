@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import type { BallKind } from "./motion";
+import type { BallKind } from "./moves/common";
 
 /** Scoring elements, scene units. POLLEN 2.8 in and NECTAR 3.6 in (BIOBUZZ manual 9.8), DECODE artifacts 5 in. */
 const LOOK: Record<BallKind, { r: number; color: string; hole: number }> = {
