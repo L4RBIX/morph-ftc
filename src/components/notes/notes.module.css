@@ -16,7 +16,10 @@
 .topics button[aria-pressed="true"] {
   color: var(--fg);
 }
-.topics button[aria-pressed="true"] {
+.topics b {
+  font-weight: inherit;
+}
+.topics button[aria-pressed="true"] b {
   text-decoration: underline;
   text-decoration-color: var(--accent);
   text-decoration-thickness: 2px;

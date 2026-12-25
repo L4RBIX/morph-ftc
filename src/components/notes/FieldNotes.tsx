@@ -11,7 +11,7 @@ export function FieldNotes({ label, topics }: { label: string; topics: { id: str
       <div className={s.topics} role="group" aria-label={label}>
         {topics.map((t) => (
           <button key={t.id} type="button" aria-pressed={on === t.id} onClick={() => setOn(t.id)}>
-            {t.name}
+            <b>{t.name}</b>
             <span className="t-num">{t.count}</span>
           </button>
         ))}
