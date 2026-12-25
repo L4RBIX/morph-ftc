@@ -7,8 +7,10 @@ import { SourceLink } from "@/components/arch/Evidence";
 import { Gauge } from "@/components/arch/Gauge";
 import s from "@/components/arch/arch.module.css";
 import { Fill } from "@/components/kit/Fill";
+import { Notes } from "@/components/notes/Notes";
 import { ARCHITECTURES, byId, inFamily } from "@/content/architectures";
 import { FAMILY } from "@/content/families";
+import { notesOn } from "@/content/fieldnotes";
 import { GROUP, SEASON, showing } from "@/content/robots";
 import type { Claim } from "@/content/types";
 import { UI } from "@/content/ui";
@@ -36,6 +38,7 @@ export default async function Page({ params }: Props) {
   const family = resolve(FAMILY[raw.family], lang);
   const siblings = inFamily(raw.family).filter((x) => x.id !== raw.id);
   const claims = (items: Claim[]) => plain(items, lang);
+  const notes = notesOn(raw.id);
   const examples = showing(raw.id).map(({ robot, groups }) => ({
     slug: robot.slug,
     name: robot.name,
@@ -119,6 +122,12 @@ export default async function Page({ params }: Props) {
             </tbody>
           </table>
         </div>
+        {notes.length > 0 && (
+          <div className={s.row}>
+            <h2 className="t-md">{ui.notes.here}</h2>
+            <Notes items={notes} locale={lang} />
+          </div>
+        )}
         <div className={s.row}>
           <h2 className="t-md">{ui.arch.sources}</h2>
           <ul className="t-sm" style={{ display: "grid", gap: 8 }}>

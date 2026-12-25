@@ -222,6 +222,17 @@ export const UI = {
     aims: l("Aims with", "Чем целится", "Немен көздейді"),
     aim: { fixed: l("the whole robot", "всем роботом", "бүкіл роботпен"), turret: l("a turret", "турелью", "турельмен"), dual: l("two turrets", "двумя турелями", "екі турельмен"), catapult: l("the whole robot", "всем роботом", "бүкіл роботпен"), none: l("a turret under a lift", "турелью под лифтом", "көтергіш астындағы турельмен") },
   },
+  notes: {
+    title: l("Field notes", "Опыт команд", "Командалар тәжірибесі"),
+    tail: l("what {n} teams found out", "что выяснили {n} команд", "{n} команда не түйді"),
+    intro: l(
+      "Things that broke, missed or worked, as teams published them. The wording is ours. Each name leads to the page it came from.",
+      "Что ломалось, мазало и работало, по записям самих команд. Пересказ наш. Имя команды ведёт на страницу, откуда это взято.",
+      "Не сынды, не тимеді, не жұмыс істеді — командалардың өз жазбаларынан. Баяндау біздікі. Команда аты дереккөз бетіне апарады.",
+    ),
+    topics: l("Topic", "Тема", "Тақырып"),
+    here: l("What teams found out", "Что выяснили команды", "Командалар не түйді"),
+  },
   evidence: {
     verified: l("Verified", "Проверено", "Тексерілген"),
     calculated: l("Calculated", "Рассчитано", "Есептелген"),

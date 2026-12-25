@@ -4,6 +4,9 @@ import { notFound } from "next/navigation";
 import { Atlas, type Filter, type FilterId } from "@/components/robots/Atlas";
 import s from "@/components/robots/atlas.module.css";
 import tables from "@/components/robots/robots.module.css";
+import { FieldNotes } from "@/components/notes/FieldNotes";
+import { Notes } from "@/components/notes/Notes";
+import { NOTES, NOTE_TEAMS, TOPIC, TOPICS } from "@/content/fieldnotes";
 import { DRIVE, factsOf, INTAKE, LAUNCHER, ROBOTS, SEASON, STRATEGY, type Robot } from "@/content/robots";
 import { UI } from "@/content/ui";
 import { formatNumber, isLocale, resolve } from "@/lib/i18n";
@@ -116,6 +119,23 @@ export default async function Page({ params }: Props) {
             </tbody>
           </table>
         </div>
+      </section>
+      <section id="notes" data-theme="light" className="wrap sec">
+        <header className={s.head} style={{ paddingTop: 0 }}>
+          <h2 className="t-xl">
+            {ui.notes.title}
+            <br />
+            <span className="fg-3">{ui.notes.tail.replace("{n}", String(NOTE_TEAMS))}</span>
+          </h2>
+          <p className="fg-2">{ui.notes.intro}</p>
+        </header>
+        <FieldNotes
+          label={ui.notes.topics}
+          topics={TOPICS.map((id) => {
+            const items = NOTES.filter((n) => n.topic === id);
+            return { id, name: TOPIC[id][lang], count: items.length, body: <Notes items={items} locale={lang} wide /> };
+          })}
+        />
       </section>
     </>
   );

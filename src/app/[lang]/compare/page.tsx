@@ -5,7 +5,9 @@ import { Claims, plain } from "@/components/arch/Claims";
 import arch from "@/components/arch/arch.module.css";
 import { Compare, type QuestionChoice, type Side } from "@/components/compare/Compare";
 import s from "@/components/compare/compare.module.css";
+import { Notes } from "@/components/notes/Notes";
 import { FAMILY } from "@/content/families";
+import { notesOn } from "@/content/fieldnotes";
 import { CYCLE, DRIVE, factsOf, GROUP, HOOD, INTAKE, LAUNCHER, SEASON, type GroupId, type Robot } from "@/content/robots";
 import { FAMILIES, type Architecture, type Claim } from "@/content/types";
 import { UI } from "@/content/ui";
@@ -122,6 +124,7 @@ export default async function Page({ params, searchParams }: Props) {
     [ui.robot.open, ({ robot }) => <Claims items={plain(robot!.open, lang, robot!.sources)} locale={lang} bare />],
   ];
   const on = (f: (x: Architecture) => React.ReactNode) => (x: Pick) => f(x.arch!);
+  const noted = [a, b].some((x) => x.arch && notesOn(x.arch.id).length > 0);
   const archRows: Row[] = [
     ...(a.robot || b.robot
       ? [
@@ -138,6 +141,7 @@ export default async function Page({ params, searchParams }: Props) {
     [ui.arch.packaging, on((x) => <p>{x.packaging[lang]}</p>)],
     [ui.arch.maintenance, on((x) => <p>{x.maintenance[lang]}</p>)],
     [ui.arch.failures, on((x) => <ul className={arch.fails}>{x.failures.map((f) => <li key={f.en}>{f[lang]}</li>)}</ul>)],
+    ...(noted ? [[ui.notes.here, on((x) => <Notes items={notesOn(x.id).slice(0, 4)} locale={lang} />)] as Row] : []),
     [ui.arch.season, on((x) => claims(x.season))],
     [ui.arch.suits, on((x) => <p>{x.suits[lang]}</p>)],
   ];
