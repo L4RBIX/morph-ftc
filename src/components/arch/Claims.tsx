@@ -16,23 +16,26 @@ export function plain(items: readonly Claim[], locale: Locale, own?: Record<stri
   });
 }
 
-export function Claims({ items, locale }: { items: readonly PlainClaim[]; locale: Locale }) {
+/** `bare` leaves out the "untested" mark where the heading above already says so. */
+export function Claims({ items, locale, bare = false }: { items: readonly PlainClaim[]; locale: Locale; bare?: boolean }) {
   return (
     <ul className={s.claims}>
       {items.map((c) => (
         <li key={c.text}>
           <p>{c.text}</p>
-          <p className={s.meta}>
-            <EvidenceMark kind={c.evidence} locale={locale} />
-            {c.source &&
-              (c.source.url ? (
-                <a className="lk" href={c.source.url} target="_blank" rel="noreferrer">
-                  {c.source.label}
-                </a>
-              ) : (
-                <span>{c.source.label}</span>
-              ))}
-          </p>
+          {!(bare && c.evidence === "untested") && (
+            <p className={s.meta}>
+              <EvidenceMark kind={c.evidence} locale={locale} />
+              {c.source &&
+                (c.source.url ? (
+                  <a className="lk" href={c.source.url} target="_blank" rel="noreferrer">
+                    {c.source.label}
+                  </a>
+                ) : (
+                  <span>{c.source.label}</span>
+                ))}
+            </p>
+          )}
         </li>
       ))}
     </ul>

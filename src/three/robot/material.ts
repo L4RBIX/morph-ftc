@@ -15,6 +15,7 @@ export type SharedUniforms = {
   uClayColor: THREE.IUniform<THREE.Color>;
   uCut: THREE.IUniform<number>;
   uCutColor: THREE.IUniform<THREE.Color>;
+  uHatch: THREE.IUniform<number>;
   uBody: THREE.IUniform<THREE.Matrix4>;
 };
 
@@ -32,7 +33,7 @@ export function robotMaterial(shared: SharedUniforms): RobotMaterial {
       .replace("#include <common>", "#include <common>\nattribute vec4 _tint;\nattribute vec4 _form;\nvarying vec4 vTint;\nvarying vec4 vForm;\nvarying float vLeft;\nuniform mat4 uBody;")
       .replace("#include <begin_vertex>", "#include <begin_vertex>\nvTint = _tint;\nvForm = _form;\nvLeft = -( uBody * modelMatrix * vec4( transformed, 1. ) ).z;");
     s.fragmentShader = s.fragmentShader
-      .replace("#include <common>", "#include <common>\nvarying vec4 vTint;\nvarying vec4 vForm;\nvarying float vLeft;\nuniform float uClay, uApart, uCut;\nuniform vec3 uClayColor, uCutColor;")
+      .replace("#include <common>", "#include <common>\nvarying vec4 vTint;\nvarying vec4 vForm;\nvarying float vLeft;\nuniform float uClay, uApart, uCut, uHatch;\nuniform vec3 uClayColor, uCutColor;")
       .replace(
         "#include <color_fragment>",
         `if ( vLeft > uCut ) discard;
@@ -52,8 +53,9 @@ export function robotMaterial(shared: SharedUniforms): RobotMaterial {
         "#include <opaque_fragment>",
         `#ifdef DOUBLE_SIDED
           if ( ! gl_FrontFacing ) {
-            float line = abs( fract( ( gl_FragCoord.x + gl_FragCoord.y ) / 11. ) - .5 );
-            outgoingLight = uCutColor * mix( .38, 1., smoothstep( .1, .2, line ) );
+            float line = abs( fract( ( gl_FragCoord.x + gl_FragCoord.y ) / uHatch ) - .5 );
+            float soft = 1.1 / uHatch;
+            outgoingLight = uCutColor * mix( .34, 1., smoothstep( .13 - soft, .13 + soft, line ) );
           }
         #endif
         #include <opaque_fragment>`,

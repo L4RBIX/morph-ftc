@@ -18,18 +18,22 @@ import { RobotRig, SCALE } from "./Rig";
 type Cast = { rig: RobotRig; balls: Balls | null; drive: DriveDemo | null };
 const at = new THREE.Vector3();
 const nothing = () => {};
+/** Share of the surrounding robot that stays in the frame when one mechanism is looked at. */
+const KEEP_WHOLE = 0.72;
 
 function Actor({ slug, cast, head, focus, family }: { slug: string; cast: Cast; head: RefObject<Playhead>; focus: readonly string[] | null; family?: Family }) {
   const { rig, balls, drive } = cast;
   const invalidate = useThree((s) => s.invalidate);
   const motion = MOTIONS[slug];
   const cut = SETUP[slug].cut;
+  const dpr = useThree((s) => s.viewport.dpr);
   const span = family && family !== "drivetrain" ? FAMILY_SPAN[family] : null;
   useEffect(() => invalidate(), [cast, focus, family, invalidate]);
   useFrame(() => {
     const h = head.current;
     const p = spanned(h.p, span);
     balls?.hide();
+    rig.hatch(dpr);
     rig.apply(h.explode, focus, cut, h.cutaway, (hands) => {
       if (drive) drive.pose(h.p, rig, h.explode < 0.02);
       else motion?.pose(p, hands, nothing);
@@ -128,7 +132,17 @@ export default function RobotScene({ slug, id, head, container, tone, label, cla
   const home = useMemo(() => stillHome(slug, size), [slug, size]);
   const focusKey = focus?.join() ?? "";
   // eslint-disable-next-line react-hooks/exhaustive-deps -- focus is compared by content
-  const measure = useCallback((apart: boolean) => now.current?.rig.target(focus, apart) ?? new THREE.Box3(), [focusKey]);
+  const measure = useCallback((apart: boolean) => {
+    const rig = now.current?.rig;
+    if (!rig) return new THREE.Box3();
+    const box = rig.target(focus, apart);
+    if (!focus) return box;
+    // A mechanism is shown in its robot: closer than the whole, never cropped to itself.
+    const all = rig.target(null, apart);
+    box.min.lerp(all.min, KEEP_WHOLE);
+    box.max.lerp(all.max, KEEP_WHOLE);
+    return box;
+  }, [focusKey]);
   if (!cast) return null;
   return (
     <Studio key={slug} className={className} label={label} tone={tone} fit={0} camera={home.eye.toArray()} target={home.at.toArray()} shadowScale={13} onReady={() => requestAnimationFrame(() => requestAnimationFrame(() => report.current.onReady()))}>

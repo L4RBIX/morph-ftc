@@ -38,7 +38,8 @@ export default async function Page({ params, searchParams }: Props) {
 
   // The same mechanism carries the same number on both sides.
   const numbered = whole ? ORDER.filter((g) => [a, b].some((x) => x.robot!.groups.some((r) => r.id === g))) : [];
-  const widest = whole ? Math.max(stillWidth(a.id), stillWidth(b.id)) : 1;
+  // The photographs leave air around a robot; here the wider one may fill its side.
+  const widest = whole ? Math.max(stillWidth(a.id), stillWidth(b.id)) / 1.24 : 1;
   const side = ({ id, robot, arch: principle, groups }: Pick): Side => {
     if (!robot)
       return {
@@ -82,6 +83,7 @@ export default async function Page({ params, searchParams }: Props) {
         const line: [string, React.ReactNode][] = [
           [`${ui.robot.size}, mm`, f.mm.join(" × ")],
           [ui.robot.motors, r.motors ?? ui.robot.unknown],
+          [ui.robot.servos, r.servos ?? ui.robot.unknown],
           [ui.robot.parts, formatNumber(f.parts, lang)],
           [ui.robots.drive, DRIVE[r.tags.drive][lang]],
           [ui.robots.intake, INTAKE[r.tags.intake][lang]],
@@ -117,7 +119,7 @@ export default async function Page({ params, searchParams }: Props) {
     [ui.arch.mechanical, ({ robot }) => level(robot!.mechanical.level, robot!.mechanical.why[lang])],
     [ui.arch.software, ({ robot }) => level(robot!.software.level, robot!.software.why[lang])],
     [ui.robot.reading, ({ robot }) => claims(robot!.reading, robot)],
-    [ui.robot.open, ({ robot }) => claims(robot!.open, robot)],
+    [ui.robot.open, ({ robot }) => <Claims items={plain(robot!.open, lang, robot!.sources)} locale={lang} bare />],
   ];
   const on = (f: (x: Architecture) => React.ReactNode) => (x: Pick) => f(x.arch!);
   const archRows: Row[] = [

@@ -82,7 +82,9 @@
   grid-template-columns: 1fr auto;
   align-items: baseline;
   column-gap: 16px;
-  padding-right: 24px;
+}
+.robot > span:not(.stand) {
+  padding-right: 32px;
 }
 .stand {
   position: relative;
@@ -95,7 +97,8 @@
   display: block;
   width: 100%;
   height: auto;
-  transition: translate 500ms var(--ease);
+  /* Shadows run out before the next robot starts. */
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
 }
 .floor {
   position: absolute;
@@ -150,10 +153,6 @@
   margin-top: 6px;
   font-size: var(--t-sm);
   color: var(--fg-3);
-}
-.robot::after {
-  content: "";
-  position: absolute;
 }
 .stand::after {
   content: "";

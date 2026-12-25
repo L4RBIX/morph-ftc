@@ -21,6 +21,7 @@ const GAP = 20;
 export function Leaders({ container, anchor }: { container: RefObject<HTMLElement | null>; anchor: AnchorGetter }) {
   const entries = useRef<Entry[]>([]);
   const v = useRef(new THREE.Vector3());
+  const again = useRef<{ from: THREE.Vector3; timer: number; run: () => void }>({ from: new THREE.Vector3(), timer: 0, run: () => {} });
   const camera = useThree((s) => s.camera);
   const size = useThree((s) => s.size);
   const invalidate = useThree((s) => s.invalidate);
@@ -72,8 +73,11 @@ export function Leaders({ container, anchor }: { container: RefObject<HTMLElemen
       place("left", list.slice(0, half));
       place("right", list.slice(half));
       entries.current = list.map((r) => r.entry);
+      again.current.from.copy(camera.position);
       invalidate();
     };
+    const later = again.current;
+    later.run = arrange;
     // One frame later the mechanism has been posed and world matrices exist.
     const raf = requestAnimationFrame(() => requestAnimationFrame(arrange));
     document.fonts?.ready.then(arrange);
@@ -81,11 +85,18 @@ export function Leaders({ container, anchor }: { container: RefObject<HTMLElemen
     mo.observe(root, { attributes: true, attributeFilter: ["data-labels"] });
     return () => {
       cancelAnimationFrame(raf);
+      clearTimeout(later.timer);
       mo.disconnect();
     };
   }, [container, anchor, camera, size, invalidate]);
 
   useFrame(() => {
+    // Seen from a new side, labels change sides too. Once the camera rests, not while it moves.
+    const l = again.current;
+    if (entries.current.length && l.from.distanceToSquared(camera.position) > 4) {
+      clearTimeout(l.timer);
+      l.timer = window.setTimeout(l.run, 220);
+    }
     for (const e of entries.current) {
       const ok = anchor(e.id, v.current);
       e.line?.setAttribute("opacity", ok && e.shown ? "1" : "0");

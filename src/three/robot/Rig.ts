@@ -53,6 +53,7 @@ export class RobotRig {
       uClayColor: { value: new THREE.Color(CLAY[tone]) },
       uCut: { value: NO_CUT },
       uCutColor: { value: new THREE.Color(CUT[tone]) },
+      uHatch: { value: 9 },
       uBody: { value: new THREE.Matrix4() },
     };
     const box = new THREE.Box3();
@@ -142,6 +143,11 @@ export class RobotRig {
         n.mat.needsUpdate = true;
       }
     }
+  }
+
+  /** Hatch lines keep the same width on every screen. */
+  hatch(dpr: number) {
+    this.shared.uHatch.value = 9 * dpr;
   }
 
   tone(t: Tone) {

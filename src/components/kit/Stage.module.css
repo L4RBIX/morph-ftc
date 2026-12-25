@@ -35,6 +35,12 @@
   transition: opacity 360ms var(--ease);
   touch-action: pan-y;
 }
+/* Whatever reaches past the frame, taken apart or seen close, fades out instead of being cut off. */
+.stage[data-robot="true"] .canvas,
+.stage[data-robot="true"] .photo {
+  mask-image: linear-gradient(transparent, #000 5%, #000 91%, transparent), linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  mask-composite: intersect;
+}
 .canvas canvas {
   cursor: grab;
   touch-action: pan-y !important;

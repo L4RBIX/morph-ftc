@@ -33,7 +33,7 @@ export default async function Home({ params }: Props) {
   }));
   return (
     <>
-      <Story />
+      <Story slug={ROBOTS[0].slug} />
       <section className={`${s.statement} wrap`} data-theme="light">
         <Fill as="p" className="" text={UI.home.statement[lang]} />
       </section>

@@ -131,7 +131,7 @@ export default async function Page({ params }: Props) {
         </div>
         <div className={arch.row}>
           <h2 className="t-md">{ui.robot.open}</h2>
-          <Claims items={claims(r.open)} locale={lang} />
+          <Claims items={claims(r.open)} locale={lang} bare />
         </div>
         <Results robot={r} locale={lang} />
         <div className={arch.row} id="source">
