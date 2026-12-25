@@ -3,6 +3,7 @@ import { TAU, along, deg, run, seg, type Motion, type P3, type RobotSetup } from
 export const setup: RobotSetup = {
   cut: 0.1,
   covers: { nodes: ["GuardL"], cut: 0.162 },
+  whole: ["Flywheel"],
   pins: { drivetrain: "WheelFL", intake: "Roller", feed: "Ramp", shooter: "Flywheel" },
   wheels: ["WheelFL", "WheelFR", "WheelRL", "WheelRR"],
 };

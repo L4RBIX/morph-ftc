@@ -7,7 +7,7 @@ import tables from "@/components/robots/robots.module.css";
 import { FieldNotes } from "@/components/notes/FieldNotes";
 import { Notes } from "@/components/notes/Notes";
 import { NOTES, NOTE_TEAMS, TOPIC, TOPICS } from "@/content/fieldnotes";
-import { DRIVE, factsOf, INTAKE, LAUNCHER, ROBOTS, SEASON, STRATEGY, type Robot } from "@/content/robots";
+import { DRIVE, factsOf, INTAKE, LAUNCHER, ROBOTS, SEASON, STRATEGY, teamsOf, type Robot } from "@/content/robots";
 import { UI } from "@/content/ui";
 import { formatNumber, isLocale, resolve } from "@/lib/i18n";
 import { pageMeta } from "@/lib/site";
@@ -19,7 +19,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return isLocale(lang) ? pageMeta(lang, "/robots", UI.robots.title[lang], UI.robots.intro[lang]) : {};
 }
 
-const teamsOf = (r: Robot) => r.teams.map((t) => `${t.name}${t.number ? ` ${t.number}` : ""}`).join(", ");
 
 export default async function Page({ params }: Props) {
   const { lang } = await params;

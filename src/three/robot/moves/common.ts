@@ -82,6 +82,8 @@ export const lengthOf = (path: readonly P3[]) => path.slice(1).reduce((s, b, i) 
 export type RobotSetup = {
   /** Where the section plane stops, metres to the left of the middle. */
   cut: number;
+  /** Left uncut by the section plane, as drawings do with wheels and shafts. */
+  whole?: readonly string[];
   /** When the drivetrain is on show: what covers the left wheels, and the plane that clears it away. */
   covers: { nodes: readonly string[]; cut: number };
   /** Node each group's number is pinned to. */

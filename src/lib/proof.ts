@@ -1,5 +1,5 @@
 import { NOTES } from "@/content/fieldnotes";
-import { factsOf, ROBOTS, SEASON } from "@/content/robots";
+import { factsOf, ROBOTS, SEASON, teamsOf } from "@/content/robots";
 import { ARCHITECTURE_IDS } from "@/content/types";
 import { SLOTS, type Choice, type Config } from "./builder";
 import type { Locale } from "./i18n";
@@ -21,7 +21,7 @@ export function proof(lang: Locale): Proof {
     return {
       slug: r.slug,
       name: r.name,
-      team: r.teams.map((t) => `${t.name}${t.number ? ` ${t.number}` : ""}`).join(", "),
+      team: teamsOf(r),
       season: SEASON[r.season].name,
       has,
       cad: r.sources.cad.url,

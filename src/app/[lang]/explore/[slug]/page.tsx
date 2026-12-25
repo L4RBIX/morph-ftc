@@ -11,7 +11,7 @@ import { Notes } from "@/components/notes/Notes";
 import { ARCHITECTURES, byId, inFamily } from "@/content/architectures";
 import { FAMILY } from "@/content/families";
 import { notesOn } from "@/content/fieldnotes";
-import { GROUP, SEASON, showing } from "@/content/robots";
+import { creditOf, GROUP, showing } from "@/content/robots";
 import type { Claim } from "@/content/types";
 import { UI } from "@/content/ui";
 import { isLocale, resolve } from "@/lib/i18n";
@@ -42,7 +42,7 @@ export default async function Page({ params }: Props) {
   const examples = showing(raw.id).map(({ robot, groups }) => ({
     slug: robot.slug,
     name: robot.name,
-    kind: `${ui.compare.cadBy.replace("{team}", robot.teams.map((t) => `${t.name}${t.number ? ` ${t.number}` : ""}`).join(", "))}, ${SEASON[robot.season].name}`,
+    kind: creditOf(robot, lang),
     focus: groups,
     parts: robot.groups.filter((g) => groups.includes(g.id)).map((g) => ({ id: g.id, name: GROUP[g.id][lang], note: g.note[lang] })),
   }));

@@ -223,7 +223,7 @@ export default function StoryScene({ className, label, onReady, onProgress, onEr
     loadRobot(modelUrl(slug, "std")!, (v) => live && report.current.onProgress(v))
       .then((scene) => {
         if (!live) return;
-        mine = { rig: new RobotRig(scene, "dark"), balls: new Balls(MOTIONS[slug].balls) };
+        mine = { rig: new RobotRig(scene, "dark", SETUP[slug].whole), balls: new Balls(MOTIONS[slug].balls) };
         setCast(mine);
       })
       .catch(() => live && report.current.onError());

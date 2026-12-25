@@ -25,7 +25,7 @@ function Actor({ slug, cast, head, focus, family }: { slug: string; cast: Cast; 
   const { rig, balls, drive } = cast;
   const invalidate = useThree((s) => s.invalidate);
   const motion = MOTIONS[slug];
-  const covers = family === "drivetrain" ? SETUP[slug].covers : null;
+  const covers = family === "drivetrain" || focus?.join() === "drivetrain" ? SETUP[slug].covers : null;
   const cut = covers?.cut ?? SETUP[slug].cut;
   const dpr = useThree((s) => s.viewport.dpr);
   const span = family && family !== "drivetrain" ? FAMILY_SPAN[family] : null;
@@ -102,7 +102,7 @@ export default function RobotScene({ slug, id, head, container, tone, label, cla
     };
     const show = (scene: THREE.Group) => {
       const old = mine;
-      const rig = new RobotRig(scene, tone);
+      const rig = new RobotRig(scene, tone, SETUP[slug].whole);
       const kinds = MOTIONS[slug]?.balls ?? [];
       const { wheels, gears } = SETUP[slug];
       mine = { rig, balls: kinds.length ? new Balls(kinds) : null, drive: driving && wheels ? new DriveDemo(rig, wheels, gears) : null };

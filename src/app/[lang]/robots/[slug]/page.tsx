@@ -8,7 +8,7 @@ import arch from "@/components/arch/arch.module.css";
 import { Results } from "@/components/robots/Results";
 import { RobotViewer } from "@/components/robots/RobotViewer";
 import s from "@/components/robots/robots.module.css";
-import { CYCLE, factsOf, GROUP, robotBySlug, ROBOTS, SEASON } from "@/content/robots";
+import { CYCLE, factsOf, GROUP, robotBySlug, ROBOTS, SEASON, teamsOf } from "@/content/robots";
 import { UI } from "@/content/ui";
 import { formatDate, formatNumber, isLocale, resolve } from "@/lib/i18n";
 import { pairHref } from "@/lib/pair";
@@ -32,7 +32,7 @@ export default async function Page({ params }: Props) {
   const ui = resolve(UI, lang);
   const facts = factsOf(slug);
   const claims = (items: typeof r.learned) => plain(items, lang, r.sources);
-  const teams = r.teams.map((t) => `${t.name}${t.number ? ` ${t.number}` : ""}`).join(", ");
+  const teams = teamsOf(r);
   const season = SEASON[r.season];
   const error = Math.max(...Object.values(facts.web).map((w) => w.largestErrorMm));
   const measured: [string, React.ReactNode][] = [

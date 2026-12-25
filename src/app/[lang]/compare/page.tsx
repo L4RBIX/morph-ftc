@@ -8,7 +8,7 @@ import s from "@/components/compare/compare.module.css";
 import { Notes } from "@/components/notes/Notes";
 import { FAMILY } from "@/content/families";
 import { notesOn } from "@/content/fieldnotes";
-import { CYCLE, DRIVE, factsOf, GROUP, HOOD, INTAKE, LAUNCHER, SEASON, type GroupId, type Robot } from "@/content/robots";
+import { creditOf, CYCLE, DRIVE, factsOf, GROUP, HOOD, INTAKE, LAUNCHER, type GroupId, type Robot } from "@/content/robots";
 import { FAMILIES, type Architecture, type Claim } from "@/content/types";
 import { UI } from "@/content/ui";
 import { formatNumber, isLocale, resolve } from "@/lib/i18n";
@@ -18,7 +18,6 @@ import { stillWidth } from "@/three/robot/still";
 
 type Props = { params: Promise<{ lang: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 
-const teamsOf = (r: Robot) => r.teams.map((t) => `${t.name}${t.number ? ` ${t.number}` : ""}`).join(", ");
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { lang } = await params;
@@ -59,7 +58,7 @@ export default async function Page({ params, searchParams }: Props) {
       id,
       name: robot.name,
       thesis: principle ? principle.name[lang] : robot.thesis[lang],
-      kind: `${ui.compare.cadBy.replace("{team}", teamsOf(robot))}, ${SEASON[robot.season].name}`,
+      kind: creditOf(robot, lang),
       subject: { robot: id, focus: groups ?? null, family: whole ? undefined : principle!.family },
       parts: seen.map((g) => ({ id: g.id, name: GROUP[g.id][lang], note: g.note[lang], n: whole ? numbered.indexOf(g.id) + 1 : undefined })),
       stages: principle ? principle.stages.map((t) => t[lang]) : robot.cycle.map((t, i) => (robot.stages ? `${robot.stages[i][lang]}. ${t[lang]}` : t[lang])),

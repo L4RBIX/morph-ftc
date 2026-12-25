@@ -6,7 +6,7 @@ import { BuildTeaser, CompareTeaser, LabTeaser } from "@/components/home/Teasers
 import s from "@/components/home/home.module.css";
 import { Fill } from "@/components/kit/Fill";
 import { groupsFor } from "@/content/groups";
-import { CYCLE, ROBOTS } from "@/content/robots";
+import { CYCLE, ROBOTS, teamsOf } from "@/content/robots";
 import { UI } from "@/content/ui";
 import { isLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/site";
@@ -27,7 +27,7 @@ export default async function Home({ params }: Props) {
   const [a, b] = pair.map((r) => ({
     id: r.slug,
     name: r.name,
-    kind: UI.compare.cadBy[lang].replace("{team}", r.teams.map((t) => `${t.name}${t.number ? ` ${t.number}` : ""}`).join(", ")),
+    kind: UI.compare.cadBy[lang].replace("{team}", teamsOf(r)),
     size: stillWidth(r.slug) / widest,
     stages: r.cycle.map((t) => t[lang]),
   }));

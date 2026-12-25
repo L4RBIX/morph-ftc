@@ -45,7 +45,8 @@ export class RobotRig {
   /** For a second pass over a motion that should not move anything. */
   readonly still: Hands = { turn: () => {}, raise: () => {}, shift: () => {}, face: () => {} };
 
-  constructor(source: THREE.Group, tone: Tone) {
+  /** `whole`: mechanisms the section plane leaves alone, as drawings do with shafts and wheels. */
+  constructor(source: THREE.Group, tone: Tone, whole: readonly string[] = []) {
     const model = source.clone(true);
     this.lift = (source.userData.explodeLift as number) ?? 0.1;
     this.shared = {
@@ -75,7 +76,7 @@ export class RobotRig {
         box: new THREE.Box3(),
       };
       if (mesh) {
-        node.mat = robotMaterial(this.shared);
+        node.mat = robotMaterial(whole.includes(o.name) ? { ...this.shared, uCut: { value: NO_CUT } } : this.shared);
         mesh.material = node.mat;
         // Bounds in the node's own frame, so they stay valid while it moves.
         node.box.copy(box.setFromObject(mesh)).translate(o.getWorldPosition(new THREE.Vector3()).negate());
