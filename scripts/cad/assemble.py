@@ -118,7 +118,7 @@ def digits():
         yield o, {"v": v, "n": n, "f": f, "c": np.zeros(len(f), int)}
 
 
-def dump(placed, nodes):
+def dump(placed, nodes, box):
     """What pack.mjs needs: placements in robot metres, and every unique mesh once, in millimetres."""
     index, at, extra = {}, 0, {}
     for o, mesh in digits():
@@ -135,7 +135,7 @@ def dump(placed, nodes):
                 at += b.nbytes
     info = {n: {**spec.get("nodes", {}).get(n, {"group": "chassis"}), "pivot": [round(x, 6) for x in o.matrix_world.translation]} for n, o in nodes.items()}
     keep = {k: spec[k] for k in ("slug", "name", "team", "explodeLift", "plates", "ball") if k in spec}
-    size = ((np.array(data["hi"]) - np.array(data["lo"])).round(1)).tolist()
+    size = (box[1] - box[0]).round(1).tolist()  # of the parts that belong to the robot, in CAD axes
     (work / "robot.json").write_text(json.dumps({**keep, "nodes": info, "meshes": index, "parts": placed, "cad": {"mm": size, "parts": len(data["parts"])}}, ensure_ascii=False))
 
 
@@ -178,12 +178,15 @@ def main():
             nodes[name].matrix_world = world
     bpy.context.view_layer.update()
     palette = data["palette"]
-    placed = []
+    placed, lows, highs = [], [], []
     for i, p in enumerate(data["parts"]):
         place = assign(i, p)
         if place is None:
             continue
         node, over = place
+        if not hit({"i": spec.get("size", {}).get("without", [])}, i, p):
+            lows.append(p["lo"])
+            highs.append(p["hi"])
         world = base @ np.array(p["m"])
         flip = np.linalg.det(world[:3, :3]) < 0
         kind = over or kind_of(p["path"][-1], p["path"])
@@ -211,7 +214,7 @@ def main():
     for plate in spec.get("plates", []):
         number(plate, base, nodes)
     print("objects", len([o for o in bpy.data.objects if o.type == "MESH"]), "triangles", sum(len(o.data.polygons) for o in bpy.data.objects if o.type == "MESH"))
-    dump(placed, nodes)
+    dump(placed, nodes, (np.min(lows, 0), np.max(highs, 0)))
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=str(work / "model.blend"), compress=True)
 

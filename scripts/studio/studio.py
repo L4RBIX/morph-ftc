@@ -2,13 +2,18 @@
 
 Imported by assemble.py (previews) and shoot.py (finals). One unit is one metre, +x is the front of the robot, +z is up.
 """
-import math, pathlib, time
+import math, os, pathlib, time
 
 import bpy
 from mathutils import Vector
 
+# Cycles fills an M2 with 8 million light paths, 6 GB of them. This many render just as fast and leave the Mac usable.
+os.environ.setdefault("CYCLES_CONCURRENT_STATES_MAX", "1500000")
 
-def engine(width, height, samples, noise=0.02):
+
+def engine(width, height, samples, noise=0.02, keep=False):
+    """keep holds the scene and the denoiser on the GPU between frames. Good for films. A large still would stack one on
+    top of the other: 14 GB for a single photograph on a 16 GB machine, against 6.5 GB without."""
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     prefs = bpy.context.preferences.addons["cycles"].preferences
@@ -19,7 +24,7 @@ def engine(width, height, samples, noise=0.02):
     c = sc.cycles
     c.device, c.samples = "GPU", samples
     c.use_adaptive_sampling, c.adaptive_threshold = True, noise
-    c.use_denoising, c.denoiser, c.denoising_use_gpu = True, "OPENIMAGEDENOISE", True
+    c.use_denoising, c.denoiser, c.denoising_use_gpu = True, "OPENIMAGEDENOISE", keep
     c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces = 6, 3, 4, 4
     c.sample_clamp_indirect = 6
     c.caustics_reflective = c.caustics_refractive = False
@@ -30,7 +35,7 @@ def engine(width, height, samples, noise=0.02):
     sc.render.image_settings.color_depth = "8"
     sc.view_settings.view_transform = "AgX"
     sc.view_settings.look = "AgX - Medium High Contrast"
-    sc.render.use_persistent_data = True
+    sc.render.use_persistent_data = keep
 
 
 def aim(o, to):

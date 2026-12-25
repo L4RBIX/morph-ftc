@@ -27,7 +27,8 @@ for (let loop = 0; loop < LOOPS; loop++) {
     await page.evaluate((href) => {
       const a = Object.assign(document.createElement("a"), { href });
       document.body.append(a);
-      window.next?.router ? window.next.router.push(href) : a.click();
+      if (window.next?.router) window.next.router.push(href);
+      else a.click();
       a.remove();
     }, r);
     await page.waitForURL((u) => u.pathname + u.search === r, { timeout: 60000 });

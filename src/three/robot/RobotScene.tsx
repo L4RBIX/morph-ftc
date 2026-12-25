@@ -25,7 +25,8 @@ function Actor({ slug, cast, head, focus, family }: { slug: string; cast: Cast; 
   const { rig, balls, drive } = cast;
   const invalidate = useThree((s) => s.invalidate);
   const motion = MOTIONS[slug];
-  const cut = SETUP[slug].cut;
+  const covers = family === "drivetrain" ? SETUP[slug].covers : null;
+  const cut = covers?.cut ?? SETUP[slug].cut;
   const dpr = useThree((s) => s.viewport.dpr);
   const span = family && family !== "drivetrain" ? FAMILY_SPAN[family] : null;
   useEffect(() => invalidate(), [cast, focus, family, invalidate]);
@@ -37,7 +38,7 @@ function Actor({ slug, cast, head, focus, family }: { slug: string; cast: Cast; 
     rig.apply(h.explode, focus, cut, h.cutaway, (hands) => {
       if (drive) drive.pose(h.p, rig, h.explode < 0.02);
       else motion?.pose(p, hands, nothing);
-    });
+    }, false, covers?.nodes);
     // Game pieces go in after the robot is posed, so they ride along with whatever holds them.
     if (balls && !drive && motion && h.explode < 0.02) motion.pose(p, rig.still, (i, f, l, u, inside, size = 1) => balls.show(i, rig.carry(inside, f, l, u, at), size));
     if (rig.settling) invalidate();
@@ -132,7 +133,6 @@ export default function RobotScene({ slug, id, head, container, tone, label, cla
   const anchor = useCallback((group: string, out: THREE.Vector3) => now.current?.rig.anchor(SETUP[slug].pins[group] ?? "", out) ?? false, [slug]);
   const home = useMemo(() => stillHome(slug, size), [slug, size]);
   const focusKey = focus?.join() ?? "";
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- focus is compared by content
   const measure = useCallback((apart: boolean) => {
     const rig = now.current?.rig;
     if (!rig) return new THREE.Box3();
@@ -143,6 +143,7 @@ export default function RobotScene({ slug, id, head, container, tone, label, cla
     box.min.lerp(all.min, KEEP_WHOLE);
     box.max.lerp(all.max, KEEP_WHOLE);
     return box;
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- focus is compared by content
   }, [focusKey]);
   if (!cast) return null;
   return (

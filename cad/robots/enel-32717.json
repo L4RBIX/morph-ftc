@@ -57,6 +57,7 @@
   "explodeLift": 0.13,
   "shots": {
     "front": { "az": 40, "el": 9, "size": [2400, 1650], "margin": 1.05 },
+    "rear": { "az": 142, "el": 18, "size": [2400, 1600], "why": "the right-hand hub is a mirrored copy in the CAD, so its lettering reads backwards from the other side" },
     "exploded": { "az": 40, "el": 14, "size": [2400, 2000], "explode": 1, "margin": 1.06 },
     "turret": { "az": 32, "el": 24, "size": [2000, 1500], "look": [-0.09, 0, 0.225], "dist": 1.0, "lens": 100, "blur": 5.6 },
     "shooter": { "az": 58, "el": 8, "size": [2000, 1500], "look": [-0.115, 0.0, 0.262], "dist": 0.62, "lens": 100, "blur": 5.6 },

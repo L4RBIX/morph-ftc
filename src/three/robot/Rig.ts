@@ -110,15 +110,17 @@ export class RobotRig {
   /**
    * explode 0..1, focus = groups shown in full finish (null = all), open 0..1 moves the section plane in from the left
    * until it stands `cut` metres from the middle. `move` poses the mechanisms for the current moment of the cycle.
+   * With `covers`, the plane only clears those parts away; once it has arrived they are gone and nothing is left cut.
    */
-  apply(explode: number, focus: readonly string[] | null, cut: number, open: number, move: (h: Hands) => void, instant = false) {
+  apply(explode: number, focus: readonly string[] | null, cut: number, open: number, move: (h: Hands) => void, instant = false, covers: readonly string[] | null = null) {
     this.off.clear();
     this.body.position.set(0, 0, 0);
     this.body.rotation.y = 0;
     move(this.hands);
     this.shared.uApart.value = THREE.MathUtils.smoothstep(explode, 0, 0.35);
     // Taken apart, everything can be seen anyway: the plane leaves as the parts travel.
-    const slicing = open > 0.001 && explode < 0.999;
+    const cleared = !!covers && open > 0.999 && explode < 0.001;
+    const slicing = open > 0.001 && explode < 0.999 && !cleared;
     this.shared.uCut.value = slicing ? THREE.MathUtils.lerp(this.halfWidth, cut, open * (1 - explode)) : NO_CUT;
     if (slicing) {
       this.body.updateWorldMatrix(true, false);
@@ -127,6 +129,7 @@ export class RobotRig {
     const side = slicing ? THREE.DoubleSide : THREE.FrontSide;
     this.settling = false;
     for (const n of this.nodes.values()) {
+      n.o.visible = !(cleared && covers.includes(n.name));
       n.o.position.copy(n.home).addScaledVector(n.explode, explode);
       if (n.top) n.o.position.y += this.lift * explode;
       const off = this.off.get(n.name);

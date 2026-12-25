@@ -2,7 +2,7 @@ import type { L } from "@/lib/i18n";
 import type { ArchitectureId, Claim, Level } from "../types";
 
 export type SeasonId = "biobuzz" | "decode" | "powerplay";
-export type GroupId = "drivetrain" | "intake" | "arm" | "sorting" | "feed" | "turret" | "shooter" | "lift" | "claw" | "control";
+export type GroupId = "drivetrain" | "intake" | "arm" | "flap" | "sorting" | "feed" | "turret" | "shooter" | "lift" | "claw" | "control";
 export type Drive = "mecanum" | "swerve" | "tank";
 export type Launcher = "fixed" | "turret" | "dual" | "catapult" | "none";
 export type IntakeKind = "roller" | "roller-arm" | "claw";

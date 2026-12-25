@@ -86,7 +86,8 @@
 }
 /* Until there is a live model the photograph steps aside for the words. Its box stays put, because the live camera measures it. */
 .pin[data-theme="light"] .photo img {
-  translate: 32% -6%;
+  translate: 22% -4%;
+  scale: 0.8;
 }
 .hero {
   position: absolute;
@@ -424,6 +425,7 @@
   }
   .pin[data-theme="light"] .photo img {
     translate: 0 -30%;
+    scale: 1;
   }
   .robot {
     display: none;

@@ -122,7 +122,7 @@ def film(kind, count, w, h, samples):
     lo, hi = studio.bounds()
     studio.rig("dark", tuple((lo + hi) / 2))
     studio.floor(0)
-    studio.engine(w, h, samples, 0.03)
+    studio.engine(w, h, samples, 0.03, keep=True)
     lens = 85
     fov = 2 * math.atan(18 / lens)
     folder = ROOT / "cad/work" / slug / "frames" / kind

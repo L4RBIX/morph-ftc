@@ -399,6 +399,192 @@
    }
   ]
  },
+ "19705/2025": {
+  "team": 19705,
+  "name": "WXYZ",
+  "school": "Family/Community",
+  "city": "Beijing",
+  "country": "China",
+  "season": 2025,
+  "retrieved": "2026-12-25",
+  "source": "https://ftcscout.org/teams/19705?season=2025",
+  "events": [
+   {
+    "code": "CNCHQ",
+    "name": "China FTC Chongqing Qualifier",
+    "type": "Qualifier",
+    "date": "2025-11-16",
+    "rank": 4,
+    "record": [
+     5,
+     1,
+     0
+    ],
+    "played": 6,
+    "npOPR": 93.84,
+    "awards": [
+     {
+      "type": "Inspire",
+      "place": 1
+     }
+    ]
+   },
+   {
+    "code": "CNBEQ2",
+    "name": "China FTC Beijing #2 Qualifier",
+    "type": "Qualifier",
+    "date": "2025-12-21",
+    "rank": 2,
+    "record": [
+     5,
+     1,
+     0
+    ],
+    "played": 6,
+    "npOPR": 91.65,
+    "awards": [
+     {
+      "type": "Winner",
+      "place": 1
+     },
+     {
+      "type": "Control",
+      "place": 1
+     }
+    ]
+   },
+   {
+    "code": "CNCMPLB",
+    "name": "China Championship - 鲁班 Luban Division",
+    "type": "Championship",
+    "date": "2026-02-08",
+    "rank": 17,
+    "record": [
+     2,
+     4,
+     0
+    ],
+    "played": 6,
+    "npOPR": 99.79,
+    "awards": []
+   },
+   {
+    "code": "FTCCMP1JACK",
+    "name": "FIRST World Championship - Jackson Division",
+    "type": "FIRSTChampionship",
+    "date": "2026-05-02",
+    "rank": 1,
+    "record": [
+     8,
+     2,
+     0
+    ],
+    "played": 10,
+    "npOPR": 200.77,
+    "awards": []
+   },
+   {
+    "code": "CNSHOS1",
+    "name": "The CaoLu Cup Teenage Robot Design and Build Invitational Tournament #2",
+    "type": "OffSeason",
+    "date": "2026-05-31",
+    "rank": 2,
+    "record": [
+     4,
+     1,
+     0
+    ],
+    "played": 5,
+    "npOPR": 125.42,
+    "awards": [
+     {
+      "type": "Inspire",
+      "place": 1
+     },
+     {
+      "type": "Winner",
+      "place": 2
+     }
+    ]
+   },
+   {
+    "code": "CNSAOS",
+    "name": "World Robot Contest South China Championships 2026 - Sanya FTC program & China Off-Season Event",
+    "type": "OffSeason",
+    "date": "2026-07-24",
+    "rank": 27,
+    "record": [
+     3,
+     3,
+     0
+    ],
+    "played": 6,
+    "npOPR": 95.95,
+    "awards": [
+     {
+      "type": "Winner",
+      "place": 2
+     }
+    ]
+   }
+  ]
+ },
+ "19705/2026": {
+  "team": 19705,
+  "name": "WXYZ",
+  "school": "Family/Community",
+  "city": "Beijing",
+  "country": "China",
+  "season": 2026,
+  "retrieved": "2026-12-25",
+  "source": "https://ftcscout.org/teams/19705?season=2026",
+  "events": [
+   {
+    "code": "CNSHQ2",
+    "name": "China Shanghai #2 Qualifier",
+    "type": "Qualifier",
+    "date": "2026-11-15",
+    "rank": 4,
+    "record": [
+     4,
+     2,
+     0
+    ],
+    "played": 6,
+    "npOPR": 134.97,
+    "awards": [
+     {
+      "type": "Inspire",
+      "place": 2
+     },
+     {
+      "type": "Finalist",
+      "place": 1
+     }
+    ]
+   },
+   {
+    "code": "CNCHQ2",
+    "name": "China Changsha #2 Qualifier",
+    "type": "Qualifier",
+    "date": "2026-12-20",
+    "rank": 11,
+    "record": [
+     3,
+     3,
+     0
+    ],
+    "played": 6,
+    "npOPR": 71.76,
+    "awards": [
+     {
+      "type": "Design",
+      "place": 2
+     }
+    ]
+   }
+  ]
+ },
  "23414/2026": {
   "team": 23414,
   "name": "The Pinions",

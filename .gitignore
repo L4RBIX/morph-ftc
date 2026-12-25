@@ -60,3 +60,6 @@ temp/
 
 # preview builds
 /.next-*/
+
+# python caches
+__pycache__/

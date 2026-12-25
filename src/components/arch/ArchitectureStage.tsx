@@ -20,10 +20,12 @@ export function ArchitectureStage({ id, family, name, thesis, parts, stageNames,
   const { locale, ui } = useLocale();
   const player = usePlayer();
   const [shown, setShown] = useState(examples[0]?.slug ?? "");
-  const [labels, setLabels] = useState(true);
+  const [wanted, setLabels] = useState<boolean | null>(null);
   const [view, setView] = useState<{ name: View; key: number }>({ name: "hero", key: 0 });
   const real = examples.find((e) => e.slug === shown);
   const list = real?.parts ?? parts;
+  // A real robot drives all over the floor, and would pass under its only label.
+  const labels = wanted ?? !(real && family === "drivetrain");
   return (
     <section className={s.hero} data-theme="light">
       <header className={s.title}>
@@ -47,7 +49,17 @@ export function ArchitectureStage({ id, family, name, thesis, parts, stageNames,
         />
       </div>
       <div className={s.kind}>
-        {examples.length > 0 && (
+        {examples.length > 1 && (
+          <select className={s.pick} aria-label={ui.arch.shownOn} value={shown} onChange={(e) => setShown(e.target.value)}>
+            {examples.map((e) => (
+              <option key={e.slug} value={e.slug}>
+                {e.name}
+              </option>
+            ))}
+            <option value="">{ui.arch.principle}</option>
+          </select>
+        )}
+        {examples.length === 1 && (
           <div className={s.swap} role="group" aria-label={ui.arch.shownOn}>
             {examples.map((e) => (
               <button key={e.slug} type="button" aria-pressed={shown === e.slug} onClick={() => setShown(e.slug)}>
