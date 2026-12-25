@@ -33,6 +33,7 @@
   --line: rgb(21 21 20 / 0.16);
   --line-2: rgb(21 21 20 / 0.42);
   --accent: #72541a;
+  --leader: #8a6720;
   --bad: #8e2a1c;
   --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23151514' stroke-width='1.5'%3E%3Cpath d='m2 4 4 4 4-4'/%3E%3C/svg%3E");
   color-scheme: light;
@@ -48,6 +49,7 @@
   --line: rgb(233 231 225 / 0.15);
   --line-2: rgb(233 231 225 / 0.4);
   --accent: #c8a45c;
+  --leader: #c8a45c;
   --bad: #e08a72;
   --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23e9e7e1' stroke-width='1.5'%3E%3Cpath d='m2 4 4 4 4-4'/%3E%3C/svg%3E");
   color-scheme: dark;

@@ -1,36 +1,68 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { useLocale } from "@/components/kit/Locale";
 import { Scrub, Transport } from "@/components/kit/Scrub";
-import { Stage, type StagePart } from "@/components/kit/Stage";
+import { Stage, type StagePart, type Subject } from "@/components/kit/Stage";
+import { useFullscreen } from "@/components/kit/useFullscreen";
 import { usePlayer } from "@/components/kit/usePlayer";
-import type { ArchitectureId, Family } from "@/content/types";
+import { Views } from "@/components/kit/Views";
+import { pairHref, type Look, type Question } from "@/lib/pair";
 import { count } from "@/lib/usage";
+import { cameraLink } from "@/three/Director";
 import s from "./compare.module.css";
 
-export type Side = { id: ArchitectureId; name: string; thesis: string; parts: StagePart[]; stages: string[] };
-export type FamilyChoice = { id: Family; question: string; stages: string[]; options: { id: ArchitectureId; name: string }[] };
+export type Side = {
+  id: string;
+  name: string;
+  thesis: string;
+  /** Whose CAD this is, or that it is a drawing of a principle. */
+  kind: string;
+  subject: Subject;
+  parts: StagePart[];
+  stages: string[];
+  size: number;
+};
+export type QuestionChoice = { id: Question; name: string; stages: string[]; options: { id: string; name: string; real: boolean }[] };
+type Props = { a: Side; b: Side; question: QuestionChoice; questions: QuestionChoice[]; look: Look };
 
-/** Two mechanisms, one playhead. */
-export function Compare({ a, b, family, families }: { a: Side; b: Side; family: FamilyChoice; families: FamilyChoice[] }) {
+/** Two robots or mechanisms, one playhead, one pair of cameras. */
+export function Compare({ a, b, question, questions, look }: Props) {
   const { locale, ui } = useLocale();
   const router = useRouter();
-  const player = usePlayer(() => count("comparison_complete", `${a.id}:${b.id}`));
+  const root = useRef<HTMLElement>(null);
+  const player = usePlayer(() => count("comparison_complete", `${a.id}:${b.id}`), { p: look.t, explode: look.apart ? 1 : 0, cutaway: look.open || question.id !== "robots" ? 1 : 0 });
+  const full = useFullscreen(root);
   const [labels, setLabels] = useState(true);
+  const [view, setView] = useState({ name: look.view, key: 0 });
+  const [linked, setLinked] = useState(true);
+  const link = useRef(cameraLink());
+  const [show, setShow] = useState(look.show);
   const [copied, setCopied] = useState(false);
-  const go = useCallback((x: string, y: string) => router.replace(`/${locale}/compare?a=${x}&b=${y}`, { scroll: false }), [router, locale]);
+  const go = useCallback((q: Question, x: string, y: string) => router.replace(pairHref(locale, q, x, y), { scroll: false }), [router, locale]);
+  const whole = question.id === "robots";
+  // Only mechanisms both robots have can be picked out, or there would be nothing to compare.
+  const shared = whole ? a.parts.filter((p) => b.parts.some((o) => o.id === p.id)) : [];
+  const only = shared.some((p) => p.id === show) ? show : "";
 
   const pick = (side: "a" | "b", id: string) => {
-    // Picking the mechanism that is already on the other side swaps them.
-    if (side === "a") go(id, id === b.id ? a.id : b.id);
-    else go(id === a.id ? b.id : a.id, id);
+    // Picking what already stands on the other side swaps them.
+    if (side === "a") go(question.id, id, id === b.id ? a.id : b.id);
+    else go(question.id, id === a.id ? b.id : a.id, id);
   };
-
+  const ask = (id: string) => {
+    const next = questions.find((q) => q.id === id)!;
+    // Real examples are kept when they can answer the new question too.
+    const keep = [a.id, b.id].filter((x) => next.options.some((o) => o.id === x));
+    const rest = next.options.map((o) => o.id).filter((x) => !keep.includes(x));
+    const [x, y] = [...keep, ...rest];
+    go(next.id, x, y);
+  };
   const share = async () => {
+    const at: Look = { t: player.head.current.p, view: view.name, apart: player.explode, open: player.cutaway && whole, show: only };
     try {
-      await navigator.clipboard.writeText(location.href);
+      await navigator.clipboard.writeText(location.origin + pairHref(locale, question.id, a.id, b.id, at));
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -38,26 +70,54 @@ export function Compare({ a, b, family, families }: { a: Side; b: Side; family: 
     }
   };
 
+  const list = (o: QuestionChoice["options"]) =>
+    o.map((x) => (
+      <option key={x.id} value={x.id}>
+        {x.name}
+      </option>
+    ));
+
   return (
-    <section className={s.compare} data-theme="light">
+    <section ref={root} className={s.compare} data-theme="light">
       <h1 className="vh">{`${ui.compare.title}: ${a.name}, ${b.name}`}</h1>
       <div className={s.question}>
         <label>
           <span className="vh">{ui.compare.family}</span>
-          <select
-            value={family.id}
-            onChange={(e) => {
-              const f = families.find((x) => x.id === e.target.value);
-              if (f) go(f.options[0].id, f.options[1].id);
-            }}
-          >
-            {families.map((f) => (
-              <option key={f.id} value={f.id}>
-                {f.question}
+          <select value={question.id} onChange={(e) => ask(e.target.value)}>
+            {questions.map((q) => (
+              <option key={q.id} value={q.id}>
+                {q.name}
               </option>
             ))}
           </select>
         </label>
+        {shared.length > 0 && (
+          <label className={s.show}>
+            <span>{ui.compare.show}</span>
+            <select value={only} onChange={(e) => setShow(e.target.value)}>
+              <option value="">{ui.compare.all}</option>
+              {shared.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        <div className={s.cameras}>
+          <Views view={view.name} onView={(v) => setView((o) => ({ name: v, key: o.key + 1 }))} />
+          <button
+            type="button"
+            className={s.tool}
+            aria-pressed={linked}
+            onClick={() => {
+              link.current.on = !linked;
+              setLinked(!linked);
+            }}
+          >
+            {ui.compare.link}
+          </button>
+        </div>
       </div>
       <div className={s.sides}>
         {([["a", a, ui.compare.left], ["b", b, ui.compare.right]] as const).map(([side, x, label]) => (
@@ -66,24 +126,44 @@ export function Compare({ a, b, family, families }: { a: Side; b: Side; family: 
               <label>
                 <span className="vh">{label}</span>
                 <select value={x.id} onChange={(e) => pick(side, e.target.value)}>
-                  {family.options.map((o) => (
-                    <option key={o.id} value={o.id}>
-                      {o.name}
-                    </option>
-                  ))}
+                  {whole ? (
+                    list(question.options)
+                  ) : (
+                    <>
+                      <optgroup label={ui.compare.principles}>{list(question.options.filter((o) => !o.real))}</optgroup>
+                      {question.options.some((o) => o.real) && <optgroup label={ui.compare.real}>{list(question.options.filter((o) => o.real))}</optgroup>}
+                    </>
+                  )}
                 </select>
               </label>
-              <p className="fg-3">{x.thesis}</p>
+              <p className="fg-2">{x.thesis}</p>
+              <p className={`${s.kind} t-note fg-3`}>{x.kind}</p>
             </div>
             <div className={s.view}>
-              <Stage key={x.id} id={x.id} name={x.name} parts={x.parts} player={player} labels={labels} tone={side === "a" ? "light" : "dark"} compact priority />
+              <Stage
+                key={x.id}
+                subject={"robot" in x.subject && whole ? { robot: x.subject.robot, focus: only ? [only] : null } : x.subject}
+                id={`${side}-${x.id}`}
+                name={x.name}
+                kind={x.kind}
+                parts={only ? x.parts.filter((p) => p.id === only) : x.parts}
+                player={player}
+                labels={labels}
+                tone={side === "a" ? "light" : "dark"}
+                view={view.name}
+                viewKey={view.key}
+                link={link}
+                size={x.size}
+                compact
+                priority
+              />
             </div>
             <div className={s.now}>
               <p aria-live="polite">{x.stages[player.stage]}</p>
               <ol className={s.legend} data-on={labels}>
                 {x.parts.map((p, i) => (
-                  <li key={p.id} title={p.note}>
-                    <b>{i + 1}</b> {p.name}
+                  <li key={p.id} title={p.note} data-off={!!only && p.id !== only}>
+                    <b>{p.n ?? i + 1}</b> {p.name}
                   </li>
                 ))}
               </ol>
@@ -92,20 +172,25 @@ export function Compare({ a, b, family, families }: { a: Side; b: Side; family: 
         ))}
       </div>
       <div className={s.controls}>
-        <Scrub player={player} stages={family.stages} />
+        <Scrub player={player} stages={question.stages} />
         <div className={s.tools}>
-          <Transport player={player}>
+          <Transport player={player} open={whole ? ui.viewer.open : undefined}>
             <button type="button" className={s.tool} aria-pressed={labels} onClick={() => setLabels(!labels)}>
               {ui.viewer.labels}
             </button>
           </Transport>
           <div className={s.right}>
-            <button type="button" className={s.tool} onClick={() => go(b.id, a.id)}>
+            <button type="button" className={s.tool} onClick={() => go(question.id, b.id, a.id)}>
               {ui.compare.swap}
             </button>
             <button type="button" className={s.tool} onClick={share} aria-live="polite">
               {copied ? ui.compare.copied : ui.compare.share}
             </button>
+            {full.can && (
+              <button type="button" className={s.tool} aria-pressed={full.on} onClick={full.toggle}>
+                {ui.viewer.fullscreen}
+              </button>
+            )}
           </div>
         </div>
       </div>

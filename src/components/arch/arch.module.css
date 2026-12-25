@@ -32,20 +32,27 @@
   text-align: right;
 }
 .swap {
-  display: flex;
-  border-radius: 6px;
-  box-shadow: inset 0 0 0 1px var(--line-2);
+  display: grid;
+  justify-items: end;
 }
 .swap button {
-  min-height: 40px;
-  padding-inline: 14px;
-  font-size: var(--t-sm);
-  border-radius: 6px;
-  color: var(--fg-2);
+  min-height: 36px;
+  font-size: var(--t-body);
+  color: var(--fg-3);
+  transition: color var(--fast) var(--ease);
+}
+.swap button:hover {
+  color: var(--fg);
 }
 .swap button[aria-pressed="true"] {
-  background: var(--fg);
-  color: var(--bg);
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.toolbox {
+  display: grid;
 }
 .controls {
   position: relative;
@@ -210,6 +217,14 @@
     justify-items: start;
     text-align: left;
     padding-block: 8px 0;
+  }
+  .swap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+  }
+  .swap button {
+    min-height: 44px;
   }
   .view {
     min-height: 0;

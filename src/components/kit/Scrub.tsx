@@ -56,7 +56,7 @@ export function Scrub({ player, stages, ends }: { player: Player; stages: string
   );
 }
 
-export function Transport({ player, simple = false, children }: { player: Player; simple?: boolean; children?: React.ReactNode }) {
+export function Transport({ player, simple = false, open, children }: { player: Player; simple?: boolean; /** Label for the cutaway switch, when panels come off instead of being cut. */ open?: string; children?: React.ReactNode }) {
   const { ui } = useLocale();
   return (
     <div className={s.transport}>
@@ -80,12 +80,12 @@ export function Transport({ player, simple = false, children }: { player: Player
       </label>
       {!simple && (
         <>
-      <button type="button" className={s.tool} aria-pressed={player.explode} onClick={() => player.setExplode(!player.explode)}>
-        {ui.viewer.explode}
-      </button>
-      <button type="button" className={s.tool} aria-pressed={player.cutaway} onClick={() => player.setCutaway(!player.cutaway)}>
-        {ui.viewer.cutaway}
-      </button>
+          <button type="button" className={s.tool} aria-pressed={player.explode} onClick={() => player.setExplode(!player.explode)}>
+            {ui.viewer.explode}
+          </button>
+          <button type="button" className={s.tool} aria-pressed={player.cutaway} onClick={() => player.setCutaway(!player.cutaway)}>
+            {open ?? ui.viewer.cutaway}
+          </button>
         </>
       )}
       {children}

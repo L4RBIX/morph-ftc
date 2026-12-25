@@ -1,0 +1,894 @@
+[
+  {
+    "team": null,
+    "teamName": "goBILDA",
+    "school": null,
+    "country": "USA",
+    "city": null,
+    "season": "BIOBUZZ 2026-27",
+    "robot": "goBILDA StarterBot 6WD (3200-2627-0003)",
+    "revision": null,
+    "cad": [
+      {
+        "url": "https://www.gobilda.com/content/step_files/3200-2627-0003.zip",
+        "platform": "Website",
+        "published": "2026-09-12",
+        "formats": [
+          "STEP (in ZIP)"
+        ],
+        "sizeMB": 69.4,
+        "access": "public download",
+        "reuse": {
+          "status": "shared, no terms",
+          "wording": null,
+          "url": "https://www.gobilda.com/ftc-starter-bot-resource-guide-2026-2027-season/"
+        }
+      },
+      {
+        "url": "https://www.gobilda.com/content/step_files/3200-2627-0004.zip",
+        "platform": "Website",
+        "published": "2026-09-12",
+        "formats": [
+          "STEP (in ZIP)"
+        ],
+        "sizeMB": null,
+        "access": "public download",
+        "reuse": {
+          "status": "shared, no terms",
+          "wording": null,
+          "url": "https://www.gobilda.com/ftc-starterbot-with-mecanum-wheels-resource-guide-2026-2027/"
+        }
+      }
+    ],
+    "docs": [
+      {
+        "kind": "website",
+        "url": "https://www.gobilda.com/ftc-starter-bot-resource-guide-2026-2027-season/",
+        "published": null
+      },
+      {
+        "kind": "website",
+        "url": "https://www.gobilda.com/ftc-starterbot-with-mecanum-wheels-resource-guide-2026-2027/",
+        "published": null
+      },
+      {
+        "kind": "website",
+        "url": "https://www.gobilda.com/content/user_manuals/3200-2627-0003_assembly-instructions.min.pdf",
+        "published": "2026-10-29"
+      },
+      {
+        "kind": "code",
+        "url": "https://www.gobilda.com/content/downloads/3200-2627-0003_example-code.zip",
+        "published": "2026-09-25"
+      }
+    ],
+    "architecture": {
+      "drivetrain": {
+        "text": "Vendor calls it a \"drop-center 6WD chassis\". The kit lists three 312 RPM motors, one 117 RPM motor and one 1:1 conversion kit. A mecanum version is a separate build.",
+        "basis": "verified",
+        "source": "https://www.gobilda.com/ftc-starter-bot-resource-guide-2026-2027-season/"
+      },
+      "intake": {
+        "text": "\"GripForce Gecko Wheel intake\" that takes POLLEN off the floor, including corners.",
+        "basis": "verified",
+        "source": "https://www.gobilda.com/ftc-starter-bot-resource-guide-2026-2027-season/"
+      },
+      "storage": {
+        "text": "Carries up to 4 POLLEN.",
+        "basis": "verified",
+        "source": "https://www.gobilda.com/ftc-starter-bot-resource-guide-2026-2027-season/"
+      },
+      "transfer": {
+        "text": "The path between intake and shooter is shown only in the build PDF and CAD; not described in text.",
+        "basis": "unknown",
+        "source": null
+      },
+      "sorting": {
+        "text": "None described. The vendor text covers POLLEN only.",
+        "basis": "verified",
+        "source": "https://www.gobilda.com/ftc-starter-bot-resource-guide-2026-2027-season/"
+      },
+      "shooter": {
+        "text": "One shooter mechanism that launches POLLEN, up to 4, into the HIVE. Wheel size and hood are not given in the page text.",
+        "basis": "verified",
+        "source": "https://www.gobilda.com/ftc-starter-bot-resource-guide-2026-2027-season/"
+      },
+      "aiming": {
+        "text": "The page text does not describe an aiming aid.",
+        "basis": "unknown",
+        "source": null
+      },
+      "strategy": {
+        "text": "Pull POLLEN out of a FLOWER or off the floor, then launch it into the HIVE.",
+        "basis": "verified",
+        "source": "https://www.gobilda.com/ftc-starter-bot-resource-guide-2026-2027-season/"
+      }
+    },
+    "advantages": [
+      {
+        "text": "STEP of the whole robot is a direct download with no account.",
+        "basis": "verified",
+        "source": "https://www.gobilda.com/ftc-starter-bot-resource-guide-2026-2027-season/"
+      },
+      {
+        "text": "Few subsystems: one drive, one intake, one shooter, so a rookie team can follow the build guide in order.",
+        "basis": "verified",
+        "source": "https://www.gobilda.com/ftc-starter-bot-resource-guide-2026-2027-season/"
+      }
+    ],
+    "disadvantages": [
+      {
+        "text": "Handles small balls only as described: no NECTAR scoring and no scoring through the top of the FLOWER is claimed.",
+        "basis": "inferred",
+        "source": "https://www.gobilda.com/ftc-starter-bot-resource-guide-2026-2027-season/"
+      },
+      {
+        "text": "Kit price does not include the REV Control Hub, so $899.99 is not the full cost of a running robot.",
+        "basis": "calculated",
+        "source": "https://www.gobilda.com/ftc-starter-kit-2026-2027-season/"
+      }
+    ],
+    "lessons": [
+      {
+        "text": "Vendor publishes the 6WD and mecanum versions as two separate CAD sets, so a team should pick the drivetrain before ordering.",
+        "basis": "inferred",
+        "source": "https://www.gobilda.com/ftc-starterbot-with-mecanum-wheels-resource-guide-2026-2027/"
+      }
+    ],
+    "performance": [],
+    "notes": "Reuse: the resource page, the store policies page (https://www.gobilda.com/policies) and the footer state no terms for the CAD; footer reads \"© 2026 Base 10 Assets, LLC\". Ask goBILDA before republishing a converted model. Price seen 2026-12-25: FTC Starter Kit 3200-4008-2627 $899.99, shown at $674.99 for FTC teams; upgrade pack 3200-0101-2627 $249.99; REV Control Hub sold separately; the mecanum version also needs the $699.99 Strafer kit and two $6.99 mounts. The server did not report a size for the 3200-2627-0004 ZIP. Publication dates are the file dates sent by the server. A Sketchfab viewer copy (https://sketchfab.com/3d-models/3200-2627-0003-starter-bot-9882bdfea2874ff0b726a54a335e9858, 2026-09-14) is view-only and has no licence set."
+  },
+  {
+    "team": null,
+    "teamName": "REV Robotics",
+    "school": null,
+    "country": "USA",
+    "city": null,
+    "season": "BIOBUZZ 2026-27",
+    "robot": "REV DUO FTC Starter Bot 2026-27",
+    "revision": null,
+    "cad": [
+      {
+        "url": "https://cad.onshape.com/documents/9cb9eb90e973fd37d10ee178/w/b9c02b0f4e09998f08becbd2/e/a55c018c62564f3ea8812a47",
+        "platform": "Onshape",
+        "published": null,
+        "formats": [],
+        "sizeMB": null,
+        "access": "public link",
+        "reuse": {
+          "status": "shared, no terms",
+          "wording": null,
+          "url": "http://web.archive.org/web/20260925175707/https://docs.revrobotics.com/ftc-kickoff-concepts"
+        }
+      },
+      {
+        "url": "https://revrobotics.com/content/cad/Channel_Drivetrain.STEP",
+        "platform": "Website",
+        "published": "2020-12-10",
+        "formats": [
+          "STEP"
+        ],
+        "sizeMB": null,
+        "access": "public download",
+        "reuse": {
+          "status": "shared, no terms",
+          "wording": null,
+          "url": "https://www.revrobotics.com/rev-45-3529/"
+        }
+      }
+    ],
+    "docs": [
+      {
+        "kind": "website",
+        "url": "https://docs.revrobotics.com/ftc-kickoff-concepts",
+        "published": null
+      },
+      {
+        "kind": "website",
+        "url": "http://web.archive.org/web/20260925175707/https://docs.revrobotics.com/ftc-kickoff-concepts",
+        "published": "2026-09-25"
+      },
+      {
+        "kind": "website",
+        "url": "https://www.revrobotics.com/content/technical-resources/DUO/FTC-Kickoff-Concepts/2026-27/2026-27_REV_DUO_FTC_Starter_Bot-Build_Guide_1567.pdf",
+        "published": "2026-09-11"
+      },
+      {
+        "kind": "website",
+        "url": "https://www.revrobotics.com/duo/ftc-starter-bot/",
+        "published": null
+      },
+      {
+        "kind": "reveal video",
+        "url": "https://youtu.be/Azqc3gvZ0LM",
+        "published": null
+      }
+    ],
+    "architecture": {
+      "drivetrain": {
+        "text": "REV DUO channel drivetrain. The kit lists 90 mm wheels: 2 omni, 4 grip, 2 traction. The kit has three HD Hex motors with UltraPlanetary gearboxes and one Core Hex motor.",
+        "basis": "verified",
+        "source": "https://www.revrobotics.com/rev-45-3529/"
+      },
+      "intake": {
+        "text": "Collects POLLEN from the floor. Kit parts include soft grip wheels and flap wheels.",
+        "basis": "verified",
+        "source": "http://web.archive.org/web/20260925175707/https://docs.revrobotics.com/ftc-kickoff-concepts"
+      },
+      "storage": {
+        "text": "Not stated in the public sources checked.",
+        "basis": "unknown",
+        "source": null
+      },
+      "transfer": {
+        "text": "Not described in the text that could be read; see the build guide PDF.",
+        "basis": "unknown",
+        "source": null
+      },
+      "sorting": {
+        "text": "None described; POLLEN only.",
+        "basis": "verified",
+        "source": "http://web.archive.org/web/20260925175707/https://docs.revrobotics.com/ftc-kickoff-concepts"
+      },
+      "shooter": {
+        "text": "Launches POLLEN into the HIVE; autonomous launches the preloads.",
+        "basis": "verified",
+        "source": "http://web.archive.org/web/20260925175707/https://docs.revrobotics.com/ftc-kickoff-concepts"
+      },
+      "aiming": {
+        "text": "Not stated in the public sources checked.",
+        "basis": "unknown",
+        "source": null
+      },
+      "strategy": {
+        "text": "\"Comb out Pollen from the Flowers using the servo-powered poker\", collect it and launch into the HIVE.",
+        "basis": "verified",
+        "source": "http://web.archive.org/web/20260925175707/https://docs.revrobotics.com/ftc-kickoff-concepts"
+      }
+    },
+    "advantages": [
+      {
+        "text": "The FLOWER tool is one servo arm, a very small addition for a rookie team.",
+        "basis": "verified",
+        "source": "http://web.archive.org/web/20260925175707/https://docs.revrobotics.com/ftc-kickoff-concepts"
+      },
+      {
+        "text": "Build guide, Onshape model and code are all linked from one docs page.",
+        "basis": "verified",
+        "source": "http://web.archive.org/web/20260925175707/https://docs.revrobotics.com/ftc-kickoff-concepts"
+      }
+    ],
+    "disadvantages": [
+      {
+        "text": "NECTAR and scoring through the top of the FLOWER are not claimed in the vendor text.",
+        "basis": "inferred",
+        "source": "http://web.archive.org/web/20260925175707/https://docs.revrobotics.com/ftc-kickoff-concepts"
+      },
+      {
+        "text": "No STEP file of the complete robot is listed. Only the 2020 channel drivetrain is a direct STEP download.",
+        "basis": "verified",
+        "source": "https://www.revrobotics.com/rev-45-3529/"
+      }
+    ],
+    "lessons": [],
+    "performance": [],
+    "notes": "The live docs page returned 404 to automated reading on 2026-12-25; facts come from the Wayback copy of 2026-09-25 and REV store pages. The 45.8 MB build guide could not be read in full because the server kept cutting the download. No reuse terms were found on the docs, kit or store pages. Onshape link recorded, not opened. Price seen 2026-12-25: FTC Starter Kit V3.1 REV-45-3529 $695.00; DUO Control Bundle REV-35-2709 $650.00; a 2 mm polycarbonate sheet is extra."
+  },
+  {
+    "team": null,
+    "teamName": "AndyMark",
+    "school": null,
+    "country": "USA",
+    "city": null,
+    "season": "BIOBUZZ 2026-27",
+    "robot": "Robits BIOBUZZ StarterBot (am-5832)",
+    "revision": "Guide REV1",
+    "cad": [
+      {
+        "url": "https://s3.amazonaws.com/andymark-files/CAD%20Files/Robits%20BIOBUZZ%20Robot.STEP",
+        "platform": "Website",
+        "published": "2026-09-12",
+        "formats": [
+          "STEP"
+        ],
+        "sizeMB": 134.5,
+        "access": "public download",
+        "reuse": {
+          "status": "rights reserved",
+          "wording": "solely for your own non-commercial use",
+          "url": "https://andymark.com/policies/terms-of-service"
+        }
+      },
+      {
+        "url": "https://s3.amazonaws.com/andymark-files/CAD%20Files/Robits%20BIOBUZZ%20Robot%20(alt%20flower).STEP",
+        "platform": "Website",
+        "published": "2026-09-12",
+        "formats": [
+          "STEP"
+        ],
+        "sizeMB": 134.3,
+        "access": "public download",
+        "reuse": {
+          "status": "rights reserved",
+          "wording": "solely for your own non-commercial use",
+          "url": "https://andymark.com/policies/terms-of-service"
+        }
+      },
+      {
+        "url": "https://s3.amazonaws.com/andymark-files/CAD%20Files/Robits%20BIOBUZZ%20(Mecanum).STEP",
+        "platform": "Website",
+        "published": "2026-10-15",
+        "formats": [
+          "STEP"
+        ],
+        "sizeMB": 123.8,
+        "access": "public download",
+        "reuse": {
+          "status": "rights reserved",
+          "wording": "solely for your own non-commercial use",
+          "url": "https://andymark.com/policies/terms-of-service"
+        }
+      }
+    ],
+    "docs": [
+      {
+        "kind": "website",
+        "url": "https://andymark.com/pages/2026-2027-robits-starterbot-base",
+        "published": null
+      },
+      {
+        "kind": "website",
+        "url": "https://cdn.shopify.com/s/files/1/0644/2303/5052/files/BIOBUZZ_StarterBot_Guide_REV1.pdf?v=1790188781",
+        "published": "2026-09-23"
+      },
+      {
+        "kind": "website",
+        "url": "https://cdn.shopify.com/s/files/1/0644/2303/5052/files/FTC_BIOBUZZ_Robits_StarterBot_User_Manual.pdf?v=1789231495",
+        "published": null
+      },
+      {
+        "kind": "reveal video",
+        "url": "https://youtu.be/HQwDTDON5I4",
+        "published": null
+      }
+    ],
+    "architecture": {
+      "drivetrain": {
+        "text": "Belt-driven skid-steer: all wheels are powered, omni wheels plus grippy stealth wheels. A mecanum CAD version was added in October 2026.",
+        "basis": "verified",
+        "source": "https://cdn.shopify.com/s/files/1/0644/2303/5052/files/FTC_BIOBUZZ_Robits_StarterBot_User_Manual.pdf?v=1789231495"
+      },
+      "intake": {
+        "text": "Servo-powered roller fitted with rubber bands.",
+        "basis": "verified",
+        "source": "https://cdn.shopify.com/s/files/1/0644/2303/5052/files/FTC_BIOBUZZ_Robits_StarterBot_User_Manual.pdf?v=1789231495"
+      },
+      "storage": {
+        "text": "Sloped hopper; balls roll down by gravity.",
+        "basis": "verified",
+        "source": "https://cdn.shopify.com/s/files/1/0644/2303/5052/files/FTC_BIOBUZZ_Robits_StarterBot_User_Manual.pdf?v=1789231495"
+      },
+      "transfer": {
+        "text": "Passive ramp from hopper to launcher, no powered transfer.",
+        "basis": "verified",
+        "source": "https://cdn.shopify.com/s/files/1/0644/2303/5052/files/FTC_BIOBUZZ_Robits_StarterBot_User_Manual.pdf?v=1789231495"
+      },
+      "sorting": {
+        "text": "None described; POLLEN only.",
+        "basis": "verified",
+        "source": "https://cdn.shopify.com/s/files/1/0644/2303/5052/files/FTC_BIOBUZZ_Robits_StarterBot_User_Manual.pdf?v=1789231495"
+      },
+      "shooter": {
+        "text": "Catapult, not a flywheel: one motor winds up elastic and releases it (\"Coaxial Flinger\"). Hood and elastic mounting points are adjustable.",
+        "basis": "verified",
+        "source": "https://cdn.shopify.com/s/files/1/0644/2303/5052/files/FTC_BIOBUZZ_Robits_StarterBot_User_Manual.pdf?v=1789231495"
+      },
+      "aiming": {
+        "text": "Manual: the default shot is taken with the robot touching the field wall and the launcher centred on the goal.",
+        "basis": "verified",
+        "source": "https://cdn.shopify.com/s/files/1/0644/2303/5052/files/FTC_BIOBUZZ_Robits_StarterBot_User_Manual.pdf?v=1789231495"
+      },
+      "strategy": {
+        "text": "\"Acquire and store Pollen from the floor\", \"Launch Pollen into the Hive\" and \"Release Pollen from the Flowers\".",
+        "basis": "verified",
+        "source": "https://andymark.com/pages/2026-2027-robits-starterbot-base"
+      }
+    },
+    "advantages": [
+      {
+        "text": "Three STEP versions are direct downloads with no account: standard, alternative FLOWER tool, mecanum.",
+        "basis": "verified",
+        "source": "https://andymark.com/pages/2026-2027-robits-starterbot-base"
+      },
+      {
+        "text": "The launcher uses one motor and no speed control, so the program stays simple.",
+        "basis": "verified",
+        "source": "https://cdn.shopify.com/s/files/1/0644/2303/5052/files/FTC_BIOBUZZ_Robits_StarterBot_User_Manual.pdf?v=1789231495"
+      },
+      {
+        "text": "Two FLOWER tools are documented: a servo roller, or a longer finger.",
+        "basis": "verified",
+        "source": "https://cdn.shopify.com/s/files/1/0644/2303/5052/files/FTC_BIOBUZZ_Robits_StarterBot_User_Manual.pdf?v=1789231495"
+      }
+    ],
+    "disadvantages": [
+      {
+        "text": "Elastic fatigues with use, and the shot changes as it does.",
+        "basis": "verified",
+        "source": "https://cdn.shopify.com/s/files/1/0644/2303/5052/files/FTC_BIOBUZZ_Robits_StarterBot_User_Manual.pdf?v=1789231495"
+      },
+      {
+        "text": "The longer FLOWER finger is \"more susceptible to shock loads\".",
+        "basis": "verified",
+        "source": "https://cdn.shopify.com/s/files/1/0644/2303/5052/files/FTC_BIOBUZZ_Robits_StarterBot_User_Manual.pdf?v=1789231495"
+      },
+      {
+        "text": "The 4 in wide launch channel lets a ball sit off-centre, which moves the shot sideways.",
+        "basis": "verified",
+        "source": "https://cdn.shopify.com/s/files/1/0644/2303/5052/files/FTC_BIOBUZZ_Robits_StarterBot_User_Manual.pdf?v=1789231495"
+      },
+      {
+        "text": "NECTAR and scoring through the top of the FLOWER are not claimed.",
+        "basis": "inferred",
+        "source": "https://andymark.com/pages/2026-2027-robits-starterbot-base"
+      }
+    ],
+    "lessons": [
+      {
+        "text": "Let the POLLEN settle before launching: a ball that is not fully seated when the arm resets shoots differently.",
+        "basis": "verified",
+        "source": "https://cdn.shopify.com/s/files/1/0644/2303/5052/files/FTC_BIOBUZZ_Robits_StarterBot_User_Manual.pdf?v=1789231495"
+      },
+      {
+        "text": "Hopper angle is a trade: steeper is harder to load, flatter feeds the launcher more slowly.",
+        "basis": "verified",
+        "source": "https://cdn.shopify.com/s/files/1/0644/2303/5052/files/FTC_BIOBUZZ_Robits_StarterBot_User_Manual.pdf?v=1789231495"
+      },
+      {
+        "text": "Rubber bands and elastic are consumables: check and replace them.",
+        "basis": "verified",
+        "source": "https://cdn.shopify.com/s/files/1/0644/2303/5052/files/FTC_BIOBUZZ_Robits_StarterBot_User_Manual.pdf?v=1789231495"
+      }
+    ],
+    "performance": [],
+    "notes": "Terms are site-wide, not specific to the CAD: other copying, distribution or display is \"strictly prohibited, unless authorized by AndyMark Inc\". Showing a converted model on a public site therefore needs AndyMark's permission; linking is fine. Price seen 2026-12-25: am-5832 $569.00 with battery, $525.00 without; control system extra; the matching Core Kit am-5000a is $599.00. The manual cover wrongly names the 2025-2026 DECODE season."
+  },
+  {
+    "team": null,
+    "teamName": "Studica Robotics",
+    "school": null,
+    "country": "Canada",
+    "city": null,
+    "season": "BIOBUZZ 2026-27",
+    "robot": "Studica FTC Starter Bot 2026-27",
+    "revision": null,
+    "cad": [
+      {
+        "url": "https://www.studica.com/ftc-starter-bot-resource-guide-2026-2027",
+        "platform": "Website",
+        "published": null,
+        "formats": [
+          "STEP (in ZIP)"
+        ],
+        "sizeMB": null,
+        "access": "unknown",
+        "reuse": {
+          "status": "unknown",
+          "wording": null,
+          "url": null
+        }
+      }
+    ],
+    "docs": [
+      {
+        "kind": "website",
+        "url": "https://www.studica.com/ftc-starter-bot-resource-guide-2026-2027",
+        "published": null
+      },
+      {
+        "kind": "website",
+        "url": "https://www.studica.co/ftc-biobuzz-strategy-starter-bot",
+        "published": null
+      },
+      {
+        "kind": "website",
+        "url": "https://www.studica.com/ftc-starter-kit-2026-2027-season-biobuzz",
+        "published": null
+      }
+    ],
+    "architecture": {
+      "drivetrain": {
+        "text": "Not visible in the page extracts that could be read.",
+        "basis": "unknown",
+        "source": null
+      },
+      "intake": {
+        "text": "Four 50 mm drive wheels (35A) pull POLLEN in. Read from a search-engine extract of the Studica page, not the page itself.",
+        "basis": "inferred",
+        "source": "https://www.studica.com/ftc-starter-bot-resource-guide-2026-2027"
+      },
+      "storage": {
+        "text": "Not stated in the public sources checked.",
+        "basis": "unknown",
+        "source": null
+      },
+      "transfer": {
+        "text": "Servo gate between intake and shooter. Search-engine extract.",
+        "basis": "inferred",
+        "source": "https://www.studica.com/ftc-starter-bot-resource-guide-2026-2027"
+      },
+      "sorting": {
+        "text": "Not stated in the public sources checked.",
+        "basis": "unknown",
+        "source": null
+      },
+      "shooter": {
+        "text": "Three 100 mm flex wheels (60A) press the ball against a polycarbonate hood. Search-engine extract.",
+        "basis": "inferred",
+        "source": "https://www.studica.com/ftc-starter-bot-resource-guide-2026-2027"
+      },
+      "aiming": {
+        "text": "Not stated in the public sources checked.",
+        "basis": "unknown",
+        "source": null
+      },
+      "strategy": {
+        "text": "Side bars sweep POLLEN out of the bottom of the FLOWER; the frame pushes pieces into the GARDEN. Search-engine extract.",
+        "basis": "inferred",
+        "source": "https://www.studica.co/ftc-biobuzz-strategy-starter-bot"
+      }
+    },
+    "advantages": [
+      {
+        "text": "Build guide, STEP archive, wiring image and block code are listed together on one page. Search-engine extract.",
+        "basis": "inferred",
+        "source": "https://www.studica.com/ftc-starter-bot-resource-guide-2026-2027"
+      }
+    ],
+    "disadvantages": [
+      {
+        "text": "Cannot place pieces through the top of the FLOWER. Search-engine extract.",
+        "basis": "inferred",
+        "source": "https://www.studica.co/ftc-biobuzz-strategy-starter-bot"
+      }
+    ],
+    "lessons": [],
+    "performance": [],
+    "notes": "BLOCKER: every Studica page answered 403 to automated reading and has no Wayback copy, so nothing here was read first-hand. All facts are marked inferred because they come from search-engine extracts. A person should open the page and record the ZIP link, its size and any terms. Price in the extract, 2026-12-25: kit $899.00, upgrade $249.00, REV Control Hub not included."
+  },
+  {
+    "team": null,
+    "teamName": "Robonauts Everybot (FRC 118)",
+    "school": null,
+    "country": "USA",
+    "city": null,
+    "season": "BIOBUZZ 2026-27",
+    "robot": "FTC Everybot 2026-27",
+    "revision": null,
+    "cad": [
+      {
+        "url": "https://cad.onshape.com/documents/c40bc43ecc02e7dfec90dc2c/w/9992f4c6dc5bd529d4dfe21f/e/055657638df373143b51c6b2",
+        "platform": "Onshape",
+        "published": null,
+        "formats": [],
+        "sizeMB": null,
+        "access": "public link",
+        "reuse": {
+          "status": "shared, no terms",
+          "wording": null,
+          "url": "https://www.118everybot.org/"
+        }
+      }
+    ],
+    "docs": [
+      {
+        "kind": "website",
+        "url": "https://www.118everybot.org/",
+        "published": null
+      },
+      {
+        "kind": "website",
+        "url": "https://www.118everybot.org/faq",
+        "published": null
+      },
+      {
+        "kind": "website",
+        "url": "https://github.com/Robonauts-Everybot/FTC-Everybot-Docs",
+        "published": "2025-10-24"
+      },
+      {
+        "kind": "code",
+        "url": "https://github.com/Robonauts-Everybot/FTC-Everybot-Code-2026-BIOBUZZ",
+        "published": null
+      },
+      {
+        "kind": "build thread",
+        "url": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058",
+        "published": null
+      }
+    ],
+    "architecture": {
+      "drivetrain": {
+        "text": "Licence check only for this record. Another researcher covers the build thread.",
+        "basis": "unknown",
+        "source": null
+      },
+      "intake": {
+        "text": "See the build thread record.",
+        "basis": "unknown",
+        "source": null
+      },
+      "storage": {
+        "text": "See the build thread record.",
+        "basis": "unknown",
+        "source": null
+      },
+      "transfer": {
+        "text": "See the build thread record.",
+        "basis": "unknown",
+        "source": null
+      },
+      "sorting": {
+        "text": "See the build thread record.",
+        "basis": "unknown",
+        "source": null
+      },
+      "shooter": {
+        "text": "Chain-driven printed catapult with two fibreglass rods.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058"
+      },
+      "aiming": {
+        "text": "Tunable from touching the perimeter to about 14 in forward.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058"
+      },
+      "strategy": {
+        "text": "Low-resource robot with a FLOWER arm.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058"
+      }
+    },
+    "advantages": [],
+    "disadvantages": [
+      {
+        "text": "A team in the thread (post 70) reported its PETG catapult arm snapped and lower intake wheels broke during a match.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058"
+      }
+    ],
+    "lessons": [],
+    "performance": [],
+    "notes": "LICENCE CHECK: neither the hub nor the FAQ states a licence or terms; both carry only a copyright line. The docs repository has no licence file, holds no STEP, STP or ZIP files, was last pushed 2025-10-24 and covers DECODE and INTO THE DEEP only. The public Drive folder holds 14 documents and sheets, no STEP, no licence wording. The BSD-3-Clause-Clear licence is on the code repository only and does not cover the CAD. DECODE 2025-26 CAD: https://cad.onshape.com/documents/6b009ac2fe8cd5493a91dc53/w/6d6954e67072f79309813086/e/4c713f6d2f44a330e30b2a79 . Onshape links recorded, not opened."
+  },
+  {
+    "team": 25153,
+    "teamName": "Cartesian Robotics",
+    "school": null,
+    "country": "Türkiye",
+    "city": "Ankara",
+    "season": "BIOBUZZ 2026-27",
+    "robot": "Kaboom (starter bot)",
+    "revision": null,
+    "cad": [
+      {
+        "url": "https://cad.onshape.com/documents/17509b83e990e2a10bd6c702/w/4ac065ba4f054a424f70f2f5/e/bac0efc49da2f2d61088f516",
+        "platform": "Onshape",
+        "published": null,
+        "formats": [],
+        "sizeMB": null,
+        "access": "public link",
+        "reuse": {
+          "status": "rights reserved",
+          "wording": "STARTERBOT · OPEN SOURCE (menu); All rights reserved. (footer)",
+          "url": "https://team25153.com/starterbot"
+        }
+      }
+    ],
+    "docs": [
+      {
+        "kind": "website",
+        "url": "https://team25153.com/starterbot",
+        "published": null
+      },
+      {
+        "kind": "reveal video",
+        "url": "https://team25153.com/kaboom.mp4",
+        "published": null
+      }
+    ],
+    "architecture": {
+      "drivetrain": {
+        "text": "The starter bot page does not describe it.",
+        "basis": "unknown",
+        "source": null
+      },
+      "intake": {
+        "text": "The starter bot page does not describe it.",
+        "basis": "unknown",
+        "source": null
+      },
+      "storage": {
+        "text": "The starter bot page does not describe it.",
+        "basis": "unknown",
+        "source": null
+      },
+      "transfer": {
+        "text": "The starter bot page does not describe it.",
+        "basis": "unknown",
+        "source": null
+      },
+      "sorting": {
+        "text": "The starter bot page does not describe it.",
+        "basis": "unknown",
+        "source": null
+      },
+      "shooter": {
+        "text": "The starter bot page does not describe it.",
+        "basis": "unknown",
+        "source": null
+      },
+      "aiming": {
+        "text": "The starter bot page does not describe it.",
+        "basis": "unknown",
+        "source": null
+      },
+      "strategy": {
+        "text": "The starter bot page does not describe it.",
+        "basis": "unknown",
+        "source": null
+      }
+    },
+    "advantages": [
+      {
+        "text": "Made by a team for other teams, with CAD, video and code linked from one page.",
+        "basis": "verified",
+        "source": "https://team25153.com/starterbot"
+      }
+    ],
+    "disadvantages": [
+      {
+        "text": "The page gives no written description of the mechanisms or a parts list.",
+        "basis": "verified",
+        "source": "https://team25153.com/starterbot"
+      }
+    ],
+    "lessons": [],
+    "performance": [],
+    "notes": "TERMS CONTRADICTION: the site menu says \"OPEN SOURCE\" but no licence is named and the footer says \"All rights reserved.\" Treat as not licensed until the team names a licence. The file is an Onshape document, not a STEP download. The code repository linked from the page is BSD-3-Clause-Clear, which covers the code only; it sits under a personal-name account, so its address is left out here. Onshape link recorded, not opened."
+  },
+  {
+    "team": 9384,
+    "teamName": "Hydraulic Hydras",
+    "school": null,
+    "country": "USA",
+    "city": null,
+    "season": "POWERPLAY 2022-23",
+    "robot": "Crabby",
+    "revision": "V3 (final)",
+    "cad": [
+      {
+        "url": "https://github.com/AloeVeraZ/FTC9384-2023-Robot-Crabby",
+        "platform": "GitHub",
+        "published": "2026-08-02",
+        "formats": [
+          "STEP"
+        ],
+        "sizeMB": 125.3,
+        "access": "public download",
+        "reuse": {
+          "status": "licence",
+          "wording": "Creative Commons Attribution 4.0 International License",
+          "url": "https://github.com/AloeVeraZ/FTC9384-2023-Robot-Crabby"
+        }
+      },
+      {
+        "url": "https://grabcad.com/library/ftc-9384-2022-2023-robot-1",
+        "platform": "GrabCAD",
+        "published": "2024-03-25",
+        "formats": [
+          "STEP"
+        ],
+        "sizeMB": null,
+        "access": "needs account",
+        "reuse": {
+          "status": "unknown",
+          "wording": null,
+          "url": null
+        }
+      }
+    ],
+    "docs": [
+      {
+        "kind": "code",
+        "url": "https://github.com/AloeVeraZ/FTC9384-2023-Robot-Crabby",
+        "published": "2026-08-02"
+      },
+      {
+        "kind": "website",
+        "url": "https://github.com/AloeVeraZ/FTC9384-2023-Robot-Crabby/blob/main/docs/design-history.md",
+        "published": null
+      }
+    ],
+    "architecture": {
+      "drivetrain": {
+        "text": "Mecanum. V3 used four 90-degree bevel gearboxes inside C-channel for a lower chassis, plus extra cross-members.",
+        "basis": "verified",
+        "source": "https://github.com/AloeVeraZ/FTC9384-2023-Robot-Crabby/blob/main/docs/design-history.md"
+      },
+      "intake": {
+        "text": "Claw from V2 onward. V1 used two compliant wheels on servos.",
+        "basis": "verified",
+        "source": "https://github.com/AloeVeraZ/FTC9384-2023-Robot-Crabby/blob/main/docs/design-history.md"
+      },
+      "storage": {
+        "text": "Holds one game piece (cone) in the claw.",
+        "basis": "verified",
+        "source": "https://github.com/AloeVeraZ/FTC9384-2023-Robot-Crabby/blob/main/docs/design-history.md"
+      },
+      "transfer": {
+        "text": "The lift carries the claw straight to the junction; no separate transfer.",
+        "basis": "verified",
+        "source": "https://github.com/AloeVeraZ/FTC9384-2023-Robot-Crabby/blob/main/docs/design-history.md"
+      },
+      "sorting": {
+        "text": "None; the game had no sorting task.",
+        "basis": "verified",
+        "source": "https://github.com/AloeVeraZ/FTC9384-2023-Robot-Crabby/blob/main/docs/design-history.md"
+      },
+      "shooter": {
+        "text": "None. This is a lift-and-place robot, not a launcher.",
+        "basis": "verified",
+        "source": "https://github.com/AloeVeraZ/FTC9384-2023-Robot-Crabby/blob/main/docs/design-history.md"
+      },
+      "aiming": {
+        "text": "Turret on a lazy Susan bearing, driven through its centre.",
+        "basis": "verified",
+        "source": "https://github.com/AloeVeraZ/FTC9384-2023-Robot-Crabby/blob/main/docs/design-history.md"
+      },
+      "strategy": {
+        "text": "Rotate the turret to the junction so the drivetrain does not have to face it.",
+        "basis": "verified",
+        "source": "https://github.com/AloeVeraZ/FTC9384-2023-Robot-Crabby/blob/main/docs/design-history.md"
+      }
+    },
+    "advantages": [
+      {
+        "text": "Turret lets the robot score sideways without turning the whole chassis.",
+        "basis": "verified",
+        "source": "https://github.com/AloeVeraZ/FTC9384-2023-Robot-Crabby/blob/main/docs/design-history.md"
+      },
+      {
+        "text": "Open licence and full STEP files make it the safest model here to show and modify.",
+        "basis": "verified",
+        "source": "https://github.com/AloeVeraZ/FTC9384-2023-Robot-Crabby"
+      }
+    ],
+    "disadvantages": [
+      {
+        "text": "Built for a cone-stacking game; intake and scoring do not carry over to BIOBUZZ, only the chassis, turret and lift ideas do.",
+        "basis": "inferred",
+        "source": "https://github.com/AloeVeraZ/FTC9384-2023-Robot-Crabby"
+      }
+    ],
+    "lessons": [
+      {
+        "text": "V1 failure: a single linear slide swayed at full extension and dropped cones. V3 fix: a second slide.",
+        "basis": "verified",
+        "source": "https://github.com/AloeVeraZ/FTC9384-2023-Robot-Crabby/blob/main/docs/design-history.md"
+      },
+      {
+        "text": "V1 failure: compliant wheels on servos did not keep the cone upright. V2 fix: a claw, which was much more reliable.",
+        "basis": "verified",
+        "source": "https://github.com/AloeVeraZ/FTC9384-2023-Robot-Crabby/blob/main/docs/design-history.md"
+      },
+      {
+        "text": "V1 failure: a fixed lift forced the drivetrain to face the junction. V2 fix: a turret.",
+        "basis": "verified",
+        "source": "https://github.com/AloeVeraZ/FTC9384-2023-Robot-Crabby/blob/main/docs/design-history.md"
+      }
+    ],
+    "performance": [],
+    "notes": "Size is the final assembly STEP. Subassembly STEPs: chassis 73.4 MB, turret 83.3 MB, inverted lift 20.4 MB, intake 8.6 MB, regular lifts 2.5 MB (Git LFS). CC BY 4.0 allows reuse and changes, also commercial, if credit is given. ATTRIBUTION.md sets the exact credit line; it names a person, so it is not copied here: copy it from the repository when reusing. The first upload was on GrabCAD in 2024; the GitHub copy dates from 2026-08-02."
+  }
+]

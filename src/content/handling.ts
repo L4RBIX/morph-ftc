@@ -151,7 +151,6 @@ export const HANDLING: Architecture[] = [
       { team: "12862 Waldon Robotics", what: l("Spindexer replaced by a ramp before a championship", "Барабан заменён рампой перед чемпионатом", "Чемпионат алдында барабан рампаға ауыстырылды"), source: "waldon-ramp" },
       { team: "26581 Tundra Tech", what: l("Belt uptake. Wished for a way to clear a stuck ball", "Ременная подача. Не хватало способа убрать застрявший мяч", "Белдікті беру. Кептелген допты шығару тәсілі жетпеді"), source: "snowrover" },
     ],
-    enel: "feed",
     sources: ["waldon-ramp", "snowrover", "gm0-transfer", "field-check", "manual", "enel"],
   },
   {

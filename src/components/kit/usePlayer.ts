@@ -16,14 +16,14 @@ export const stageOf = (p: number) => Math.min(STAGES - 1, Math.floor(p * STAGES
  * One playhead for any number of scenes. Plays through once and stops,
  * so nothing keeps rendering while someone reads.
  */
-export function usePlayer(onComplete?: () => void) {
-  const head = useRef<Playhead>({ p: 0, explode: 0, cutaway: 1 });
+export function usePlayer(onComplete?: () => void, start: Partial<Playhead> = {}) {
+  const head = useRef<Playhead>({ p: 0, explode: 0, cutaway: 1, ...start });
   const listeners = useRef(new Set<(p: number) => void>());
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState<number>(1);
-  const [stage, setStage] = useState(0);
-  const [explode, setExplodeState] = useState(false);
-  const [cutaway, setCutawayState] = useState(true);
+  const [stage, setStage] = useState(stageOf(start.p ?? 0));
+  const [explode, setExplodeState] = useState(!!start.explode);
+  const [cutaway, setCutawayState] = useState(start.cutaway !== 0);
   const done = useRef(onComplete);
   useEffect(() => {
     done.current = onComplete;

@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import * as THREE from "three";
 import type { ArchitectureId } from "@/content/types";
+import { Director, type CameraLink, type Home, type View } from "./Director";
 import { Leaders } from "./Leaders";
 import { MechanismModel } from "./MechanismView";
 import { loadMechanism } from "./mechanisms";
@@ -10,23 +12,30 @@ import type { Playhead } from "./playhead";
 import { Studio, type StudioTone } from "./Studio";
 
 export type SceneProps = {
-  id: ArchitectureId;
+  mechanism: ArchitectureId;
+  /** Unique per canvas, for linked cameras. */
+  id: string;
   head: RefObject<Playhead>;
   container: RefObject<HTMLElement | null>;
   tone: StudioTone;
   label: string;
   className?: string;
-  orbit?: boolean;
-  /** Bump to put the camera back where it started. */
-  resetKey?: number;
-  fit?: number;
+  exploded?: boolean;
+  view?: View;
+  viewKey?: number;
+  link?: RefObject<CameraLink>;
+  drag?: boolean;
+  zoom?: boolean;
+  /** Share of the frame the model takes. Below 1 leaves room for labels. */
   scale?: number;
   onReady: () => void;
   onError: () => void;
 };
 
-/** One mechanism in the studio. Split from the page bundle, so three.js loads only here. */
-export default function MechanismScene({ id, head, container, tone, label, className, orbit = true, resetKey = 0, fit, scale, onReady, onError }: SceneProps) {
+const LENS = Math.tan(THREE.MathUtils.degToRad(12));
+
+/** One concept mechanism in the studio. Split from the page bundle, so three.js loads only here. */
+export default function MechanismScene({ mechanism, id, head, container, tone, label, className, exploded = false, view = "hero", viewKey = 0, link, drag = true, zoom = true, scale = 0.8, onReady, onError }: SceneProps) {
   const [mech, setMech] = useState<Mechanism | null>(null);
   const report = useRef({ onReady, onError });
   useEffect(() => {
@@ -35,7 +44,7 @@ export default function MechanismScene({ id, head, container, tone, label, class
   useEffect(() => {
     let live = true;
     let made: Mechanism | null = null;
-    loadMechanism[id]()
+    loadMechanism[mechanism]()
       .then((m) => {
         if (!live) return m.dispose();
         made = m;
@@ -46,23 +55,34 @@ export default function MechanismScene({ id, head, container, tone, label, class
       live = false;
       made?.dispose();
     };
-  }, [id]);
-  if (!mech) return null;
+  }, [mechanism]);
+  const home = useMemo<Home | null>(() => {
+    if (!mech) return null;
+    const [x, y, z] = mech.view.camera, [tx, ty, tz] = mech.view.target;
+    // Zooms out on narrow canvases, so the whole mechanism stays in view.
+    return { eye: new THREE.Vector3(x, y, -z), at: new THREE.Vector3(tx, ty, -tz), fov: (w, h) => THREE.MathUtils.radToDeg(2 * Math.atan(LENS / (scale * Math.min(1, w / h / 1.3)))) };
+  }, [mech, scale]);
+  const measure = useCallback(
+    (apart: boolean) => {
+      const box = new THREE.Box3();
+      if (!mech) return box;
+      const h = head.current;
+      mech.update(h.p, apart ? 1 : 0, h.cutaway);
+      mech.root.updateWorldMatrix(true, true);
+      box.setFromObject(mech.root);
+      mech.update(h.p, h.explode, h.cutaway);
+      return box;
+    },
+    [mech, head],
+  );
+  if (!mech || !home) return null;
   return (
-    <Studio
-      key={`${id}-${resetKey}`}
-      className={className}
-      label={label}
-      tone={tone}
-      orbit={orbit}
-      zoom={orbit}
-      fit={fit}
-      scale={scale}
-      camera={mech.view.camera}
-      target={mech.view.target}
-      onReady={() => requestAnimationFrame(() => report.current.onReady())}
-    >
-      <MechanismModel mech={mech} head={head} />
+    <Studio key={mechanism} className={className} label={label} tone={tone} fit={0} camera={home.eye.toArray()} target={home.at.toArray()} onReady={() => requestAnimationFrame(() => report.current.onReady())}>
+      {/* Mirrored left to right: drawings and robots all face the same way, and the open side is towards the viewer. */}
+      <group scale={[1, 1, -1]}>
+        <MechanismModel mech={mech} head={head} />
+      </group>
+      <Director home={home} measure={measure} view={view} viewKey={viewKey} subject={mechanism} whole exploded={exploded} link={link} id={id} zoom={zoom} drag={drag} />
       <Leaders container={container} anchor={mech.anchor} />
     </Studio>
   );

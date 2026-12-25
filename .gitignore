@@ -52,3 +52,11 @@ temp/
 /test-results/
 /playwright-report/
 /data/
+
+# Original CAD (large, third-party licences): fetched by scripts, hashes in CAD_SOURCE_MANIFEST.json
+/cad/originals/
+/cad/work/
+/cad/venv/
+
+# preview builds
+/.next-*/

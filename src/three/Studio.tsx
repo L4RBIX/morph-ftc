@@ -30,20 +30,26 @@ if (THREE.ShaderChunk.tonemapping_pars_fragment.includes(PASS)) {
 }
 
 /**
- * Studio lighting rendered once into a small cube map, so no HDR download.
- * Broad graded panels keep flat black plates from going featureless;
- * narrow strips draw the edges.
+ * The five sources of the Blender studio (scripts/studio/studio.py): same places, sizes and power, so a photograph and
+ * a live model of the same robot match. Metres, robot frame: x front, y left, z up from the middle of the robot.
+ * Rendered once into a small cube map, so no HDR download.
  */
-function Softboxes() {
+const SOFTBOXES: { at: [number, number, number]; size: [number, number]; watts: number; color: string }[] = [
+  { at: [-0.15, 0.1, 1.09], size: [1.5, 1.1], watts: 26, color: "#ffffff" },
+  { at: [0.9, -1.25, 0.59], size: [1.3, 0.7], watts: 20, color: "#fffaf0" },
+  { at: [1.35, 0.9, 0.39], size: [0.5, 1.1], watts: 9, color: "#f3f9ff" },
+  { at: [-1.25, -0.75, 0.46], size: [0.16, 1.3], watts: 13, color: "#f3f9ff" },
+  { at: [-0.9, 1.25, 0.64], size: [1.4, 0.14], watts: 16, color: "#fffaf0" },
+];
+const AMBIENT = { dark: new THREE.Color().setScalar(0.1), light: new THREE.Color().setScalar(0.55) };
+
+function Softboxes({ tone }: { tone: StudioTone }) {
   return (
     <Environment resolution={256} frames={1}>
-      <color attach="background" args={["#232322"]} />
-      <Lightformer form="rect" intensity={1.6} position={[0, 7, 0]} rotation-x={Math.PI / 2} scale={[14, 14, 1]} color="#f4f1ea" />
-      <Lightformer form="rect" intensity={7} position={[0, 5.5, 1.5]} rotation-x={Math.PI / 2} scale={[7, 1.6, 1]} color="#fff4e0" />
-      <Lightformer form="circle" intensity={3.2} position={[8, 2.5, 4]} target={[0, 1, 0]} scale={8} color="#f7f4ee" />
-      <Lightformer form="circle" intensity={2.4} position={[-4, 2.2, 8]} target={[0, 1, 0]} scale={7} color="#eceef0" />
-      <Lightformer form="rect" intensity={7} position={[-7, 2.4, 1]} target={[0, 1, 0]} scale={[5, 0.8, 1]} color="#eef2ff" />
-      <Lightformer form="rect" intensity={8} position={[3, 2.2, -7]} target={[0, 1, 0]} scale={[9, 0.7, 1]} color="#ffeccb" />
+      <primitive object={AMBIENT[tone]} attach="background" />
+      {SOFTBOXES.map(({ at: [x, y, z], size: [w, h], watts, color }) => (
+        <Lightformer key={watts} form="rect" position={[x * 10, z * 10, -y * 10]} target={[0, 0, 0]} scale={[w * 10, h * 10, 1]} intensity={(watts * (tone === "dark" ? 1 : 1.25)) / (Math.PI * w * h)} color={color} />
+      ))}
     </Environment>
   );
 }
@@ -136,7 +142,7 @@ export function Studio({
         <PauseOffscreen onChange={setVisible} />
         <PerformanceMonitor onDecline={() => setDpr((d) => Math.max(1, d - 0.25))} />
         {fit > 0 && <Fit aspect={fit} scale={scale} />}
-        <Softboxes />
+        <Softboxes tone={tone} />
         <directionalLight position={[4, 8, 5]} intensity={tone === "dark" ? 1.1 : 1.6} />
         {children}
         <Suspense fallback={null}>

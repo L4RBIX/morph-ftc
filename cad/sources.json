@@ -1,0 +1,14 @@
+[
+  {"slug": "cicada-matrix-31678", "page": "https://github.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-", "files": [
+    {"name": "cicada and matrix robot.zip", "url": "https://raw.githubusercontent.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-/HEAD/cicada%20and%20matrix%20robot.zip"},
+    {"name": "LICENSE", "url": "https://raw.githubusercontent.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-/HEAD/LICENSE"}]},
+  {"slug": "crabby-9384", "page": "https://github.com/AloeVeraZ/FTC9384-2023-Robot-Crabby", "files": [
+    {"name": "final bot.step", "url": "https://media.githubusercontent.com/media/AloeVeraZ/FTC9384-2023-Robot-Crabby/HEAD/cad/final%20bot.step", "sha256": "607cb1101af9b9e85e9158b45a229c0b8836ae94d7d46ccade148c6a369780b0"},
+    {"name": "LICENSE", "url": "https://raw.githubusercontent.com/AloeVeraZ/FTC9384-2023-Robot-Crabby/HEAD/LICENSE"}]},
+  {"slug": "differential-turret", "page": "https://github.com/adisimaimulte1/ftc-cad-archive/releases/tag/diffy-turret", "files": [
+    {"name": "DECODE_Differential_Turret_STEP.stp", "url": "https://github.com/adisimaimulte1/ftc-cad-archive/releases/download/diffy-turret/DECODE_Differential_Turret_STEP.stp"},
+    {"name": "LICENSE.md", "url": "https://raw.githubusercontent.com/adisimaimulte1/ftc-cad-archive/HEAD/LICENSE.md"}]},
+  {"slug": "sideswipe-v3", "page": "https://github.com/adisimaimulte1/ftc-cad-archive/releases/tag/sideswipe-v3", "files": [
+    {"name": "Sideswipe_V3_STEP.stp", "url": "https://github.com/adisimaimulte1/ftc-cad-archive/releases/download/sideswipe-v3/Sideswipe_V3_STEP.stp"},
+    {"name": "LICENSE.md", "url": "https://raw.githubusercontent.com/adisimaimulte1/ftc-cad-archive/HEAD/LICENSE.md"}]}
+]

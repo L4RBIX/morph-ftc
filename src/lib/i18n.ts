@@ -56,3 +56,14 @@ export function formatNumber(value: number, locale: Locale, digits?: number): st
   const sign = value < 0 && Number(text) !== 0 ? "-" : "";
   return `${sign}${whole.replace(/\B(?=(\d{3})+$)/g, group)}${part ? point + part : ""}`;
 }
+
+const MONTHS: Record<Locale, string[]> = {
+  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  ru: ["янв.", "февр.", "марта", "апр.", "мая", "июня", "июля", "авг.", "сент.", "окт.", "нояб.", "дек."],
+  kk: ["қаң.", "ақп.", "нау.", "сәу.", "мам.", "мау.", "шіл.", "там.", "қыр.", "қаз.", "қар.", "жел."],
+};
+/** ISO date for display, the same on server and client. */
+export function formatDate(iso: string, locale: Locale) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${d} ${MONTHS[locale][m - 1]} ${y}`;
+}

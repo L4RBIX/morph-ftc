@@ -6,19 +6,19 @@ import { RobotSketch } from "@/components/build/RobotSketch";
 import { Fill } from "@/components/kit/Fill";
 import { useLocale } from "@/components/kit/Locale";
 import { Scrub } from "@/components/kit/Scrub";
-import { Stage, type StagePart } from "@/components/kit/Stage";
+import { Stage } from "@/components/kit/Stage";
 import { reducedMotion, usePlayer } from "@/components/kit/usePlayer";
 import { Dial } from "@/components/lab/Module";
 import { crossing, ShotFigure } from "@/components/lab/ShotFigure";
 import { SLOT_NAMES } from "@/content/build";
 import { LAB } from "@/content/lab";
-import type { ArchitectureId } from "@/content/types";
 import type { Config } from "@/lib/builder";
 import { deg, exitSpeed } from "@/lib/physics";
+import { pairHref } from "@/lib/pair";
 import { choiceName } from "@/lib/summary";
 import s from "./home.module.css";
 
-type Side = { id: ArchitectureId; name: string; parts: StagePart[]; stages: string[] };
+type Side = { id: string; name: string; kind: string; size: number; stages: string[] };
 
 /** True once the element has come near the viewport. */
 function useNear<T extends HTMLElement>(margin = "400px") {
@@ -59,7 +59,7 @@ export function CompareTeaser({ a, b, stages }: { a: Side; b: Side; stages: stri
         <Fill text={ui.home.compareTitle} tail={ui.home.compareTail} className="t-xl" />
         <div>
           <p className="fg-2">{ui.home.compareBody}</p>
-          <Link className="btn" href={`/${locale}/compare?a=${a.id}&b=${b.id}`}>
+          <Link className="btn" href={pairHref(locale, "robots", a.id, b.id)}>
             {ui.home.cta}
           </Link>
         </div>
@@ -67,9 +67,10 @@ export function CompareTeaser({ a, b, stages }: { a: Side; b: Side; stages: stri
       <div className={s.duo}>
         {[a, b].map((x) => (
           <div key={x.id}>
-            {near && <Stage id={x.id} name={x.name} parts={[]} player={player} tone="dark" compact orbit={false} />}
+            {near && <Stage subject={{ robot: x.id }} id={`home-${x.id}`} name={x.name} kind={x.kind} parts={[]} player={player} tone="dark" size={x.size} compact drag={false} zoom={false} />}
             <p>
               <b>{x.name}</b>
+              <span className="fg-3">{x.kind}</span>
               <span className="fg-2">{x.stages[player.stage]}</span>
             </p>
           </div>

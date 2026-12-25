@@ -5,13 +5,12 @@ import { Story } from "@/components/home/Story";
 import { BuildTeaser, CompareTeaser, LabTeaser } from "@/components/home/Teasers";
 import s from "@/components/home/home.module.css";
 import { Fill } from "@/components/kit/Fill";
-import { byId } from "@/content/architectures";
-import { FAMILY } from "@/content/families";
 import { groupsFor } from "@/content/groups";
-import type { ArchitectureId } from "@/content/types";
+import { CYCLE, ROBOTS } from "@/content/robots";
 import { UI } from "@/content/ui";
 import { isLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/site";
+import { stillWidth } from "@/three/robot/still";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -23,17 +22,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Home({ params }: Props) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const side = (id: ArchitectureId) => {
-    const a = byId(id)!;
-    return { id, name: a.name[lang], parts: [], stages: a.stages.map((t) => t[lang]) };
-  };
+  const pair = [ROBOTS[0], ROBOTS[1]];
+  const widest = Math.max(...pair.map((r) => stillWidth(r.slug)));
+  const [a, b] = pair.map((r) => ({
+    id: r.slug,
+    name: r.name,
+    kind: UI.compare.cadBy[lang].replace("{team}", r.teams.map((t) => `${t.name}${t.number ? ` ${t.number}` : ""}`).join(", ")),
+    size: stillWidth(r.slug) / widest,
+    stages: r.cycle.map((t) => t[lang]),
+  }));
   return (
     <>
       <Story />
       <section className={`${s.statement} wrap`} data-theme="light">
         <Fill as="p" className="" text={UI.home.statement[lang]} />
       </section>
-      <CompareTeaser a={side("fixed-shooter")} b={side("single-turret")} stages={FAMILY.shooter.stages.map((t) => t[lang])} />
+      <CompareTeaser a={a} b={b} stages={CYCLE.map((t) => t[lang])} />
       <section className="wrap sec" data-theme="light">
         <Fill text={UI.home.indexTitle[lang]} tail={UI.home.indexTail[lang]} className="t-xl" />
         <ul className={s.questions}>

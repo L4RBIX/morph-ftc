@@ -50,7 +50,6 @@ export const DRIVES: Architecture[] = [
       { team: "17134 Ghosttt!", what: l("Swerve broke twice in a day, replaced by mecanum", "Swerve сломался дважды за день, заменили на меканум", "Swerve бір күнде екі рет сынып, меканумға ауыстырылды"), source: "ghosttt-16" },
       { team: "goBILDA Strafer V5", what: l("Kit data: 96 mm wheels, 312 rpm, 5.14 ft/s theoretical", "Данные набора: колёса 96 мм, 312 об/мин, 1,57 м/с в теории", "Жинақ дерегі: 96 мм дөңгелек, 312 айн/мин, теория бойынша 1,57 м/с"), source: "strafer" },
     ],
-    enel: "drivetrain",
     sources: ["gm0-holonomic", "kinematics", "strafer", "ghosttt-16", "manual", "enel"],
   },
   {

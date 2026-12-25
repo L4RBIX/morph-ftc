@@ -1,0 +1,211 @@
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: 24px 48px;
+  padding-top: calc(var(--nav) + clamp(40px, 6vw, 96px));
+}
+.head p {
+  max-width: 34ch;
+}
+
+/* Filters read as one line of text, not as a control panel. */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px clamp(20px, 2.6vw, 40px);
+  padding-block: clamp(32px, 4.4vw, 64px) 8px;
+}
+.filters label {
+  display: grid;
+}
+.filters label > span {
+  font-size: var(--t-note);
+  color: var(--fg-3);
+}
+.filters select {
+  min-height: 40px;
+  max-width: 15rem;
+  text-overflow: ellipsis;
+  background-color: transparent;
+}
+.filters label[data-on="true"] select {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+}
+.filters option {
+  color: #151514;
+  background: #e6e4df;
+}
+.count {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 40px;
+  margin-left: auto;
+  color: var(--fg-3);
+  font-size: var(--t-sm);
+  font-variant-numeric: tabular-nums;
+}
+.count button {
+  min-height: 40px;
+  color: var(--fg);
+}
+.none {
+  padding-block: 64px;
+}
+
+/*
+ * The hall. One cell is 800 mm wide, so 12.5 % of it is 100 mm and the ticks of neighbours fall in step.
+ * In the photographs the floor under the middle of the robot sits 12 % above the lower edge.
+ */
+.hall {
+  --cols: 3;
+  --cell: calc(100cqw / var(--cols));
+  container-type: inline-size;
+  overflow-x: clip;
+}
+.shelf {
+  --cell: calc(100cqw / var(--cols));
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  row-gap: clamp(40px, 6vw, 96px);
+}
+.shelf li {
+  min-width: 0;
+}
+.robot {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  column-gap: 16px;
+  padding-right: 24px;
+}
+.stand {
+  position: relative;
+  display: block;
+  grid-column: 1 / -1;
+  width: var(--cell);
+}
+.stand img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: translate 500ms var(--ease);
+}
+.floor {
+  position: absolute;
+  left: 0;
+  bottom: 12%;
+  width: 100cqw;
+  height: 9px;
+  translate: 0 100%;
+  border-top: 1px solid var(--line-2);
+  background: repeating-linear-gradient(90deg, var(--line-2) 0 1px, transparent 1px calc(var(--cell) / 8));
+}
+/* 457 mm above the floor, seen from 9 degrees up. */
+.cube {
+  position: absolute;
+  left: 0;
+  bottom: 83%;
+  width: 100cqw;
+  border-top: 1px dashed var(--line);
+}
+.cube span {
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  font-style: normal;
+  font-size: var(--t-note);
+  color: var(--fg-3);
+  white-space: nowrap;
+}
+.shelf li:not(:first-child) .cube span {
+  display: none;
+}
+.name {
+  font-size: clamp(1.625rem, 2.7vw, 2.625rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+  font-variation-settings: "SHRP" 100;
+}
+.season,
+.team {
+  font-size: var(--t-sm);
+  color: var(--fg-2);
+}
+.season {
+  grid-area: 2 / 2;
+}
+.team {
+  grid-column: 1;
+}
+.thesis {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+  font-size: var(--t-sm);
+  color: var(--fg-3);
+}
+.robot::after {
+  content: "";
+  position: absolute;
+}
+.stand::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 0;
+  transition: transform 420ms var(--ease);
+  z-index: 0;
+}
+.robot:hover .stand::after,
+.robot:focus-visible .stand::after {
+  transform: scaleX(1);
+}
+
+.table {
+  padding-top: clamp(24px, 3vw, 48px);
+}
+
+@media (max-width: 1100px) {
+  .hall {
+    --cols: 2;
+  }
+}
+@media (max-width: 860px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
+  }
+  .filters select {
+    width: 100%;
+  }
+  .count {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+}
+@media (max-width: 640px) {
+  .hall {
+    --cols: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stand::after {
+    transition: none;
+  }
+}

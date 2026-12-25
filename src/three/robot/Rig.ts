@@ -1,0 +1,201 @@
+import * as THREE from "three";
+import { CLAY, robotMaterial, type RobotMaterial, type SharedUniforms } from "./material";
+
+/** 1 scene unit = 100 mm. Models are stored in metres. */
+export const SCALE = 10;
+export type Tone = "dark" | "light";
+export type Axis = "side" | "up" | "front";
+
+type Extras = { group?: string; spin?: Axis; hinge?: Axis; explode?: [number, number, number]; slide?: number };
+type Node = { name: string; o: THREE.Object3D; group: string; axis: Axis; home: THREE.Vector3; explode: THREE.Vector3; top: boolean; mat: RobotMaterial | null; box: THREE.Box3 };
+
+/** Robot frame: x to the front, y up, z to the right. A positive turn about "side" rolls forward. */
+const TURN: Record<Axis, (o: THREE.Object3D, a: number) => void> = {
+  side: (o, a) => (o.rotation.z = -a),
+  up: (o, a) => (o.rotation.y = a),
+  front: (o, a) => (o.rotation.x = a),
+};
+
+const ZERO = new THREE.Vector3();
+
+/** What a motion may do to the robot. Everything it does not mention stays as drawn in the CAD. */
+export type Hands = {
+  /** Turn a mechanism about its own axis, radians. */
+  turn: (node: string, angle: number) => void;
+  /** Raise a lift stage, metres. */
+  raise: (node: string, metres: number) => void;
+  /** Shift a mechanism, millimetres front / left / up. */
+  shift: (node: string, front: number, left: number, up: number) => void;
+};
+
+export class RobotRig {
+  readonly root = new THREE.Group();
+  /** Everything that moves with the floor contact: the body and whatever rides on it. */
+  readonly body = new THREE.Group();
+  readonly nodes = new Map<string, Node>();
+  readonly lift: number;
+  private shared: SharedUniforms;
+  private off = new Map<string, THREE.Vector3>();
+  private hands: Hands;
+  settling = false;
+  /** For a second pass over a motion that should not move anything. */
+  readonly still: Hands = { turn: () => {}, raise: () => {}, shift: () => {} };
+
+  constructor(source: THREE.Group, tone: Tone) {
+    const model = source.clone(true);
+    this.lift = (source.userData.explodeLift as number) ?? 0.1;
+    this.shared = { uApart: { value: 0 }, uClayColor: { value: new THREE.Color(CLAY[tone]) } };
+    const box = new THREE.Box3();
+    model.updateMatrixWorld(true);
+    model.traverse((o) => {
+      const x = o.userData as Extras;
+      if (!x.group) return;
+      const mesh = o.children.find((c) => c instanceof THREE.Mesh) as THREE.Mesh | undefined;
+      const node: Node = {
+        name: o.name,
+        o,
+        group: x.group,
+        axis: x.spin ?? x.hinge ?? "side",
+        home: o.position.clone(),
+        explode: new THREE.Vector3(...(x.explode ?? [0, 0, 0])),
+        top: !(o.parent?.userData as Extras)?.group,
+        mat: null,
+        box: new THREE.Box3(),
+      };
+      if (mesh) {
+        node.mat = robotMaterial(this.shared);
+        mesh.material = node.mat;
+        // Bounds in the node's own frame, so they stay valid while it moves.
+        node.box.copy(box.setFromObject(mesh)).translate(o.getWorldPosition(new THREE.Vector3()).negate());
+      }
+      this.nodes.set(o.name, node);
+    });
+    this.body.add(model);
+    this.root.add(this.body);
+    this.root.scale.setScalar(SCALE);
+    this.hands = {
+      turn: (name, a) => {
+        const n = this.nodes.get(name);
+        if (n) TURN[n.axis](n.o, a);
+      },
+      raise: (name, m) => {
+        this.off.set(name, new THREE.Vector3(0, m, 0));
+      },
+      shift: (name, f, l, u) => {
+        this.off.set(name, new THREE.Vector3(f, u, -l).multiplyScalar(0.001));
+      },
+    };
+  }
+
+  groups() {
+    return [...new Set([...this.nodes.values()].map((n) => n.group))];
+  }
+
+  /**
+   * explode 0..1, focus = groups shown in full finish (null = all), open 0..1 slides the covers off.
+   * `move` poses the mechanisms for the current moment of the cycle.
+   */
+  apply(explode: number, focus: readonly string[] | null, covers: readonly string[], open: number, move: (h: Hands) => void, instant = false) {
+    this.off.clear();
+    this.body.position.set(0, 0, 0);
+    this.body.rotation.y = 0;
+    move(this.hands);
+    this.shared.uApart.value = THREE.MathUtils.smoothstep(explode, 0, 0.35);
+    this.settling = false;
+    for (const n of this.nodes.values()) {
+      const cover = covers.includes(n.name);
+      const k = explode + (cover ? open * (1 - explode) * 0.55 : 0);
+      n.o.position.copy(n.home).addScaledVector(n.explode, k);
+      if (n.top) n.o.position.y += this.lift * explode;
+      const off = this.off.get(n.name);
+      if (off) n.o.position.add(off);
+      if (!n.mat) continue;
+      const u = n.mat.uniforms;
+      const want = focus && !focus.includes(n.group) ? 1 : 0;
+      if (u.uClay.value !== want) {
+        u.uClay.value = instant ? want : THREE.MathUtils.lerp(u.uClay.value, want, 0.16);
+        if (Math.abs(u.uClay.value - want) < 0.01) u.uClay.value = want;
+        else this.settling = true;
+      }
+      u.uGone.value = cover ? THREE.MathUtils.smoothstep(open, 0.35, 0.95) : 0;
+      n.o.visible = !(cover && open > 0.99);
+    }
+  }
+
+  tone(t: Tone) {
+    this.shared.uClayColor.value.set(CLAY[t]);
+  }
+
+  /** World-space bounds of some groups (or everything) in the current pose. */
+  bounds(groups: readonly string[] | null, out = new THREE.Box3()) {
+    out.makeEmpty();
+    const b = new THREE.Box3();
+    this.root.updateWorldMatrix(true, true);
+    for (const n of this.nodes.values()) if ((!groups || groups.includes(n.group)) && !n.box.isEmpty()) out.union(b.copy(n.box).applyMatrix4(n.o.matrixWorld));
+    return out;
+  }
+
+  /** Bounds the robot will have once it has come to rest, assembled or apart. */
+  target(groups: readonly string[] | null, apart: boolean, out = new THREE.Box3()) {
+    const now = [...this.nodes.values()].map((n) => n.o.position.clone());
+    for (const n of this.nodes.values()) {
+      n.o.position.copy(n.home).addScaledVector(n.explode, apart ? 1 : 0);
+      if (n.top && apart) n.o.position.y += this.lift;
+    }
+    this.bounds(groups, out);
+    let i = 0;
+    for (const n of this.nodes.values()) n.o.position.copy(now[i++]);
+    this.root.updateWorldMatrix(true, true);
+    return out;
+  }
+
+  /** Middle of a node's own bounds, in world space. */
+  anchor(name: string, out: THREE.Vector3) {
+    const n = this.nodes.get(name);
+    if (!n || !n.o.visible) return false;
+    if (n.box.isEmpty()) out.set(0, 0, 0);
+    else n.box.getCenter(out);
+    n.o.localToWorld(out);
+    return true;
+  }
+
+  /** Where a mechanism sits in the resting robot, metres. */
+  rest(name: string) {
+    const n = this.nodes.get(name);
+    return n ? this.pivot(n).clone() : new THREE.Vector3();
+  }
+
+  spin(name: string, angle: number) {
+    this.hands.turn(name, angle);
+  }
+
+  /** Carries a point given in the resting robot (mm: front, left, up) along with a mechanism, in body space. */
+  carry(name: string | undefined, front: number, left: number, up: number, out: THREE.Vector3) {
+    out.set(front, up, -left).multiplyScalar(0.001);
+    const n = name ? this.nodes.get(name) : undefined;
+    if (!n) return out;
+    // Every moving parent is a plain turn or shift about its own pivot, so walk up the chain.
+    for (let o: THREE.Object3D | null = n.o; o && o !== this.body; o = o.parent) {
+      const k = this.nodes.get(o.name);
+      if (!k) continue;
+      out.sub(this.pivot(k)).applyQuaternion(o.quaternion).add(this.pivot(k)).add(o.position).sub(k.home);
+    }
+    return out;
+  }
+
+  private pivots = new Map<string, THREE.Vector3>();
+  /** Where the node's origin sits in the resting robot. */
+  private pivot(n: Node) {
+    let v = this.pivots.get(n.name);
+    if (!v) {
+      v = n.home.clone();
+      for (let o = n.o.parent; o && o !== this.body; o = o.parent) v.add(this.nodes.get(o.name)?.home ?? ZERO);
+      this.pivots.set(n.name, v);
+    }
+    return v;
+  }
+
+  dispose() {
+    for (const n of this.nodes.values()) n.mat?.dispose();
+  }
+}

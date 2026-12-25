@@ -62,6 +62,7 @@ export function Nav() {
   }, [open]);
 
   const items = [
+    ["robots", ui.nav.robots],
     ["explore", ui.nav.explore],
     ["compare", ui.nav.compare],
     ["build", ui.nav.build],

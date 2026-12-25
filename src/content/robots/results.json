@@ -1,0 +1,1342 @@
+{
+ "12527/2026": {
+  "team": 12527,
+  "name": "Prototype",
+  "school": "The High School Affiliated to Renmin University of China",
+  "city": "Beijing",
+  "country": "China",
+  "season": 2026,
+  "retrieved": "2026-12-25",
+  "source": "https://ftcscout.org/teams/12527?season=2026",
+  "events": [
+   {
+    "code": "CNSHQ2",
+    "name": "China Shanghai #2 Qualifier",
+    "type": "Qualifier",
+    "date": "2026-11-15",
+    "rank": 13,
+    "record": [
+     3,
+     3,
+     0
+    ],
+    "played": 6,
+    "npOPR": 38,
+    "awards": [
+     {
+      "type": "Inspire",
+      "place": 3
+     }
+    ]
+   },
+   {
+    "code": "CNHAQ1",
+    "name": "China Hangzhou #1 Qualifier",
+    "type": "Qualifier",
+    "date": "2026-11-28",
+    "rank": 4,
+    "record": [
+     4,
+     2,
+     0
+    ],
+    "played": 6,
+    "npOPR": 119.03,
+    "awards": [
+     {
+      "type": "Connect",
+      "place": 2
+     }
+    ]
+   }
+  ]
+ },
+ "12737/2026": {
+  "team": 12737,
+  "name": "Electric Mayhem White",
+  "school": "Nichols School",
+  "city": "Buffalo",
+  "country": "USA",
+  "season": 2026,
+  "retrieved": "2026-12-25",
+  "source": "https://ftcscout.org/teams/12737?season=2026",
+  "events": [
+   {
+    "code": "USNYEXSYQ",
+    "name": "Syracuse University Qualifier",
+    "type": "Qualifier",
+    "date": "2026-12-13",
+    "rank": 28,
+    "record": [
+     0,
+     5,
+     0
+    ],
+    "played": 5,
+    "npOPR": 3.44,
+    "awards": [
+     {
+      "type": "Connect",
+      "place": 1
+     }
+    ]
+   }
+  ]
+ },
+ "14343/2026": {
+  "team": 14343,
+  "name": "Escape Velocity",
+  "school": "Family/Community",
+  "city": "Bellevue",
+  "country": "USA",
+  "season": 2026,
+  "retrieved": "2026-12-25",
+  "source": "https://ftcscout.org/teams/14343?season=2026",
+  "events": [
+   {
+    "code": "USWABON1",
+    "name": "Rookie Rumble",
+    "type": "NonAdvancement",
+    "date": "2026-10-17",
+    "rank": 7,
+    "record": [
+     3,
+     2,
+     0
+    ],
+    "played": 5,
+    "npOPR": 39.02,
+    "awards": []
+   },
+   {
+    "code": "USWATUM1",
+    "name": "Turing League Meet 1",
+    "type": "LeagueMeet",
+    "date": "2026-11-01",
+    "rank": 5,
+    "record": [
+     4,
+     2,
+     0
+    ],
+    "played": 6,
+    "npOPR": 44.18,
+    "awards": []
+   },
+   {
+    "code": "USWATUM2",
+    "name": "Turing League Meet 2",
+    "type": "LeagueMeet",
+    "date": "2026-11-22",
+    "rank": 2,
+    "record": [
+     6,
+     0,
+     0
+    ],
+    "played": 6,
+    "npOPR": 67.35,
+    "awards": []
+   },
+   {
+    "code": "USWAPALT1",
+    "name": "Pasteur League Tournament",
+    "type": "LeagueTournament",
+    "date": "2026-12-06",
+    "rank": 3,
+    "record": [
+     5,
+     0,
+     0
+    ],
+    "played": 5,
+    "npOPR": 59.77,
+    "awards": [
+     {
+      "type": "Inspire",
+      "place": 1
+     },
+     {
+      "type": "Winner",
+      "place": 2
+     }
+    ]
+   }
+  ]
+ },
+ "16095/2026": {
+  "team": 16095,
+  "name": "Fat Dragon",
+  "school": "The High School Affiliated to Renmin University of China",
+  "city": "Beijing",
+  "country": "China",
+  "season": 2026,
+  "retrieved": "2026-12-25",
+  "source": "https://ftcscout.org/teams/16095?season=2026",
+  "events": [
+   {
+    "code": "CNSHQ1",
+    "name": "China Shanghai #1 Qualifier",
+    "type": "Qualifier",
+    "date": "2026-11-14",
+    "rank": 2,
+    "record": [
+     5,
+     1,
+     0
+    ],
+    "played": 6,
+    "npOPR": 88.49,
+    "awards": [
+     {
+      "type": "Inspire",
+      "place": 3
+     },
+     {
+      "type": "Finalist",
+      "place": 1
+     }
+    ]
+   },
+   {
+    "code": "CNHAQ1",
+    "name": "China Hangzhou #1 Qualifier",
+    "type": "Qualifier",
+    "date": "2026-11-28",
+    "rank": 7,
+    "record": [
+     3,
+     3,
+     0
+    ],
+    "played": 6,
+    "npOPR": 126.03,
+    "awards": [
+     {
+      "type": "Design",
+      "place": 2
+     }
+    ]
+   }
+  ]
+ },
+ "17134/2026": {
+  "team": 17134,
+  "name": "Ghosttt!",
+  "school": "Tech Playgrounds - Dynamo Youthworks",
+  "city": "Beek en Donk",
+  "country": "Netherlands",
+  "season": 2026,
+  "retrieved": "2026-12-25",
+  "source": "https://ftcscout.org/teams/17134?season=2026",
+  "events": [
+   {
+    "code": "NLRON",
+    "name": "Scrimmage Roermond",
+    "type": "NonAdvancement",
+    "date": "2026-11-15",
+    "rank": 2,
+    "record": [
+     5,
+     1,
+     0
+    ],
+    "played": 6,
+    "npOPR": 34.82,
+    "awards": [
+     {
+      "type": "Finalist",
+      "place": 1
+     }
+    ]
+   },
+   {
+    "code": "NLVEQ",
+    "name": "Qualifier Veghel",
+    "type": "Qualifier",
+    "date": "2026-12-12",
+    "rank": 4,
+    "record": [
+     4,
+     2,
+     0
+    ],
+    "played": 6,
+    "npOPR": 32.08,
+    "awards": [
+     {
+      "type": "Finalist",
+      "place": 1
+     },
+     {
+      "type": "Think",
+      "place": 1
+     }
+    ]
+   }
+  ]
+ },
+ "18858/2026": {
+  "team": 18858,
+  "name": "ARC",
+  "school": "Adelson Educational Campus",
+  "city": "Las Vegas",
+  "country": "USA",
+  "season": 2026,
+  "retrieved": "2026-12-25",
+  "source": "https://ftcscout.org/teams/18858?season=2026",
+  "events": [
+   {
+    "code": "USNVLVS",
+    "name": "Southern Tinker & Play Scrimmage",
+    "type": "NonAdvancement",
+    "date": "2026-10-10",
+    "rank": 2,
+    "record": [
+     5,
+     0,
+     0
+    ],
+    "played": 5,
+    "npOPR": 45.96,
+    "awards": []
+   },
+   {
+    "code": "USNVSNM1",
+    "name": "Southern League Meet # 1S",
+    "type": "LeagueMeet",
+    "date": "2026-10-31",
+    "rank": 2,
+    "record": [
+     5,
+     0,
+     0
+    ],
+    "played": 5,
+    "npOPR": 55.14,
+    "awards": []
+   },
+   {
+    "code": "USNVSNM2",
+    "name": "Southern League Meet # 2S",
+    "type": "LeagueMeet",
+    "date": "2026-10-31",
+    "rank": 3,
+    "record": [
+     3,
+     2,
+     0
+    ],
+    "played": 5,
+    "npOPR": 48.52,
+    "awards": []
+   },
+   {
+    "code": "USNVSNM4",
+    "name": "Southern League Meet # 4S",
+    "type": "LeagueMeet",
+    "date": "2026-12-05",
+    "rank": 1,
+    "record": [
+     5,
+     0,
+     0
+    ],
+    "played": 5,
+    "npOPR": 66.45,
+    "awards": []
+   },
+   {
+    "code": "USNVSNM3",
+    "name": "Southern League Meet # 3S",
+    "type": "LeagueMeet",
+    "date": "2026-12-05",
+    "rank": 1,
+    "record": [
+     5,
+     0,
+     0
+    ],
+    "played": 5,
+    "npOPR": 73.74,
+    "awards": []
+   }
+  ]
+ },
+ "19348/2025": {
+  "team": 19348,
+  "name": "LYBOTICS Matrix Roboteam",
+  "school": "LYBOTICS",
+  "city": "Tripoli",
+  "country": "Libya",
+  "season": 2025,
+  "retrieved": "2026-12-25",
+  "source": "https://ftcscout.org/teams/19348?season=2025",
+  "events": [
+   {
+    "code": "LYSAQ",
+    "name": "Sabha Qualifying Tournament",
+    "type": "Qualifier",
+    "date": "2026-01-10",
+    "rank": 3,
+    "record": [
+     3,
+     2,
+     0
+    ],
+    "played": 5,
+    "npOPR": 35.38,
+    "awards": [
+     {
+      "type": "Finalist",
+      "place": 1
+     },
+     {
+      "type": "Design",
+      "place": 1
+     }
+    ]
+   }
+  ]
+ },
+ "23414/2026": {
+  "team": 23414,
+  "name": "The Pinions",
+  "school": "Family/Community",
+  "city": "Kansas City",
+  "country": "USA",
+  "season": 2026,
+  "retrieved": "2026-12-25",
+  "source": "https://ftcscout.org/teams/23414?season=2026",
+  "events": [
+   {
+    "code": "USMOKSKCMM1",
+    "name": "Belton Meet @ 1 PM",
+    "type": "LeagueMeet",
+    "date": "2026-11-07",
+    "rank": 6,
+    "record": [
+     3,
+     3,
+     0
+    ],
+    "played": 6,
+    "npOPR": 27.05,
+    "awards": []
+   },
+   {
+    "code": "USMOKSKCMM3",
+    "name": "Schlagle Meet @ 10:30 AM",
+    "type": "LeagueMeet",
+    "date": "2026-11-21",
+    "rank": 2,
+    "record": [
+     5,
+     1,
+     0
+    ],
+    "played": 6,
+    "npOPR": 42.61,
+    "awards": []
+   },
+   {
+    "code": "USMOKSKCEM4",
+    "name": "Holden Meet @ 8 AM",
+    "type": "LeagueMeet",
+    "date": "2026-12-12",
+    "rank": 4,
+    "record": [
+     3,
+     3,
+     0
+    ],
+    "played": 6,
+    "npOPR": 45.24,
+    "awards": []
+   }
+  ]
+ },
+ "23511/2025": {
+  "team": 23511,
+  "name": "Seattle Solvers",
+  "school": "Family/Community",
+  "city": "Sammamish",
+  "country": "USA",
+  "season": 2025,
+  "retrieved": "2026-12-25",
+  "source": "https://ftcscout.org/teams/23511?season=2025",
+  "events": [
+   {
+    "code": "USWABOS1",
+    "name": "Rookie Rumble",
+    "type": "Scrimmage",
+    "date": "2025-10-18",
+    "rank": 6,
+    "record": [
+     2,
+     3,
+     0
+    ],
+    "played": 5,
+    "npOPR": 29.03,
+    "awards": []
+   },
+   {
+    "code": "USWABRM1",
+    "name": "Brattain League Meet 1",
+    "type": "LeagueMeet",
+    "date": "2025-11-02",
+    "rank": 1,
+    "record": [
+     6,
+     0,
+     0
+    ],
+    "played": 6,
+    "npOPR": 79.55,
+    "awards": []
+   },
+   {
+    "code": "USWABRM2",
+    "name": "Brattain League Meet 2",
+    "type": "LeagueMeet",
+    "date": "2025-11-23",
+    "rank": 1,
+    "record": [
+     5,
+     1,
+     0
+    ],
+    "played": 6,
+    "npOPR": 92.38,
+    "awards": []
+   },
+   {
+    "code": "USWATELT",
+    "name": "Tesla League Tournament",
+    "type": "LeagueTournament",
+    "date": "2025-12-14",
+    "rank": 15,
+    "record": [
+     2,
+     3,
+     0
+    ],
+    "played": 5,
+    "npOPR": 49.99,
+    "awards": [
+     {
+      "type": "Inspire",
+      "place": 2
+     },
+     {
+      "type": "Finalist",
+      "place": 1
+     }
+    ]
+   },
+   {
+    "code": "USWAMVSQ2",
+    "name": "Capek Super Qualifier",
+    "type": "SuperQualifier",
+    "date": "2026-01-18",
+    "rank": 15,
+    "record": [
+     3,
+     2,
+     0
+    ],
+    "played": 5,
+    "npOPR": 97.41,
+    "awards": [
+     {
+      "type": "Winner",
+      "place": 2
+     },
+     {
+      "type": "Sustain",
+      "place": 1
+     }
+    ]
+   },
+   {
+    "code": "USWACMP",
+    "name": "Washington Championship",
+    "type": "Championship",
+    "date": "2026-01-31",
+    "rank": 1,
+    "record": [
+     5,
+     1,
+     0
+    ],
+    "played": 6,
+    "npOPR": 136.73,
+    "awards": [
+     {
+      "type": "Think",
+      "place": 2
+     },
+     {
+      "type": "DeansListFinalist",
+      "place": 4
+     }
+    ]
+   },
+   {
+    "code": "FTCCMP1LOVE",
+    "name": "FIRST World Championship - Lovelace Division",
+    "type": "FIRSTChampionship",
+    "date": "2026-05-02",
+    "rank": 4,
+    "record": [
+     7,
+     2,
+     1
+    ],
+    "played": 10,
+    "npOPR": 125.61,
+    "awards": [
+     {
+      "type": "Inspire",
+      "place": 2
+     }
+    ]
+   },
+   {
+    "code": "USWABLOS",
+    "name": "West Coast Invitational",
+    "type": "OffSeason",
+    "date": "2026-07-11",
+    "rank": 4,
+    "record": [
+     5,
+     3,
+     0
+    ],
+    "played": 8,
+    "npOPR": 120.7,
+    "awards": []
+   }
+  ]
+ },
+ "23619/2026": {
+  "team": 23619,
+  "name": "PrepaTec - OVERTURE Purple",
+  "school": "Prepa Tec Cumbres",
+  "city": "Monterrey",
+  "country": "Mexico",
+  "season": 2026,
+  "retrieved": "2026-12-25",
+  "source": "https://ftcscout.org/teams/23619?season=2026",
+  "events": [
+   {
+    "code": "MXMOQ",
+    "name": "Regional Nuevo León — San Pedro",
+    "type": "Qualifier",
+    "date": "2026-11-28",
+    "rank": 3,
+    "record": [
+     5,
+     1,
+     0
+    ],
+    "played": 6,
+    "npOPR": 82.39,
+    "awards": [
+     {
+      "type": "Inspire",
+      "place": 3
+     },
+     {
+      "type": "Winner",
+      "place": 2
+     }
+    ]
+   }
+  ]
+ },
+ "24310/2025": {
+  "team": 24310,
+  "name": "EXOROS",
+  "school": "Colegiul Tehnic \"George Baritiu\" Baia Mare",
+  "city": "Baia Mare",
+  "country": "Romania",
+  "season": 2025,
+  "retrieved": "2026-12-25",
+  "source": "https://ftcscout.org/teams/24310?season=2025",
+  "events": [
+   {
+    "code": "ROCM4",
+    "name": "Sandscript",
+    "type": "LeagueMeet",
+    "date": "2026-01-10",
+    "rank": 4,
+    "record": [
+     4,
+     2,
+     0
+    ],
+    "played": 6,
+    "npOPR": 64.45,
+    "awards": []
+   },
+   {
+    "code": "ROVM2",
+    "name": "SkyTech Fest (Ediția a II-a)",
+    "type": "LeagueMeet",
+    "date": "2026-01-17",
+    "rank": 14,
+    "record": [
+     2,
+     4,
+     0
+    ],
+    "played": 6,
+    "npOPR": 40.24,
+    "awards": []
+   },
+   {
+    "code": "RONM9",
+    "name": "Decode The Bolts",
+    "type": "LeagueMeet",
+    "date": "2026-01-24",
+    "rank": 6,
+    "record": [
+     4,
+     2,
+     0
+    ],
+    "played": 6,
+    "npOPR": 66.37,
+    "awards": []
+   },
+   {
+    "code": "RONM8",
+    "name": "Meet the Techs",
+    "type": "LeagueMeet",
+    "date": "2026-01-31",
+    "rank": 2,
+    "record": [
+     5,
+     1,
+     0
+    ],
+    "played": 6,
+    "npOPR": 72.56,
+    "awards": []
+   },
+   {
+    "code": "RONM1",
+    "name": "Maramu' Robotics Festival",
+    "type": "LeagueMeet",
+    "date": "2026-02-07",
+    "rank": 6,
+    "record": [
+     3,
+     3,
+     0
+    ],
+    "played": 6,
+    "npOPR": 69.06,
+    "awards": []
+   },
+   {
+    "code": "RONLT",
+    "name": "Romania North League Tournament",
+    "type": "LeagueTournament",
+    "date": "2026-02-22",
+    "rank": 6,
+    "record": [
+     5,
+     1,
+     0
+    ],
+    "played": 6,
+    "npOPR": 86.96,
+    "awards": [
+     {
+      "type": "Innovate",
+      "place": 1
+     }
+    ]
+   },
+   {
+    "code": "ROCMPCND",
+    "name": "Romania Championship - COANDA Division",
+    "type": "Championship",
+    "date": "2026-03-15",
+    "rank": 33,
+    "record": [
+     2,
+     4,
+     0
+    ],
+    "played": 6,
+    "npOPR": 92.5,
+    "awards": []
+   }
+  ]
+ },
+ "25070/2026": {
+  "team": 25070,
+  "name": "TALOS EduRobots",
+  "school": "Family/Community",
+  "city": "Ierapetra",
+  "country": "Greece",
+  "season": 2026,
+  "retrieved": "2026-12-25",
+  "source": "https://ftcscout.org/teams/25070?season=2026",
+  "events": []
+ },
+ "25153/2026": {
+  "team": 25153,
+  "name": "Cartesian Robotics",
+  "school": "ODTU Gelistirme Vakfı Okullari",
+  "city": "Çankaya",
+  "country": "Türkiye",
+  "season": 2026,
+  "retrieved": "2026-12-25",
+  "source": "https://ftcscout.org/teams/25153?season=2026",
+  "events": [
+   {
+    "code": "TREYQ1",
+    "name": "1. Hisar Turnuvası",
+    "type": "Qualifier",
+    "date": "2026-12-05",
+    "rank": 4,
+    "record": [
+     5,
+     1,
+     0
+    ],
+    "played": 6,
+    "npOPR": 37.77,
+    "awards": [
+     {
+      "type": "Finalist",
+      "place": 2
+     },
+     {
+      "type": "Sustain",
+      "place": 1
+     }
+    ]
+   },
+   {
+    "code": "TREYQ2",
+    "name": "2. Hisar Turnuvası",
+    "type": "Qualifier",
+    "date": "2026-12-06",
+    "rank": 2,
+    "record": [
+     5,
+     1,
+     0
+    ],
+    "played": 6,
+    "npOPR": 81.11,
+    "awards": [
+     {
+      "type": "Inspire",
+      "place": 2
+     },
+     {
+      "type": "Finalist",
+      "place": 1
+     }
+    ]
+   },
+   {
+    "code": "TRTUQ1",
+    "name": "1. Piri Reis Turnuvası",
+    "type": "Qualifier",
+    "date": "2026-12-19",
+    "rank": 3,
+    "record": [
+     5,
+     0,
+     0
+    ],
+    "played": 5,
+    "npOPR": 62.51,
+    "awards": [
+     {
+      "type": "Control",
+      "place": 1
+     }
+    ]
+   },
+   {
+    "code": "TRTUQ2",
+    "name": "2. Piri Reis Turnuvası",
+    "type": "Qualifier",
+    "date": "2026-12-20",
+    "rank": 1,
+    "record": [
+     5,
+     0,
+     0
+    ],
+    "played": 5,
+    "npOPR": 106.46,
+    "awards": [
+     {
+      "type": "Inspire",
+      "place": 2
+     },
+     {
+      "type": "Winner",
+      "place": 1
+     }
+    ]
+   }
+  ]
+ },
+ "31678/2025": {
+  "team": 31678,
+  "name": "Cicada Robotics team",
+  "school": "LYBOTICS",
+  "city": "Tripoli",
+  "country": "Libya",
+  "season": 2025,
+  "retrieved": "2026-12-25",
+  "source": "https://ftcscout.org/teams/31678?season=2025",
+  "events": [
+   {
+    "code": "LYGHQ",
+    "name": "Gheryan Qualifying Tournament",
+    "type": "Qualifier",
+    "date": "2025-12-27",
+    "rank": 6,
+    "record": [
+     2,
+     3,
+     0
+    ],
+    "played": 5,
+    "npOPR": 27.2,
+    "awards": [
+     {
+      "type": "Winner",
+      "place": 2
+     },
+     {
+      "type": "Design",
+      "place": 1
+     }
+    ]
+   },
+   {
+    "code": "LYCMP",
+    "name": "Libya Championship",
+    "type": "Championship",
+    "date": "2026-02-07",
+    "rank": 17,
+    "record": [
+     1,
+     4,
+     0
+    ],
+    "played": 5,
+    "npOPR": 35.26,
+    "awards": [
+     {
+      "type": "Connect",
+      "place": 1
+     }
+    ]
+   }
+  ]
+ },
+ "32717/2025": {
+  "team": 32717,
+  "name": "ThunderBolts",
+  "school": "Liceum 166",
+  "city": "Almaty",
+  "country": "Kazakhstan",
+  "season": 2025,
+  "retrieved": "2026-12-25",
+  "source": "https://ftcscout.org/teams/32717?season=2025",
+  "events": [
+   {
+    "code": "KZALQ1",
+    "name": "Almaty FIRST Regional",
+    "type": "Qualifier",
+    "date": "2025-11-23",
+    "rank": 23,
+    "record": [
+     2,
+     3,
+     0
+    ],
+    "played": 5,
+    "npOPR": 44.27,
+    "awards": []
+   },
+   {
+    "code": "KZBIQ",
+    "name": "Bishkek FIRST Regional",
+    "type": "Qualifier",
+    "date": "2025-12-14",
+    "rank": 5,
+    "record": [
+     3,
+     1,
+     1
+    ],
+    "played": 5,
+    "npOPR": 62.87,
+    "awards": [
+     {
+      "type": "Control",
+      "place": 1
+     }
+    ]
+   },
+   {
+    "code": "KZALQ2",
+    "name": "Daryn Qualifier",
+    "type": "Qualifier",
+    "date": "2026-01-06",
+    "rank": 3,
+    "record": [
+     5,
+     0,
+     0
+    ],
+    "played": 5,
+    "npOPR": 105.46,
+    "awards": []
+   },
+   {
+    "code": "KZCMPKER1",
+    "name": "Kazakhstan Central Asia Championship - Kerei Division",
+    "type": "Championship",
+    "date": "2026-02-13",
+    "rank": 12,
+    "record": [
+     6,
+     2,
+     0
+    ],
+    "played": 8,
+    "npOPR": 73.2,
+    "awards": []
+   },
+   {
+    "code": "KZALS1",
+    "name": "Almaty Pre-Houston Scrimmage",
+    "type": "Scrimmage",
+    "date": "2026-04-23",
+    "rank": 5,
+    "record": [
+     3,
+     3,
+     0
+    ],
+    "played": 6,
+    "npOPR": 79.96,
+    "awards": []
+   },
+   {
+    "code": "KZTAS2",
+    "name": "Uzbekistan Championship",
+    "type": "Scrimmage",
+    "date": "2026-04-30",
+    "rank": 24,
+    "record": [
+     2,
+     3,
+     0
+    ],
+    "played": 5,
+    "npOPR": 12.75,
+    "awards": []
+   },
+   {
+    "code": "KZLEOS",
+    "name": "Lepsi FEST",
+    "type": "OffSeason",
+    "date": "2026-06-13",
+    "rank": 13,
+    "record": [
+     1,
+     4,
+     0
+    ],
+    "played": 5,
+    "npOPR": 59.9,
+    "awards": []
+   },
+   {
+    "code": "FPEISTRDIV",
+    "name": "İstanbul Premier Event - Rumeli Division",
+    "type": "Premier",
+    "date": "2026-06-28",
+    "rank": 13,
+    "record": [
+     6,
+     2,
+     0
+    ],
+    "played": 8,
+    "npOPR": 104.06,
+    "awards": []
+   },
+   {
+    "code": "KZALOS1",
+    "name": "Almaty Tech Cup XII",
+    "type": "OffSeason",
+    "date": "2026-07-01",
+    "rank": 7,
+    "record": [
+     5,
+     1,
+     0
+    ],
+    "played": 6,
+    "npOPR": 86.4,
+    "awards": [
+     {
+      "type": "Winner",
+      "place": 1
+     },
+     {
+      "type": "Control",
+      "place": 2
+     }
+    ]
+   }
+  ]
+ },
+ "32717/2026": {
+  "team": 32717,
+  "name": "ThunderBolts",
+  "school": "Liceum 166",
+  "city": "Almaty",
+  "country": "Kazakhstan",
+  "season": 2026,
+  "retrieved": "2026-12-25",
+  "source": "https://ftcscout.org/teams/32717?season=2026",
+  "events": [
+   {
+    "code": "KZASN1",
+    "name": "AI & Digital Bridge Cup 2026",
+    "type": "NonAdvancement",
+    "date": "2026-09-25",
+    "rank": 11,
+    "record": [
+     3,
+     2,
+     0
+    ],
+    "played": 5,
+    "npOPR": 43.53,
+    "awards": []
+   },
+   {
+    "code": "KZALN1",
+    "name": "Almaty FIRST Scrimmage",
+    "type": "NonAdvancement",
+    "date": "2026-10-24",
+    "rank": 3,
+    "record": [
+     4,
+     1,
+     0
+    ],
+    "played": 5,
+    "npOPR": 39.82,
+    "awards": [
+     {
+      "type": "Winner",
+      "place": 2
+     }
+    ]
+   },
+   {
+    "code": "KZALQ2",
+    "name": "Almaty Palantyr FIRST Regional",
+    "type": "Qualifier",
+    "date": "2026-11-29",
+    "rank": 2,
+    "record": [
+     6,
+     0,
+     0
+    ],
+    "played": 6,
+    "npOPR": 71.91,
+    "awards": [
+     {
+      "type": "Finalist",
+      "place": 1
+     },
+     {
+      "type": "Design",
+      "place": 1
+     }
+    ]
+   }
+  ]
+ },
+ "37081/2026": {
+  "team": 37081,
+  "name": "Cameron Robotics",
+  "school": "Family/Community",
+  "city": "Kitchener",
+  "country": "Canada",
+  "season": 2026,
+  "retrieved": "2026-12-25",
+  "source": "https://ftcscout.org/teams/37081?season=2026",
+  "events": [
+   {
+    "code": "CAONWAQ",
+    "name": "Waterloo Qualifier",
+    "type": "Qualifier",
+    "date": "2026-12-06",
+    "rank": 11,
+    "record": [
+     3,
+     2,
+     0
+    ],
+    "played": 5,
+    "npOPR": 39.31,
+    "awards": [
+     {
+      "type": "Innovate",
+      "place": 1
+     }
+    ]
+   }
+  ]
+ },
+ "39635/2026": {
+  "team": 39635,
+  "name": "Sublight",
+  "school": "Family/Community",
+  "city": "Lockport",
+  "country": "USA",
+  "season": 2026,
+  "retrieved": "2026-12-25",
+  "source": "https://ftcscout.org/teams/39635?season=2026",
+  "events": [
+   {
+    "code": "USNYEXSYQ",
+    "name": "Syracuse University Qualifier",
+    "type": "Qualifier",
+    "date": "2026-12-13",
+    "rank": 17,
+    "record": [
+     2,
+     3,
+     0
+    ],
+    "played": 5,
+    "npOPR": 26.18,
+    "awards": [
+     {
+      "type": "Inspire",
+      "place": 3
+     }
+    ]
+   }
+  ]
+ },
+ "9384/2022": {
+  "team": 9384,
+  "name": "Hydraulic Hydras",
+  "school": "John Dewey High School",
+  "city": "Brooklyn",
+  "country": "USA",
+  "season": 2022,
+  "retrieved": "2026-12-25",
+  "source": "https://ftcscout.org/teams/9384?season=2022",
+  "events": [
+   {
+    "code": "USNYNYBRQ",
+    "name": "NY-NYC Qualifier 4",
+    "type": "Qualifier",
+    "date": "2022-12-04",
+    "rank": 6,
+    "record": [
+     4,
+     1,
+     0
+    ],
+    "played": 5,
+    "npOPR": 34.26,
+    "awards": [
+     {
+      "type": "Finalist",
+      "place": 2
+     },
+     {
+      "type": "Design",
+      "place": 3
+     }
+    ]
+   },
+   {
+    "code": "USNYNYBRQ8",
+    "name": "NY-NYC Qualifier 8",
+    "type": "Qualifier",
+    "date": "2023-02-05",
+    "rank": 1,
+    "record": [
+     5,
+     0,
+     0
+    ],
+    "played": 5,
+    "npOPR": 40.3,
+    "awards": [
+     {
+      "type": "Winner",
+      "place": 1
+     },
+     {
+      "type": "Innovate",
+      "place": 2
+     },
+     {
+      "type": "Control",
+      "place": 1
+     }
+    ]
+   },
+   {
+    "code": "USNYNYNYSQ2",
+    "name": "NY-NYC Super Qualifier 2",
+    "type": "SuperQualifier",
+    "date": "2023-02-12",
+    "rank": 5,
+    "record": [
+     4,
+     1,
+     0
+    ],
+    "played": 5,
+    "npOPR": 42.92,
+    "awards": []
+   },
+   {
+    "code": "USNYNYCMP",
+    "name": "New York-NYC CHAMPIONSHIP",
+    "type": "Championship",
+    "date": "2023-03-05",
+    "rank": 9,
+    "record": [
+     4,
+     2,
+     0
+    ],
+    "played": 6,
+    "npOPR": 69.51,
+    "awards": []
+   }
+  ]
+ }
+}

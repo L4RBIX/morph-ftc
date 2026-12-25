@@ -6,6 +6,7 @@ import s from "./Footer.module.css";
 export function Footer({ locale }: { locale: Locale }) {
   const ui = resolve(UI, locale);
   const links = [
+    ["robots", ui.nav.robots],
     ["explore", ui.nav.explore],
     ["compare", ui.nav.compare],
     ["build", ui.nav.build],

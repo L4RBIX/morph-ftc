@@ -1,0 +1,736 @@
+[
+ {
+  "team": 23511,
+  "teamName": "Seattle Solvers",
+  "school": "Community team (independent 501(c)(3))",
+  "country": "USA",
+  "city": "Sammamish, WA",
+  "season": "DECODE 2025-26",
+  "robot": "Cypher",
+  "revision": "v2 (v1 fall 2025, v2 January 2026)",
+  "cad": [
+   {
+    "url": "https://cad.onshape.com/documents/c021b03986672773c2100272/w/74f0a8f10b4c93fb8fe556c1/e/b8bffd930c2a2d8248794936",
+    "platform": "Onshape",
+    "published": "2025-09-10",
+    "formats": [
+     "Onshape native"
+    ],
+    "sizeMB": null,
+    "access": "public link",
+    "reuse": {
+     "status": "team statement",
+     "wording": "free for any team to study, copy, and build on",
+     "url": "https://www.seattlesolvers.com/resources/designs"
+    }
+   }
+  ],
+  "docs": [
+   {
+    "kind": "website",
+    "url": "https://www.seattlesolvers.com/robots/decode-2025-26",
+    "published": null
+   },
+   {
+    "kind": "website",
+    "url": "https://www.seattlesolvers.com/resources/designs",
+    "published": null
+   },
+   {
+    "kind": "website",
+    "url": "https://www.roboftc.org/robots/cypher.html",
+    "published": null
+   },
+   {
+    "kind": "build thread",
+    "url": "https://www.chiefdelphi.com/t/ftc-23511-seattle-solvers-decode-oa-season-thread/506155",
+    "published": "2025-09-10"
+   },
+   {
+    "kind": "portfolio",
+    "url": "https://canva.link/23511worlds2026port",
+    "published": null
+   },
+   {
+    "kind": "code",
+    "url": "https://github.com/FTC-23511/Decode-2026",
+    "published": null
+   },
+   {
+    "kind": "reveal video",
+    "url": "https://www.youtube.com/watch?v=3FkFxwGTW1k",
+    "published": null
+   },
+   {
+    "kind": "reveal video",
+    "url": "https://www.youtube.com/watch?v=GFXoEtIMY48",
+    "published": null
+   },
+   {
+    "kind": "reveal video",
+    "url": "https://www.youtube.com/watch?v=LoU7EZCF1cM",
+    "published": null
+   }
+  ],
+  "architecture": {
+   "drivetrain": {
+    "text": "Coaxial swerve, the team's first season on it, driven by bare 6000 RPM motors with Axon steering servos. 14 x 14.5 in, about 25 lb, aluminium side plates on a carbon-fibre bellypan.",
+    "basis": "verified",
+    "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
+   },
+   "intake": {
+    "text": "v1 pivoted, with compliant and vectored wheels. v2 is fixed in place, changed for reliability.",
+    "basis": "verified",
+    "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
+   },
+   "storage": {
+    "text": "No indexer. Balls sit on the ramp between the intake and the launcher.",
+    "basis": "verified",
+    "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
+   },
+   "transfer": {
+    "text": "A ramp carries balls straight from the intake to the launcher; v1 used a linkage-pivoted ramp to hold them back until firing.",
+    "basis": "verified",
+    "source": "https://www.chiefdelphi.com/t/ftc-23511-seattle-solvers-decode-oa-season-thread/506155"
+   },
+   "sorting": {
+    "text": "None. The team left it out so driving time came first.",
+    "basis": "verified",
+    "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
+   },
+   "shooter": {
+    "text": "Single flywheel, 76 mm wheels, two motors, servo-adjusted hood. v2 added counter-rollers to cut backspin.",
+    "basis": "verified",
+    "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
+   },
+   "aiming": {
+    "text": "Turret turned by two Axon MINI+ servos, up to 300 degrees in v2 (270 in v1). Limelight camera plus Pinpoint odometry, OctoQuad added for Worlds.",
+    "basis": "verified",
+    "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
+   },
+   "strategy": {
+    "text": "Shoot on the move from anywhere on the field with fast cycles, then a tilt mechanism for parking.",
+    "basis": "verified",
+    "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
+   }
+  },
+  "advantages": [
+   {
+    "text": "Can reliably rapid fire from anywhere on the field.",
+    "basis": "verified",
+    "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
+   },
+   {
+    "text": "Small and light: 14 x 14.5 in and about 25 lb.",
+    "basis": "verified",
+    "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
+   },
+   {
+    "text": "Turret keeps the shot on target while the swerve drives any direction, so no 180-degree turns between intake and shot.",
+    "basis": "verified",
+    "source": "https://www.chiefdelphi.com/t/ftc-23511-seattle-solvers-decode-oa-season-thread/506155"
+   }
+  ],
+  "disadvantages": [
+   {
+    "text": "Cannot sort colours, so it gives up pattern points that a sorter would collect.",
+    "basis": "verified",
+    "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
+   },
+   {
+    "text": "A team mentor said the servo turret showed its downsides at Championship and some designers wished they had used a motor.",
+    "basis": "verified",
+    "source": "https://www.chiefdelphi.com/t/an-ftc-students-program-retrospective/520303"
+   }
+  ],
+  "lessons": [
+   {
+    "text": "Prototype foam on a spinning wheel tore off even at 6000 RPM; moving the foam to the fixed backing solved it.",
+    "basis": "verified",
+    "source": "https://www.chiefdelphi.com/t/ftc-23511-seattle-solvers-decode-oa-season-thread/506155"
+   },
+   {
+    "text": "More than 90 degrees of ball contact with the wheel gave higher and steadier shot speed.",
+    "basis": "verified",
+    "source": "https://www.chiefdelphi.com/t/ftc-23511-seattle-solvers-decode-oa-season-thread/506155"
+   },
+   {
+    "text": "A floppy, unpowered pivot on the front roller hurt intaking; it needed rigidity.",
+    "basis": "verified",
+    "source": "https://www.chiefdelphi.com/t/ftc-23511-seattle-solvers-decode-oa-season-thread/506155"
+   },
+   {
+    "text": "One flywheel motor recovered too slowly between shots, so the final launcher uses two.",
+    "basis": "verified",
+    "source": "https://www.chiefdelphi.com/t/ftc-23511-seattle-solvers-decode-oa-season-thread/506155"
+   },
+   {
+    "text": "The pivoting intake was made fixed in v2 for reliability.",
+    "basis": "verified",
+    "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
+   }
+  ],
+  "performance": [
+   {
+    "what": "Washington State Championship, qualification",
+    "value": "Ranked 1st, 5-1-0; Think Award 2nd; 1st alliance captain",
+    "date": "2026-01-31",
+    "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
+   },
+   {
+    "what": "Capek Super Qualifier",
+    "value": "Winning alliance (2nd team); Sustain Award 1st",
+    "date": "2026-01-18",
+    "source": "https://ftcscout.org/teams/23511?season=2025"
+   },
+   {
+    "what": "Tesla League Tournament",
+    "value": "Inspire Award 2nd; finalist alliance captain",
+    "date": "2025-12-14",
+    "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
+   },
+   {
+    "what": "FIRST World Championship, Lovelace Division",
+    "value": "Ranked 4th, 7-2-1; Inspire Award 2nd",
+    "date": "2026-05-02",
+    "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
+   },
+   {
+    "what": "FTCScout season best OPR (total points, no penalties)",
+    "value": "136.7",
+    "date": "2026-01-31",
+    "source": "https://ftcscout.org/teams/23511?season=2025"
+   }
+  ],
+  "notes": "Strongest permission in the set from a team page. The statement covers FTC teams studying, copying and building on the CAD; it says nothing about re-hosting the files, so link to the original. Document is still edited (last change seen 2026-12-24), so geometry can move. A second Worlds robot, Enigma, was built but Cypher is the robot that competed."
+ },
+ {
+  "team": 24310,
+  "teamName": "EXOROS",
+  "school": "Colegiul Tehnic \"George Baritiu\" Baia Mare",
+  "country": "Romania",
+  "city": "Baia Mare",
+  "season": "DECODE 2025-26",
+  "robot": "Sideswipe",
+  "revision": "V1",
+  "cad": [
+   {
+    "url": "https://github.com/adisimaimulte1/ftc-cad-archive/releases/tag/sideswipe-v1",
+    "platform": "GitHub",
+    "published": "2026-09-11",
+    "formats": [
+     "STEP",
+     "F3Z (Fusion 360)"
+    ],
+    "sizeMB": 592.6,
+    "access": "public download",
+    "reuse": {
+     "status": "licence",
+     "wording": "available for personal, educational, research, and non-commercial use",
+     "url": "https://github.com/adisimaimulte1/ftc-cad-archive/blob/main/LICENSE.md"
+    }
+   },
+   {
+    "url": "https://a360.co/4ximGOP",
+    "platform": "Fusion",
+    "published": null,
+    "formats": [
+     "Fusion web viewer"
+    ],
+    "sizeMB": null,
+    "access": "public link",
+    "reuse": {
+     "status": "licence",
+     "wording": "available for personal, educational, research, and non-commercial use",
+     "url": "https://github.com/adisimaimulte1/ftc-cad-archive/blob/main/LICENSE.md"
+    }
+   }
+  ],
+  "docs": [
+   {
+    "kind": "website",
+    "url": "https://adriancontras.dev/",
+    "published": null
+   },
+   {
+    "kind": "website",
+    "url": "https://canva.link/r0n7cg3halsxqgx",
+    "published": null
+   }
+  ],
+  "architecture": {
+   "drivetrain": {
+    "text": "Began as mecanum, converted to swerve during development.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   },
+   "intake": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "storage": {
+    "text": "Three-position rotating spindexer with passive ball retention.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   },
+   "transfer": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "sorting": {
+    "text": "The spindexer sorts by position.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   },
+   "shooter": {
+    "text": "Single flywheel on a turret with an adjustable hood.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   },
+   "aiming": {
+    "text": "Turret.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   },
+   "strategy": {
+    "text": "Tilting over-center endgame.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   }
+  },
+  "advantages": [
+   {
+    "text": "First full system: drive, intake, sorting, shooting and endgame on one robot.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   },
+   {
+    "text": "Interlocking plate chassis for rigidity.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   }
+  ],
+  "disadvantages": [
+   {
+    "text": "Too heavy, with tight extension margins.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   },
+   {
+    "text": "Intake geometry and spindexer reliability were weak points.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   },
+   {
+    "text": "Shooter recovered too slowly between shots.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   }
+  ],
+  "lessons": [
+   {
+    "text": "Its weight, intake, spindexer, shooter recovery and extension problems are listed by the designer as the reasons V2 exists.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   },
+   {
+    "text": "Started on mecanum, then switched to swerve for positioning and packaging.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   }
+  ],
+  "performance": [],
+  "notes": "Custom licence by Adrian Contraș: modify, manufacture and show modified versions for non-commercial use, with credit, changes marked, the licence referenced and no implied endorsement. No resale. Prototype: the archive lists it as a concept, not a competition robot, so it has no results of its own."
+ },
+ {
+  "team": 24310,
+  "teamName": "EXOROS",
+  "school": "Colegiul Tehnic \"George Baritiu\" Baia Mare",
+  "country": "Romania",
+  "city": "Baia Mare",
+  "season": "DECODE 2025-26",
+  "robot": "Sideswipe",
+  "revision": "V2",
+  "cad": [
+   {
+    "url": "https://github.com/adisimaimulte1/ftc-cad-archive/releases/tag/sideswipe-v2",
+    "platform": "GitHub",
+    "published": "2026-09-11",
+    "formats": [
+     "STEP",
+     "F3Z (Fusion 360)"
+    ],
+    "sizeMB": 1224.25,
+    "access": "public download",
+    "reuse": {
+     "status": "licence",
+     "wording": "available for personal, educational, research, and non-commercial use",
+     "url": "https://github.com/adisimaimulte1/ftc-cad-archive/blob/main/LICENSE.md"
+    }
+   },
+   {
+    "url": "https://a360.co/4A1exk2",
+    "platform": "Fusion",
+    "published": null,
+    "formats": [
+     "Fusion web viewer"
+    ],
+    "sizeMB": null,
+    "access": "public link",
+    "reuse": {
+     "status": "licence",
+     "wording": "available for personal, educational, research, and non-commercial use",
+     "url": "https://github.com/adisimaimulte1/ftc-cad-archive/blob/main/LICENSE.md"
+    }
+   }
+  ],
+  "docs": [
+   {
+    "kind": "website",
+    "url": "https://adriancontras.dev/",
+    "published": null
+   },
+   {
+    "kind": "website",
+    "url": "https://canva.link/r0n7cg3halsxqgx",
+    "published": null
+   }
+  ],
+  "architecture": {
+   "drivetrain": {
+    "text": "Swerve, about 862 RPM at the wheel. About 14 kg robot.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   },
+   "intake": {
+    "text": "Pivoting single roller, about 1150 RPM.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   },
+   "storage": {
+    "text": "Three-position passive spindexer on a lazy-susan bearing, about 290 RPM.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   },
+   "transfer": {
+    "text": "The spindexer feeds the shooter directly.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   },
+   "sorting": {
+    "text": "By spindexer position.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   },
+   "shooter": {
+    "text": "Fixed shooter: dual-motor flywheel with about 861 g of rotating mass.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   },
+   "aiming": {
+    "text": "The swerve drivetrain aims the whole robot instead of a turret. HuskyLens vision.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   },
+   "strategy": {
+    "text": "Belt-driven over-center endgame.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   }
+  },
+  "advantages": [
+   {
+    "text": "Dropped the turret: the swerve base turns the whole robot to aim, which removes a mechanism.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   },
+   {
+    "text": "First Sideswipe that was fully built and competition-tested.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   }
+  ],
+  "disadvantages": [
+   {
+    "text": "Heavy at about 14 kg; V3 cut roughly 21%.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   }
+  ],
+  "lessons": [
+   {
+    "text": "Rebuilt around simpler packaging and reliability after V1.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   }
+  ],
+  "performance": [],
+  "notes": "Custom licence by Adrian Contraș: modify, manufacture and show modified versions for non-commercial use, with credit, changes marked, the licence referenced and no implied endorsement. No resale. No result on the page is tied to V2 by date, so none is recorded here. STEP file is 1.2 GB."
+ },
+ {
+  "team": 24310,
+  "teamName": "EXOROS",
+  "school": "Colegiul Tehnic \"George Baritiu\" Baia Mare",
+  "country": "Romania",
+  "city": "Baia Mare",
+  "season": "DECODE 2025-26",
+  "robot": "Sideswipe",
+  "revision": "V3",
+  "cad": [
+   {
+    "url": "https://github.com/adisimaimulte1/ftc-cad-archive/releases/tag/sideswipe-v3",
+    "platform": "GitHub",
+    "published": "2026-09-11",
+    "formats": [
+     "STEP",
+     "F3Z (Fusion 360)"
+    ],
+    "sizeMB": 406.03,
+    "access": "public download",
+    "reuse": {
+     "status": "licence",
+     "wording": "available for personal, educational, research, and non-commercial use",
+     "url": "https://github.com/adisimaimulte1/ftc-cad-archive/blob/main/LICENSE.md"
+    }
+   },
+   {
+    "url": "https://a360.co/3T76xgV",
+    "platform": "Fusion",
+    "published": null,
+    "formats": [
+     "Fusion web viewer"
+    ],
+    "sizeMB": null,
+    "access": "public link",
+    "reuse": {
+     "status": "licence",
+     "wording": "available for personal, educational, research, and non-commercial use",
+     "url": "https://github.com/adisimaimulte1/ftc-cad-archive/blob/main/LICENSE.md"
+    }
+   }
+  ],
+  "docs": [
+   {
+    "kind": "website",
+    "url": "https://adriancontras.dev/",
+    "published": null
+   },
+   {
+    "kind": "website",
+    "url": "https://canva.link/r0n7cg3halsxqgx",
+    "published": null
+   },
+   {
+    "kind": "code",
+    "url": "https://github.com/exorosFTC/DeCodE",
+    "published": null
+   }
+  ],
+  "architecture": {
+   "drivetrain": {
+    "text": "Custom 3D-printed coaxial swerve, 900 RPM. Pocketed carbon-fibre chassis, 11 kg.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   },
+   "intake": {
+    "text": "Roller intake at 1500 RPM.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   },
+   "storage": {
+    "text": "Spindexer on a bearing stack, 500 RPM.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   },
+   "transfer": {
+    "text": "The spindexer feeds the shooter directly.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   },
+   "sorting": {
+    "text": "Three colour sensors and a magnetic sensor track what is in each slot.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   },
+   "shooter": {
+    "text": "Fixed flywheel shooter carried over from V2; the V3 page does not restate it.",
+    "basis": "inferred",
+    "source": "https://adriancontras.dev/"
+   },
+   "aiming": {
+    "text": "Two odometry pods with a Pinpoint computer; the swerve base turns the robot to aim.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   },
+   "strategy": {
+    "text": "Endgame lift on MGN rails, 38 cm in about 1.5 s.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   }
+  },
+  "advantages": [
+   {
+    "text": "11 kg and 13 x 13 in, down from about 14 kg on V2.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   },
+   {
+    "text": "Shoots three balls in about 0.3 s.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   },
+   {
+    "text": "Spindexer about 72% faster than V2 (500 vs 290 RPM).",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   }
+  ],
+  "disadvantages": [
+   {
+    "text": "A cable snapped and the robot died completely in a Regionals playoff match.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   },
+   {
+    "text": "Rank 33 of its division at the Romania Championship (2-4-0) despite the hardware gains.",
+    "basis": "verified",
+    "source": "https://ftcscout.org/teams/24310?season=2025"
+   }
+  ],
+  "lessons": [
+   {
+    "text": "Weight came out through a pocketed carbon-fibre chassis, bare motors and carbon-fibre shafts.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   },
+   {
+    "text": "Wire routing is a match-loss risk: one snapped cable ended a playoff match.",
+    "basis": "verified",
+    "source": "https://adriancontras.dev/"
+   }
+  ],
+  "performance": [
+   {
+    "what": "Romania North League Tournament",
+    "value": "Ranked 6th, 5-1-0; Innovate Award 1st",
+    "date": "2026-02-22",
+    "source": "https://ftcscout.org/teams/24310?season=2025"
+   },
+   {
+    "what": "Romania Championship, Coanda Division",
+    "value": "Ranked 33rd, 2-4-0",
+    "date": "2026-03-15",
+    "source": "https://ftcscout.org/teams/24310?season=2025"
+   },
+   {
+    "what": "FTCScout season best OPR (total points, no penalties)",
+    "value": "92.5",
+    "date": "2026-03-15",
+    "source": "https://ftcscout.org/teams/24310?season=2025"
+   }
+  ],
+  "notes": "Custom licence by Adrian Contraș: modify, manufacture and show modified versions for non-commercial use, with credit, changes marked, the licence referenced and no implied endorsement. No resale. The designer's page calls V3 the final competition robot; which revision ran at each league meet is not stated."
+ },
+ {
+  "team": 31678,
+  "teamName": "Cicada Robotics Team with 19348 LYBOTICS Matrix Roboteam",
+  "school": "LYBOTICS",
+  "country": "Libya",
+  "city": "Tripoli",
+  "season": "DECODE 2025-26",
+  "robot": "Cicada x Matrix 30-hour robot",
+  "revision": null,
+  "cad": [
+   {
+    "url": "https://github.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-",
+    "platform": "GitHub",
+    "published": "2025-09-10",
+    "formats": [
+     "ZIP (contents not opened)"
+    ],
+    "sizeMB": 23.6,
+    "access": "public download",
+    "reuse": {
+     "status": "licence",
+     "wording": "free and unencumbered software released into the public domain",
+     "url": "https://github.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-/blob/main/LICENSE"
+    }
+   }
+  ],
+  "docs": [
+   {
+    "kind": "website",
+    "url": "https://www.lybotics.com/",
+    "published": null
+   }
+  ],
+  "architecture": {
+   "drivetrain": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "intake": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "storage": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "transfer": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "sorting": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "shooter": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "aiming": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   },
+   "strategy": {
+    "text": "Not established from a first-party source.",
+    "basis": "unknown",
+    "source": null
+   }
+  },
+  "advantages": [],
+  "disadvantages": [],
+  "lessons": [],
+  "performance": [
+   {
+    "what": "31678: Gheryan Qualifying Tournament",
+    "value": "Ranked 6th, 2-3-0; winning alliance (2nd team); Design Award 1st",
+    "date": "2025-12-27",
+    "source": "https://ftcscout.org/teams/31678?season=2025"
+   },
+   {
+    "what": "31678: Libya Championship",
+    "value": "Ranked 17th, 1-4-0; Connect Award 1st",
+    "date": "2026-02-07",
+    "source": "https://ftcscout.org/teams/31678?season=2025"
+   },
+   {
+    "what": "19348: Sabha Qualifying Tournament",
+    "value": "Ranked 3rd, 3-2-0; finalist alliance captain; Design Award 1st",
+    "date": "2026-01-10",
+    "source": "https://ftcscout.org/teams/19348?season=2025"
+   }
+  ],
+  "notes": "Unlicense: anyone may copy, modify, publish and sell. Repository description also says 'open source feel free to download'. Built for a robot-in-30-hours challenge at the start of the season; whether this exact robot was used at the listed events is not stated. No README, so mechanisms are not described by the team."
+ }
+]

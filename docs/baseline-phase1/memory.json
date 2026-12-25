@@ -1,0 +1,166 @@
+{
+ "base": "http://localhost:3200",
+ "date": "2026-12-25T12:06:58.505Z",
+ "rows": [
+  {
+   "loop": 0,
+   "route": "/en",
+   "heapMb": 9.8,
+   "rendererMb": 317,
+   "gpuMb": 107,
+   "canvases": 1
+  },
+  {
+   "loop": 0,
+   "route": "/en/explore/single-turret",
+   "heapMb": 11.5,
+   "rendererMb": 318,
+   "gpuMb": 115,
+   "canvases": 1
+  },
+  {
+   "loop": 0,
+   "route": "/en/compare",
+   "heapMb": 13.1,
+   "rendererMb": 333,
+   "gpuMb": 143,
+   "canvases": 2
+  },
+  {
+   "loop": 0,
+   "route": "/en/explore/mecanum",
+   "heapMb": 12.4,
+   "rendererMb": 309,
+   "gpuMb": 116,
+   "canvases": 1
+  },
+  {
+   "loop": 0,
+   "route": "/en/explore/active-sorting",
+   "heapMb": 12.4,
+   "rendererMb": 312,
+   "gpuMb": 113,
+   "canvases": 1
+  },
+  {
+   "loop": 1,
+   "route": "/en",
+   "heapMb": 12.7,
+   "rendererMb": 312,
+   "gpuMb": 121,
+   "canvases": 1
+  },
+  {
+   "loop": 1,
+   "route": "/en/explore/single-turret",
+   "heapMb": 12.9,
+   "rendererMb": 316,
+   "gpuMb": 122,
+   "canvases": 1
+  },
+  {
+   "loop": 1,
+   "route": "/en/compare",
+   "heapMb": 14.3,
+   "rendererMb": 308,
+   "gpuMb": 131,
+   "canvases": 2
+  },
+  {
+   "loop": 1,
+   "route": "/en/explore/mecanum",
+   "heapMb": 13.4,
+   "rendererMb": 294,
+   "gpuMb": 112,
+   "canvases": 1
+  },
+  {
+   "loop": 1,
+   "route": "/en/explore/active-sorting",
+   "heapMb": 13.2,
+   "rendererMb": 289,
+   "gpuMb": 103,
+   "canvases": 1
+  },
+  {
+   "loop": 2,
+   "route": "/en",
+   "heapMb": 13.5,
+   "rendererMb": 283,
+   "gpuMb": 115,
+   "canvases": 1
+  },
+  {
+   "loop": 2,
+   "route": "/en/explore/single-turret",
+   "heapMb": 13.8,
+   "rendererMb": 274,
+   "gpuMb": 120,
+   "canvases": 1
+  },
+  {
+   "loop": 2,
+   "route": "/en/compare",
+   "heapMb": 14.9,
+   "rendererMb": 288,
+   "gpuMb": 120,
+   "canvases": 2
+  },
+  {
+   "loop": 2,
+   "route": "/en/explore/mecanum",
+   "heapMb": 13.9,
+   "rendererMb": 274,
+   "gpuMb": 101,
+   "canvases": 1
+  },
+  {
+   "loop": 2,
+   "route": "/en/explore/active-sorting",
+   "heapMb": 13.7,
+   "rendererMb": 286,
+   "gpuMb": 95,
+   "canvases": 1
+  },
+  {
+   "loop": 3,
+   "route": "/en",
+   "heapMb": 13.9,
+   "rendererMb": 306,
+   "gpuMb": 110,
+   "canvases": 1
+  },
+  {
+   "loop": 3,
+   "route": "/en/explore/single-turret",
+   "heapMb": 14.1,
+   "rendererMb": 302,
+   "gpuMb": 110,
+   "canvases": 1
+  },
+  {
+   "loop": 3,
+   "route": "/en/compare",
+   "heapMb": 15.3,
+   "rendererMb": 295,
+   "gpuMb": 121,
+   "canvases": 2
+  },
+  {
+   "loop": 3,
+   "route": "/en/explore/mecanum",
+   "heapMb": 14.2,
+   "rendererMb": 285,
+   "gpuMb": 106,
+   "canvases": 1
+  },
+  {
+   "loop": 3,
+   "route": "/en/explore/active-sorting",
+   "heapMb": 14,
+   "rendererMb": 286,
+   "gpuMb": 94,
+   "canvases": 1
+  }
+ ]
+}

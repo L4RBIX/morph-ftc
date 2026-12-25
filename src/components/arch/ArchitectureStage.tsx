@@ -1,66 +1,85 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useCallback, useRef, useState } from "react";
+import Link from "next/link";
+import { useState } from "react";
 import { useLocale } from "@/components/kit/Locale";
 import { Scrub, Transport } from "@/components/kit/Scrub";
-import { SceneBoundary, Stage, useWebgl, type StagePart } from "@/components/kit/Stage";
-import stage from "@/components/kit/Stage.module.css";
+import { Stage, type StagePart } from "@/components/kit/Stage";
 import { usePlayer } from "@/components/kit/usePlayer";
-import type { Architecture, ArchitectureId } from "@/content/types";
+import { Views } from "@/components/kit/Views";
+import type { ArchitectureId, Family } from "@/content/types";
+import type { View } from "@/three/Director";
 import s from "./arch.module.css";
 
-const EnelScene = dynamic(() => import("@/three/EnelScene"), { ssr: false });
+/** A real robot that uses this mechanism, and which of its parts to look at. */
+export type Example = { slug: string; name: string; kind: string; focus: string[]; parts: StagePart[] };
+type Props = { id: ArchitectureId; family: Family; name: string; thesis: string; parts: StagePart[]; stageNames: string[]; stageTexts: string[]; examples: Example[] };
 
-type Props = { id: ArchitectureId; name: string; thesis: string; parts: StagePart[]; stageNames: string[]; stageTexts: string[]; enel?: Architecture["enel"] };
-
-export function ArchitectureStage(props: Props) {
-  const { ui } = useLocale();
-  const [cad, setCad] = useState(false);
-  const webgl = useWebgl();
+/** The mechanism on a team's own robot where one exists, and the principle drawn on its own beside it. */
+export function ArchitectureStage({ id, family, name, thesis, parts, stageNames, stageTexts, examples }: Props) {
+  const { locale, ui } = useLocale();
+  const player = usePlayer();
+  const [shown, setShown] = useState(examples[0]?.slug ?? "");
+  const [labels, setLabels] = useState(true);
+  const [view, setView] = useState<{ name: View; key: number }>({ name: "hero", key: 0 });
+  const real = examples.find((e) => e.slug === shown);
+  const list = real?.parts ?? parts;
   return (
     <section className={s.hero} data-theme="light">
       <header className={s.title}>
-        <h1 className="t-lg">{props.name}</h1>
-        <p className="t-md fg-3">{props.thesis}</p>
+        <h1 className="t-lg">{name}</h1>
+        <p className="t-md fg-3">{thesis}</p>
       </header>
-      {cad && props.enel ? <Cad group={props.enel} /> : <Concept {...props} />}
+      <div className={s.view}>
+        <Stage
+          key={shown || id}
+          subject={real ? { robot: real.slug, focus: real.focus, family } : { concept: id }}
+          id={shown || id}
+          name={real ? `${name}, ${real.name}` : name}
+          kind={real?.kind ?? ui.viewer.concept}
+          parts={list}
+          player={player}
+          labels={labels}
+          view={view.name}
+          viewKey={view.key}
+          priority
+          fine
+        />
+      </div>
       <div className={s.kind}>
-        <p className="t-note fg-2">{cad ? ui.viewer.cad : ui.viewer.concept}</p>
-        {props.enel && webgl && (
-          <div className={s.swap} role="group">
-            <button type="button" aria-pressed={!cad} onClick={() => setCad(false)}>
-              {ui.viewer.showConcept}
-            </button>
-            <button type="button" aria-pressed={cad} onClick={() => setCad(true)}>
-              {ui.viewer.showCad}
+        {examples.length > 0 && (
+          <div className={s.swap} role="group" aria-label={ui.arch.shownOn}>
+            {examples.map((e) => (
+              <button key={e.slug} type="button" aria-pressed={shown === e.slug} onClick={() => setShown(e.slug)}>
+                {e.name}
+              </button>
+            ))}
+            <button type="button" aria-pressed={!real} onClick={() => setShown("")}>
+              {ui.arch.principle}
             </button>
           </div>
         )}
-      </div>
-    </section>
-  );
-}
-
-function Concept({ id, name, parts, stageNames, stageTexts }: Props) {
-  const { ui } = useLocale();
-  const player = usePlayer();
-  const [labels, setLabels] = useState(true);
-  const [view, setView] = useState(0);
-  return (
-    <>
-      <div className={s.view}>
-        <Stage id={id} name={name} parts={parts} player={player} labels={labels} resetKey={view} priority />
+        <p className="t-note fg-2">
+          {real ? real.kind : ui.viewer.concept}
+          {real && (
+            <>
+              {". "}
+              <Link className="lk" href={`/${locale}/robots/${real.slug}`}>
+                {ui.arch.wholeRobot}
+              </Link>
+            </>
+          )}
+        </p>
       </div>
       <div className={s.controls}>
-        <Transport player={player}>
-          <button type="button" className={s.tool} aria-pressed={labels} onClick={() => setLabels(!labels)}>
-            {ui.viewer.labels}
-          </button>
-          <button type="button" className={s.tool} onClick={() => setView((n) => n + 1)}>
-            {ui.viewer.reset}
-          </button>
-        </Transport>
+        <div className={s.toolbox}>
+          <Transport player={player} open={real ? ui.viewer.open : undefined}>
+            <button type="button" className={s.tool} aria-pressed={labels} onClick={() => setLabels(!labels)}>
+              {ui.viewer.labels}
+            </button>
+          </Transport>
+          <Views view={view.name} onView={(v) => setView((o) => ({ name: v, key: o.key + 1 }))} />
+        </div>
         <div>
           <p className={s.now} aria-live="polite">
             {stageTexts[player.stage]}
@@ -69,7 +88,7 @@ function Concept({ id, name, parts, stageNames, stageTexts }: Props) {
         </div>
       </div>
       <ol className={s.partList}>
-        {parts.map((p, i) => (
+        {list.map((p, i) => (
           <li key={p.id}>
             <span className="t-num">{i + 1}</span>
             <div>
@@ -79,35 +98,6 @@ function Concept({ id, name, parts, stageNames, stageTexts }: Props) {
           </li>
         ))}
       </ol>
-    </>
-  );
-}
-
-function Cad({ group }: { group: NonNullable<Architecture["enel"]> }) {
-  const { ui } = useLocale();
-  const player = usePlayer();
-  const box = useRef<HTMLDivElement>(null);
-  const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
-  const ready = useCallback(() => setState("ready"), []);
-  const fail = useCallback(() => setState("failed"), []);
-  return (
-    <>
-      <div className={s.view}>
-        <div className={stage.stage} ref={box} data-state={state} data-labels="false">
-          <SceneBoundary onError={fail}>
-            <EnelScene className={stage.canvas} head={player.head} group={group} container={box} label={ui.viewer.cad} onReady={ready} />
-          </SceneBoundary>
-          {state !== "ready" && (
-            <p className={stage.status} role="status">
-              {state === "loading" ? ui.viewer.loading : ui.viewer.failed}
-            </p>
-          )}
-        </div>
-      </div>
-      <div className={s.controls}>
-        <Transport player={player} simple />
-        <Scrub player={player} stages={[]} ends={ui.viewer.ends as [string, string]} />
-      </div>
-    </>
+    </section>
   );
 }

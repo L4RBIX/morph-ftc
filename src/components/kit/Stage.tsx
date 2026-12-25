@@ -2,14 +2,16 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { Component, useCallback, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import type { ArchitectureId } from "@/content/types";
+import { Component, useCallback, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from "react";
+import type { ArchitectureId, Family } from "@/content/types";
+import type { CameraLink, View } from "@/three/Director";
 import type { StudioTone } from "@/three/Studio";
 import { useLocale } from "./Locale";
 import s from "./Stage.module.css";
 import type { Player } from "./usePlayer";
 
 const MechanismScene = dynamic(() => import("@/three/MechanismScene"), { ssr: false });
+const RobotScene = dynamic(() => import("@/three/robot/RobotScene"), { ssr: false });
 
 let webgl: boolean | undefined;
 /** Checked once per page load. The test context is released straight away. */
@@ -38,34 +40,42 @@ export class SceneBoundary extends Component<{ children: ReactNode; onError: () 
   }
 }
 
-export type StagePart = { id: string; name: string; note: string };
+/** `n` is the number at its pin, when it has to match another stage. */
+export type StagePart = { id: string; name: string; note: string; n?: number };
 
-export function Stage({
-  id,
-  name,
-  parts,
-  player,
-  tone = "light",
-  labels = true,
-  orbit = true,
-  compact = false,
-  priority = false,
-  resetKey,
-  children,
-}: {
-  id: ArchitectureId;
+/** What stands on the stage: a team's own CAD, or a model drawn to explain a principle. */
+export type Subject = { robot: string; focus?: readonly string[] | null; family?: Family } | { concept: ArchitectureId };
+
+type Props = {
+  subject: Subject;
+  /** Unique on the page. */
+  id: string;
   name: string;
+  /** Says what the viewer is looking at: whose CAD, or that it is a concept. */
+  kind: string;
   parts: StagePart[];
   player: Player;
   tone?: StudioTone;
   labels?: boolean;
-  orbit?: boolean;
-  /** Smaller label area, for two stages side by side. */
+  drag?: boolean;
+  zoom?: boolean;
+  /** Numbers instead of written labels, for two stages side by side. */
   compact?: boolean;
   priority?: boolean;
-  resetKey?: number;
+  view?: View;
+  viewKey?: number;
+  link?: RefObject<CameraLink>;
+  /** Below 1 the robot is drawn smaller, to keep a common scale with its neighbour. */
+  size?: number;
+  fine?: boolean;
   children?: ReactNode;
-}) {
+};
+
+/**
+ * One robot or mechanism. The photograph is there first; the live model takes its place, from the same camera,
+ * once it has loaded. Loading shows as the datum line filling along the bottom edge, clear of every caption.
+ */
+export function Stage({ subject, id, name, kind, parts, player, tone = "light", labels = true, drag = true, zoom = true, compact = false, priority = false, view, viewKey, link, size = 1, fine, children }: Props) {
   const { ui } = useLocale();
   const box = useRef<HTMLDivElement>(null);
   const supported = useWebgl();
@@ -73,12 +83,23 @@ export function Stage({
   const [tries, setTries] = useState(0);
   const ready = useCallback(() => setState("ready"), []);
   const fail = useCallback(() => setState("failed"), []);
+  const progress = useCallback((v: number) => box.current?.style.setProperty("--load", v.toFixed(3)), []);
+  const robot = "robot" in subject ? subject : null;
+  const shared = { className: s.canvas, id, head: player.head, container: box, tone, drag, zoom, exploded: player.explode, view, viewKey, link, label: `${name}. ${kind}`, onReady: ready, onError: fail };
   return (
-    <div className={s.stage} ref={box} data-state={supported ? state : "off"} data-labels={labels} data-compact={compact}>
-      <Image className={s.poster} src={`/posters/${id}.webp`} alt="" width={1200} height={900} priority={priority} sizes={compact ? "50vw" : "80vw"} />
+    <div className={s.stage} ref={box} data-state={supported ? state : "off"} data-labels={labels} data-compact={compact} data-robot={!!robot} style={{ "--size": size } as React.CSSProperties}>
+      {robot ? (
+        <Image className={s.photo} data-part={!!robot.focus} src={`/robots/${robot.robot}/front.webp`} alt="" width={2000} height={1375} priority={priority} sizes={compact ? "50vw" : "90vw"} />
+      ) : (
+        <Image className={s.poster} src={`/posters/${(subject as { concept: string }).concept}.webp`} alt="" width={1200} height={900} priority={priority} sizes={compact ? "50vw" : "80vw"} />
+      )}
       {supported && state !== "failed" && (
         <SceneBoundary key={tries} onError={fail}>
-          <MechanismScene className={s.canvas} id={id} head={player.head} container={box} tone={tone} orbit={orbit} resetKey={resetKey} fit={compact ? 1.25 : 1.3} scale={compact ? 0.82 : 0.8} label={`${name}. ${ui.viewer.concept}`} onReady={ready} onError={fail} />
+          {robot ? (
+            <RobotScene {...shared} slug={robot.robot} focus={robot.focus} family={robot.family} size={size} fine={fine} onProgress={progress} />
+          ) : (
+            <MechanismScene {...shared} mechanism={(subject as { concept: ArchitectureId }).concept} />
+          )}
         </SceneBoundary>
       )}
       <svg className={s.leaders} aria-hidden="true">
@@ -87,7 +108,7 @@ export function Stage({
             <path data-line={p.id} />
             <g data-dot={p.id}>
               <circle r="3" />
-              <text y="4">{i + 1}</text>
+              <text y="4">{p.n ?? i + 1}</text>
             </g>
           </g>
         ))}
@@ -100,13 +121,12 @@ export function Stage({
           </div>
         ))}
       </div>
-      {supported && state === "loading" && (
-        <p className={s.status} role="status">
-          {ui.viewer.loading}
-        </p>
-      )}
+      <span className={s.load} aria-hidden="true" />
+      <p className="vh" role="status">
+        {supported && state === "loading" ? ui.viewer.loading : ""}
+      </p>
       {(!supported || state === "failed") && (
-        <div className={s.status} role="alert">
+        <div className={s.trouble} role="alert">
           <p>{supported ? ui.viewer.failed : ui.viewer.noWebgl}</p>
           {supported && (
             <button

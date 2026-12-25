@@ -106,7 +106,6 @@ export const SHOOTERS: Architecture[] = [
       { team: "28395 Pixel Raptors", what: l("Fixed shooter, then a locked turret, then 300° of travel", "Сначала неподвижный шутер, затем заблокированная турель, затем ход 300°", "Алдымен бекітілген атқыш, кейін құлыпталған турель, сосын 300° жүріс"), source: "raptors" },
       { team: "16010 Astra Machina", what: l("Lazy susan, 16T to 84T drive, public CAD", "Lazy susan, привод 16:84, открытый CAD", "Lazy susan, 16:84 жетек, ашық CAD"), source: "explorer" },
     ],
-    enel: "turret",
     sources: ["gm0-turret", "eclipse", "raptors", "explorer", "ev-meet", "manual", "enel"],
   },
   {

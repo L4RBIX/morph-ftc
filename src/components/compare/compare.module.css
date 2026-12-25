@@ -6,9 +6,29 @@
   grid-template-rows: auto minmax(0, 1fr) auto;
   padding-top: var(--nav);
 }
+/* What is compared and from where. When is at the bottom, on the scrub line. */
 .question {
-  padding: 8px var(--edge);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 32px;
+  padding: 4px var(--edge);
   border-bottom: 1px solid var(--line);
+}
+.show {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--t-sm);
+}
+.show > span {
+  color: var(--fg-3);
+}
+.cameras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  margin-left: auto;
 }
 .question select {
   height: 44px;
@@ -50,9 +70,16 @@
   background-color: transparent;
   text-overflow: ellipsis;
 }
+.kind {
+  margin-top: 2px;
+}
 .view {
   position: absolute;
-  inset: 72px 0 84px;
+  inset: 40px 0 56px;
+}
+/* A studio wall behind the dark side, so black plates never stand on black. */
+.side[data-theme="dark"] {
+  background: radial-gradient(70% 62% at 50% 54%, #45423b 0%, #24231f 54%, #0e0e0d 100%) var(--bg);
 }
 .now {
   position: relative;
@@ -77,9 +104,32 @@
 .legend[data-on="false"] {
   opacity: 0;
 }
+.legend li {
+  transition: opacity var(--fast) var(--ease);
+}
+.legend li[data-off="true"] {
+  opacity: 0.35;
+}
 .legend b {
   font-weight: 500;
   color: var(--accent);
+}
+.facts {
+  display: grid;
+}
+.facts > div {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 4px 20px;
+  padding-block: 9px;
+  border-top: 1px solid var(--line);
+}
+.facts > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.facts dt {
+  color: var(--fg-3);
 }
 .controls {
   padding: 8px var(--edge) 12px;
@@ -152,7 +202,20 @@
     grid-template-rows: repeat(2, minmax(0, 1fr));
   }
   .question {
+    flex-wrap: nowrap;
+    gap: 24px;
     padding-block: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+  .question > *,
+  .cameras {
+    flex: none;
+    flex-wrap: nowrap;
+  }
+  .facts > div {
+    grid-template-columns: minmax(0, 1fr);
   }
   .legend {
     flex-wrap: nowrap;
@@ -175,7 +238,7 @@
     font-size: 1.375rem;
   }
   .view {
-    inset: 32px 0 56px;
+    inset: 28px 0 48px;
   }
   .now {
     gap: 4px;

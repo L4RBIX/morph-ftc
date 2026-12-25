@@ -1,0 +1,9 @@
+{
+  "slug": "fatdragon-16095",
+  "name": "Overturn",
+  "team": 16095,
+  "frame": { "front": "-y", "up": "+z" },
+  "split": [848, 226, 201, 265, 293],
+  "nodes": {},
+  "rules": []
+}

@@ -1,0 +1,114 @@
+{
+ "cicada-matrix-31678": {
+  "mm": [
+   568,
+   436,
+   447
+  ],
+  "parts": 203,
+  "unique": 88,
+  "triangles": 3889453,
+  "tessellation": {
+   "linearMm": 0.12,
+   "angularRad": 0.35
+  },
+  "web": {},
+  "shots": {}
+ },
+ "crabby-9384": {
+  "mm": [
+   476,
+   431,
+   469
+  ],
+  "parts": 1424,
+  "unique": 173,
+  "triangles": 11361500,
+  "tessellation": {
+   "linearMm": 0.12,
+   "angularRad": 0.35
+  },
+  "web": {},
+  "shots": {}
+ },
+ "enel-32717": {
+  "mm": [
+   509,
+   366,
+   311
+  ],
+  "parts": 1184,
+  "unique": 283,
+  "triangles": 20863572,
+  "tessellation": {
+   "linearMm": 0.09,
+   "angularRad": 0.3
+  },
+  "web": {
+   "std": {
+    "bytes": 2377960,
+    "triangles": 182503,
+    "largestErrorMm": 0.6,
+    "draws": 37
+   },
+   "fine": {
+    "bytes": 5313612,
+    "triangles": 415291,
+    "largestErrorMm": 0.25,
+    "draws": 37
+   }
+  },
+  "shots": {
+   "drivetrain": [
+    720,
+    540,
+    44480
+   ],
+   "exploded": [
+    1800,
+    1500,
+    349550
+   ],
+   "front": [
+    2000,
+    1375,
+    300804
+   ],
+   "intake": [
+    720,
+    540,
+    63250
+   ],
+   "lineup": [
+    576,
+    432,
+    33290
+   ],
+   "rear": [
+    864,
+    576,
+    66840
+   ],
+   "shooter": [
+    720,
+    540,
+    38168
+   ],
+   "side": [
+    864,
+    504,
+    30226
+   ],
+   "top": [
+    720,
+    720,
+    98392
+   ],
+   "turret": [
+    1600,
+    1200,
+    143144
+   ]
+  }
+ }
+}

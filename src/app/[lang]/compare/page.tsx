@@ -1,96 +1,168 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { EvidenceMark, SourceLink } from "@/components/arch/Evidence";
+import { Claims, plain } from "@/components/arch/Claims";
 import arch from "@/components/arch/arch.module.css";
-import { Compare, type FamilyChoice, type Side } from "@/components/compare/Compare";
+import { Compare, type QuestionChoice, type Side } from "@/components/compare/Compare";
 import s from "@/components/compare/compare.module.css";
-import { byId, inFamily } from "@/content/architectures";
 import { FAMILY } from "@/content/families";
+import { CYCLE, DRIVE, factsOf, GROUP, HOOD, INTAKE, LAUNCHER, SEASON, type GroupId, type Robot } from "@/content/robots";
 import { FAMILIES, type Architecture, type Claim } from "@/content/types";
 import { UI } from "@/content/ui";
-import { isLocale, resolve, type Locale } from "@/lib/i18n";
+import { formatNumber, isLocale, resolve } from "@/lib/i18n";
+import { choices, readLook, readPair, type Pick, type Question } from "@/lib/pair";
 import { pageMeta } from "@/lib/site";
+import { stillWidth } from "@/three/robot/still";
 
 type Props = { params: Promise<{ lang: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 
-/** Falls back to a valid pair from one family for any input. */
-async function pair(searchParams: Props["searchParams"]): Promise<[Architecture, Architecture]> {
-  const q = await searchParams;
-  const a = byId(String(q.a)) ?? byId("fixed-shooter")!;
-  const wanted = byId(String(q.b));
-  const b = wanted && wanted.family === a.family && wanted.id !== a.id ? wanted : inFamily(a.family).find((x) => x.id !== a.id)!;
-  if (!byId(String(q.a)) && !wanted) return [a, byId("single-turret")!];
-  return [a, b];
-}
+const teamsOf = (r: Robot) => r.teams.map((t) => `${t.name}${t.number ? ` ${t.number}` : ""}`).join(", ");
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const [a, b] = await pair(searchParams);
-  return pageMeta(lang, "/compare", `${a.name[lang]} / ${b.name[lang]}`, UI.home.compareBody[lang]);
+  const { a, b } = readPair(await searchParams);
+  const name = (x: Pick) => x.robot?.name ?? x.arch!.name[lang];
+  return pageMeta(lang, "/compare", `${name(a)} / ${name(b)}`, UI.home.compareBody[lang]);
 }
 
-function List({ items, locale }: { items: Claim[]; locale: Locale }) {
-  return (
-    <ul className={arch.claims}>
-      {items.map((c) => (
-        <li key={c.text.en}>
-          <p>{c.text[locale]}</p>
-          <p className={arch.meta}>
-            <EvidenceMark kind={c.evidence} locale={locale} />
-            {c.source && <SourceLink id={c.source} />}
-          </p>
-        </li>
-      ))}
-    </ul>
-  );
-}
+const ORDER = Object.keys(GROUP) as GroupId[];
 
 export default async function Page({ params, searchParams }: Props) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const [a, b] = await pair(searchParams);
+  const query = await searchParams;
+  const { question, a, b } = readPair(query);
+  const whole = question === "robots";
   const ui = resolve(UI, lang);
-  const side = (x: Architecture): Side => ({ id: x.id, name: x.name[lang], thesis: x.thesis[lang], parts: resolve(x.parts, lang), stages: x.stages.map((t) => t[lang]) });
-  const families: FamilyChoice[] = FAMILIES.map((f) => ({
-    id: f,
-    question: FAMILY[f].question[lang],
-    stages: FAMILY[f].stages.map((t) => t[lang]),
-    options: inFamily(f).map((x) => ({ id: x.id, name: x.name[lang] })),
+
+  // The same mechanism carries the same number on both sides.
+  const numbered = whole ? ORDER.filter((g) => [a, b].some((x) => x.robot!.groups.some((r) => r.id === g))) : [];
+  const widest = whole ? Math.max(stillWidth(a.id), stillWidth(b.id)) : 1;
+  const side = ({ id, robot, arch: principle, groups }: Pick): Side => {
+    if (!robot)
+      return {
+        id,
+        name: principle!.name[lang],
+        thesis: principle!.thesis[lang],
+        kind: ui.compare.concept,
+        subject: { concept: principle!.id },
+        parts: resolve(principle!.parts, lang),
+        stages: principle!.stages.map((t) => t[lang]),
+        size: 1,
+      };
+    const seen = robot.groups.filter((g) => !groups || groups.includes(g.id));
+    return {
+      id,
+      name: robot.name,
+      thesis: principle ? principle.name[lang] : robot.thesis[lang],
+      kind: `${ui.compare.cadBy.replace("{team}", teamsOf(robot))}, ${SEASON[robot.season].name}`,
+      subject: { robot: id, focus: groups ?? null, family: whole ? undefined : principle!.family },
+      parts: seen.map((g) => ({ id: g.id, name: GROUP[g.id][lang], note: g.note[lang], n: whole ? numbered.indexOf(g.id) + 1 : undefined })),
+      stages: principle ? principle.stages.map((t) => t[lang]) : robot.cycle.map((t, i) => (robot.stages ? `${robot.stages[i][lang]}. ${t[lang]}` : t[lang])),
+      size: whole ? stillWidth(id) / widest : 1,
+    };
+  };
+  const questions: QuestionChoice[] = (["robots", ...FAMILIES] as Question[]).map((q) => ({
+    id: q,
+    name: q === "robots" ? ui.compare.robots : FAMILY[q].question[lang],
+    stages: (q === "robots" ? CYCLE : FAMILY[q].stages).map((t) => t[lang]),
+    options: choices(q).map((x) => ({ id: x.id, name: x.robot?.name ?? x.arch!.name[lang], real: !!x.robot })),
   }));
-  const level = (n: number) => ui.arch.levels[n - 1];
-  const rows: [string, (x: Architecture) => React.ReactNode][] = [
-    [ui.arch.pros, (x) => <List items={x.pros} locale={lang} />],
-    [ui.arch.cons, (x) => <List items={x.cons} locale={lang} />],
-    [ui.arch.mechanical, (x) => <p>{`${level(x.mechanical.level)}. ${x.mechanical.why[lang]}`}</p>],
-    [ui.arch.software, (x) => <p>{`${level(x.software.level)}. ${x.software.why[lang]}`}</p>],
-    [ui.arch.packaging, (x) => <p>{x.packaging[lang]}</p>],
-    [ui.arch.maintenance, (x) => <p>{x.maintenance[lang]}</p>],
-    [ui.arch.failures, (x) => <ul className={arch.fails}>{x.failures.map((f) => <li key={f.en}>{f[lang]}</li>)}</ul>],
-    [ui.arch.season, (x) => <List items={x.season} locale={lang} />],
-    [ui.arch.suits, (x) => <p>{x.suits[lang]}</p>],
+
+  const level = (n: number, why: string) => <p>{`${ui.arch.levels[n - 1]}. ${why}`}</p>;
+  const claims = (items: readonly Claim[], r?: Robot) => <Claims items={plain(items, lang, r?.sources)} locale={lang} />;
+  type Row = [string, (x: Pick) => React.ReactNode];
+  const robotRows: Row[] = [
+    [
+      ui.compare.facts,
+      ({ robot }) => {
+        const r = robot!;
+        const f = factsOf(r.slug);
+        const line: [string, React.ReactNode][] = [
+          [`${ui.robot.size}, mm`, f.mm.join(" × ")],
+          [ui.robot.motors, r.motors ?? ui.robot.unknown],
+          [ui.robot.parts, formatNumber(f.parts, lang)],
+          [ui.robots.drive, DRIVE[r.tags.drive][lang]],
+          [ui.robots.intake, INTAKE[r.tags.intake][lang]],
+          [ui.robot.holds, r.holds[lang]],
+          [ui.robots.launcher, r.tags.launcher === "none" ? LAUNCHER.none[lang] : `${LAUNCHER[r.tags.launcher][lang]}. ${HOOD[r.tags.hood][lang]}`],
+        ];
+        return (
+          <dl className={s.facts}>
+            {line.map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        );
+      },
+    ],
+    [
+      ui.compare.chose,
+      ({ robot }) => (
+        <div style={{ display: "grid", gap: 32 }}>
+          {robot!.decisions.map((d) => (
+            <div key={d.chose.en} style={{ display: "grid", gap: 12 }}>
+              <h3 className="t-md">{d.chose[lang]}</h3>
+              {claims(d.facts, robot)}
+            </div>
+          ))}
+        </div>
+      ),
+    ],
+    [ui.robot.learned, ({ robot }) => (robot!.learned.length ? claims(robot!.learned, robot) : <p className="fg-3">{ui.robot.nothing}</p>)],
+    [ui.arch.mechanical, ({ robot }) => level(robot!.mechanical.level, robot!.mechanical.why[lang])],
+    [ui.arch.software, ({ robot }) => level(robot!.software.level, robot!.software.why[lang])],
+    [ui.robot.reading, ({ robot }) => claims(robot!.reading, robot)],
+    [ui.robot.open, ({ robot }) => claims(robot!.open, robot)],
   ];
+  const on = (f: (x: Architecture) => React.ReactNode) => (x: Pick) => f(x.arch!);
+  const archRows: Row[] = [
+    ...(a.robot || b.robot
+      ? [
+          [
+            ui.compare.here,
+            (x: Pick) => (x.robot ? claims(x.robot.groups.filter((g) => x.groups!.includes(g.id)).flatMap((g) => g.what), x.robot) : <p className="fg-3">{ui.compare.concept}</p>),
+          ] as Row,
+        ]
+      : []),
+    [ui.arch.pros, on((x) => claims(x.pros))],
+    [ui.arch.cons, on((x) => claims(x.cons))],
+    [ui.arch.mechanical, on((x) => level(x.mechanical.level, x.mechanical.why[lang]))],
+    [ui.arch.software, on((x) => level(x.software.level, x.software.why[lang]))],
+    [ui.arch.packaging, on((x) => <p>{x.packaging[lang]}</p>)],
+    [ui.arch.maintenance, on((x) => <p>{x.maintenance[lang]}</p>)],
+    [ui.arch.failures, on((x) => <ul className={arch.fails}>{x.failures.map((f) => <li key={f.en}>{f[lang]}</li>)}</ul>)],
+    [ui.arch.season, on((x) => claims(x.season))],
+    [ui.arch.suits, on((x) => <p>{x.suits[lang]}</p>)],
+  ];
+
   return (
     <>
-      <Compare a={side(a)} b={side(b)} family={families.find((f) => f.id === a.family)!} families={families} />
+      <Compare key={question} a={side(a)} b={side(b)} question={questions.find((q) => q.id === question)!} questions={questions} look={readLook(query)} />
       <section data-theme="light" className="wrap sec" style={{ paddingTop: 40 }}>
         <div className="t-note fg-3" style={{ display: "grid", gap: 4, maxWidth: "80ch", paddingBottom: 40 }}>
           <p>{ui.compare.sync}</p>
-          <p>{ui.compare.why}</p>
-          <p>{ui.arch.qualitative}: {ui.arch.mechanical.toLocaleLowerCase(lang)}, {ui.arch.software.toLocaleLowerCase(lang)}</p>
+          <p>{whole ? ui.compare.robotsWhy : ui.compare.why}</p>
+          <p>
+            {ui.arch.qualitative}: {ui.arch.mechanical.toLocaleLowerCase(lang)}, {ui.arch.software.toLocaleLowerCase(lang)}
+          </p>
         </div>
         <div className={s.heads}>
           {[a, b].map((x) => (
             <p key={x.id} className="t-md">
-              <Link className="lk" href={`/${lang}/explore/${x.id}`}>
-                {x.name[lang]}
+              <Link className="lk" href={x.robot ? `/${lang}/robots/${x.id}` : `/${lang}/explore/${x.id}`}>
+                {x.robot?.name ?? x.arch!.name[lang]}
               </Link>
+              {x.robot && x.arch && <span className="fg-3">{`, ${x.arch.name[lang].toLocaleLowerCase(lang)}`}</span>}
             </p>
           ))}
         </div>
         <div className={s.table}>
-          {rows.map(([title, cell]) => (
+          {(whole ? robotRows : archRows).map(([title, cell]) => (
             <div key={title} className={s.line}>
               <h2 className="t-sm fg-3" style={{ fontWeight: 400 }}>
                 {title}

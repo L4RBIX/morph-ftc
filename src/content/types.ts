@@ -43,7 +43,5 @@ export type Architecture = {
   suits: L;
   /** Real robots with a public, checked source. */
   examples: { team: string; what: L; source: string }[];
-  /** ENEL group that implements this architecture, if any. */
-  enel?: "drivetrain" | "intake" | "feed" | "turret";
   sources: string[];
 };

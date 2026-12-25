@@ -1,0 +1,3088 @@
+[
+  {
+    "team": 16095,
+    "teamName": "Fat Dragon",
+    "school": "The High School Affiliated to Renmin University of China",
+    "country": "China",
+    "city": "Beijing",
+    "season": "BIOBUZZ 2026-27",
+    "robot": "Overturn",
+    "revision": "Robot released after the Shanghai #1 Qualifier (CAD 2026-11-22); code kept changing until 2026-12-20",
+    "cad": [
+      {
+        "url": "https://cad.onshape.com/documents/40637a2b9fc2c8edd36e3ea8/w/b5d09ae35a489304447fe2a9/e/4484509e8693031c2f17779a?renderMode=0&uiState=6b0301bab821e4ccc8c9fd99",
+        "platform": "Onshape",
+        "published": "2026-11-22",
+        "formats": [],
+        "sizeMB": null,
+        "access": "public link",
+        "reuse": {
+          "status": "team statement",
+          "wording": "OUR CAD IS NOW OPEN SOURCE",
+          "url": "https://www.chiefdelphi.com/uploads/default/original/4X/2/2/0/22074d20865f770a92739af1276bea71aa74f50e.jpeg"
+        }
+      },
+      {
+        "url": "https://cad.onshape.com/documents/25a607b07d467f93e9da37d9/w/2edf5072a9d6ba55c66d3e98/e/b8e0464a902e2ad569e5fc9c?renderMode=0&uiState=6aedeabed6423360f3ad8f5c",
+        "platform": "Onshape",
+        "published": "2026-11-06",
+        "formats": [],
+        "sizeMB": null,
+        "access": "public link",
+        "reuse": {
+          "status": "team statement",
+          "wording": "you can pull it from the CAD and adapt it to your own robot",
+          "url": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/4"
+        }
+      }
+    ],
+    "docs": [
+      {
+        "kind": "build thread",
+        "url": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/1",
+        "published": "2026-10-25"
+      },
+      {
+        "kind": "code",
+        "url": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/20",
+        "published": "2026-12-03"
+      }
+    ],
+    "architecture": {
+      "drivetrain": {
+        "text": "Mecanum, one motor per wheel (4 drive motors). Pedro Pathing with a goBILDA Pinpoint and 4-bar odometry pods. Tuned top speeds in the code are 84.6 in/s forward and 68.4 in/s sideways (file pedro/Constants.java in the team repository).",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/20"
+      },
+      "intake": {
+        "text": "One intake motor. A colour sensor is used as a distance sensor to count balls: a ball enters the count below 2.0 cm and leaves it above 2.5 cm (IntakeConstants.java, Intake.java). Two servos raise and lower a separate FLOWER arm.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/20"
+      },
+      "storage": {
+        "text": "Limited to 4 balls in software: maxBallCount = 4, then the intake reverses at full power so a fifth ball cannot enter (Intake.java). This keeps the robot inside the 4-element control limit.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/20"
+      },
+      "transfer": {
+        "text": "One transfer motor plus a gate servo in front of the shooter. Firing sequence in code: open the gate, reverse at -0.4 for 0.1 s to un-jam the first ball, then feed at 0.8 (Transit.java).",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/20"
+      },
+      "sorting": {
+        "text": "None on the qualifier robot: the plan was POLLEN only for the qualifier, then sorting and shooting both sizes for the China National Championship.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/2"
+      },
+      "shooter": {
+        "text": "Fixed (non-turret) flywheel shooter with 2 motors and a servo-driven adjustable hood. The code interpolates flywheel speed and hood position from a 10-point distance table, 57.7 to 215.7 cm and 1590 to 1920 ticks/s, and calls the shooter ready when speed is within 2% for 0.05 s. Idle power is 0.55 (ShooterConstants.java).",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/20"
+      },
+      "aiming": {
+        "text": "The whole robot turns to aim; there is no turret in the code. A Limelight with a custom field map corrects odometry, and the team reports localisation error within 5 cm. The heading lock tolerance in code is 4 degrees.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/19"
+      },
+      "strategy": {
+        "text": "Staged plan: first a reliable POLLEN-only intake, transfer and shooter, then more capability later. Autonomous routines in the repository are named for 2 and 3 HIVE TIPs, and the 3-TIP one empties two FLOWERs with the arm.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/2"
+      }
+    },
+    "advantages": [
+      {
+        "text": "Fast shot cycle: the autonomous code allows 900 ms for a full shooting burst.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/20"
+      },
+      {
+        "text": "Shooter tuning is automated: the team wrote an automatic shooter PIDF tuning program, published it, and suggests running it a few times and testing each result.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/19"
+      },
+      {
+        "text": "Simple motor budget: 4 drive + 1 intake + 1 transfer + 2 shooter = 8 motors, exactly the FTC maximum, and no motor is spent on a turret.",
+        "basis": "calculated",
+        "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/20"
+      }
+    ],
+    "disadvantages": [
+      {
+        "text": "With all 8 motors used, any extra powered mechanism (for example a turret or second shooter) has to run on servos or replace something.",
+        "basis": "calculated",
+        "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/20"
+      },
+      {
+        "text": "Because the shooter is fixed, the drivetrain has to stop or turn to aim, so defence on the chassis also disturbs the shot. This is our reading of the layout, not a team statement.",
+        "basis": "inferred",
+        "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/5"
+      }
+    ],
+    "lessons": [
+      {
+        "text": "Spin matters: early tests suggested backspin significantly hurts scoring, so the team set out to test a frontspin shooter instead of assuming last season's design would work.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/2"
+      },
+      {
+        "text": "Passing a chassis tuning test did not mean camera aiming was tuned: an earlier camera auto-aim version kept oscillating, and that separate tuner was disabled on 2026-10-13 (doc/PedroAimTuning.md, in Chinese, in the team repository).",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/20"
+      },
+      {
+        "text": "Prototype on a separate test robot: both teams first built one platform to try a FLOWER intake, a turret and a shooter together, with plates designed to be easy to customise, before committing to final robots.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/4"
+      }
+    ],
+    "performance": [
+      {
+        "what": "Shanghai #1 Qualifier (CNSHQ1): qualification ranking",
+        "value": "2nd, 5-1-0",
+        "date": "2026-11-14",
+        "source": "https://ftc-events.firstinspires.org/2026/CNSHQ1/rankings"
+      },
+      {
+        "what": "Shanghai #1 Qualifier (CNSHQ1): FTCScout npOPR",
+        "value": "88.49",
+        "date": "2026-11-14",
+        "source": "https://ftcscout.org/teams/16095?season=2026"
+      },
+      {
+        "what": "Shanghai #1 Qualifier: Finalist Alliance Captain and Inspire Award 3rd place",
+        "value": "award",
+        "date": "2026-11-14",
+        "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/5"
+      },
+      {
+        "what": "Hangzhou #1 Qualifier (CNHAQ1): qualification ranking",
+        "value": "7th, 3-3-0",
+        "date": "2026-11-28",
+        "source": "https://ftc-events.firstinspires.org/2026/CNHAQ1/rankings"
+      },
+      {
+        "what": "Hangzhou #1 Qualifier (CNHAQ1): FTCScout npOPR (highest at the event)",
+        "value": "126.03",
+        "date": "2026-11-28",
+        "source": "https://ftcscout.org/teams/16095?season=2026"
+      },
+      {
+        "what": "Hangzhou #1 Qualifier: 3rd Place Alliance member and Design Award 2nd place",
+        "value": "award",
+        "date": "2026-11-28",
+        "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/7"
+      }
+    ],
+    "notes": "Two separate CAD documents. The 2026-11-06 test robot is shared with sister team 12527 and carries the clearest permission found in this whole batch (take a mechanism and adapt it). The full robot is called open source only inside the poster image of post 5; the post text calls it a reference or inspiration, and no named licence is given, so reposting the files is not explicitly covered. The public code repository only has the default FIRST SDK licence, which does not cover CAD. The code is newer than the CAD release, so details may differ. Label contradiction: the team writes 'event OPR 126.02', while its own FTCScout screenshot shows the column as npOPR 126.03. The repository address contains what looks like a personal name, so this record cites the announcement post instead. The team writes its name as FatDragon."
+  },
+  {
+    "team": 12527,
+    "teamName": "Prototype",
+    "school": "The High School Affiliated to Renmin University of China",
+    "country": "China",
+    "city": "Beijing",
+    "season": "BIOBUZZ 2026-27",
+    "robot": null,
+    "revision": "Second robot of the season, first raced at Hangzhou #1 (CAD 2026-11-28)",
+    "cad": [
+      {
+        "url": "https://cad.onshape.com/documents/22be76a700fda42adfaa2341/w/cdcc4e13183d93d7ff58a572/e/6e8aa394e3e928b991eb558a?renderMode=0&uiState=6b0ae10be2600a239ef73c92",
+        "platform": "Onshape",
+        "published": "2026-11-28",
+        "formats": [],
+        "sizeMB": null,
+        "access": "public link",
+        "reuse": {
+          "status": "team statement",
+          "wording": "Feel free to inspect the model, take inspiration",
+          "url": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/9"
+        }
+      },
+      {
+        "url": "https://cad.onshape.com/documents/25a607b07d467f93e9da37d9/w/2edf5072a9d6ba55c66d3e98/e/b8e0464a902e2ad569e5fc9c?renderMode=0&uiState=6aedeabed6423360f3ad8f5c",
+        "platform": "Onshape",
+        "published": "2026-11-06",
+        "formats": [],
+        "sizeMB": null,
+        "access": "public link",
+        "reuse": {
+          "status": "team statement",
+          "wording": "you can pull it from the CAD and adapt it to your own robot",
+          "url": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/4"
+        }
+      }
+    ],
+    "docs": [
+      {
+        "kind": "build thread",
+        "url": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/1",
+        "published": "2026-10-25"
+      }
+    ],
+    "architecture": {
+      "drivetrain": {
+        "text": "Spur-gear direct-drive drivetrain with exposed (bare) motors. The wheels look like mecanum in the photos (inferred).",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/6"
+      },
+      "intake": {
+        "text": "Liftable intake. Photos show rows of red compliant wheels on hex shafts (inferred).",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/6"
+      },
+      "storage": {
+        "text": "Not stated by the team.",
+        "basis": "unknown",
+        "source": null
+      },
+      "transfer": {
+        "text": "Not stated by the team.",
+        "basis": "unknown",
+        "source": null
+      },
+      "sorting": {
+        "text": "Not stated for this robot. The joint plan was POLLEN only for the qualifiers, sorting later.",
+        "basis": "unknown",
+        "source": null
+      },
+      "shooter": {
+        "text": "Low-profile shooter that rides on the turret. Photos show two bare motors belted to one large flywheel with a curved fixed backing (inferred).",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/6"
+      },
+      "aiming": {
+        "text": "Turret moved by servos. Photos show a large ring bearing under the shooter (inferred).",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/6"
+      },
+      "strategy": {
+        "text": "Same staged plan as sister team 16095: POLLEN first for the qualifiers, then sort and shoot both ball sizes for the China National Championship.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/2"
+      }
+    },
+    "advantages": [
+      {
+        "text": "Putting the shooter on a servo turret lets the robot aim without turning the chassis, and keeps all 8 motors free for drive, intake and flywheel.",
+        "basis": "inferred",
+        "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/6"
+      },
+      {
+        "text": "The team singles out four upgrades for this version: liftable intake, exposed-motor drivetrain, servo turret and a low-profile shooter.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/6"
+      }
+    ],
+    "disadvantages": [
+      {
+        "text": "The team has not published weak points of this robot.",
+        "basis": "unknown",
+        "source": null
+      }
+    ],
+    "lessons": [
+      {
+        "text": "Rebuild between events when the first robot is not competitive: the new robot was announced on 2026-11-22 and raced six days later.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/6"
+      },
+      {
+        "text": "Early observations suggested backspin significantly hurts scoring, so frontspin was tested as an alternative.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/2"
+      }
+    ],
+    "performance": [
+      {
+        "what": "Shanghai #2 Qualifier (CNSHQ2): qualification ranking",
+        "value": "13th, 3-3-0",
+        "date": "2026-11-15",
+        "source": "https://ftc-events.firstinspires.org/2026/CNSHQ2/rankings"
+      },
+      {
+        "what": "Shanghai #2 Qualifier (CNSHQ2): FTCScout npOPR",
+        "value": "38.0",
+        "date": "2026-11-15",
+        "source": "https://ftcscout.org/teams/12527?season=2026"
+      },
+      {
+        "what": "Hangzhou #1 Qualifier (CNHAQ1): qualification ranking",
+        "value": "4th, 4-2-0",
+        "date": "2026-11-28",
+        "source": "https://ftc-events.firstinspires.org/2026/CNHAQ1/rankings"
+      },
+      {
+        "what": "Hangzhou #1 Qualifier (CNHAQ1): FTCScout npOPR (2nd highest at the event)",
+        "value": "119.03",
+        "date": "2026-11-28",
+        "source": "https://ftcscout.org/teams/12527?season=2026"
+      },
+      {
+        "what": "Hangzhou #1 Qualifier: Connect Award 2nd place",
+        "value": "award",
+        "date": "2026-11-28",
+        "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/9"
+      }
+    ],
+    "notes": "Reuse wording for the robot CAD covers looking and taking inspiration. It does not say others may copy, modify or repost it. Only the shared test robot (second CAD entry) explicitly invites adapting parts. Post 6, which describes the four upgrades, does not name the team; it is matched to 12527 because its photos match the 12527 CAD cover pictures in post 9 (inferred). npOPR rose from 38.0 to 119.03 in 13 days around the new robot; that is a correlation, not proof of cause. Contradiction inside the thread: post 7 says 4th Place Alliance member, post 9 says 4th Place Alliance Captain. The team writes 'Event OPR 119.03'; on FTCScout that number is npOPR."
+  },
+  {
+    "team": null,
+    "teamName": "Robonauts FTC Everybot (project of FRC team 118 Robonauts)",
+    "school": null,
+    "country": "USA",
+    "city": null,
+    "season": "BIOBUZZ 2026-27",
+    "robot": "2026-2027 FTC Everybot",
+    "revision": "Released 2026-10-21; CAD fix 2026-10-22; no-flower option 2026-10-23",
+    "cad": [
+      {
+        "url": "https://cad.onshape.com/documents/c40bc43ecc02e7dfec90dc2c/w/9992f4c6dc5bd529d4dfe21f/e/055657638df373143b51c6b2",
+        "platform": "Onshape",
+        "published": "2026-10-21",
+        "formats": [
+          "STL",
+          "3MF",
+          "STEP"
+        ],
+        "sizeMB": null,
+        "access": "public link",
+        "reuse": {
+          "status": "team statement",
+          "wording": "Modify it. Improve it. Break something, learn why it broke",
+          "url": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/21"
+        }
+      }
+    ],
+    "docs": [
+      {
+        "kind": "build thread",
+        "url": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/1",
+        "published": "2026-09-12"
+      },
+      {
+        "kind": "reveal video",
+        "url": "https://www.youtube.com/watch?v=VJnJ6ZrE0mM",
+        "published": "2026-10-21"
+      },
+      {
+        "kind": "website",
+        "url": "https://www.118everybot.org/",
+        "published": null
+      },
+      {
+        "kind": "website",
+        "url": "https://docs.google.com/spreadsheets/d/1vz-5RpuROS-aPabNO95m7qj_UTY7vDBOJyZJIL7TisE/edit",
+        "published": "2026-10-21"
+      },
+      {
+        "kind": "website",
+        "url": "https://docs.google.com/document/d/15dTgP-JaSpS591onDqw0CsaY7c6LzTcZXh2CSY6LoAw/edit",
+        "published": "2026-10-27"
+      },
+      {
+        "kind": "website",
+        "url": "https://docs.google.com/document/d/1UKIr064mOyhVWhqdhc512tGViR4IItZi7sdrJfMtm9k/edit",
+        "published": "2026-10-29"
+      },
+      {
+        "kind": "website",
+        "url": "https://docs.google.com/document/d/1MstO2Llk1x8sqY46ZE-7jjqq5tKF0DyjVkbvauGtflA/edit",
+        "published": "2026-10-29"
+      },
+      {
+        "kind": "website",
+        "url": "https://docs.google.com/document/d/18Gno016Szc4lfmSIwiYeVviSX3r7cX4zxPx6o5LF29k/edit",
+        "published": "2026-10-29"
+      },
+      {
+        "kind": "website",
+        "url": "https://docs.google.com/document/d/1PKQALR0TrZ2ekg5y8P_hhYa0WFBcnJzk6AaXHi_3EC0/edit",
+        "published": "2026-10-22"
+      },
+      {
+        "kind": "code",
+        "url": "https://github.com/Robonauts-Everybot/FTC-Everybot-Code-2026-BIOBUZZ/",
+        "published": "2026-11-13"
+      }
+    ],
+    "architecture": {
+      "drivetrain": {
+        "text": "Mecanum, 4 drive motors, on a custom chassis: 3D-printed clamshell parts clamp around aluminium extrusion, so nothing is bolted through the extrusion. It does not bolt onto vendor chassis such as the goBILDA Strafer.",
+        "basis": "verified",
+        "source": "https://docs.google.com/document/d/15dTgP-JaSpS591onDqw0CsaY7c6LzTcZXh2CSY6LoAw/edit"
+      },
+      "intake": {
+        "text": "Three stacked rubber-band rollers with hard wheels at the sides, linked by #25 (or VEX IQ) chain, plus a centred backstop. One motor.",
+        "basis": "verified",
+        "source": "https://docs.google.com/document/d/1MstO2Llk1x8sqY46ZE-7jjqq5tKF0DyjVkbvauGtflA/edit"
+      },
+      "storage": {
+        "text": "A printed hopper made of ramps and back panels holds the POLLEN (and NECTAR in the no-flower build) before a shot.",
+        "basis": "verified",
+        "source": "https://docs.google.com/document/d/1JLPNHKP13Rm1SuUwTrGNZyNE5jQ3o-jVSMId8ZIteOo/edit"
+      },
+      "transfer": {
+        "text": "No separate transfer motor: the port list has only 4 drive motors, 2 catapult motors and 1 intake motor. The intake rollers move balls up a printed ramp.",
+        "basis": "verified",
+        "source": "https://docs.google.com/document/d/1ObFrXZsZUDIGbVdo20J-RjoKXbCKBqxWSAFxB6-QJ1g/edit"
+      },
+      "sorting": {
+        "text": "Passive, by size: POLLEN drops through a gap to the catapult, the larger NECTAR is carried on up the tower. The team confirmed the tower is NECTAR only and the catapult POLLEN only in the standard build.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/46"
+      },
+      "shooter": {
+        "text": "Catapult driven by two 223 rpm motors plus rubber bands. It can be tuned to throw all 4 POLLEN from touching the field perimeter to about 14 in forward of it.",
+        "basis": "verified",
+        "source": "https://docs.google.com/document/d/15aQHJDQvTuAgnHOmESaiiWHTNtZgq50UwnIzDrLxdW4/edit"
+      },
+      "aiming": {
+        "text": "No turret and no automatic aiming described; the driver positions the robot.",
+        "basis": "unknown",
+        "source": null
+      },
+      "strategy": {
+        "text": "Do the high-value basics well: omnidirectional drive, shoot POLLEN into the HIVE, pull POLLEN out of the FLOWER with a servo arm, lift NECTAR into the FLOWER, park, play defence. A simpler no-flower option lets the catapult throw NECTAR into the HIVE instead.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/2"
+      }
+    },
+    "advantages": [
+      {
+        "text": "The team explains why a cheap NECTAR lift is worth having: NECTAR in a FLOWER scores little by itself, but it can swing many points when the FLOWER is already valuable or the opponents cannot clear it.",
+        "basis": "verified",
+        "source": "https://docs.google.com/document/d/15aQHJDQvTuAgnHOmESaiiWHTNtZgq50UwnIzDrLxdW4/edit"
+      },
+      {
+        "text": "Very cheap structure: about 5 rolls of filament at roughly $12/kg, about $60 for the printed parts.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/59"
+      },
+      {
+        "text": "Configurable CAD: over 600 combinations of motors, hardware sizes and shafts, so teams can use the parts they already own.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/19"
+      },
+      {
+        "text": "The FLOWER hood needs no motor: rubber bands pull it up, a hook on an intake wheel holds it down at the start and lets go when the intake first runs. If the robot hits something, the hood springs out of the way.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/32"
+      },
+      {
+        "text": "Leaves room to grow: 4 drive + 1 intake + 2 catapult = 7 motors and 2 arm servos, one motor below the FTC limit.",
+        "basis": "calculated",
+        "source": "https://docs.google.com/document/d/1ObFrXZsZUDIGbVdo20J-RjoKXbCKBqxWSAFxB6-QJ1g/edit"
+      }
+    ],
+    "disadvantages": [
+      {
+        "text": "Deliberately more complex than earlier Everybots and vendor starter bots; the team recommends a vendor starter bot as a true first step.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/21"
+      },
+      {
+        "text": "The intake is not full width because the chain runs need the space. The team says a full-width intake would be a huge improvement.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/64"
+      },
+      {
+        "text": "Teams with a goBILDA Strafer chassis have to design their own mounting parts.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/35"
+      }
+    ],
+    "lessons": [
+      {
+        "text": "Material choice decides whether printed parts survive: normal PLA and PETG handle impacts poorly, so the guide tells teams to use PLA+.",
+        "basis": "verified",
+        "source": "https://docs.google.com/document/d/1PKQALR0TrZ2ekg5y8P_hhYa0WFBcnJzk6AaXHi_3EC0/edit"
+      },
+      {
+        "text": "Two specific bolts carry the catapult load. The instructions warn that without them the printed parts will fail and the catapult must not be operated.",
+        "basis": "verified",
+        "source": "https://docs.google.com/document/d/1UKIr064mOyhVWhqdhc512tGViR4IItZi7sdrJfMtm9k/edit"
+      },
+      {
+        "text": "Catapult maths: the arm has only about 90 degrees to reach launch speed. The 223 rpm motor is right on the limit, and every motor option needs extra energy from rubber bands. The team shares its calculator sheet.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/89"
+      },
+      {
+        "text": "If you need more launch speed, a longer arm (moved pivot) gives the ball more distance to accelerate, instead of only adding rubber bands.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/90"
+      },
+      {
+        "text": "Horizontal spread usually comes from balls hitting each other or from a flexing catapult. Film in slow motion first, then fix the real cause.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/84"
+      },
+      {
+        "text": "External printed parts took the most damage in the field; the team suggests higher print settings or protective walls there.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/84"
+      },
+      {
+        "text": "A configurable CAD can break silently: changing the extrusion option moved mounting holes. It was fixed one day after release, on 2026-10-22, and four printed parts were affected.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/36"
+      },
+      {
+        "text": "Check the parts list against the CAD: builders found swapped extrusion lengths in the cut list and two servos missing from the first BOM tab, and the team corrected both.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/53"
+      },
+      {
+        "text": "Verify servo rules before offering an option: one servo left in the CAD options may exceed the 8 W limit, and the team said it was unsure about its legality.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/27"
+      }
+    ],
+    "performance": [],
+    "notes": "Reuse: the team tells people to open, study and modify the CAD (post 21) and explains step by step how to copy the workspace and edit parts (post 67). There is no named licence, and nothing about reposting or redistributing the files, so ask before hosting copies. The code repository only carries the default FIRST SDK licence. The docs site footer still says 'Copyright 2025 THE ROBONAUTS' and some instruction documents contain leftover text from an earlier season. The Everybot has no FTC team number of its own, so it has no event results; see the FTC 18858 record for a real build. A builder in post 86 (third party) added rubber bands and then the 223 rpm motors could no longer cock the catapult."
+  },
+  {
+    "team": 18858,
+    "teamName": "ARC",
+    "school": "Adelson Educational Campus",
+    "country": "USA",
+    "city": "Las Vegas, NV",
+    "season": "BIOBUZZ 2026-27",
+    "robot": "Everybot, no-flower version",
+    "revision": "Modified for League Meets 1 and 2, 2026-10-31",
+    "cad": [
+      {
+        "url": null,
+        "platform": null,
+        "published": null,
+        "formats": [],
+        "sizeMB": null,
+        "access": "not published",
+        "reuse": {
+          "status": "unknown",
+          "wording": null,
+          "url": null
+        }
+      }
+    ],
+    "docs": [
+      {
+        "kind": "build thread",
+        "url": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/69",
+        "published": "2026-11-02"
+      },
+      {
+        "kind": "reveal video",
+        "url": "https://www.youtube.com/watch?v=JCnC0s2V7PE",
+        "published": "2026-11-02"
+      }
+    ],
+    "architecture": {
+      "drivetrain": {
+        "text": "The Everybot 3D-printed and extrusion chassis, with goBILDA odometry pods added on a piece of channel so Pedro Pathing could be used.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/69"
+      },
+      "intake": {
+        "text": "Everybot roller intake with two fewer rollers (no FLOWER tower). They fitted a 1150 rpm motor, then slowed the first and last rollers with bigger sprockets.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/69"
+      },
+      "storage": {
+        "text": "Not described separately; the standard Everybot uses a printed hopper.",
+        "basis": "unknown",
+        "source": null
+      },
+      "transfer": {
+        "text": "Rollers push balls up a ramp; grip tape on the ramp made this much more consistent.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/69"
+      },
+      "sorting": {
+        "text": "None: the no-flower version sends both POLLEN and NECTAR to the catapult.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/69"
+      },
+      "shooter": {
+        "text": "Catapult with arms the team CNC-cut from 1/8 in aluminium with 3/8 in delrin rods after the printed one broke.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/69"
+      },
+      "aiming": {
+        "text": "Not stated by the team.",
+        "basis": "unknown",
+        "source": null
+      },
+      "strategy": {
+        "text": "Skip the FLOWER to save weight and complexity, and gain the ability to shoot NECTAR into the HIVE.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/69"
+      }
+    },
+    "advantages": [
+      {
+        "text": "Quick to build: 1.5 weeks from the Everybot release to a competing robot.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/69"
+      },
+      {
+        "text": "When everything worked it managed at least 4 HIVE TIPs on its own.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/69"
+      },
+      {
+        "text": "Odometry pods for autonomous were described as a huge upgrade.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/69"
+      }
+    ],
+    "disadvantages": [
+      {
+        "text": "The aluminium catapult has worse horizontal spread than the printed one. Their suspects: delrin rods bend more than fibreglass, or the two hard stops do not hit at the same moment.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/69"
+      },
+      {
+        "text": "The upside-down Control Hub made its USB-C port impossible to reach on their build.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/69"
+      }
+    ],
+    "lessons": [
+      {
+        "text": "The catapult arm snapped the day before the event. It was printed in basic PETG instead of the recommended PLA+. They replaced it with CNC aluminium.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/69"
+      },
+      {
+        "text": "The bottom intake wheels exploded in a match after the robot was driven at full speed into another robot. They lost scoring matches while printing a spare and now want more infill and walls.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/69"
+      },
+      {
+        "text": "The servo mount and the sign mount broke under hard defence and were saved with hot glue and a zip tie. They had printed spares, but not of the parts that broke.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/69"
+      },
+      {
+        "text": "Zip-tie channels closed up in printing, so the motors could not be strapped. They printed covers that use existing screws instead.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/69"
+      },
+      {
+        "text": "1150 rpm on the intake was way too fast and threw balls out of the top. They geared it down with sprockets.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/69"
+      },
+      {
+        "text": "Make the USB port reachable: an angled USB-C extension moved to a convenient spot solved the buried Control Hub, and they plan to do it on every future robot.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/69"
+      }
+    ],
+    "performance": [
+      {
+        "what": "Southern League Meet #1S (USNVSNM1): qualification ranking",
+        "value": "2nd, 5-0-0",
+        "date": "2026-10-31",
+        "source": "https://ftc-events.firstinspires.org/2026/USNVSNM1/rankings"
+      },
+      {
+        "what": "Southern League Meet #1S (USNVSNM1): FTCScout npOPR",
+        "value": "55.14",
+        "date": "2026-10-31",
+        "source": "https://ftcscout.org/teams/18858?season=2026"
+      },
+      {
+        "what": "Southern League Meet #2S (USNVSNM2): FTCScout npOPR",
+        "value": "48.52",
+        "date": "2026-10-31",
+        "source": "https://ftcscout.org/teams/18858?season=2026"
+      },
+      {
+        "what": "Southern League Meet #3S (USNVSNM3): qualification ranking",
+        "value": "1st, 5-0-0",
+        "date": "2026-12-05",
+        "source": "https://ftc-events.firstinspires.org/2026/USNVSNM3/rankings"
+      },
+      {
+        "what": "Southern League Meet #3S (USNVSNM3): FTCScout npOPR (season best so far)",
+        "value": "73.74",
+        "date": "2026-12-05",
+        "source": "https://ftcscout.org/teams/18858?season=2026"
+      },
+      {
+        "what": "Team-reported world rank after the first two meets",
+        "value": "57th, npOPR 55",
+        "date": "2026-11-02",
+        "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/69"
+      }
+    ],
+    "notes": "This is a real-world stress test of the Robonauts Everybot, posted inside the Everybot thread rather than in an own build thread. The base CAD is the Everybot document (see that record); the team's own changes are shown in photos only. The team planned a parallel-plate version with a full-width intake next; by the December meets the robot may already be that newer version, the thread does not say."
+  },
+  {
+    "team": 17134,
+    "teamName": "Ghosttt!",
+    "school": "Tech Playgrounds - Dynamo Youthworks (Ghost foundation)",
+    "country": "Netherlands",
+    "city": "Eindhoven area",
+    "season": "BIOBUZZ 2026-27",
+    "robot": null,
+    "revision": "V1 (October 2026), then the mecanum scrimmage robot used on 2026-11-15",
+    "cad": [
+      {
+        "url": "https://cad.onshape.com/documents/1d9cf2fa888717abafae0592/w/a869243fac2e7fede12e0998/e/a38f176789c1105a5e9fff49?renderMode=0&uiState=6aa6e8280852db6e1930a637",
+        "platform": "Onshape",
+        "published": "2026-09-13",
+        "formats": [],
+        "sizeMB": null,
+        "access": "public link",
+        "reuse": {
+          "status": "shared, no terms",
+          "wording": null,
+          "url": "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/3"
+        }
+      },
+      {
+        "url": null,
+        "platform": null,
+        "published": null,
+        "formats": [],
+        "sizeMB": null,
+        "access": "not published",
+        "reuse": {
+          "status": "unknown",
+          "wording": null,
+          "url": "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/1"
+        }
+      }
+    ],
+    "docs": [
+      {
+        "kind": "build thread",
+        "url": "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/1",
+        "published": "2026-09-09"
+      },
+      {
+        "kind": "website",
+        "url": "https://www.ghostfoundation.nl/",
+        "published": null
+      }
+    ],
+    "architecture": {
+      "drivetrain": {
+        "text": "Built a mostly 3D-printed differential swerve with airsoft BBs as bearings, then switched to mecanum one week before the first scrimmage because the swerve kept breaking.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/16"
+      },
+      "intake": {
+        "text": "Vectored TPU flap wheels, run by one motor that also drives the throughput.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/16"
+      },
+      "storage": {
+        "text": "Straight tunnel from intake to shooter, no buffer mechanism. The team chose it for simplicity over a spindexer.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/6"
+      },
+      "transfer": {
+        "text": "Same motor as the intake, on velocity control to compensate for battery voltage drop during a match.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/16"
+      },
+      "sorting": {
+        "text": "None: POLLEN only. A spindexer was prototyped but left for a later version.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/6"
+      },
+      "shooter": {
+        "text": "Fixed topspin flywheel shooter: 3 in stealth wheel, 74 degree exit angle, 2 motors, extra mass from two Colson wheels, velocity control with tuned PIDF.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/15"
+      },
+      "aiming": {
+        "text": "Fixed shooter, so the driver aims with the whole robot. A coaxial turret (no cable chain, no rotation limit) is in prototype and is a plug-and-play swap with the fixed shooter.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/15"
+      },
+      "strategy": {
+        "text": "First robot quick and easy: one game piece, HIVE only, fixed shooting angle, roughly fixed shooting position. More capability comes in later versions.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/6"
+      }
+    },
+    "advantages": [
+      {
+        "text": "Topspin keeps the ball in: shots arrive with little spin left, and what remains spins the POLLEN forward into the HIVE.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/15"
+      },
+      {
+        "text": "They kept a mecanum drivetrain ready as a backup, which saved their scrimmage. It then ran almost flawlessly.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/17"
+      },
+      {
+        "text": "Fixed shooter and coaxial turret share the same geometry and mounting, so one can replace the other if it fails.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/15"
+      }
+    ],
+    "disadvantages": [
+      {
+        "text": "A fixed shooter is easily disturbed: even the lightest defence or a small position change made them miss the HIVE.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/17"
+      },
+      {
+        "text": "Drivetrain gearing came from an older design, so the robot was one of the slowest at the event and easy to defend.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/17"
+      },
+      {
+        "text": "Intake was still too slow: many POLLEN took too long to pick up.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/17"
+      }
+    ],
+    "lessons": [
+      {
+        "text": "Custom swerve was not ready: it broke mechanically twice in one practice day and the driver found it hard to control. Have a backup drivetrain before you need it.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/16"
+      },
+      {
+        "text": "Exit angle: a 60 degree straight-line shot needed very precise positioning and was unreliable. Changing to 74 degrees gave a curved path with a bigger error window.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/15"
+      },
+      {
+        "text": "The way a ball enters the flywheel changes the shot a lot. Making the shooter entrance narrower and more controlled made shots more consistent.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/8"
+      },
+      {
+        "text": "One REV motor was not enough to throw POLLEN far enough; the next version used 2 motors, a 3 in wheel instead of 2.25 in, and extra flywheel mass.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/7"
+      },
+      {
+        "text": "What looked good in CAD was too crowded in reality: dead spots in the ball path caused more jams than expected, so V1.2 got a full intake redesign.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/8"
+      },
+      {
+        "text": "Bolts on the swerve vibrated loose until they used Loctite 243.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/8"
+      },
+      {
+        "text": "Design for repair: V1 had bolts in places tools could not reach, which costs time between matches.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/8"
+      },
+      {
+        "text": "Balls must be held back before the flywheel: at the scrimmage game pieces crept too close to it, so a stop or gate is planned.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/17"
+      }
+    ],
+    "performance": [
+      {
+        "what": "Scrimmage Roermond (NLRON): qualification ranking",
+        "value": "2nd, 5-1-0",
+        "date": "2026-11-15",
+        "source": "https://ftc-events.firstinspires.org/2026/NLRON/rankings"
+      },
+      {
+        "what": "Scrimmage Roermond (NLRON): FTCScout npOPR",
+        "value": "34.82",
+        "date": "2026-11-15",
+        "source": "https://ftcscout.org/teams/17134?season=2026"
+      },
+      {
+        "what": "Scrimmage Roermond: alliance captain, lost in the finals",
+        "value": "finalist",
+        "date": "2026-11-15",
+        "source": "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/17"
+      },
+      {
+        "what": "Qualifier Veghel (NLVEQ): qualification ranking",
+        "value": "4th, 4-2-0",
+        "date": "2026-12-12",
+        "source": "https://ftc-events.firstinspires.org/2026/NLVEQ/rankings"
+      },
+      {
+        "what": "Qualifier Veghel (NLVEQ): FTCScout npOPR",
+        "value": "32.08",
+        "date": "2026-12-12",
+        "source": "https://ftcscout.org/teams/17134?season=2026"
+      },
+      {
+        "what": "Qualifier Veghel: Think Award 1st place and Finalist Alliance",
+        "value": "award",
+        "date": "2026-12-12",
+        "source": "https://ftc-events.firstinspires.org/2026/NLVEQ/awards"
+      }
+    ],
+    "notes": "Only the swerve module CAD is linked. The headings 'CAD (Robot)' and 'Code' exist in post 1 but have no link behind them. There is no sentence about reuse, so the swerve CAD is shared with no terms. FTCScout lists the team in Beek en Donk under Tech Playgrounds - Dynamo Youthworks; the team describes itself as a community organisation from Eindhoven. Shooter history for a timeline: 2.25 in wheel and 60 degrees, then 3 in wheel and 74 degrees."
+  },
+  {
+    "team": 14343,
+    "teamName": "Escape Velocity",
+    "school": "Family/Community",
+    "country": "USA",
+    "city": "Bellevue, WA",
+    "season": "BIOBUZZ 2026-27",
+    "robot": null,
+    "revision": "Polycarbonate first robot (October to League Meet 1); aluminium plates and a pivoting transfer planned after 2026-11-01",
+    "cad": [
+      {
+        "url": null,
+        "platform": null,
+        "published": null,
+        "formats": [],
+        "sizeMB": null,
+        "access": "not published",
+        "reuse": {
+          "status": "unknown",
+          "wording": null,
+          "url": "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/30"
+        }
+      }
+    ],
+    "docs": [
+      {
+        "kind": "build thread",
+        "url": "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/1",
+        "published": "2026-09-13"
+      },
+      {
+        "kind": "website",
+        "url": "https://ftc14343.org/",
+        "published": null
+      },
+      {
+        "kind": "code",
+        "url": "https://github.com/escape-velocity-14343/WhatKindOfFruitIsThis-",
+        "published": "2026-10-12"
+      }
+    ],
+    "architecture": {
+      "drivetrain": {
+        "text": "Mecanum, driven by bare motors (no built-in gearbox), chosen although it went against the team's earlier experience.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/8"
+      },
+      "intake": {
+        "text": "Single wide intake with cast flap wheels; handles POLLEN and NECTAR. A separate FLOWER intake was added later.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/22"
+      },
+      "storage": {
+        "text": "No separate storage described. At League Meet 1 the robot could hold 6 POLLEN, over the limit of 4.",
+        "basis": "unknown",
+        "source": null
+      },
+      "transfer": {
+        "text": "Transfer is separate from the intake. A pivoting transfer is planned, to centre each ball in the turret hole and to choose which ball type is fed.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/32"
+      },
+      "sorting": {
+        "text": "No sorting: one shooter handles both ball types. The team argues that sorting makes the shooter simpler but needs many more actuators elsewhere.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/26"
+      },
+      "shooter": {
+        "text": "Direct-driven flywheel on a turret with powered counter-rollers to reduce backspin. First idea was a passive sprung shooter that adapts to both ball sizes; after three iterations they moved to an active switch between two fixed positions.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/27"
+      },
+      "aiming": {
+        "text": "One turret, with shoot-on-the-move planned. A turret camera for AprilTags and an OctoQuad for odometry were being added after localisation problems.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/32"
+      },
+      "strategy": {
+        "text": "Use both ball types: 3 or more NECTAR in the HIVE clearly speeds up a TIP, and larger balls tip it faster. The team also describes starving opponents by parking POLLEN in FLOWERs.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/5"
+      }
+    },
+    "advantages": [
+      {
+        "text": "Very reliable intake and transfer for both ball sizes: essentially no jams during a whole practice event.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/27"
+      },
+      {
+        "text": "First robot in polycarbonate on purpose: nothing was proven yet, so they wanted plates that are fast to remake before cutting aluminium.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/22"
+      },
+      {
+        "text": "Being able to shoot NECTAR gave them four TIPs in one driver-controlled period, when most partners were POLLEN-only.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/31"
+      }
+    ],
+    "disadvantages": [
+      {
+        "text": "Not rigid enough for contact: the turret came off in two qualification matches, the second time after extra screws had been added.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/31"
+      },
+      {
+        "text": "Shooter accuracy depended on which way the robot faced, so the turret could not be used freely at the first meet.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/31"
+      },
+      {
+        "text": "No FLOWER intake at first, so they ran out of POLLEN in matches where nobody could empty a FLOWER.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/27"
+      }
+    ],
+    "lessons": [
+      {
+        "text": "Backspin costs points: with a fixed hood and no counter-rollers only 24 of 43 balls that landed in the HIVE stayed in, a 44.18% bounce-out rate. Powered counter-rollers were added.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/12"
+      },
+      {
+        "text": "Less squeeze, better shots: three layers of cardboard reduced POLLEN compression, the flywheel then lost 250 rpm per ball instead of 400, and target speeds dropped from about 2700 to 2300 rpm.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/32"
+      },
+      {
+        "text": "Do not stop the transfer once a volley has started. Switching it off whenever the flywheel dipped let balls slow down but still touch the wheel, which caused very short shots.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/32"
+      },
+      {
+        "text": "Counter-rollers on plain power made shots change with battery voltage. A velocity loop on the rollers fixed it.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/32"
+      },
+      {
+        "text": "The hood did not work and the shooter flexed on every shot because it was not constrained well. The fix is a new hood with better guides and aluminium plates.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/32"
+      },
+      {
+        "text": "Limit possession mechanically or in code: the robot could hold 6 POLLEN and they received a yellow card.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/31"
+      },
+      {
+        "text": "A string-released FLOWER intake skipped and cost autonomous tuning time; they are replacing it with a linkage.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/32"
+      },
+      {
+        "text": "Skipping a full CAD review cost a test weekend: gears did not mesh, and neither ball type could reach the shooter.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/24"
+      },
+      {
+        "text": "Autonomous drift had a software cause: servos moved while the Pinpoint IMU was still calibrating. Another user spotted it in their public code and suggested a 500 ms wait; the team fixed it the same day.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/36"
+      },
+      {
+        "text": "Tip speed depends on the ball mix: 8 POLLEN took 4.76 s from contact to a scored TIP, a mix with NECTAR took 2.78 s (single, rough tests).",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/12"
+      }
+    ],
+    "performance": [
+      {
+        "what": "Turing League Meet 1 (USWATUM1): qualification ranking",
+        "value": "5th, 4-2-0",
+        "date": "2026-11-01",
+        "source": "https://ftc-events.firstinspires.org/2026/USWATUM1/rankings"
+      },
+      {
+        "what": "Turing League Meet 1 (USWATUM1): FTCScout npOPR",
+        "value": "44.18",
+        "date": "2026-11-01",
+        "source": "https://ftcscout.org/teams/14343?season=2026"
+      },
+      {
+        "what": "Turing League Meet 2 (USWATUM2): qualification ranking",
+        "value": "2nd, 6-0-0",
+        "date": "2026-11-22",
+        "source": "https://ftc-events.firstinspires.org/2026/USWATUM2/rankings"
+      },
+      {
+        "what": "Turing League Meet 2 (USWATUM2): FTCScout npOPR",
+        "value": "67.35",
+        "date": "2026-11-22",
+        "source": "https://ftcscout.org/teams/14343?season=2026"
+      },
+      {
+        "what": "Pasteur League Tournament (USWAPALT1): qualification ranking",
+        "value": "3rd, 5-0-0",
+        "date": "2026-12-06",
+        "source": "https://ftc-events.firstinspires.org/2026/USWAPALT1/rankings"
+      },
+      {
+        "what": "Pasteur League Tournament (USWAPALT1): Inspire Award 1st place and Winning Alliance",
+        "value": "award",
+        "date": "2026-12-06",
+        "source": "https://ftc-events.firstinspires.org/2026/USWAPALT1/awards"
+      }
+    ],
+    "notes": "The team says it is explicitly not an Open Alliance team and decides itself what to publish. On CAD: 'we aren't able to post CAD at this time' (post 30, 2026-11-08). Only the code is called open source (post 34), which does not cover CAD. The thread stops on 2026-11-09, before their unbeaten second meet and the league tournament win, so the final robot (new hood, pivoting transfer, aluminium) is not documented. The team writes '44.18 OPR' for League Meet 1; on FTCScout that value is npOPR. By coincidence 44.18 is also their measured bounce-out percentage; the two are unrelated."
+  },
+  {
+    "team": 23414,
+    "teamName": "The Pinions",
+    "school": "Family/Community",
+    "country": "USA",
+    "city": "Kansas City, MO",
+    "season": "BIOBUZZ 2026-27",
+    "robot": "Modified goBILDA StarterBot",
+    "revision": "Starter bot with a series of upgrades, October to December 2026",
+    "cad": [
+      {
+        "url": "https://cad.onshape.com/documents/6cfb9b102665af9a32750773/w/587f90795fdc29b9fec01353/e/f2553662791f9a645101eeae",
+        "platform": "Onshape",
+        "published": "2026-10-17",
+        "formats": [],
+        "sizeMB": null,
+        "access": "public link",
+        "reuse": {
+          "status": "shared, no terms",
+          "wording": null,
+          "url": "https://www.chiefdelphi.com/t/ftc-23414-the-pinions-2026-2027-build-thread/523925/2"
+        }
+      }
+    ],
+    "docs": [
+      {
+        "kind": "build thread",
+        "url": "https://www.chiefdelphi.com/t/ftc-23414-the-pinions-2026-2027-build-thread/523925/1",
+        "published": "2026-09-08"
+      },
+      {
+        "kind": "code",
+        "url": "https://github.com/ThePinions/BioBuzz26-27",
+        "published": "2026-10-17"
+      }
+    ],
+    "architecture": {
+      "drivetrain": {
+        "text": "Stock goBILDA StarterBot base; the thread does not describe the drivetrain.",
+        "basis": "unknown",
+        "source": null
+      },
+      "intake": {
+        "text": "goBILDA StarterBot intake with a shortened side channel, and later their own cast silicone wheels (30A) made from printed two-part moulds.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-23414-the-pinions-2026-2027-build-thread/523925/4"
+      },
+      "storage": {
+        "text": "Not stated by the team.",
+        "basis": "unknown",
+        "source": null
+      },
+      "transfer": {
+        "text": "StarterBot plastic windmill feeder with an added standoff as a hard stop, plus metal beams that funnel balls straight into the shooter.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-23414-the-pinions-2026-2027-build-thread/523925/4"
+      },
+      "sorting": {
+        "text": "None. One shooter; POLLEN only in competition so far, with an adjustable version for both sizes in testing.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-23414-the-pinions-2026-2027-build-thread/523925/16"
+      },
+      "shooter": {
+        "text": "StarterBot hooded flywheel stiffened with L brackets, two extra flywheel weights, foam side guides and a self-designed 3D-printed ramp. Flywheel runs on velocity control.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-23414-the-pinions-2026-2027-build-thread/523925/6"
+      },
+      "aiming": {
+        "text": "No automatic aiming. A REV indicator light turns green when the flywheel is at speed, so the driver knows when to shoot.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-23414-the-pinions-2026-2027-build-thread/523925/7"
+      },
+      "strategy": {
+        "text": "Start from a kit robot, compete early, and replace one weak part at a time. FLOWER POLLEN is released with a printed wedge.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-23414-the-pinions-2026-2027-build-thread/523925/13"
+      }
+    },
+    "advantages": [
+      {
+        "text": "Every upgrade is small, cheap and shown with a photo or video, so another starter-bot team can copy the idea one step at a time.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-23414-the-pinions-2026-2027-build-thread/523925/4"
+      },
+      {
+        "text": "Homemade silicone intake wheels: a printed mould, a 30A silicone kit, 20 g of each part per wheel and at least 5 hours of curing.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-23414-the-pinions-2026-2027-build-thread/523925/11"
+      },
+      {
+        "text": "Speed control plus a green light made shots overshoot and undershoot less, and it keeps working as the battery drains.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-23414-the-pinions-2026-2027-build-thread/523925/7"
+      }
+    ],
+    "disadvantages": [
+      {
+        "text": "The printed ramp shoots better than the broken plastic one, but shots were still not consistent.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-23414-the-pinions-2026-2027-build-thread/523925/9"
+      },
+      {
+        "text": "The hooded shooter cannot handle NECTAR; a single shooter for both sizes needs to be adjustable.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-23414-the-pinions-2026-2027-build-thread/523925/3"
+      }
+    ],
+    "lessons": [
+      {
+        "text": "Foam is not enough to fit both balls: last season's hooded shooter with added foam shot POLLEN, but a NECTAR ball jammed, stopped the flywheel and was destroyed.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-23414-the-pinions-2026-2027-build-thread/523925/3"
+      },
+      {
+        "text": "The plastic shooter ramp broke across the middle at the first meet. Tape and zip ties got them through the day, then they designed a solid printed ramp.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-23414-the-pinions-2026-2027-build-thread/523925/8"
+      },
+      {
+        "text": "Ramp angle matters: the first printed ramp sent balls almost straight up; a less steep one shot much better.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-23414-the-pinions-2026-2027-build-thread/523925/9"
+      },
+      {
+        "text": "Check that the flywheel hits the middle of the ball. Shots went left and right until the wheel was moved over by one hole and foam filled the side gaps.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-23414-the-pinions-2026-2027-build-thread/523925/4"
+      },
+      {
+        "text": "A stiffer shooter shoots straighter: adding L-shaped metal brackets made a visible difference.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-23414-the-pinions-2026-2027-build-thread/523925/6"
+      },
+      {
+        "text": "POLLEN kept wedging under the metal sides of the intake until they shortened that channel.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-23414-the-pinions-2026-2027-build-thread/523925/4"
+      },
+      {
+        "text": "The windmill feeder pushed balls past a zip-tied wall and jammed. A standoff on a screw works as a hard stop; zip ties alone did not hold.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-23414-the-pinions-2026-2027-build-thread/523925/4"
+      },
+      {
+        "text": "Thin printed walls snapped on the FLOWER wedge. Thicker sides and 100% infill solved it.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-23414-the-pinions-2026-2027-build-thread/523925/13"
+      },
+      {
+        "text": "Measure mould volume in CAD before pouring: the first 48 mm silicone wheel came out far too thin.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/ftc-23414-the-pinions-2026-2027-build-thread/523925/15"
+      }
+    ],
+    "performance": [
+      {
+        "what": "Belton Meet (USMOKSKCMM1): qualification ranking",
+        "value": "6th, 3-3-0",
+        "date": "2026-11-07",
+        "source": "https://ftc-events.firstinspires.org/2026/USMOKSKCMM1/rankings"
+      },
+      {
+        "what": "Belton Meet (USMOKSKCMM1): FTCScout npOPR",
+        "value": "27.05",
+        "date": "2026-11-07",
+        "source": "https://ftcscout.org/teams/23414?season=2026"
+      },
+      {
+        "what": "Schlagle Meet (USMOKSKCMM3): qualification ranking",
+        "value": "2nd, 5-1-0",
+        "date": "2026-11-21",
+        "source": "https://ftc-events.firstinspires.org/2026/USMOKSKCMM3/rankings"
+      },
+      {
+        "what": "Schlagle Meet (USMOKSKCMM3): FTCScout npOPR",
+        "value": "42.61",
+        "date": "2026-11-21",
+        "source": "https://ftcscout.org/teams/23414?season=2026"
+      },
+      {
+        "what": "Holden Meet (USMOKSKCEM4): qualification ranking",
+        "value": "4th, 3-3-0",
+        "date": "2026-12-12",
+        "source": "https://ftc-events.firstinspires.org/2026/USMOKSKCEM4/rankings"
+      },
+      {
+        "what": "Holden Meet (USMOKSKCEM4): FTCScout npOPR",
+        "value": "45.24",
+        "date": "2026-12-12",
+        "source": "https://ftcscout.org/teams/23414?season=2026"
+      }
+    ],
+    "notes": "The Onshape document is linked openly, but the team never says what others may do with it: shared, no terms. It holds their own parts (ramp, wheel moulds, FLOWER wedge, shortened channel) next to goBILDA kit parts, which belong to goBILDA. The npOPR rose from 27.05 to 45.24 over five weeks of small upgrades; other factors such as driver practice are not separated out."
+  },
+  {
+    "team": 23619,
+    "teamName": "Overture (PrepaTec - OVERTURE Purple)",
+    "school": "Prepa Tec Cumbres",
+    "country": "Mexico",
+    "city": "Monterrey",
+    "season": "BIOBUZZ 2026-27",
+    "robot": null,
+    "revision": "Competition robot, CAD finished 2026-11-20",
+    "cad": [
+      {
+        "url": "https://cad.onshape.com/documents/e7e7665d44ea06dec7272c2c/w/c0a9d4ca8aed0e86f2df057e/e/102406d20c6494e8694d3807?renderMode=0&uiState=6aa482b4d5f91b2fe0956b40",
+        "platform": "Onshape",
+        "published": "2026-09-11",
+        "formats": [],
+        "sizeMB": null,
+        "access": "public link",
+        "reuse": {
+          "status": "shared, no terms",
+          "wording": null,
+          "url": "https://www.chiefdelphi.com/t/overture-23619-ftc-build-blog-2026-2027-open-alliance/524046/1"
+        }
+      }
+    ],
+    "docs": [
+      {
+        "kind": "build thread",
+        "url": "https://www.chiefdelphi.com/t/overture-23619-ftc-build-blog-2026-2027-open-alliance/524046/1",
+        "published": "2026-09-11"
+      },
+      {
+        "kind": "code",
+        "url": "https://github.com/Overture-7421",
+        "published": null
+      }
+    ],
+    "architecture": {
+      "drivetrain": {
+        "text": "Mecanum with plate-and-standoff construction (seen in the CAD picture; the thread text does not describe the drivetrain).",
+        "basis": "inferred",
+        "source": "https://www.chiefdelphi.com/t/overture-23619-ftc-build-blog-2026-2027-open-alliance/524046/6"
+      },
+      "intake": {
+        "text": "Full-width front roller with angled-roller wheels on both sides that push balls toward the centre (seen in the CAD picture).",
+        "basis": "inferred",
+        "source": "https://www.chiefdelphi.com/t/overture-23619-ftc-build-blog-2026-2027-open-alliance/524046/6"
+      },
+      "storage": {
+        "text": "Balls appear to wait in a single vertical column in the middle of the robot (seen in the CAD picture).",
+        "basis": "inferred",
+        "source": "https://www.chiefdelphi.com/t/overture-23619-ftc-build-blog-2026-2027-open-alliance/524046/6"
+      },
+      "transfer": {
+        "text": "Central stack of driven rollers that carries POLLEN straight up into the turret (seen in the CAD picture). The team calls it a clear and simple path.",
+        "basis": "inferred",
+        "source": "https://www.chiefdelphi.com/t/overture-23619-ftc-build-blog-2026-2027-open-alliance/524046/6"
+      },
+      "sorting": {
+        "text": "Not stated. The thread only talks about POLLEN.",
+        "basis": "unknown",
+        "source": null
+      },
+      "shooter": {
+        "text": "Flywheel shooter mounted on the turret with its motors on board (seen in the CAD picture).",
+        "basis": "inferred",
+        "source": "https://www.chiefdelphi.com/t/overture-23619-ftc-build-blog-2026-2027-open-alliance/524046/6"
+      },
+      "aiming": {
+        "text": "Turret on a large geared ring with a Limelight camera fixed to it (seen in the CAD picture). That it has a turret is confirmed by the team in post 5.",
+        "basis": "inferred",
+        "source": "https://www.chiefdelphi.com/t/overture-23619-ftc-build-blog-2026-2027-open-alliance/524046/6"
+      },
+      "strategy": {
+        "text": "Prototype many ideas first, then commit to one direction: a turret with a clear and simple path for the POLLEN.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/overture-23619-ftc-build-blog-2026-2027-open-alliance/524046/5"
+      }
+    },
+    "advantages": [
+      {
+        "text": "A turret fed by a straight, simple ball path: at their first regional the team reports no mechanical problems apart from a cable.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/overture-23619-ftc-build-blog-2026-2027-open-alliance/524046/7"
+      },
+      {
+        "text": "Clear design order that others can copy: rough block CAD, then a master sketch to place the turret and ball path, then the full model.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/overture-23619-ftc-build-blog-2026-2027-open-alliance/524046/5"
+      }
+    ],
+    "disadvantages": [
+      {
+        "text": "Robot speed needs work: improving it is first on their list after the regional.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/overture-23619-ftc-build-blog-2026-2027-open-alliance/524046/7"
+      }
+    ],
+    "lessons": [
+      {
+        "text": "The turret cable stuck out of the robot frame and held up inspection. Fix: a hex shaft as a guide, many zip ties and some hot glue. Plan the cable path when you design a turret.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/overture-23619-ftc-build-blog-2026-2027-open-alliance/524046/7"
+      },
+      {
+        "text": "Start with a simple block model and one master sketch: it showed early how the turret and the POLLEN path had to share space.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/overture-23619-ftc-build-blog-2026-2027-open-alliance/524046/5"
+      }
+    ],
+    "performance": [
+      {
+        "what": "Regional Nuevo Leon - San Pedro (MXMOQ): qualification ranking",
+        "value": "3rd, 5-1-0",
+        "date": "2026-11-27",
+        "source": "https://ftc-events.firstinspires.org/2026/MXMOQ/rankings"
+      },
+      {
+        "what": "Regional Nuevo Leon - San Pedro (MXMOQ): FTCScout npOPR",
+        "value": "82.39",
+        "date": "2026-11-27",
+        "source": "https://ftcscout.org/teams/23619?season=2026"
+      },
+      {
+        "what": "Regional Nuevo Leon - San Pedro: Winning Alliance (first pick of 21802), Inspire Award 3rd place, advanced to the Mexico Championship",
+        "value": "award",
+        "date": "2026-11-27",
+        "source": "https://www.chiefdelphi.com/t/overture-23619-ftc-build-blog-2026-2027-open-alliance/524046/7"
+      },
+      {
+        "what": "Regional Nuevo Leon - San Pedro: event high score reported by the team, playoff match 3",
+        "value": "206",
+        "date": "2026-11-27",
+        "source": "https://www.chiefdelphi.com/t/overture-23619-ftc-build-blog-2026-2027-open-alliance/524046/7"
+      }
+    ],
+    "notes": "The Onshape link is public and the team says it is updated live through the season, but there is no sentence about reuse: shared, no terms. Because the workspace is live, the model may change after 2026-12-25. The mechanism post promised on 2026-11-20 has not been published yet, so most of the architecture here is read from the CAD picture and marked as inferred. Robot code was announced as coming soon; only the organisation page is linked. The date is the first day of the event."
+  },
+  {
+    "team": 37081,
+    "teamName": "Cameron Robotics",
+    "school": "Cameron Heights Collegiate Institute",
+    "country": "Canada",
+    "city": "Kitchener, ON",
+    "season": "BIOBUZZ 2026-27",
+    "robot": "Robot one (swerve)",
+    "revision": "First robot, used at the Waterloo Qualifier on 2026-12-06, then scrapped",
+    "cad": [
+      {
+        "url": null,
+        "platform": null,
+        "published": null,
+        "formats": [],
+        "sizeMB": null,
+        "access": "not published",
+        "reuse": {
+          "status": "unknown",
+          "wording": null,
+          "url": null
+        }
+      }
+    ],
+    "docs": [
+      {
+        "kind": "build thread",
+        "url": "https://www.chiefdelphi.com/t/cameron-robotics-37081-biobuzz-2026-2027-build-thread/525091/5",
+        "published": "2026-12-16"
+      },
+      {
+        "kind": "website",
+        "url": "https://cameronrobotics.com/",
+        "published": null
+      }
+    ],
+    "architecture": {
+      "drivetrain": {
+        "text": "Custom swerve drive, designed, machined on a CNC mill and programmed by the team; four modules in the website photos.",
+        "basis": "verified",
+        "source": "https://cameronrobotics.com/"
+      },
+      "intake": {
+        "text": "Not stated by the team.",
+        "basis": "unknown",
+        "source": null
+      },
+      "storage": {
+        "text": "Not stated by the team.",
+        "basis": "unknown",
+        "source": null
+      },
+      "transfer": {
+        "text": "Not stated by the team.",
+        "basis": "unknown",
+        "source": null
+      },
+      "sorting": {
+        "text": "Not stated by the team.",
+        "basis": "unknown",
+        "source": null
+      },
+      "shooter": {
+        "text": "Not stated by the team.",
+        "basis": "unknown",
+        "source": null
+      },
+      "aiming": {
+        "text": "Not stated by the team.",
+        "basis": "unknown",
+        "source": null
+      },
+      "strategy": {
+        "text": "They expected a lot of defence around a small shooting zone, so they built for maximum pushing power and acceleration.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/cameron-robotics-37081-biobuzz-2026-2027-build-thread/525091/5"
+      }
+    },
+    "advantages": [
+      {
+        "text": "The self-made swerve won the team an Innovate Award at their first ever event.",
+        "basis": "verified",
+        "source": "https://cameronrobotics.com/"
+      }
+    ],
+    "disadvantages": [
+      {
+        "text": "The team's own verdict after one event: swerve is really not necessary for this game.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/cameron-robotics-37081-biobuzz-2026-2027-build-thread/525091/5"
+      }
+    ],
+    "lessons": [
+      {
+        "text": "Test your strategy guess early. They built for pushing power, and the first event showed that ball throughput, an accurate turret and shooting on the move score the points.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/cameron-robotics-37081-biobuzz-2026-2027-build-thread/525091/5"
+      },
+      {
+        "text": "Small play adds up: 0.4 mm of gear slop turned into about 3 degrees of drift in the swerve.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/cameron-robotics-37081-biobuzz-2026-2027-build-thread/525091/5"
+      },
+      {
+        "text": "They scrapped the whole robot in mid-season and started again instead of patching a design that did not fit the game.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/cameron-robotics-37081-biobuzz-2026-2027-build-thread/525091/5"
+      }
+    ],
+    "performance": [
+      {
+        "what": "Waterloo Qualifier (CAONWAQ): qualification ranking",
+        "value": "11th, 3-2-0",
+        "date": "2026-12-06",
+        "source": "https://ftc-events.firstinspires.org/2026/CAONWAQ/rankings"
+      },
+      {
+        "what": "Waterloo Qualifier (CAONWAQ): FTCScout npOPR",
+        "value": "39.31",
+        "date": "2026-12-06",
+        "source": "https://ftcscout.org/teams/37081?season=2026"
+      },
+      {
+        "what": "Waterloo Qualifier: Innovate Award 1st place",
+        "value": "award",
+        "date": "2026-12-06",
+        "source": "https://ftc-events.firstinspires.org/2026/CAONWAQ/awards"
+      }
+    ],
+    "notes": "Rookie team. Very little is documented about robot one beyond the drivetrain. The CAD file linked on 2026-12-25 is listed under the robot two record; whether it also contains robot one is unknown because the file was not opened."
+  },
+  {
+    "team": 37081,
+    "teamName": "Cameron Robotics",
+    "school": "Cameron Heights Collegiate Institute",
+    "country": "Canada",
+    "city": "Kitchener, ON",
+    "season": "BIOBUZZ 2026-27",
+    "robot": "Robot two (turret)",
+    "revision": "Second robot, under construction in December 2026",
+    "cad": [
+      {
+        "url": "https://drive.google.com/file/d/1ciZU-AcaQu8I70fAfV86UcY-I4OtVigp/view?usp=sharing",
+        "platform": "Drive",
+        "published": "2026-12-25",
+        "formats": [],
+        "sizeMB": null,
+        "access": "public link",
+        "reuse": {
+          "status": "shared, no terms",
+          "wording": null,
+          "url": "https://www.chiefdelphi.com/t/cameron-robotics-37081-biobuzz-2026-2027-build-thread/525091/7"
+        }
+      }
+    ],
+    "docs": [
+      {
+        "kind": "build thread",
+        "url": "https://www.chiefdelphi.com/t/cameron-robotics-37081-biobuzz-2026-2027-build-thread/525091/5",
+        "published": "2026-12-16"
+      },
+      {
+        "kind": "website",
+        "url": "https://cameronrobotics.com/",
+        "published": null
+      }
+    ],
+    "architecture": {
+      "drivetrain": {
+        "text": "Mecanum, field-centric driving.",
+        "basis": "verified",
+        "source": "https://cameronrobotics.com/"
+      },
+      "intake": {
+        "text": "Front roller intake with dark compliant wheels between side plates (seen in the team's render).",
+        "basis": "inferred",
+        "source": "https://www.chiefdelphi.com/t/cameron-robotics-37081-biobuzz-2026-2027-build-thread/525091/2"
+      },
+      "storage": {
+        "text": "Not stated by the team.",
+        "basis": "unknown",
+        "source": null
+      },
+      "transfer": {
+        "text": "Details not published; the team says most problems found in simulation were too much or too little compression in the transfer.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/cameron-robotics-37081-biobuzz-2026-2027-build-thread/525091/5"
+      },
+      "sorting": {
+        "text": "Not stated. The website only mentions POLLEN.",
+        "basis": "unknown",
+        "source": null
+      },
+      "shooter": {
+        "text": "Flywheel with an adjustable hood that sets the arc for each distance; fires four POLLEN back to back.",
+        "basis": "verified",
+        "source": "https://cameronrobotics.com/"
+      },
+      "aiming": {
+        "text": "Auto-aiming turret that stays locked on the goal, with a Limelight 3A.",
+        "basis": "verified",
+        "source": "https://cameronrobotics.com/"
+      },
+      "strategy": {
+        "text": "High POLLEN throughput and HIVE TIPs, shooting on the move, plus a FLOWER ramp that swings down to unload a FLOWER.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/cameron-robotics-37081-biobuzz-2026-2027-build-thread/525091/5"
+      }
+    },
+    "advantages": [
+      {
+        "text": "Built around what they saw at a real event: throughput, turret accuracy and shooting on the move.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/cameron-robotics-37081-biobuzz-2026-2027-build-thread/525091/5"
+      },
+      {
+        "text": "They ran a couple of thousand Monte Carlo simulations of intake, transfer, turret and FLOWER ramp to find weak points before building.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/cameron-robotics-37081-biobuzz-2026-2027-build-thread/525091/5"
+      }
+    ],
+    "disadvantages": [
+      {
+        "text": "Not proven yet: the team itself warns that simulations are only simulations and the real robot will behave differently.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/cameron-robotics-37081-biobuzz-2026-2027-build-thread/525091/5"
+      }
+    ],
+    "lessons": [
+      {
+        "text": "Transfer compression is the critical number: most simulated failures came from too much or too little of it.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/cameron-robotics-37081-biobuzz-2026-2027-build-thread/525091/5"
+      }
+    ],
+    "performance": [],
+    "notes": "The CAD is a Google Drive file with no reuse sentence: shared, no terms. It was not downloaded, so its format is unknown. The website also has a driving simulator with this robot. Next event: Central Toronto Qualifier, 2027-02-06. The render film on the site shows company logos that the team itself labels as placeholders, not sponsors."
+  },
+  {
+    "team": 12737,
+    "teamName": "Electric Mayhem White",
+    "school": "Nichols School",
+    "country": "USA",
+    "city": "Buffalo, NY",
+    "season": "BIOBUZZ 2026-27",
+    "robot": "Cantus",
+    "revision": "First competition version, December 2026",
+    "cad": [
+      {
+        "url": null,
+        "platform": null,
+        "published": null,
+        "formats": [],
+        "sizeMB": null,
+        "access": "not published",
+        "reuse": {
+          "status": "unknown",
+          "wording": null,
+          "url": null
+        }
+      }
+    ],
+    "docs": [
+      {
+        "kind": "build thread",
+        "url": "https://www.chiefdelphi.com/t/12737-2026-2027-season-build-thread-biobuzz/524059/1",
+        "published": "2026-09-12"
+      }
+    ],
+    "architecture": {
+      "drivetrain": {
+        "text": "goBILDA mecanum drivetrain.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/12737-2026-2027-season-build-thread-biobuzz/524059/10"
+      },
+      "intake": {
+        "text": "Two intakes, one for each ball type. In the photo, two full-width rubber-cord rollers at the front feed two narrower lanes side by side (inferred).",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/12737-2026-2027-season-build-thread-biobuzz/524059/10"
+      },
+      "storage": {
+        "text": "One lane per ball type, with rollers in each lane (seen in the photo).",
+        "basis": "inferred",
+        "source": "https://www.chiefdelphi.com/t/12737-2026-2027-season-build-thread-biobuzz/524059/10"
+      },
+      "transfer": {
+        "text": "Separate rubber-cord rollers move the balls up each lane (seen in the photo).",
+        "basis": "inferred",
+        "source": "https://www.chiefdelphi.com/t/12737-2026-2027-season-build-thread-biobuzz/524059/10"
+      },
+      "sorting": {
+        "text": "Separate paths from intake to shooter for POLLEN and NECTAR, sized for each ball, so a ball cannot reach the wrong shooter.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/12737-2026-2027-season-build-thread-biobuzz/524059/10"
+      },
+      "shooter": {
+        "text": "Two shooters, one built for each ball type.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/12737-2026-2027-season-build-thread-biobuzz/524059/10"
+      },
+      "aiming": {
+        "text": "Not stated by the team.",
+        "basis": "unknown",
+        "source": null
+      },
+      "strategy": {
+        "text": "Use both ball types, plus the goBILDA kitbot FLOWER intake to empty FLOWERs quickly.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/12737-2026-2027-season-build-thread-biobuzz/524059/10"
+      }
+    },
+    "advantages": [
+      {
+        "text": "No sensor or software sorting needed: each ball type has its own intake and shooter, which also limits how many the robot can carry.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/12737-2026-2027-season-build-thread-biobuzz/524059/10"
+      },
+      {
+        "text": "Two identical kitbots: one for programming, one for mechanical changes, so nobody waits.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/12737-2026-2027-season-build-thread-biobuzz/524059/5"
+      }
+    ],
+    "disadvantages": [
+      {
+        "text": "Two complete ball paths need more motors, space and build time than one adjustable shooter. This is our estimate; the team has not published its motor count.",
+        "basis": "calculated",
+        "source": "https://www.chiefdelphi.com/t/12737-2026-2027-season-build-thread-biobuzz/524059/10"
+      },
+      {
+        "text": "Being first raced on 2026-12-12 with a record of 0-5, the design had not shown a result yet by the end of 2026.",
+        "basis": "inferred",
+        "source": "https://ftc-events.firstinspires.org/2026/USNYEXSYQ/rankings"
+      }
+    ],
+    "lessons": [
+      {
+        "text": "One shooter for both sizes was inconsistent: in the first prototype one ball type sometimes flew much higher or lower than the other. They ended up with one shooter per ball type.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/12737-2026-2027-season-build-thread-biobuzz/524059/4"
+      },
+      {
+        "text": "Buy or build two copies of a simple base early if the team has many beginners: programming can start before the final robot exists.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/12737-2026-2027-season-build-thread-biobuzz/524059/5"
+      }
+    ],
+    "performance": [
+      {
+        "what": "Syracuse University Qualifier (USNYEXSYQ): qualification ranking",
+        "value": "28th, 0-5-0",
+        "date": "2026-12-12",
+        "source": "https://ftc-events.firstinspires.org/2026/USNYEXSYQ/rankings"
+      },
+      {
+        "what": "Syracuse University Qualifier (USNYEXSYQ): FTCScout npOPR",
+        "value": "3.44",
+        "date": "2026-12-12",
+        "source": "https://ftcscout.org/teams/12737?season=2026"
+      },
+      {
+        "what": "Syracuse University Qualifier: Connect Award 1st place",
+        "value": "award",
+        "date": "2026-12-12",
+        "source": "https://ftc-events.firstinspires.org/2026/USNYEXSYQ/awards"
+      }
+    ],
+    "notes": "No CAD link and no code link in the thread. The post promising details of each sub-assembly (2026-12-04) has not been followed up yet. The thread does not explain the poor match result, so do not blame the two-lane design for it."
+  },
+  {
+    "team": 39635,
+    "teamName": "Sublight (formerly 12736 Electric Mayhem Green)",
+    "school": "Family/Community",
+    "country": "USA",
+    "city": "Lockport, NY",
+    "season": "BIOBUZZ 2026-27",
+    "robot": null,
+    "revision": "Robot started as 12736, continued as 39635 from 2026-11-22",
+    "cad": [
+      {
+        "url": null,
+        "platform": null,
+        "published": null,
+        "formats": [],
+        "sizeMB": null,
+        "access": "not published",
+        "reuse": {
+          "status": "unknown",
+          "wording": null,
+          "url": "https://www.chiefdelphi.com/t/12736-electric-mayhem-green-2026-27-build-thread/524051/5"
+        }
+      }
+    ],
+    "docs": [
+      {
+        "kind": "build thread",
+        "url": "https://www.chiefdelphi.com/t/ftc-39635-sublight-2026-2027-build-thread/526382/1",
+        "published": "2026-11-22"
+      },
+      {
+        "kind": "build thread",
+        "url": "https://www.chiefdelphi.com/t/12736-electric-mayhem-green-2026-27-build-thread/524051/1",
+        "published": "2026-09-12"
+      },
+      {
+        "kind": "reveal video",
+        "url": "https://www.youtube.com/watch?v=rsdIMsG-dhE",
+        "published": "2026-10-01"
+      }
+    ],
+    "architecture": {
+      "drivetrain": {
+        "text": "Mecanum with spur gears next to the wheels and lightened metal plates (seen in the build photo).",
+        "basis": "inferred",
+        "source": "https://www.chiefdelphi.com/t/ftc-39635-sublight-2026-2027-build-thread/526382/1"
+      },
+      "intake": {
+        "text": "Not stated by the team.",
+        "basis": "unknown",
+        "source": null
+      },
+      "storage": {
+        "text": "Not stated by the team.",
+        "basis": "unknown",
+        "source": null
+      },
+      "transfer": {
+        "text": "Not stated by the team.",
+        "basis": "unknown",
+        "source": null
+      },
+      "sorting": {
+        "text": "Passive sorting mechanism, as described by FUN Robotics Network when it interviewed the team. The build threads do not explain how it works.",
+        "basis": "inferred",
+        "source": "https://www.chiefdelphi.com/t/fun-ftc-biobuzz-content-thread/524050/22"
+      },
+      "shooter": {
+        "text": "Two shooters on two turrets, according to the same interview announcement.",
+        "basis": "inferred",
+        "source": "https://www.chiefdelphi.com/t/fun-ftc-biobuzz-content-thread/524050/22"
+      },
+      "aiming": {
+        "text": "Dual turrets, according to the interview announcement. The team also showed a Desmos model of its shots.",
+        "basis": "inferred",
+        "source": "https://www.chiefdelphi.com/t/fun-ftc-biobuzz-content-thread/524050/22"
+      },
+      "strategy": {
+        "text": "HIVE TIPs. In their 30-hour tests, shooting with more downward force tipped the HIVE with fewer balls, and they planned to keep testing that.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/12736-electric-mayhem-green-2026-27-build-thread/524051/3"
+      }
+    },
+    "advantages": [
+      {
+        "text": "Shots that push down on the HIVE could tip it with fewer balls, which saves match time.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/12736-electric-mayhem-green-2026-27-build-thread/524051/3"
+      }
+    ],
+    "disadvantages": [
+      {
+        "text": "Not documented by the team.",
+        "basis": "unknown",
+        "source": null
+      }
+    ],
+    "lessons": [
+      {
+        "text": "Get outside review early: after talking the design through with an engineer they rethought parts of it and changed several.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/12736-electric-mayhem-green-2026-27-build-thread/524051/3"
+      },
+      {
+        "text": "A robot project can outlive its team: when the school team ended in mid-season, four students registered a new team and kept building the same robot.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/12736-electric-mayhem-green-2026-27-build-thread/524051/6"
+      }
+    ],
+    "performance": [
+      {
+        "what": "Syracuse University Qualifier (USNYEXSYQ): qualification ranking",
+        "value": "17th, 2-3-0",
+        "date": "2026-12-12",
+        "source": "https://ftc-events.firstinspires.org/2026/USNYEXSYQ/rankings"
+      },
+      {
+        "what": "Syracuse University Qualifier (USNYEXSYQ): FTCScout npOPR",
+        "value": "26.18",
+        "date": "2026-12-12",
+        "source": "https://ftcscout.org/teams/39635?season=2026"
+      },
+      {
+        "what": "Syracuse University Qualifier: Inspire Award 3rd place",
+        "value": "award",
+        "date": "2026-12-12",
+        "source": "https://ftc-events.firstinspires.org/2026/USNYEXSYQ/awards"
+      }
+    ],
+    "notes": "On 2026-10-05 the old team wrote 'Our public cad will be out very soon'; nothing was released before that thread closed on 2026-11-21, and the new thread has no CAD link. Dual turret and passive sorting come from a third-party description of the team's own show appearance, so they are marked as inferred. The video itself could not be opened by our script on 2026-12-25 (YouTube refused automated requests). Whether the raced robot still has two turrets is unknown."
+  },
+  {
+    "team": 25153,
+    "teamName": "Cartesian Robotics",
+    "school": "ODTU Gelistirme Vakfi Okullari (METU Development Foundation Schools)",
+    "country": "Türkiye",
+    "city": "Ankara",
+    "season": "BIOBUZZ 2026-27",
+    "robot": "Hornet",
+    "revision": "v2 software; the website describes a newer mechanical version than the 2026-12-03 portfolio",
+    "cad": [
+      {
+        "url": null,
+        "platform": null,
+        "published": null,
+        "formats": [],
+        "sizeMB": null,
+        "access": "not published",
+        "reuse": {
+          "status": "rights reserved",
+          "wording": "© 2026 Cartesian Robotics #25153. All rights reserved.",
+          "url": "https://team25153.com/robots/hornet"
+        }
+      }
+    ],
+    "docs": [
+      {
+        "kind": "website",
+        "url": "https://team25153.com/robots/hornet",
+        "published": null
+      },
+      {
+        "kind": "portfolio",
+        "url": "https://team25153.com/portfolios/canopy.pdf",
+        "published": "2026-12-03"
+      }
+    ],
+    "architecture": {
+      "drivetrain": {
+        "text": "Mecanum, 312 rpm goBILDA motors with 36:24 gearing for an estimated 13 to 14 kg robot. Pedro Pathing with goBILDA Pinpoint and 4-bar odometry pods, field-centric, one driver.",
+        "basis": "verified",
+        "source": "https://team25153.com/portfolios/canopy.pdf"
+      },
+      "intake": {
+        "text": "Roller with silicone rubber tubes that act like brushes and push balls to the centre, then a spring-loaded floating shaft that lets POLLEN pass and lifts for the larger NECTAR.",
+        "basis": "verified",
+        "source": "https://team25153.com/portfolios/canopy.pdf"
+      },
+      "storage": {
+        "text": "Two feeder paths, one per ball type. A servo gate closes each one and the balls spin in place until it opens. Colour and distance sensors at the sorter entrance count to 4 balls and make the robot spit out opponent NECTAR.",
+        "basis": "verified",
+        "source": "https://team25153.com/portfolios/canopy.pdf"
+      },
+      "transfer": {
+        "text": "Portfolio version: two motors shared by intake, sorting and feeding. The website now lists a single-motor infeeder, so one motor was moved elsewhere.",
+        "basis": "verified",
+        "source": "https://team25153.com/portfolios/canopy.pdf"
+      },
+      "sorting": {
+        "text": "Active, mechanical: two perpendicular rollers in a straight channel. The first touches only NECTAR and sends it to its own path, the second moves POLLEN into the other path.",
+        "basis": "verified",
+        "source": "https://team25153.com/portfolios/canopy.pdf"
+      },
+      "shooter": {
+        "text": "Two independent forward-spin flywheel shooters. POLLEN: two 6000 rpm motors on one flywheel. NECTAR: one motor. Each has a servo-adjusted hood, brass flywheel weights and a door servo at the mouth.",
+        "basis": "verified",
+        "source": "https://team25153.com/robots/hornet"
+      },
+      "aiming": {
+        "text": "Two independent turrets, each on an Axon servo with a REV Through Bore encoder and a magnetic switch for zero, 700 degrees of travel. Each looks up flywheel speed and hood angle from measured points. A Limelight reads HIVE tag heights to know which CELL is up.",
+        "basis": "verified",
+        "source": "https://team25153.com/portfolios/canopy.pdf"
+      },
+      "strategy": {
+        "text": "Handle both ball types, with a POLLEN-only design as fallback. Their score model gave a dual robot +19%, then +43% when NECTAR blocks field corners, but -4% if the extra complexity slows cycles.",
+        "basis": "verified",
+        "source": "https://team25153.com/portfolios/canopy.pdf"
+      }
+    },
+    "advantages": [
+      {
+        "text": "Measured improvement from first to second software version: turret error while turning 4 to 1 degrees, shots in 70% to 90%, shots counted correctly 80% to 95%, HIVE TIP detection from manual to 95%.",
+        "basis": "verified",
+        "source": "https://team25153.com/portfolios/canopy.pdf"
+      },
+      {
+        "text": "Counts shots with no extra sensor: every ball causes a small dip in flywheel speed.",
+        "basis": "verified",
+        "source": "https://team25153.com/robots/hornet"
+      },
+      {
+        "text": "Both lanes fire on their own as soon as turret and flywheel are ready, so the driver only asks for a shot.",
+        "basis": "verified",
+        "source": "https://team25153.com/portfolios/canopy.pdf"
+      },
+      {
+        "text": "Flywheel and turret output is scaled to 12 V so shots stay the same as the battery drains.",
+        "basis": "verified",
+        "source": "https://team25153.com/robots/hornet"
+      }
+    ],
+    "disadvantages": [
+      {
+        "text": "Uses the whole motor budget: 4 drive + 1 infeeder + 2 POLLEN flywheel + 1 NECTAR flywheel = 8 motors, the FTC maximum, so turrets and gates must run on servos.",
+        "basis": "calculated",
+        "source": "https://team25153.com/robots/hornet"
+      },
+      {
+        "text": "The team's own model shows the risk: if two ball types make cycles slower or less reliable, a dual robot scores about 4% less than a POLLEN-only one.",
+        "basis": "verified",
+        "source": "https://team25153.com/portfolios/canopy.pdf"
+      }
+    ],
+    "lessons": [
+      {
+        "text": "Backspin bounces out: nearly 50% of balls left the HIVE again with their first backspin shooter. They reversed the spin by changing the hood shape instead of adding a powered roller hood.",
+        "basis": "verified",
+        "source": "https://team25153.com/portfolios/canopy.pdf"
+      },
+      {
+        "text": "Passive sorting was too slow: in the first funnel, NECTAR took about four times longer to sort than POLLEN.",
+        "basis": "verified",
+        "source": "https://team25153.com/portfolios/canopy.pdf"
+      },
+      {
+        "text": "Making the passive funnel faster made it unreliable: when several balls came in a row, POLLEN was pushed into the NECTAR channel. That is why they changed to active rollers.",
+        "basis": "verified",
+        "source": "https://team25153.com/portfolios/canopy.pdf"
+      },
+      {
+        "text": "A purely mechanical 4-ball limit did not work, so they count with colour and distance sensors at the sorter entrance and stop the intake in software.",
+        "basis": "verified",
+        "source": "https://team25153.com/portfolios/canopy.pdf"
+      },
+      {
+        "text": "Rubber intake elements squeezed NECTAR too hard to push it sideways into one channel. Silicone tubes solved it and also reach into field corners.",
+        "basis": "verified",
+        "source": "https://team25153.com/portfolios/canopy.pdf"
+      },
+      {
+        "text": "Last season's 24:20 gearing was too slow; after testing several ratios for the robot's weight they chose 36:24.",
+        "basis": "verified",
+        "source": "https://team25153.com/portfolios/canopy.pdf"
+      },
+      {
+        "text": "Do not stop the flywheel when leaving the shooting zone: their first code did, and every return meant a spin-up from zero. Now it keeps spinning.",
+        "basis": "verified",
+        "source": "https://team25153.com/portfolios/canopy.pdf"
+      },
+      {
+        "text": "Shot counting must survive a speed change: in v1 each new target speed reset the counter, so the shooter had to be frozen in mid-shot.",
+        "basis": "verified",
+        "source": "https://team25153.com/portfolios/canopy.pdf"
+      }
+    ],
+    "performance": [
+      {
+        "what": "1. Hisar Tournament (TREYQ1): qualification ranking",
+        "value": "4th, 5-1-0",
+        "date": "2026-12-05",
+        "source": "https://ftc-events.firstinspires.org/2026/TREYQ1/rankings"
+      },
+      {
+        "what": "1. Hisar Tournament (TREYQ1): FTCScout npOPR",
+        "value": "37.77",
+        "date": "2026-12-05",
+        "source": "https://ftcscout.org/teams/25153?season=2026"
+      },
+      {
+        "what": "2. Hisar Tournament (TREYQ2): qualification ranking",
+        "value": "2nd, 5-1-0",
+        "date": "2026-12-06",
+        "source": "https://ftc-events.firstinspires.org/2026/TREYQ2/rankings"
+      },
+      {
+        "what": "2. Hisar Tournament (TREYQ2): FTCScout npOPR",
+        "value": "81.11",
+        "date": "2026-12-06",
+        "source": "https://ftcscout.org/teams/25153?season=2026"
+      },
+      {
+        "what": "1. Piri Reis Tournament (TRTUQ1): Control Award 1st place",
+        "value": "award",
+        "date": "2026-12-19",
+        "source": "https://ftc-events.firstinspires.org/2026/TRTUQ1/awards"
+      },
+      {
+        "what": "2. Piri Reis Tournament (TRTUQ2): qualification ranking",
+        "value": "1st, 5-0-0",
+        "date": "2026-12-20",
+        "source": "https://ftc-events.firstinspires.org/2026/TRTUQ2/rankings"
+      },
+      {
+        "what": "2. Piri Reis Tournament (TRTUQ2): FTCScout npOPR",
+        "value": "106.46",
+        "date": "2026-12-20",
+        "source": "https://ftcscout.org/teams/25153?season=2026"
+      },
+      {
+        "what": "2. Piri Reis Tournament (TRTUQ2): Winning Alliance Captain and Inspire Award 2nd place",
+        "value": "award",
+        "date": "2026-12-20",
+        "source": "https://ftc-events.firstinspires.org/2026/TRTUQ2/awards"
+      }
+    ],
+    "notes": "Hornet's CAD is NOT published. The page shows a CAD render and has no CAD button (last season's robot page has one), and the resources page lists CAD only for older robots and for the Kaboom starter bot. The whole website, including the Hornet page and its images, carries an all-rights-reserved footer, so link to it and describe it, do not copy the pictures. Version difference: the portfolio (PDF created 2026-12-03) has two motors for intake and feeding, while the website has one infeeder motor and a second motor on the POLLEN flywheel; both add up to 8. The team states that ChatGPT helped write the portfolio text. This is the best documented dual-turret robot we found that has competed this season."
+  },
+  {
+    "team": 25153,
+    "teamName": "Cartesian Robotics",
+    "school": "ODTU Gelistirme Vakfi Okullari (METU Development Foundation Schools)",
+    "country": "Türkiye",
+    "city": "Ankara",
+    "season": "BIOBUZZ 2026-27",
+    "robot": "Kaboom (BIOBUZZ starter bot)",
+    "revision": "Code snapshot 2026-11-28",
+    "cad": [
+      {
+        "url": "https://cad.onshape.com/documents/17509b83e990e2a10bd6c702/w/4ac065ba4f054a424f70f2f5/e/bac0efc49da2f2d61088f516?renderMode=0&uiState=6af83c7e4bb5bfac52a57fd7",
+        "platform": "Onshape",
+        "published": null,
+        "formats": [],
+        "sizeMB": null,
+        "access": "public link",
+        "reuse": {
+          "status": "team statement",
+          "wording": "enabling teams to manufacture, modify, and improve the design independently",
+          "url": "https://team25153.com/portfolios/canopy.pdf"
+        }
+      }
+    ],
+    "docs": [
+      {
+        "kind": "website",
+        "url": "https://team25153.com/starterbot",
+        "published": null
+      },
+      {
+        "kind": "code",
+        "url": "https://team25153.com/starterbot",
+        "published": "2026-11-28"
+      },
+      {
+        "kind": "portfolio",
+        "url": "https://team25153.com/portfolios/canopy.pdf",
+        "published": "2026-12-03"
+      }
+    ],
+    "architecture": {
+      "drivetrain": {
+        "text": "Two-motor tank drive, driven with two sticks and no encoder feedback (README of the repository linked from this page).",
+        "basis": "verified",
+        "source": "https://team25153.com/starterbot"
+      },
+      "intake": {
+        "text": "One motor through a REV UltraPlanetary 5:1 cartridge, held at 500 rpm by its own speed controller (repository README).",
+        "basis": "verified",
+        "source": "https://team25153.com/starterbot"
+      },
+      "storage": {
+        "text": "Balls wait behind a gate moved by one servo (repository README).",
+        "basis": "verified",
+        "source": "https://team25153.com/starterbot"
+      },
+      "transfer": {
+        "text": "The intake motor is also the feeder: the gate opens, 0.4 s later the intake runs at feed speed, and 2 s after opening the gate closes again (repository README).",
+        "basis": "verified",
+        "source": "https://team25153.com/starterbot"
+      },
+      "sorting": {
+        "text": "None: the starter bot collects POLLEN only.",
+        "basis": "verified",
+        "source": "https://team25153.com/portfolios/canopy.pdf"
+      },
+      "shooter": {
+        "text": "One REV HD Hex motor driving the flywheel 1:1, about 2000 rpm idle and 3175 rpm for a shot, with battery-voltage compensation (repository README).",
+        "basis": "verified",
+        "source": "https://team25153.com/starterbot"
+      },
+      "aiming": {
+        "text": "None: the driver aims by turning the robot (repository README).",
+        "basis": "verified",
+        "source": "https://team25153.com/starterbot"
+      },
+      "strategy": {
+        "text": "Low-barrier robot for rookies: collect POLLEN, shoot into the HIVE, and leave room to add FLOWER handling later.",
+        "basis": "verified",
+        "source": "https://team25153.com/portfolios/canopy.pdf"
+      }
+    },
+    "advantages": [
+      {
+        "text": "Only 4 motors, 1 servo and 1 Control Hub, so it is cheap and quick to wire (repository README).",
+        "basis": "verified",
+        "source": "https://team25153.com/starterbot"
+      },
+      {
+        "text": "CAD, code, parts list and assembly guide are described as public; the team says 11 FTC teams have benefited from it.",
+        "basis": "verified",
+        "source": "https://team25153.com/portfolios/canopy.pdf"
+      }
+    ],
+    "disadvantages": [
+      {
+        "text": "Tank drive cannot move sideways and there is no turret or hood, so every shot depends on driver positioning.",
+        "basis": "calculated",
+        "source": "https://team25153.com/starterbot"
+      }
+    ],
+    "lessons": [
+      {
+        "text": "Balls climbing over each other in the intake usually means the gate sits too far open. Close it a little more first, then lower intake speed (troubleshooting section of the README).",
+        "basis": "verified",
+        "source": "https://team25153.com/starterbot"
+      },
+      {
+        "text": "If shots in a row are inconsistent although the flywheel is tuned, slow the feed in 50 rpm steps before touching the controller again (repository README).",
+        "basis": "verified",
+        "source": "https://team25153.com/starterbot"
+      },
+      {
+        "text": "Divide the requested voltage by the measured battery voltage: a 9 V request becomes 0.75 power at 12 V and 0.90 at 10 V, so the shot stays the same (repository README).",
+        "basis": "verified",
+        "source": "https://team25153.com/starterbot"
+      }
+    ],
+    "performance": [],
+    "notes": "This is the only BIOBUZZ CAD the team publishes. The site calls it open source and the portfolio says teams can manufacture, modify and improve it, but there is no named licence: the code repository only has the default FIRST SDK licence, and the site footer says all rights reserved. Ownership needs care: the team page says 'our team's Starterbot', the portfolio says it was developed together with NFR Products, a company whose founder mentors the team, and the code repository is named after NFR Products. Ask both before reposting files. The portfolio promises a parts list and assembly documents on the website, but on 2026-12-25 the starter bot page linked only CAD and code. The repository address looks like a personal name, so this record cites the team page. A tuning note in the repository warns that its latest gain change was not tested on hardware."
+  },
+  {
+    "team": 25070,
+    "teamName": "TALOS EduRobots",
+    "school": "Family/Community",
+    "country": "Greece",
+    "city": "Ierapetra, Crete",
+    "season": "BIOBUZZ 2026-27",
+    "robot": null,
+    "revision": "Code state 2026-12-24",
+    "cad": [
+      {
+        "url": "https://cad.onshape.com/documents/5946d503ee37a0ac02193290/w/4f80ba17502276eff41696b0/e/f2125581bf6db6ea9e1f4e03",
+        "platform": "Onshape",
+        "published": null,
+        "formats": [],
+        "sizeMB": null,
+        "access": "public link",
+        "reuse": {
+          "status": "shared, no terms",
+          "wording": null,
+          "url": "https://www.cadbaseftc.com/season/biobuzz"
+        }
+      }
+    ],
+    "docs": [
+      {
+        "kind": "code",
+        "url": "https://github.com/Talos-Edurobots/BIOBUZZ",
+        "published": "2026-12-24"
+      },
+      {
+        "kind": "code",
+        "url": "https://github.com/Talos-Edurobots/BIOBUZZ/blob/bccdbefd4f7a571142a9229aa99f4794b8cf3098/hive-shooter-browser.html",
+        "published": "2026-11-22"
+      },
+      {
+        "kind": "code",
+        "url": "https://github.com/Talos-Edurobots/BIOBUZZ/blob/bccdbefd4f7a571142a9229aa99f4794b8cf3098/SHOOTER_CONTROL.md",
+        "published": "2026-11-16"
+      },
+      {
+        "kind": "website",
+        "url": "https://talosedurobots.gr/",
+        "published": null
+      }
+    ],
+    "architecture": {
+      "drivetrain": {
+        "text": "Mecanum, 4 motors, field-centric. Pedro Pathing with a goBILDA Pinpoint and 4-bar odometry pods.",
+        "basis": "verified",
+        "source": "https://github.com/Talos-Edurobots/BIOBUZZ/blob/bccdbefd4f7a571142a9229aa99f4794b8cf3098/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/Constants.java"
+      },
+      "intake": {
+        "text": "One motor. A separate FLOWER mechanism on two servos has three positions: in use, away and shooting.",
+        "basis": "verified",
+        "source": "https://github.com/Talos-Edurobots/BIOBUZZ/blob/bccdbefd4f7a571142a9229aa99f4794b8cf3098/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Flower.java"
+      },
+      "storage": {
+        "text": "Balls wait behind a servo gate that is closed unless the driver shoots. How many fit is not stated.",
+        "basis": "verified",
+        "source": "https://github.com/Talos-Edurobots/BIOBUZZ/blob/bccdbefd4f7a571142a9229aa99f4794b8cf3098/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/MainTeleOp.java"
+      },
+      "transfer": {
+        "text": "The intake motor is also the feeder: holding the shoot button opens the gate and runs the intake at full power.",
+        "basis": "verified",
+        "source": "https://github.com/Talos-Edurobots/BIOBUZZ/blob/bccdbefd4f7a571142a9229aa99f4794b8cf3098/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/MainTeleOp.java"
+      },
+      "sorting": {
+        "text": "None: there is no sorting device in the code, and the CAD is titled a pollen robot.",
+        "basis": "inferred",
+        "source": "https://www.cadbaseftc.com/season/biobuzz"
+      },
+      "shooter": {
+        "text": "Flywheel on one motor with a hood moved by a servo. Default 3000 rpm, changed by the driver in 250 rpm steps.",
+        "basis": "verified",
+        "source": "https://github.com/Talos-Edurobots/BIOBUZZ/blob/bccdbefd4f7a571142a9229aa99f4794b8cf3098/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Shooter.java"
+      },
+      "aiming": {
+        "text": "Turret on a single servo, 1:1. With auto-tracking on, it computes the angle to the HIVE from the robot's field position. Flywheel speed and hood are still set by the driver.",
+        "basis": "verified",
+        "source": "https://github.com/Talos-Edurobots/BIOBUZZ/blob/bccdbefd4f7a571142a9229aa99f4794b8cf3098/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/AimingMath.java"
+      },
+      "strategy": {
+        "text": "POLLEN into the HIVE plus work at the FLOWER, driven by one person: all controls are on the first gamepad.",
+        "basis": "inferred",
+        "source": "https://github.com/Talos-Edurobots/BIOBUZZ/blob/bccdbefd4f7a571142a9229aa99f4794b8cf3098/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/MainTeleOp.java"
+      }
+    },
+    "advantages": [
+      {
+        "text": "The turret keeps aiming while the robot drives, without a camera: it only needs the odometry position.",
+        "basis": "verified",
+        "source": "https://github.com/Talos-Edurobots/BIOBUZZ/blob/bccdbefd4f7a571142a9229aa99f4794b8cf3098/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/AimingMath.java"
+      },
+      {
+        "text": "Shots change less with battery level, because the speed controller is rescaled to the measured voltage 20 times a second.",
+        "basis": "verified",
+        "source": "https://github.com/Talos-Edurobots/BIOBUZZ/blob/bccdbefd4f7a571142a9229aa99f4794b8cf3098/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Shooter.java"
+      },
+      {
+        "text": "Uses only 6 of the 8 motors allowed: 4 drive, 1 intake, 1 shooter.",
+        "basis": "calculated",
+        "source": "https://github.com/Talos-Edurobots/BIOBUZZ/blob/bccdbefd4f7a571142a9229aa99f4794b8cf3098/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Robot.java"
+      }
+    ],
+    "disadvantages": [
+      {
+        "text": "Aiming relies only on odometry and the code has no camera correction, so a wrong position estimate means a wrong turret angle.",
+        "basis": "inferred",
+        "source": "https://github.com/Talos-Edurobots/BIOBUZZ/blob/bccdbefd4f7a571142a9229aa99f4794b8cf3098/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/AimingMath.java"
+      },
+      {
+        "text": "No automatic speed or hood for distance yet, so every new shooting spot needs the driver to adjust.",
+        "basis": "verified",
+        "source": "https://github.com/Talos-Edurobots/BIOBUZZ/blob/bccdbefd4f7a571142a9229aa99f4794b8cf3098/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/MainTeleOp.java"
+      }
+    ],
+    "lessons": [
+      {
+        "text": "The FLOWER mechanism started on one servo (2026-10-15) and got a second one on 2026-12-07. The second one took the hub port of a continuous-rotation wheel servo the robot no longer uses.",
+        "basis": "verified",
+        "source": "https://github.com/Talos-Edurobots/BIOBUZZ/commits/bccdbefd4f7a571142a9229aa99f4794b8cf3098/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Flower.java"
+      },
+      {
+        "text": "Plan time for recalibration: in December the turret's front position was set three times (0.55, 0.39, 0.4893) and its direction was flipped once. They keep these numbers together, each with a comment.",
+        "basis": "verified",
+        "source": "https://github.com/Talos-Edurobots/BIOBUZZ/commits/bccdbefd4f7a571142a9229aa99f4794b8cf3098/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Turret.java"
+      },
+      {
+        "text": "Cap the time step in a speed ramp. If one loop is slow, an uncapped ramp jumps to a big new target; they limit each step to 0.1 s.",
+        "basis": "verified",
+        "source": "https://github.com/Talos-Edurobots/BIOBUZZ/blob/bccdbefd4f7a571142a9229aa99f4794b8cf3098/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Shooter.java"
+      },
+      {
+        "text": "Let the flywheel coast when it is switched off. Their code cuts power instead of letting the controller brake.",
+        "basis": "verified",
+        "source": "https://github.com/Talos-Edurobots/BIOBUZZ/blob/bccdbefd4f7a571142a9229aa99f4794b8cf3098/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Shooter.java"
+      },
+      {
+        "text": "Keep numbers in one place: the shooter document still lists 28 counts per turn and old gains, while the code has used 42 and new gains since 2026-11-27.",
+        "basis": "verified",
+        "source": "https://github.com/Talos-Edurobots/BIOBUZZ/blob/bccdbefd4f7a571142a9229aa99f4794b8cf3098/SHOOTER_CONTROL.md"
+      },
+      {
+        "text": "Check that the target is reachable. Their gains give about 3650 rpm at full power and 12 V, (1 - kS) / kV, so the 6000 rpm limit in the code can never act.",
+        "basis": "calculated",
+        "source": "https://github.com/Talos-Edurobots/BIOBUZZ/blob/bccdbefd4f7a571142a9229aa99f4794b8cf3098/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Shooter.java"
+      },
+      {
+        "text": "A shot has two unknowns, speed and angle, so you must add a rule. Their simulator compares three: fixed entry angle, fixed rpm, or the fastest shot that clears the walls.",
+        "basis": "verified",
+        "source": "https://github.com/Talos-Edurobots/BIOBUZZ/blob/bccdbefd4f7a571142a9229aa99f4794b8cf3098/hive-shooter-browser.html"
+      },
+      {
+        "text": "They warn that their simulator does not say whether a ball stays in the CELL; that needs real tests.",
+        "basis": "verified",
+        "source": "https://github.com/Talos-Edurobots/BIOBUZZ/blob/bccdbefd4f7a571142a9229aa99f4794b8cf3098/hive-shooter-browser.html"
+      }
+    ],
+    "performance": [
+      {
+        "what": "Top speed set in the drive code after tuning",
+        "value": "63.2 in/s forward, 52.9 in/s sideways",
+        "date": "2026-12-11",
+        "source": "https://github.com/Talos-Edurobots/BIOBUZZ/blob/bccdbefd4f7a571142a9229aa99f4794b8cf3098/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/Constants.java"
+      },
+      {
+        "what": "Official FIRST event page for the 2026 season: events played so far",
+        "value": "none (scrimmages are not shown there)",
+        "date": "2026-12-25",
+        "source": "https://ftc-events.firstinspires.org/2026/team/25070"
+      }
+    ],
+    "notes": "No build thread on Chief Delphi; everything here comes from the team's public code repository. The team's website does not mention the BIOBUZZ robot or link its CAD. The CAD link was found on CADbaseFTC, a library run by team 31071 where anyone can submit a link, so we cannot tell who posted it; the preview picture shows a robot with a 25070 plate. The library entry seems to date from about 2026-10-25 (inferred from its ID), but the link opens a live document that may have changed since. The library's page says its files are there 'to study and reuse', but that is the library's sentence, not the team's, and its submission form contains no licence or permission question. Treat as no permission and ask the team. The 'OPR 91.3' label on that page is the team's number from last season (FTCScout, 2025: 91.35), not a BIOBUZZ result. The repository's licence file is only the default FIRST SDK licence. Seen in the preview picture (inferred): mecanum wheels on the intake roller and a wide angled plate in front of it. From the comments the turret servo seems to have changed from an Axon to a goBILDA servo in December (inferred). The CAD release on the team's website belongs to last season's robot."
+  },
+  {
+    "team": 37244,
+    "teamName": "StuyTown Robotics",
+    "school": "Stuyvesant High School",
+    "country": "USA",
+    "city": "New York, NY",
+    "season": "BIOBUZZ 2026-27",
+    "robot": "Bluebell",
+    "revision": "State at the first qualifier, 2026-12-20",
+    "cad": [
+      {
+        "url": "https://stuy.onshape.com/documents/83de7c0663bf81a8217ff2e4/w/72cc48d9114edafb8b16f9e7/e/a5f44458e549c25e2d5cded6?renderMode=0&uiState=6abea60e08dff770b59b19e2",
+        "platform": "Onshape",
+        "published": "2026-10-09",
+        "formats": [],
+        "sizeMB": null,
+        "access": "unknown",
+        "reuse": {
+          "status": "shared, no terms",
+          "wording": null,
+          "url": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/1"
+        }
+      }
+    ],
+    "docs": [
+      {
+        "kind": "build thread",
+        "url": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/1",
+        "published": "2026-10-09"
+      },
+      {
+        "kind": "portfolio",
+        "url": "https://drive.google.com/file/d/1lXQt7WuUabkTlH3r5y0twY5pqyJnQguj/view",
+        "published": "2026-12-21"
+      },
+      {
+        "kind": "code",
+        "url": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/1",
+        "published": "2026-10-09"
+      }
+    ],
+    "architecture": {
+      "drivetrain": {
+        "text": "Mecanum, built from the goBILDA strafer kit every team in the class received. The post lists the kit, not the wheels on this robot.",
+        "basis": "inferred",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/1"
+      },
+      "intake": {
+        "text": "Gecko wheels, driven 1:1 in the prototype. A ramp on two servos flips down over the intake to collect POLLEN from the FLOWER.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/12"
+      },
+      "storage": {
+        "text": "An indexer between intake and shooter; how it holds the balls is not described. The team planned for a maximum of 4 pieces.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/25"
+      },
+      "transfer": {
+        "text": "Indexer first run with TPU-printed belts, then with real ones. The team wanted to gear intake and indexer together next.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/25"
+      },
+      "sorting": {
+        "text": "None. A spindexer to separate POLLEN and NECTAR was planned, then dropped together with NECTAR.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/12"
+      },
+      "shooter": {
+        "text": "Two sets of wheels, chosen so the ball leaves with little spin and does not bounce out. Geared down after the first tests. Number of motors not stated.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/12"
+      },
+      "aiming": {
+        "text": "AprilTag alignment was on the team's list of things not to do. A camera was added in CAD later, but its use is not described.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/1"
+      },
+      "strategy": {
+        "text": "POLLEN into the HIVE from several spots, plus POLLEN taken from the FLOWER.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/12"
+      }
+    },
+    "advantages": [
+      {
+        "text": "Handling one ball type kept the robot simple (no sorter, no second shooter) while the team was behind on prototyping.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/12"
+      }
+    ],
+    "disadvantages": [
+      {
+        "text": "POLLEN only, so it gives up all NECTAR scoring.",
+        "basis": "inferred",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/12"
+      }
+    ],
+    "lessons": [
+      {
+        "text": "Cut scope early: they planned both ball types, a spindexer and two shooters, fell behind, and dropped NECTAR about five weeks after kickoff.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/12"
+      },
+      {
+        "text": "They skipped rubber bands on the intake because a snapped band could get caught in the robot during a match.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/12"
+      },
+      {
+        "text": "Do not gear a shooter up by default: the first version was geared up and shot far over the HIVE. They swapped the pulleys to gear it down and got closer, with more testing to do.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/19"
+      },
+      {
+        "text": "A FLOWER ramp gets hit: the first one was damaged by constant wall contact, the TPU one (25% infill) was too flexible, and next they want 1/8 in polycarbonate.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/25"
+      },
+      {
+        "text": "Printed TPU belts were only a stopgap; they were replaced by real belts before the first event.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/25"
+      }
+    ],
+    "performance": [
+      {
+        "what": "NYC Qualifier 6 (USNYNYBRQ6): qualification ranking",
+        "value": "6th, 3-2-0",
+        "date": "2026-12-20",
+        "source": "https://ftc-events.firstinspires.org/2026/USNYNYBRQ6/rankings"
+      },
+      {
+        "what": "NYC Qualifier 6 (USNYNYBRQ6): FTCScout npOPR",
+        "value": "53.65",
+        "date": "2026-12-20",
+        "source": "https://ftcscout.org/teams/37244?season=2026"
+      }
+    ],
+    "notes": "One of four rookie teams from the same robotics class (34 students, 40 minutes a day), so this is a good example of what a low-time, kit-based team can do. Each team got a goBILDA starter kit, a goBILDA strafer kit, a spare battery and some shafts and collars. The CAD link is posted with no word about reuse. The link sits on the school's own Onshape address, so it may ask visitors to sign in; we did not open it. The thread's code link uses what looks like a student's personal handle, so this record points to the post instead."
+  },
+  {
+    "team": 37245,
+    "teamName": "StuyPoofs",
+    "school": "Stuyvesant High School",
+    "country": "USA",
+    "city": "New York, NY",
+    "season": "BIOBUZZ 2026-27",
+    "robot": null,
+    "revision": "State at the first qualifier, 2026-12-20",
+    "cad": [
+      {
+        "url": "https://cad.onshape.com/documents/2133dd596725f9288a16be01/w/034c13750029583ecd359033/e/b1e08542315841107b60a53f?renderMode=0&uiState=6abf0da974324503c155c24e",
+        "platform": "Onshape",
+        "published": "2026-10-09",
+        "formats": [],
+        "sizeMB": null,
+        "access": "public link",
+        "reuse": {
+          "status": "shared, no terms",
+          "wording": null,
+          "url": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/1"
+        }
+      }
+    ],
+    "docs": [
+      {
+        "kind": "build thread",
+        "url": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/1",
+        "published": "2026-10-09"
+      },
+      {
+        "kind": "portfolio",
+        "url": "https://drive.google.com/file/d/1byDuEESvQ4xiN4SPiMi9MS8oG310qBHP/view",
+        "published": "2026-12-20"
+      },
+      {
+        "kind": "code",
+        "url": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/1",
+        "published": "2026-10-09"
+      }
+    ],
+    "architecture": {
+      "drivetrain": {
+        "text": "Mecanum, built from the goBILDA strafer kit every team in the class received. The post lists the kit, not the wheels on this robot.",
+        "basis": "inferred",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/1"
+      },
+      "intake": {
+        "text": "Roller intake for POLLEN with metal side plates (wood at first) and a funnel partly made of TPU so it survives contact with the field. A ramp drops down in front to empty the FLOWER.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/30"
+      },
+      "storage": {
+        "text": "Not described.",
+        "basis": "unknown",
+        "source": null
+      },
+      "transfer": {
+        "text": "Not described.",
+        "basis": "unknown",
+        "source": null
+      },
+      "sorting": {
+        "text": "None: the robot was planned for POLLEN only.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/1"
+      },
+      "shooter": {
+        "text": "Hooded shooter with two motors: a main flywheel and smaller hood wheels. It began with zero spin (both 1:1) and now adds front spin by running the hood wheels faster than the flywheel.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/30"
+      },
+      "aiming": {
+        "text": "Shoots backwards, away from the intake. Early tests were made against the field wall. No automatic aiming is described.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/10"
+      },
+      "strategy": {
+        "text": "As many POLLEN as possible, plus defence: a large polycarbonate plate rises on a rope and winch to block shots.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/30"
+      }
+    },
+    "advantages": [
+      {
+        "text": "The rising shot blocker gives a simple robot a second job; they report it worked well in class matches.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/30"
+      },
+      {
+        "text": "The driver can raise shooter speed by hand when the battery gets weak, and stop the shooter if something jams.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/30"
+      }
+    ],
+    "disadvantages": [
+      {
+        "text": "In early tests the shot got worse once three or more POLLEN went through in a row.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/16"
+      }
+    ],
+    "lessons": [
+      {
+        "text": "Fix the mechanics before tuning: PID tuning went nowhere because balls clipped something at the shooter exit and the batteries were not equal.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/30"
+      },
+      {
+        "text": "Leave speed in reserve: they were running close to full power, so they geared the shooter up to have room to correct.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/30"
+      },
+      {
+        "text": "Too much roller squeeze made the prototype overshoot, so compression is a tuning value just like speed.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/16"
+      },
+      {
+        "text": "FLOWER ramp in three versions: fully printed (expected to break), 1/16 in polycarbonate sides (too flimsy), 1/8 in polycarbonate sides (kept).",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/30"
+      },
+      {
+        "text": "Loose balls fell into the drivetrain and got stuck. They added covers there and over the electronics.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/30"
+      },
+      {
+        "text": "Rope choice matters on a winch: some ropes slipped and others snapped before they found one that held.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/30"
+      },
+      {
+        "text": "Calibrate the practice field first: their table of how many balls tip the HIVE was questioned by another user, and the class confirmed its HIVE had been partly built wrong and not calibrated.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/8"
+      }
+    ],
+    "performance": [
+      {
+        "what": "NYC Qualifier 6 (USNYNYBRQ6): qualification ranking",
+        "value": "13th, 3-2-0",
+        "date": "2026-12-20",
+        "source": "https://ftc-events.firstinspires.org/2026/USNYNYBRQ6/rankings"
+      },
+      {
+        "what": "NYC Qualifier 6 (USNYNYBRQ6): FTCScout npOPR",
+        "value": "36.75",
+        "date": "2026-12-20",
+        "source": "https://ftcscout.org/teams/37245?season=2026"
+      }
+    ],
+    "notes": "One of four rookie teams from the same robotics class (34 students, 40 minutes a day), so this is a good example of what a low-time, kit-based team can do. Each team got a goBILDA starter kit, a goBILDA strafer kit, a spare battery and some shafts and collars. The CAD link is posted with no word about reuse. Their HIVE TIP table in post 1 was measured before the practice HIVE was calibrated, so do not reuse those numbers. The gear direction is unclear in post 30: it gives 18:24 from motor to flywheel but also says the shooter was geared up for more rpm, so ask before copying the ratio. The thread's code link uses what looks like a student's personal handle, so this record points to the post instead."
+  },
+  {
+    "team": 37246,
+    "teamName": "StuyTide",
+    "school": "Stuyvesant High School",
+    "country": "USA",
+    "city": "New York, NY",
+    "season": "BIOBUZZ 2026-27",
+    "robot": "Tsunami",
+    "revision": "State at the first qualifier, 2026-12-20",
+    "cad": [
+      {
+        "url": "https://stuy.onshape.com/documents/e9e06fbc5658c4e596404573/w/bd86a697e460d1c642931214/e/207bb2859c7bff09f5d9040d?renderMode=0&uiState=6abec7c174324503c15338ff",
+        "platform": "Onshape",
+        "published": "2026-10-09",
+        "formats": [],
+        "sizeMB": null,
+        "access": "unknown",
+        "reuse": {
+          "status": "shared, no terms",
+          "wording": null,
+          "url": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/1"
+        }
+      }
+    ],
+    "docs": [
+      {
+        "kind": "build thread",
+        "url": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/1",
+        "published": "2026-10-09"
+      },
+      {
+        "kind": "portfolio",
+        "url": "https://drive.google.com/file/d/10EEn9E0QqRcuOcgqTIPAsjU88ue7QDzl/view",
+        "published": "2026-12-20"
+      },
+      {
+        "kind": "code",
+        "url": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/1",
+        "published": "2026-10-09"
+      }
+    ],
+    "architecture": {
+      "drivetrain": {
+        "text": "Mecanum on the goBILDA starter bot base; field-oriented driving is mentioned in post 28.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/17"
+      },
+      "intake": {
+        "text": "Two rollers that funnel the balls, plus a FLOWER ramp lowered by a string. Later changes: wheels biased to one side against jams (post 24) and rope instead of string (post 28).",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/13"
+      },
+      "storage": {
+        "text": "Balls wait in the indexer in single file; funnels let them in one at a time. 4 balls maximum was on their must-have list.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/17"
+      },
+      "transfer": {
+        "text": "Conveyor/indexer from intake to shooter, then a servo-driven gate that lets each ball through.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/17"
+      },
+      "sorting": {
+        "text": "None: every NECTAR task was on the team's don't-do list.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/1"
+      },
+      "shooter": {
+        "text": "Two motors, each driving its own set of rollers. Tested at 63 degrees with a counter roller on top to cancel spin.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/9"
+      },
+      "aiming": {
+        "text": "Aimed by the driver at the first event. Automatic alignment with a goBILDA HuskyLens camera was started but not finished.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/28"
+      },
+      "strategy": {
+        "text": "POLLEN into the HIVE from the field wall, POLLEN from the FLOWER, and three simple autonomous programs.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/28"
+      }
+    },
+    "advantages": [
+      {
+        "text": "With one motor per roller set, the shooter was almost always accurate from the wall position.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/9"
+      },
+      {
+        "text": "A high arc that peaks at the middle or top of the HIVE makes the target effectively bigger.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/1"
+      }
+    ],
+    "disadvantages": [
+      {
+        "text": "Camera alignment usually never reached its tolerance, so the robot did not stop on target by itself.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/24"
+      },
+      {
+        "text": "The thin wooden intake plates are expected to break again and again, so they carry metal spares.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/28"
+      }
+    ],
+    "lessons": [
+      {
+        "text": "One motor could not turn every shaft and pulley of the first shooter fast enough. Splitting the rollers between two motors solved it.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/9"
+      },
+      {
+        "text": "The hand-off gate bent upwards under ball pressure. A small stop that rests against the plate above now holds it flat.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/20"
+      },
+      {
+        "text": "The PLA FLOWER ramp broke after a few hits against the FLOWER, so they switched to TPU.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/24"
+      },
+      {
+        "text": "Printed pulleys stripped at the bore; the spares have aluminium inserts.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/24"
+      },
+      {
+        "text": "Test hole size on a small print first: 3.8 mm worked best for cutting threads into their 3D prints.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/20"
+      },
+      {
+        "text": "More squeeze was faster but not free: going from 0.45 to 0.55 in sped the intake up, then proved too tight where balls enter the conveyor.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/22"
+      },
+      {
+        "text": "Every mechanism worked alone, yet the first full robot had gaps where balls escaped between intake and conveyor. Test the hand-offs early.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/22"
+      },
+      {
+        "text": "Late mechanical changes used up software time: shooter tuning and camera work had to wait, and the camera was not ready for the event.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/22"
+      }
+    ],
+    "performance": [
+      {
+        "what": "NYC Qualifier 6 (USNYNYBRQ6): qualification ranking",
+        "value": "4th, 4-1-0",
+        "date": "2026-12-20",
+        "source": "https://ftc-events.firstinspires.org/2026/USNYNYBRQ6/rankings"
+      },
+      {
+        "what": "NYC Qualifier 6 (USNYNYBRQ6): FTCScout npOPR",
+        "value": "58.49",
+        "date": "2026-12-20",
+        "source": "https://ftcscout.org/teams/37246?season=2026"
+      },
+      {
+        "what": "NYC Qualifier 6: Winning Alliance, 1st Team Selected",
+        "value": "award",
+        "date": "2026-12-20",
+        "source": "https://ftc-events.firstinspires.org/2026/USNYNYBRQ6/awards"
+      },
+      {
+        "what": "NYC Qualifier 6: Innovate Award",
+        "value": "award",
+        "date": "2026-12-20",
+        "source": "https://ftc-events.firstinspires.org/2026/USNYNYBRQ6/awards"
+      }
+    ],
+    "notes": "One of four rookie teams from the same robotics class (34 students, 40 minutes a day), so this is a good example of what a low-time, kit-based team can do. Each team got a goBILDA starter kit, a goBILDA strafer kit, a spare battery and some shafts and collars. The CAD link is posted with no word about reuse. The link sits on the school's own Onshape address, so it may ask visitors to sign in; we did not open it. They won their first event (as first pick of the winning alliance) with a driver-aimed, POLLEN-only robot. The thread's code link uses what looks like a student's personal handle, so this record points to the post instead."
+  },
+  {
+    "team": 37247,
+    "teamName": "The Pink Flamingos (formerly BlayzingBulldogs)",
+    "school": "Stuyvesant High School",
+    "country": "USA",
+    "city": "New York, NY",
+    "season": "BIOBUZZ 2026-27",
+    "robot": "TrailBlayzer",
+    "revision": "State at the first qualifier, 2026-12-20",
+    "cad": [
+      {
+        "url": "https://stuy.onshape.com/documents/930a2d441a45b8af0626adde/w/b7d0c51f29f69ad0f7ba141b/e/3eff89aa4cedc9e306dc8dad?renderMode=0&uiState=6abf647c2a2fae6b43cb2d65",
+        "platform": "Onshape",
+        "published": "2026-10-09",
+        "formats": [],
+        "sizeMB": null,
+        "access": "unknown",
+        "reuse": {
+          "status": "shared, no terms",
+          "wording": null,
+          "url": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/1"
+        }
+      }
+    ],
+    "docs": [
+      {
+        "kind": "build thread",
+        "url": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/1",
+        "published": "2026-10-09"
+      },
+      {
+        "kind": "code",
+        "url": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/1",
+        "published": "2026-10-09"
+      }
+    ],
+    "architecture": {
+      "drivetrain": {
+        "text": "Mecanum, built from the goBILDA strafer kit every team in the class received. The post lists the kit, not the wheels on this robot.",
+        "basis": "inferred",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/1"
+      },
+      "intake": {
+        "text": "Floor intake for POLLEN with aluminium plates and a steel shaft, both upgraded just before the first event. Its roller layout is not described.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/29"
+      },
+      "storage": {
+        "text": "Probably in the vertical conveyor, since no separate storage is described. Holding only 4 was a wish, not a must.",
+        "basis": "inferred",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/1"
+      },
+      "transfer": {
+        "text": "Vertical conveyor with wheels running between two goBILDA channels (post 11). Its motors sit low at the back to keep the centre of gravity down.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/18"
+      },
+      "sorting": {
+        "text": "None: anything with NECTAR was on the don't-do list.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/1"
+      },
+      "shooter": {
+        "text": "Two wheels turning at the same speed so the ball leaves without spin, in a vertical layout. Best angle in their tests: 54 degrees.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/1"
+      },
+      "aiming": {
+        "text": "How the robot aims is not described. A goBILDA HuskyLens camera was planned, with a mount on the conveyor plate (post 21).",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/18"
+      },
+      "strategy": {
+        "text": "One simple path for POLLEN: floor, conveyor, HIVE. A combined POLLEN and NECTAR shooter was judged too much for their resources.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/1"
+      }
+    },
+    "advantages": [
+      {
+        "text": "The vertical shooter gave more margin for error than the horizontal one and needed a smaller conveyor.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/18"
+      },
+      {
+        "text": "The team posted a video of the robot shooting all 4 balls (we did not open it).",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/29"
+      }
+    ],
+    "disadvantages": [
+      {
+        "text": "The autonomous shot depended on battery charge: it fell short when the battery was low.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/29"
+      }
+    ],
+    "lessons": [
+      {
+        "text": "How the ball enters the shooter changes the shot a lot, so they built a consistent feeder before judging angles and speeds.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/1"
+      },
+      {
+        "text": "Look for a stock solution first: two standard channels with a wheel between them replaced a custom machined part and were faster to build.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/11"
+      },
+      {
+        "text": "Two flat plates replaced one giant 3D print in the indexer.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/14"
+      },
+      {
+        "text": "Intake plates and shaft had to become stronger (aluminium plates, steel shaft instead of aluminium) before the first event.",
+        "basis": "verified",
+        "source": "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/29"
+      }
+    ],
+    "performance": [
+      {
+        "what": "NYC Qualifier 6 (USNYNYBRQ6): qualification ranking",
+        "value": "8th, 3-2-0",
+        "date": "2026-12-20",
+        "source": "https://ftc-events.firstinspires.org/2026/USNYNYBRQ6/rankings"
+      },
+      {
+        "what": "NYC Qualifier 6 (USNYNYBRQ6): FTCScout npOPR",
+        "value": "57.49",
+        "date": "2026-12-20",
+        "source": "https://ftcscout.org/teams/37247?season=2026"
+      },
+      {
+        "what": "NYC Qualifier 6: Finalist Alliance, Captain",
+        "value": "award",
+        "date": "2026-12-20",
+        "source": "https://ftc-events.firstinspires.org/2026/USNYNYBRQ6/awards"
+      }
+    ],
+    "notes": "One of four rookie teams from the same robotics class (34 students, 40 minutes a day), so this is a good example of what a low-time, kit-based team can do. Each team got a goBILDA starter kit, a goBILDA strafer kit, a spare battery and some shafts and collars. The CAD link is posted with no word about reuse. The link sits on the school's own Onshape address, so it may ask visitors to sign in; we did not open it. The team's section of post 1 is headed 37427, a typing mistake for 37247. The thread's code link uses what looks like a student's personal handle, so this record points to the post instead."
+  }
+]

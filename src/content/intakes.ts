@@ -105,7 +105,6 @@ export const INTAKES: Architecture[] = [
       { team: "32717 ThunderBolts", what: l("ENEL's front arms rotate about the second roller axis in our CAD", "В нашем CAD передние рычаги ENEL вращаются вокруг оси второго ролика", "Біздің CAD-та ENEL-дің алдыңғы иінтіректері екінші ролик осінде бұрылады"), source: "enel" },
       { team: "6165 MSET Cuttlefish", what: l("Flip-up intake from Freight Frenzy, not a ball shooter", "Откидной захват Freight Frenzy, не для стрельбы мячами", "Freight Frenzy-дегі ашылмалы жинағыш, доп ататын робот емес"), source: "gm0-transfer" },
     ],
-    enel: "intake",
     sources: ["gm0-transfer", "manual", "enel"],
   },
   {

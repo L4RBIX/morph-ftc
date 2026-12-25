@@ -86,6 +86,11 @@
 .stages button[aria-current] {
   color: var(--fg);
 }
+.views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
 .transport {
   display: flex;
   flex-wrap: wrap;
