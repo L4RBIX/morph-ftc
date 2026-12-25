@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { CLAY, robotMaterial, type RobotMaterial, type SharedUniforms } from "./material";
+import { CLAY, CUT, NO_CUT, robotMaterial, type RobotMaterial, type SharedUniforms } from "./material";
 
 /** 1 scene unit = 100 mm. Models are stored in metres. */
 export const SCALE = 10;
@@ -26,6 +26,8 @@ export type Hands = {
   raise: (node: string, metres: number) => void;
   /** Shift a mechanism, millimetres front / left / up. */
   shift: (node: string, front: number, left: number, up: number) => void;
+  /** Turn the whole robot on the spot, radians to the left. */
+  face: (angle: number) => void;
 };
 
 export class RobotRig {
@@ -34,17 +36,25 @@ export class RobotRig {
   readonly body = new THREE.Group();
   readonly nodes = new Map<string, Node>();
   readonly lift: number;
+  /** Robot edge on the left, metres: where the section plane starts. */
+  readonly halfWidth: number;
   private shared: SharedUniforms;
   private off = new Map<string, THREE.Vector3>();
   private hands: Hands;
   settling = false;
   /** For a second pass over a motion that should not move anything. */
-  readonly still: Hands = { turn: () => {}, raise: () => {}, shift: () => {} };
+  readonly still: Hands = { turn: () => {}, raise: () => {}, shift: () => {}, face: () => {} };
 
   constructor(source: THREE.Group, tone: Tone) {
     const model = source.clone(true);
     this.lift = (source.userData.explodeLift as number) ?? 0.1;
-    this.shared = { uApart: { value: 0 }, uClayColor: { value: new THREE.Color(CLAY[tone]) } };
+    this.shared = {
+      uApart: { value: 0 },
+      uClayColor: { value: new THREE.Color(CLAY[tone]) },
+      uCut: { value: NO_CUT },
+      uCutColor: { value: new THREE.Color(CUT[tone]) },
+      uBody: { value: new THREE.Matrix4() },
+    };
     const box = new THREE.Box3();
     model.updateMatrixWorld(true);
     model.traverse((o) => {
@@ -72,6 +82,7 @@ export class RobotRig {
     });
     this.body.add(model);
     this.root.add(this.body);
+    this.halfWidth = -box.setFromObject(model).min.z + 0.002;
     this.root.scale.setScalar(SCALE);
     this.hands = {
       turn: (name, a) => {
@@ -84,6 +95,9 @@ export class RobotRig {
       shift: (name, f, l, u) => {
         this.off.set(name, new THREE.Vector3(f, u, -l).multiplyScalar(0.001));
       },
+      face: (a) => {
+        this.body.rotation.y = a;
+      },
     };
   }
 
@@ -92,20 +106,26 @@ export class RobotRig {
   }
 
   /**
-   * explode 0..1, focus = groups shown in full finish (null = all), open 0..1 slides the covers off.
-   * `move` poses the mechanisms for the current moment of the cycle.
+   * explode 0..1, focus = groups shown in full finish (null = all), open 0..1 moves the section plane in from the left
+   * until it stands `cut` metres from the middle. `move` poses the mechanisms for the current moment of the cycle.
    */
-  apply(explode: number, focus: readonly string[] | null, covers: readonly string[], open: number, move: (h: Hands) => void, instant = false) {
+  apply(explode: number, focus: readonly string[] | null, cut: number, open: number, move: (h: Hands) => void, instant = false) {
     this.off.clear();
     this.body.position.set(0, 0, 0);
     this.body.rotation.y = 0;
     move(this.hands);
     this.shared.uApart.value = THREE.MathUtils.smoothstep(explode, 0, 0.35);
+    // Taken apart, everything can be seen anyway: the plane leaves as the parts travel.
+    const slicing = open > 0.001 && explode < 0.999;
+    this.shared.uCut.value = slicing ? THREE.MathUtils.lerp(this.halfWidth, cut, open * (1 - explode)) : NO_CUT;
+    if (slicing) {
+      this.body.updateWorldMatrix(true, false);
+      this.shared.uBody.value.copy(this.body.matrixWorld).invert();
+    }
+    const side = slicing ? THREE.DoubleSide : THREE.FrontSide;
     this.settling = false;
     for (const n of this.nodes.values()) {
-      const cover = covers.includes(n.name);
-      const k = explode + (cover ? open * (1 - explode) * 0.55 : 0);
-      n.o.position.copy(n.home).addScaledVector(n.explode, k);
+      n.o.position.copy(n.home).addScaledVector(n.explode, explode);
       if (n.top) n.o.position.y += this.lift * explode;
       const off = this.off.get(n.name);
       if (off) n.o.position.add(off);
@@ -117,13 +137,16 @@ export class RobotRig {
         if (Math.abs(u.uClay.value - want) < 0.01) u.uClay.value = want;
         else this.settling = true;
       }
-      u.uGone.value = cover ? THREE.MathUtils.smoothstep(open, 0.35, 0.95) : 0;
-      n.o.visible = !(cover && open > 0.99);
+      if (n.mat.side !== side) {
+        n.mat.side = side;
+        n.mat.needsUpdate = true;
+      }
     }
   }
 
   tone(t: Tone) {
     this.shared.uClayColor.value.set(CLAY[t]);
+    this.shared.uCutColor.value.set(CUT[t]);
   }
 
   /** World-space bounds of some groups (or everything) in the current pose. */
@@ -173,14 +196,13 @@ export class RobotRig {
   carry(name: string | undefined, front: number, left: number, up: number, out: THREE.Vector3) {
     out.set(front, up, -left).multiplyScalar(0.001);
     const n = name ? this.nodes.get(name) : undefined;
-    if (!n) return out;
     // Every moving parent is a plain turn or shift about its own pivot, so walk up the chain.
-    for (let o: THREE.Object3D | null = n.o; o && o !== this.body; o = o.parent) {
+    for (let o: THREE.Object3D | null = n?.o ?? null; o && o !== this.body; o = o.parent) {
       const k = this.nodes.get(o.name);
       if (!k) continue;
       out.sub(this.pivot(k)).applyQuaternion(o.quaternion).add(this.pivot(k)).add(o.position).sub(k.home);
     }
-    return out;
+    return out.applyQuaternion(this.body.quaternion).add(this.body.position);
   }
 
   private pivots = new Map<string, THREE.Vector3>();

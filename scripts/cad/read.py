@@ -1,8 +1,6 @@
 """STEP -> parts. Keeps names, assembly path, exact placement and the original colours.
 
-    cad/venv/bin/python -I scripts/cad/read.py <slug> <file.step> [linear_mm] [angular_rad] [reuse]
-
-`reuse` keeps meshes that are already on disk and only reads names, places and colours again.
+    cad/venv/bin/python -I scripts/cad/read.py <slug> <file.step> [linear_mm] [angular_rad]
 
 Writes cad/work/<slug>/parts.json (one entry per placed part) and parts/<key>.npz (one mesh per unique part:
 v = vertices in mm, n = exact normals taken from the CAD surface, f = triangles, c = colour index per triangle).
@@ -28,8 +26,7 @@ from OCP.TopoDS import TopoDS
 from OCP.XCAFDoc import XCAFDoc_ColorCurv, XCAFDoc_ColorGen, XCAFDoc_ColorSurf, XCAFDoc_ColorTool, XCAFDoc_DocumentTool, XCAFDoc_ShapeTool
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-REUSE = "reuse" in sys.argv
-args = [a for a in sys.argv[1:] if a != "reuse"]
+args = sys.argv[1:]
 slug, source = args[0], pathlib.Path(args[1])
 LINEAR = float(args[2]) if len(args) > 2 else 0.12
 ANGULAR = float(args[3]) if len(args) > 3 else 0.35
@@ -143,16 +140,12 @@ def walk(label, path, m, colour, called="?"):
                 walk(c, path, m, tint)
         return
     key = label.Tag()
-    stored = out / f"parts/{key}.npz"
-    if key not in cache and REUSE and stored.exists():
-        old = np.load(stored)
-        cache[key] = (old["v"], len(old["f"]))
     if key not in cache:
         mesh = tessellate(XCAFDoc_ShapeTool.GetShape_s(label), own)
         if mesh is None:
             cache[key] = None
         else:
-            np.savez(stored, v=mesh[0].astype("f4"), n=mesh[3].astype("f4"), f=mesh[1], c=mesh[2])
+            np.savez(out / f"parts/{key}.npz", v=mesh[0].astype("f4"), n=mesh[3].astype("f4"), f=mesh[1], c=mesh[2])
             cache[key] = (mesh[0], len(mesh[1]))
     if cache[key] is None:
         return

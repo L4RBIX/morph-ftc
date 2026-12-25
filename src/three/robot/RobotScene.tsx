@@ -23,14 +23,14 @@ function Actor({ slug, cast, head, focus, family }: { slug: string; cast: Cast; 
   const { rig, balls, drive } = cast;
   const invalidate = useThree((s) => s.invalidate);
   const motion = MOTIONS[slug];
-  const covers = SETUP[slug].covers;
+  const cut = SETUP[slug].cut;
   const span = family && family !== "drivetrain" ? FAMILY_SPAN[family] : null;
   useEffect(() => invalidate(), [cast, focus, family, invalidate]);
   useFrame(() => {
     const h = head.current;
     const p = spanned(h.p, span);
     balls?.hide();
-    rig.apply(h.explode, focus, covers, h.cutaway, (hands) => {
+    rig.apply(h.explode, focus, cut, h.cutaway, (hands) => {
       if (drive) drive.pose(h.p, rig, h.explode < 0.02);
       else motion?.pose(p, hands, nothing);
     });
@@ -99,8 +99,8 @@ export default function RobotScene({ slug, id, head, container, tone, label, cla
       const old = mine;
       const rig = new RobotRig(scene, tone);
       const kinds = MOTIONS[slug]?.balls ?? [];
-      const wheels = SETUP[slug].wheels;
-      mine = { rig, balls: kinds.length ? new Balls(kinds) : null, drive: driving && wheels ? new DriveDemo(rig, wheels) : null };
+      const { wheels, gears } = SETUP[slug];
+      mine = { rig, balls: kinds.length ? new Balls(kinds) : null, drive: driving && wheels ? new DriveDemo(rig, wheels, gears) : null };
       setCast(mine);
       // The old one is still on screen until React has swapped them.
       if (old) requestAnimationFrame(() => requestAnimationFrame(() => drop(old)));

@@ -1,34 +1,43 @@
 import * as THREE from "three";
 import type { Home } from "../Director";
-import type { Wheels } from "./drive";
+import type { Gears, Wheels } from "./drive";
 import { SCALE } from "./Rig";
 import { STILL } from "./still";
 
 /** What the 3D layer needs to know about each robot. Words live in src/content/robots. */
 export type RobotSetup = {
-  /** Panels that slide off to show the inside. */
-  covers: string[];
+  /** Where the section plane stops, metres to the left of the middle. */
+  cut: number;
   /** Node each group's number is pinned to. */
   pins: Record<string, string>;
   /** Mecanum wheels: front left, front right, rear left, rear right. */
   wheels?: Wheels;
+  /** Shafts that turn with a wheel: node, wheel index, turns per wheel turn. */
+  gears?: Gears;
 };
 
 export const SETUP: Record<string, RobotSetup> = {
   "enel-32717": {
-    covers: ["PlateL", "BadgeL", "HubL", "Deck"],
+    cut: 0.045,
     pins: { drivetrain: "Wheel1", intake: "Shaft0", feed: "Shaft2", turret: "Turret", shooter: "Shaft5", control: "HubL" },
     wheels: ["Wheel1", "Wheel3", "Wheel0", "Wheel2"],
   },
   "cicada-matrix-31678": {
-    covers: ["SideL", "GuardL", "ArmL", "CheekL"],
+    cut: 0.1,
     pins: { drivetrain: "WheelFL", intake: "Roller", feed: "Ramp", shooter: "Flywheel" },
     wheels: ["WheelFL", "WheelFR", "WheelRL", "WheelRR"],
   },
   "crabby-9384": {
-    covers: ["CheekL"],
-    pins: { drivetrain: "WheelFL", turret: "Bearing", lift: "Rail3", intake: "Claw", control: "Control" },
+    cut: 0.045,
+    pins: { drivetrain: "WheelFL", turret: "Bearing", lift: "Rail3", claw: "Claw", control: "Control" },
     wheels: ["WheelFL", "WheelFR", "WheelRL", "WheelRR"],
+  },
+  // Belts counted in the CAD: 16T on the motor to 80T, then 30T to 50T on the wheel.
+  "overturn-16095": {
+    cut: 0.046,
+    pins: { drivetrain: "WheelFL", intake: "Roller1", arm: "Arm", feed: "Feed2", shooter: "Flywheel", control: "Camera" },
+    wheels: ["WheelFL", "WheelFR", "WheelRL", "WheelRR"],
+    gears: [["JackFL", 0, 5 / 3], ["JackFR", 1, 5 / 3], ["JackRL", 2, 5 / 3], ["JackRR", 3, 5 / 3], ["PinFL", 0, 25 / 3], ["PinFR", 1, 25 / 3], ["PinRL", 2, 25 / 3], ["PinRR", 3, 25 / 3]],
   },
 };
 

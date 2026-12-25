@@ -30,6 +30,35 @@ export const run = (p: number, a: number, b: number, c: number, d: number) => {
 };
 const TAU = Math.PI * 2;
 
+type P2 = readonly [front: number, up: number];
+/** Points of an arc, degrees counted from the front over the top. */
+const arc = ([f, u]: P2, r: number, from: number, to: number, n = 8): P3[] =>
+  Array.from({ length: n + 1 }, (_, i) => {
+    const a = ((from + ((to - from) * i) / n) * Math.PI) / 180;
+    return [f + r * Math.cos(a), 0, u + r * Math.sin(a)] as const;
+  });
+
+/**
+ * Four-bar linkage in the side plane, solved from its pin positions (mm, as drawn). For a crank turned by `a` it gives how
+ * far link and rocker turn and where the crank pin goes. Angles are positive from the front over the top.
+ */
+function fourBar(servo: P2, pin: P2, end: P2, pivot: P2) {
+  const sub = (p: P2, q: P2): P2 => [p[0] - q[0], p[1] - q[1]];
+  const cross = (p: P2, q: P2) => p[0] * q[1] - p[1] * q[0];
+  const angle = (p: P2) => Math.atan2(p[1], p[0]);
+  const near = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
+  const crank = Math.hypot(...sub(pin, servo)), link = Math.hypot(...sub(end, pin)), rocker = Math.hypot(...sub(end, pivot));
+  const side = Math.sign(cross(sub(end, pin), sub(pivot, pin)));
+  return (a: number) => {
+    const t = angle(sub(pin, servo)) + a;
+    const at: P2 = [servo[0] + crank * Math.cos(t), servo[1] + crank * Math.sin(t)];
+    const v = sub(pivot, at), d = Math.hypot(...v);
+    const x = (d * d + link * link - rocker * rocker) / (2 * d), y = -side * Math.sqrt(Math.max(0, link * link - x * x));
+    const to: P2 = [at[0] + (x * v[0] - y * v[1]) / d, at[1] + (x * v[1] + y * v[0]) / d];
+    return { link: near(angle(sub(to, at)) - angle(sub(end, pin))), rocker: near(angle(sub(to, pivot)) - angle(sub(end, pivot))), pin: sub(at, pin) };
+  };
+}
+
 /** Point at share t of a polyline, by length. */
 export function along(path: readonly P3[], t: number): P3 {
   const len = path.slice(1).map((b, i) => Math.hypot(b[0] - path[i][0], b[1] - path[i][1], b[2] - path[i][2]));
@@ -52,13 +81,16 @@ export function along(path: readonly P3[], t: number): P3 {
 const ENEL_HOLD: P3[] = [[-72.5, 0, 147], [-11.5, 0, 108], [52.5, 0, 77], [117.5, 0, 47]];
 const ENEL_IN: P3[] = [[330, 0, 36], [190, 0, 36], [117.5, 0, 47], [52.5, 0, 77], [-11.5, 0, 108], [-72.5, 0, 147]];
 const ENEL_AIM = (52 * Math.PI) / 180;
+/** The arms swing free of the robot from 0 to 74 degrees in the CAD. */
+const ENEL_ARMS = (71 * Math.PI) / 180;
 const enel: Motion = {
   balls: ["pollen", "pollen", "pollen", "pollen"],
   pose(p, h, show) {
     const rollers = run(p, 0, 0.03, 0.26, 0.3) + run(p, 0.62, 0.65, 0.9, 0.94);
     h.turn("Shaft0", rollers * TAU * 14);
     for (const s of ["Shaft1", "Shaft2", "Shaft3", "Shaft4"]) h.turn(s, rollers * TAU * 11);
-    const aim = ENEL_AIM * seg(p, 0.42, 0.56);
+    h.turn("Deploy", -ENEL_ARMS * (seg(p, 0.28, 0.38) - seg(p, 0.95, 1)));
+    const aim = ENEL_AIM * (seg(p, 0.42, 0.56) - seg(p, 0.95, 1));
     h.turn("Turret", aim);
     // Meshing gears turn against each other: ring against the 34T, 24T against the servo gears.
     h.turn("Shaft8", (-aim * 100) / 34);
@@ -92,6 +124,7 @@ const enel: Motion = {
 const cicada: Motion = {
   balls: ["purple", "green", "purple"],
   pose(p, h, show) {
+    h.face(((26 * Math.PI) / 180) * (seg(p, 0.42, 0.56) - seg(p, 0.95, 1)));
     h.turn("Roller", run(p, 0, 0.03, 0.34, 0.4) * TAU * 9);
     h.turn("Flywheel", run(p, 0.5, 0.64, 0.97, 1.2) * TAU * 26);
     const path = CICADA_PATH;
@@ -126,6 +159,64 @@ const crabby: Motion = {
   },
 };
 
+/*
+ * Overturn. The code says the shooter looks backwards (shooterYawDegrees = 180), and the CAD agrees: balls climb an S, pass
+ * under the flywheel and leave over the back. Everything below is read from the CAD: 16T motor pulleys on 48T, two equal
+ * gears that make the upper wheels turn the other way, a rack on the hood concentric with the flywheel, and the FLOWER arm
+ * as a four-bar linkage. The hood is drawn at its lowest and can rise 34 degrees. The shot table in the code asks for up to
+ * 0.36 of the servo's range, 15 degrees at the hood if that range is 355 degrees. The flap of the gate is not in the CAD.
+ */
+const deg = Math.PI / 180;
+const overturnArm = fourBar([123.9, 141.1], [153.5, 129.1], [217.2, 61.3], [183, 82]);
+const OVERTURN_WHEEL: P2 = [40.2, 327];
+/** Middle of the ball from the floor to the gate, held by the guides at the back, then by the bands at the front. */
+const OVERTURN_CLIMB: P3[] = [[330, 0, 35.5], [207, 0, 36], [153, 0, 47], ...arc([100.1, 120], 48.5, -90, -212), ...arc([10.2, 198], 60.5, -14, 32)];
+/** Past the gate and round the back of the flywheel to the end of the hood. */
+const overturnShot = (hood: number): P3[] => {
+  const end = -159 + hood, [f, u] = [OVERTURN_WHEEL[0] + 75 * Math.cos(end * deg), OVERTURN_WHEEL[1] + 75 * Math.sin(end * deg)];
+  return [OVERTURN_CLIMB[OVERTURN_CLIMB.length - 1], ...arc([10.2, 198], 60.5, 40, 77, 4), ...arc(OVERTURN_WHEEL, 75, -103, end), [f + 230 * Math.sin(end * deg), 0, u - 230 * Math.cos(end * deg)]];
+};
+const lengthOf = (path: readonly P3[]) => path.slice(1).reduce((s, b, i) => s + Math.hypot(b[0] - path[i][0], b[1] - path[i][1], b[2] - path[i][2]), 0);
+const OVERTURN_LENGTH = lengthOf(OVERTURN_CLIMB);
+const overturn: Motion = {
+  balls: ["pollen", "pollen", "pollen", "pollen"],
+  pose(p, h, show) {
+    // Down on the floor as drawn, folded up for the rest of the cycle.
+    const crank = 116 * deg * (seg(p, 0.28, 0.38) - seg(p, 0.95, 1));
+    const arm = overturnArm(crank);
+    h.turn("Crank", -crank);
+    h.turn("Arm", -arm.rocker);
+    h.turn("Link", -arm.link);
+    h.shift("Link", arm.pin[0], 0, arm.pin[1]);
+    h.face(26 * deg * (seg(p, 0.42, 0.56) - seg(p, 0.95, 1)));
+    // Full: the intake runs backwards so that a fifth ball cannot enter.
+    const rollers = run(p, 0, 0.03, 0.24, 0.27) - 0.6 * run(p, 0.28, 0.3, 0.36, 0.4);
+    h.turn("Roller1", rollers * TAU * 14);
+    h.turn("Roller2", rollers * TAU * 14);
+    const feed = run(p, 0, 0.03, 0.26, 0.3) - 0.35 * run(p, 0.6, 0.61, 0.63, 0.64) + run(p, 0.64, 0.66, 0.92, 0.95);
+    h.turn("Feed0", feed * TAU * 12);
+    h.turn("Feed1", -feed * TAU * 12);
+    h.turn("Feed2", -feed * TAU * 12);
+    const hood = 15 * seg(p, 0.42, 0.5) - 8 * seg(p, 0.51, 0.57) - 7 * seg(p, 0.95, 1);
+    h.turn("Hood", hood * deg);
+    h.turn("HoodGear", ((-hood * deg) * 126.9) / 15);
+    h.turn("Flywheel", run(p, 0.44, 0.6, 0.97, 1.2) * TAU * 28);
+    const shot = overturnShot(-7);
+    for (let i = 0; i < 4; i++) {
+      const gone = lin(p, 0.66 + i * 0.07, 0.76 + i * 0.07);
+      if (gone >= 1) continue;
+      if (gone > 0) {
+        show(i, ...along(shot, gone), undefined, gone > 0.8 ? 1 - (gone - 0.8) / 0.2 : 1);
+        continue;
+      }
+      const step = Array.from({ length: i }, (_, k) => seg(p, 0.7 + k * 0.07, 0.75 + k * 0.07)).reduce((a, b) => a + b, 0);
+      const place = OVERTURN_LENGTH - 71 * (i - step);
+      const enter = seg(p, i * 0.045, 0.13 + i * 0.05);
+      show(i, ...along(OVERTURN_CLIMB, (place * enter) / OVERTURN_LENGTH), undefined, seg(p, i * 0.045, i * 0.045 + 0.03));
+    }
+  },
+};
+
 /**
  * Where the five stages of each mechanism family fall in a robot's own cycle, so a real robot can stand next to a
  * concept model. Drivetrains run their own manoeuvre instead, see drive.ts.
@@ -143,4 +234,4 @@ export function spanned(p: number, span: readonly number[] | null) {
   return span[i] + (span[i + 1] - span[i]) * (p * 5 - i);
 }
 
-export const MOTIONS: Record<string, Motion> = { "enel-32717": enel, "cicada-matrix-31678": cicada, "crabby-9384": crabby };
+export const MOTIONS: Record<string, Motion> = { "enel-32717": enel, "cicada-matrix-31678": cicada, "crabby-9384": crabby, "overturn-16095": overturn };

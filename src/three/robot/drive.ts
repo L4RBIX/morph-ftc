@@ -24,6 +24,7 @@ function speeds(p: number, arm: number) {
 }
 
 export type Wheels = readonly [string, string, string, string];
+export type Gears = readonly (readonly [node: string, wheel: number, ratio: number])[];
 
 /** Drives a real robot through the manoeuvre. Wheel size and wheelbase come from its CAD, so nothing slips. */
 export class DriveDemo {
@@ -35,7 +36,7 @@ export class DriveDemo {
   private arm: number;
   private at: THREE.Vector3[];
 
-  constructor(rig: RobotRig, private wheels: Wheels) {
+  constructor(rig: RobotRig, private wheels: Wheels, private gears: Gears = []) {
     this.at = wheels.map((w) => rig.rest(w));
     this.radius = this.at[0].y * 1000;
     // Half the wheelbase plus half the track.
@@ -65,8 +66,10 @@ export class DriveDemo {
     const n = 48, end = Math.min(p, 0.8), sum = [0, 0, 0, 0];
     for (let i = 0; i < n; i++) speeds(((i + 0.5) / n) * end, this.arm).forEach((s, k) => (sum[k] += s));
     const now = speeds(p, this.arm), top = Math.max(1600, ...now.map(Math.abs));
+    const turned = sum.map((s) => ((s / n) * end) / this.radius);
+    for (const [name, wheel, ratio] of this.gears) rig.spin(name, turned[wheel] * ratio);
     this.wheels.forEach((name, i) => {
-      rig.spin(name, ((sum[i] / n) * end) / this.radius);
+      rig.spin(name, turned[i]);
       const a = this.arrows[i], s = now[i] / top;
       a.visible = show && Math.abs(s) > 0.04;
       a.position.copy(this.at[i]).setY(this.radius / 500 + 0.03);
