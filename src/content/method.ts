@@ -14,8 +14,10 @@ export const METHOD: Block[] = [
   {
     title: l("How the models are made", "Как сделаны модели", "Модельдер қалай жасалды"),
     items: [
-      l("The fourteen mechanisms are concept models drawn in code by our team. They explain a principle. None of them is a real robot.", "Четырнадцать механизмов — концепты, нарисованные нашей командой в коде. Они объясняют принцип. Ни один не является реальным роботом.", "Он төрт механизм — командамыз кодпен сызған концепттер. Принципті түсіндіреді. Ешқайсысы нақты робот емес."),
-      l("ENEL is the real CAD assembly of ThunderBolts 32717, 1,184 parts, reduced for the web. Finishes were assigned by part, so they may differ from the built robot.", "ENEL — реальная CAD-сборка ThunderBolts 32717 из 1184 деталей, упрощённая для сайта. Материалы назначены по деталям и могут отличаться от построенного робота.", "ENEL — ThunderBolts 32717 командасының 1184 бөлшекті нақты CAD жинағы, сайт үшін жеңілдетілген. Материалдар бөлшек бойынша берілген, жиналған роботтан өзгеше болуы мүмкін."),
+      l("Every robot is its team's own CAD. Shapes, sizes and positions are theirs. The robot's page names the source, the terms and what we changed.", "Каждый робот — CAD самой команды. Формы, размеры и положение деталей оттуда. На странице робота указаны источник, условия и наши изменения.", "Әр робот — команданың өз CAD-ы. Пішіні, өлшемі мен бөлшектердің орны сонда қалай болса, солай. Робот бетінде дереккөзі, шарттары және біз өзгерткен нәрселер жазылған."),
+      l("For the web we thin the mesh and leave out parts that are hidden or smaller than 5.5 mm. We chose the finishes, so colours may differ from the built robot.", "Для веба мы облегчаем сетку и убираем детали, которые не видны или меньше 5,5 мм. Материалы выбрали мы, поэтому цвета могут отличаться от построенного робота.", "Веб үшін торды жеңілдетіп, көрінбейтін не 5,5 мм-ден кіші бөлшектерді алып тастаймыз. Материалдарды өзіміз таңдадық, сондықтан түстер жиналған роботтан өзгеше болуы мүмкін."),
+      l("The studio pictures are rendered from the same CAD. They are not photographs of built robots.", "Студийные кадры отрендерены из того же CAD. Это не фотографии построенных роботов.", "Студиялық кадрлар сол CAD-тан рендерленген. Олар жиналған роботтардың фотосуреті емес."),
+      l("The fourteen mechanisms also have a concept model, drawn in code by our team. It explains a principle and is not a real robot.", "У четырнадцати механизмов есть и концепт, нарисованный нашей командой в коде. Он объясняет принцип и не является реальным роботом.", "Он төрт механизмнің командамыз кодпен сызған концепті де бар. Ол принципті түсіндіреді, нақты робот емес."),
       l("In the exploded view, group positions are chosen for clarity. They are not an assembly order.", "В разобранном виде положения выбраны для наглядности, это не порядок сборки.", "Бөлшектелген көріністегі орындар түсінікті болу үшін таңдалған, жинау реті емес."),
       l("Animation timing is illustrative. We did not measure cycle times.", "Время анимации условное. Циклы мы не измеряли.", "Анимация уақыты шартты. Цикл уақытын өлшеген жоқпыз."),
     ],
@@ -51,9 +53,10 @@ export const KIND_NAMES: Record<string, L> = {
 export const KITS = {
   title: l("Asset credits", "Использованные материалы", "Қолданылған материалдар"),
   items: [
-    l("ENEL CAD: ThunderBolts 32717. Used by the team that owns it. Ask us before reusing it.", "CAD ENEL: ThunderBolts 32717. Используется командой-владельцем. Спросите нас перед использованием.", "ENEL CAD: ThunderBolts 32717. Иесі — біздің команда. Қолданар алдында бізден сұраңыз."),
+    l("The ENEL model belongs to ThunderBolts 32717. Ask us before reusing it.", "Модель ENEL принадлежит ThunderBolts 32717. Спросите нас перед использованием.", "ENEL моделі ThunderBolts 32717 командасына тиесілі. Қолданар алдында бізден сұраңыз."),
+    l("The other robots belong to the teams that drew them.", "Остальные роботы принадлежат командам, которые их нарисовали.", "Басқа роботтар оларды сызған командаларға тиесілі."),
     l("Concept models, diagrams and text: ThunderBolts 32717.", "Концепты, схемы и тексты: ThunderBolts 32717.", "Концепттер, сызбалар, мәтіндер: ThunderBolts 32717."),
     l("Typefaces: Geologica and Martian Mono, SIL Open Font License.", "Шрифты: Geologica и Martian Mono, SIL Open Font License.", "Қаріптер: Geologica және Martian Mono, SIL Open Font License."),
-    l("No FIRST logos, field CAD or photos from other teams are used.", "Логотипы FIRST, CAD поля и фото других команд не используются.", "FIRST логотиптері, алаң CAD-ы және басқа командалардың суреттері қолданылмаған."),
+    l("No FIRST logos, field CAD or photographs by other teams are used.", "Логотипы FIRST, CAD поля и фотографии других команд не используются.", "FIRST логотиптері, алаң CAD-ы және басқа командалардың фотосуреттері қолданылмаған."),
   ],
 };

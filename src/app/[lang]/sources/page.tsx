@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EvidenceMark, SourceLink } from "@/components/arch/Evidence";
 import arch from "@/components/arch/arch.module.css";
 import { Feedback, UsageSwitch } from "@/components/sources/Feedback";
 import s from "@/components/sources/sources.module.css";
 import { EVIDENCE_TEXT, KIND_NAMES, KITS, METHOD } from "@/content/method";
+import { ROBOTS, teamsOf } from "@/content/robots";
 import { SOURCES } from "@/content/sources";
 import type { Evidence } from "@/content/types";
 import { UI } from "@/content/ui";
@@ -47,6 +49,22 @@ export default async function Page({ params }: Props) {
             </ul>
           </div>
         ))}
+        <div className={arch.row}>
+          <h2 className="t-md">{UI.robots.rights[lang]}</h2>
+          <ul className={s.list}>
+            {ROBOTS.map((r) => (
+              <li key={r.slug}>
+                <span>{teamsOf(r)}</span>
+                <span>
+                  <Link className="lk" href={`/${lang}/robots/${r.slug}#source`}>
+                    {r.name}
+                  </Link>
+                  . {r.rights.name[lang]}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
         {Object.entries(KIND_NAMES).map(([kind, name]) => (
           <div key={kind} className={arch.row}>
             <h2 className="t-md">{name[lang]}</h2>
