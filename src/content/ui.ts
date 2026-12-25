@@ -155,6 +155,7 @@ export const UI = {
   robot: {
     cad: l("Real CAD by the team", "Реальный CAD команды", "Команданың нақты CAD-ы"),
     size: l("Length, width, height", "Длина, ширина, высота", "Ұзындығы, ені, биіктігі"),
+    mm: l("mm", "мм", "мм"),
     sizeNote: l("As drawn", "Как нарисовано", "Сызбадағыдай"),
     parts: l("Parts in the CAD", "Деталей в CAD", "CAD-тағы бөлшек"),
     motors: l("Motors", "Моторы", "Моторлар"),

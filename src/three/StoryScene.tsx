@@ -28,11 +28,11 @@ const reach = Math.hypot(...from);
 export const KEYS: Key[] = [
   { az: THREE.MathUtils.radToDeg(Math.atan2(from[1], from[0])), el: THREE.MathUtils.radToDeg(Math.asin(from[2] / reach)), look: at, size: [1, 1], apart: 0, open: 0, focus: null },
   { az: 40, el: 15, look: [0.03, 0, 0.36], size: [1.16, 0.98], apart: 1, open: 0, focus: null },
-  { az: 47, el: 27, look: [0, 0, 0.15], size: [0.96, 0.6], apart: 1, open: 0, focus: ["drivetrain"] },
+  { az: 47, el: 27, look: [0, 0, 0.15], size: [1.05, 0.64], apart: 1, open: 0, focus: ["drivetrain"] },
   { az: 16, el: 9, look: [0.06, 0, 0.15], size: [0.54, 0.42], apart: 0, open: 0, focus: ["intake"] },
   { az: 78, el: 5, look: [0.005, 0, 0.16], size: [0.56, 0.38], apart: 0, open: 1, focus: ["feed", "intake"] },
   { az: -40, el: 27, look: [-0.02, 0, 0.2], size: [0.56, 0.44], apart: 0, open: 0, focus: ["turret"] },
-  { az: 7, el: 17, look: [-0.05, 0.016, 0.262], size: [0.49, 0.42], apart: 0, open: 0, focus: ["shooter", "turret"] },
+  { az: 7, el: 17, look: [-0.05, -0.03, 0.262], size: [0.49, 0.42], apart: 0, open: 0, focus: ["shooter", "turret"] },
 ];
 export const CHAPTERS = KEYS.length - 1;
 /** Scroll position (in chapters) to progress through the robot's cycle. */

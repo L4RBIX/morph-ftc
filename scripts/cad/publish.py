@@ -7,6 +7,7 @@ src/three/robot/cameras.json and src/content/robots/facts.json. Numbers on the s
 """
 import hashlib, json, pathlib, sys
 
+import numpy as np
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -23,6 +24,19 @@ def merge(path, key, value):
     path.write_text(json.dumps(dict(sorted(data.items())), indent=1) + "\n")
 
 
+def soften(im, reach=0.14):
+    """A soft shadow can be wider than the photograph. Let it run out before the edge, and leave the robot alone:
+    the shadow catcher writes pure black with partial alpha, the robot is opaque."""
+    a = np.asarray(im).astype(np.float32)
+    h, w = a.shape[:2]
+    y, x = np.mgrid[0:h, 0:w]
+    edge = np.minimum(np.minimum(x, w - 1 - x), np.minimum(y, h - 1 - y)) / (reach * w)
+    t = np.clip(edge, 0, 1)
+    shadow = (a[..., 3] < 250) & (a[..., :3].max(axis=2) < 24)
+    a[..., 3] = np.where(shadow, a[..., 3] * t * t * (3 - 2 * t), a[..., 3])
+    return Image.fromarray(a.round().astype(np.uint8), "RGBA")
+
+
 shots = {}
 found = {png.stem: png for folder in sources for png in sorted((work / folder).glob("*.png"))}
 for name, png in sorted(found.items()):
@@ -30,6 +44,7 @@ for name, png in sorted(found.items()):
     width = {"front": 2000, "exploded": 1800}.get(name, 1600)
     if im.width > width:
         im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+    im = soften(im)
     im.save(out / f"{name}.webp", quality=84, alpha_quality=90, method=6)
     shots[name] = [im.width, im.height, (out / f"{name}.webp").stat().st_size]
     if name == "front":

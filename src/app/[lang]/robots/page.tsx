@@ -50,7 +50,7 @@ export default async function Page({ params }: Props) {
   }));
   const rows: [string, (r: Robot) => React.ReactNode][] = [
     [ui.robots.season, (r) => SEASON[r.season].name],
-    [`${ui.robot.size}, mm`, (r) => factsOf(r.slug).mm.join(" × ")],
+    [`${ui.robot.size}, ${ui.robot.mm}`, (r) => factsOf(r.slug).mm.join(" × ")],
     [ui.robots.drive, (r) => DRIVE[r.tags.drive][lang]],
     [ui.robots.intake, (r) => INTAKE[r.tags.intake][lang]],
     [ui.robot.holds, (r) => r.holds[lang]],

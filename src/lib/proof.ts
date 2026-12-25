@@ -1,11 +1,11 @@
 import { NOTES } from "@/content/fieldnotes";
-import { ROBOTS, SEASON } from "@/content/robots";
+import { factsOf, ROBOTS, SEASON } from "@/content/robots";
 import { ARCHITECTURE_IDS } from "@/content/types";
 import { SLOTS, type Choice, type Config } from "./builder";
 import type { Locale } from "./i18n";
 
 /** What real teams did, cut down to one language, so the builder does not ship the whole robot library to the browser. */
-export type ProofRobot = { slug: string; name: string; team: string; season: string; has: Choice[]; cad: string };
+export type ProofRobot = { slug: string; name: string; team: string; season: string; has: Choice[]; cad: string; photo: number[] };
 export type Proof = {
   robots: ProofRobot[];
   /** Per mechanism: which robots show it, with the caption of the group that does. */
@@ -25,6 +25,7 @@ export function proof(lang: Locale): Proof {
       season: SEASON[r.season].name,
       has,
       cad: r.sources.cad.url,
+      photo: [factsOf(r.slug).shots.front[0], factsOf(r.slug).shots.front[1]],
     };
   });
   const on: Proof["on"] = {};

@@ -83,7 +83,7 @@ export default async function Page({ params, searchParams }: Props) {
         const r = robot!;
         const f = factsOf(r.slug);
         const line: [string, React.ReactNode][] = [
-          [`${ui.robot.size}, mm`, f.mm.join(" × ")],
+          [`${ui.robot.size}, ${ui.robot.mm}`, f.mm.join(" × ")],
           [ui.robot.motors, r.motors ?? ui.robot.unknown],
           [ui.robot.servos, r.servos ?? ui.robot.unknown],
           [ui.robot.parts, formatNumber(f.parts, lang)],

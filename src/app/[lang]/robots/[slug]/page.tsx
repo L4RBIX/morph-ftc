@@ -36,7 +36,7 @@ export default async function Page({ params }: Props) {
   const season = SEASON[r.season];
   const error = Math.max(...Object.values(facts.web).map((w) => w.largestErrorMm));
   const measured: [string, React.ReactNode][] = [
-    [`${ui.robot.size}. ${ui.robot.sizeNote}`, `${facts.mm.join(" × ")} mm`],
+    [`${ui.robot.size}. ${ui.robot.sizeNote}`, `${facts.mm.join(" × ")} ${ui.robot.mm}`],
     [ui.robot.parts, formatNumber(facts.parts, lang)],
     [ui.robot.motors, r.motors ?? ui.robot.unknown],
     [ui.robot.servos, r.servos ?? ui.robot.unknown],
@@ -81,7 +81,7 @@ export default async function Page({ params }: Props) {
         ))}
       </section>
 
-      {r.gallery && (
+      {(r.gallery || shot("exploded")) && (
         <section data-theme="dark" className={`${s.gallery} wrap`}>
           {shot("exploded") && (
             <figure className={s.wide}>
@@ -90,7 +90,7 @@ export default async function Page({ params }: Props) {
             </figure>
           )}
           <div className={s.duo}>
-            {r.gallery
+            {(r.gallery ?? [])
               .filter((g) => shot(g.shot))
               .map((g) => (
                 <figure key={g.shot}>

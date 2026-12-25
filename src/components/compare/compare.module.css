@@ -73,9 +73,10 @@
 .kind {
   margin-top: 2px;
 }
+/* The robot starts under its name and credit, whatever the height of the screen. */
 .view {
   position: absolute;
-  inset: 40px 0 56px;
+  inset: 88px 0 60px;
 }
 /* A studio wall behind the dark side, so black plates never stand on black. */
 .side[data-theme="dark"] {

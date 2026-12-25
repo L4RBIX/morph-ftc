@@ -1,6 +1,7 @@
 import { cicada } from "./cicada";
 import { crabby } from "./crabby";
 import { enel } from "./enel";
+import { overturn } from "./overturn";
 import facts from "./facts.json";
 import results from "./results.json";
 import type { ArchitectureId } from "../types";
@@ -10,7 +11,7 @@ export * from "./names";
 export type * from "./types";
 
 /** Robots with a model on the site. ENEL first, then by season, newest first. */
-export const ROBOTS: Robot[] = [enel, cicada, crabby];
+export const ROBOTS: Robot[] = [enel, overturn, cicada, crabby];
 export const robotBySlug = (slug: string) => ROBOTS.find((r) => r.slug === slug);
 
 /** Measured on the CAD by scripts/cad, never typed. */

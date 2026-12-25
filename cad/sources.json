@@ -10,5 +10,11 @@
     {"name": "LICENSE.md", "url": "https://raw.githubusercontent.com/adisimaimulte1/ftc-cad-archive/HEAD/LICENSE.md"}]},
   {"slug": "sideswipe-v3", "page": "https://github.com/adisimaimulte1/ftc-cad-archive/releases/tag/sideswipe-v3", "files": [
     {"name": "Sideswipe_V3_STEP.stp", "url": "https://github.com/adisimaimulte1/ftc-cad-archive/releases/download/sideswipe-v3/Sideswipe_V3_STEP.stp"},
-    {"name": "LICENSE.md", "url": "https://raw.githubusercontent.com/adisimaimulte1/ftc-cad-archive/HEAD/LICENSE.md"}]}
+    {"name": "LICENSE.md", "url": "https://raw.githubusercontent.com/adisimaimulte1/ftc-cad-archive/HEAD/LICENSE.md"}]},
+  {"slug": "vespa-19705", "page": "https://wxyz19705.xyz/seasons/2027-en.html", "files": [
+    {"name": "2027-cad.zip", "url": "https://wxyz19705.xyz/downloads/2027-cad.zip"}]},
+  {"slug": "ri3d-19705", "page": "https://wxyz19705.xyz/seasons/2027-en.html", "files": [
+    {"name": "2027-ri3d.zip", "url": "https://wxyz19705.xyz/downloads/2027-ri3d.zip"}]},
+  {"slug": "artemis-19705", "page": "https://wxyz19705.xyz/seasons/2026-en.html", "files": [
+    {"name": "2026-cad.zip", "url": "https://wxyz19705.xyz/downloads/2026-cad.zip"}]}
 ]

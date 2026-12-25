@@ -18,7 +18,7 @@
 .view {
   position: relative;
   min-height: 420px;
-  --labels-inset: 26% var(--edge) 8%;
+  --labels-inset: max(26%, 188px) var(--edge) 8%;
 }
 .kind {
   position: absolute;
