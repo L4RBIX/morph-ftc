@@ -27,12 +27,12 @@ const reach = Math.hypot(...from);
  */
 export const KEYS: Key[] = [
   { az: THREE.MathUtils.radToDeg(Math.atan2(from[1], from[0])), el: THREE.MathUtils.radToDeg(Math.asin(from[2] / reach)), look: at, size: [1, 1], apart: 0, open: 0, focus: null },
-  { az: 40, el: 14, look: [0.02, 0, 0.27], size: [1.02, 0.74], apart: 1, open: 0, focus: null },
-  { az: 64, el: 9, look: [0, 0, 0.13], size: [0.74, 0.42], apart: 0.55, open: 0, focus: ["drivetrain"] },
-  { az: 16, el: 9, look: [0.06, 0, 0.13], size: [0.52, 0.4], apart: 0, open: 0, focus: ["intake"] },
-  { az: 78, el: 5, look: [0, 0, 0.155], size: [0.54, 0.36], apart: 0, open: 1, focus: ["feed", "intake"] },
-  { az: 34, el: 30, look: [-0.05, 0, 0.2], size: [0.46, 0.38], apart: 0, open: 0, focus: ["turret"] },
-  { az: 58, el: 14, look: [-0.08, 0, 0.27], size: [0.4, 0.38], apart: 0, open: 0, focus: ["shooter", "turret"] },
+  { az: 40, el: 15, look: [0.03, 0, 0.36], size: [1.16, 0.98], apart: 1, open: 0, focus: null },
+  { az: 47, el: 27, look: [0, 0, 0.15], size: [0.96, 0.6], apart: 1, open: 0, focus: ["drivetrain"] },
+  { az: 16, el: 9, look: [0.06, 0, 0.15], size: [0.54, 0.42], apart: 0, open: 0, focus: ["intake"] },
+  { az: 78, el: 5, look: [0.005, 0, 0.16], size: [0.56, 0.38], apart: 0, open: 1, focus: ["feed", "intake"] },
+  { az: -40, el: 27, look: [-0.02, 0, 0.2], size: [0.56, 0.44], apart: 0, open: 0, focus: ["turret"] },
+  { az: 9, el: 18, look: [-0.05, 0, 0.27], size: [0.46, 0.4], apart: 0, open: 0, focus: ["shooter", "turret"] },
 ];
 export const CHAPTERS = KEYS.length - 1;
 /** Scroll position (in chapters) to progress through the robot's cycle. */
@@ -53,6 +53,8 @@ const plateau = (t: number) => {
 };
 
 type Cast = { rig: RobotRig; balls: Balls };
+/** Light from all around in the pale studio, over the dark one. */
+const PALE = 0.45;
 const spot = new THREE.Vector3();
 const nothing = () => {};
 
@@ -148,7 +150,7 @@ function Actor({ slug, cast, goal, photo, container, reduced, onChapter, onSettl
     const { width: w, height: g } = size;
     const narrow = w / g < 1;
     const still = frame.current;
-    const room = narrow ? { x: w * 0.5, y: g * 0.36, w: w * 0.96, h: g * 0.46 } : { x: w * 0.655, y: g * 0.53, w: w * 0.6, h: g * 0.8 };
+    const room = narrow ? { x: w * 0.5, y: g * 0.36, w: w * 0.96, h: g * 0.46 } : { x: w * 0.605, y: g * 0.53, w: w * 0.54, h: g * 0.82 };
     const pixels = (k: Key, n: number) => (n === 0 ? still.w / stillWidth(slug) : Math.min(room.w / k.size[0], room.h / k.size[1]));
     const perMetre = Math.exp(mix(Math.log(pixels(a, i)), Math.log(pixels(b, i + 1))));
     const tan = g / (2 * reach * (still.w / stillWidth(slug)));
@@ -172,8 +174,10 @@ function Actor({ slug, cast, goal, photo, container, reduced, onChapter, onSettl
     rig.tone(t > 0.5 ? "light" : "dark");
     rig.apply(apart, focus, SETUP[slug].cut, mix(a.open, b.open), (hands) => motion.pose(s.cycle, hands, nothing), reduced);
     if (apart < 0.02) motion.pose(s.cycle, rig.still, (n, front, left, up, inside, scale = 1) => balls.show(n, rig.carry(inside, front, left, up, spot), scale));
-    // Black plates need more light around them once the page turns pale.
-    if (lamp.current) lamp.current.intensity = 1.5 * seg(t, 0.3, 0.9);
+    // The studio turns pale with the page: matte surfaces take it from the lamp, polished ones as a reflection.
+    const pale = PALE * seg(t, 0.3, 0.9);
+    rig.fill(pale);
+    if (lamp.current) lamp.current.intensity = pale * Math.PI;
 
     const chapter = Math.round(t);
     if (chapter !== s.chapter) {

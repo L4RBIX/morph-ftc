@@ -17,6 +17,8 @@ export type SharedUniforms = {
   uCutColor: THREE.IUniform<THREE.Color>;
   uHatch: THREE.IUniform<number>;
   uBody: THREE.IUniform<THREE.Matrix4>;
+  /** Extra light from all around, for a studio that turns pale while the robot stands in it. */
+  uFill: THREE.IUniform<number>;
 };
 
 export const CLAY = { light: "#c3c0b7", dark: "#3b3a37" } as const;
@@ -33,7 +35,7 @@ export function robotMaterial(shared: SharedUniforms): RobotMaterial {
       .replace("#include <common>", "#include <common>\nattribute vec4 _tint;\nattribute vec4 _form;\nvarying vec4 vTint;\nvarying vec4 vForm;\nvarying float vLeft;\nuniform mat4 uBody;")
       .replace("#include <begin_vertex>", "#include <begin_vertex>\nvTint = _tint;\nvForm = _form;\nvLeft = -( uBody * modelMatrix * vec4( transformed, 1. ) ).z;");
     s.fragmentShader = s.fragmentShader
-      .replace("#include <common>", "#include <common>\nvarying vec4 vTint;\nvarying vec4 vForm;\nvarying float vLeft;\nuniform float uClay, uApart, uCut, uHatch;\nuniform vec3 uClayColor, uCutColor;")
+      .replace("#include <common>", "#include <common>\nvarying vec4 vTint;\nvarying vec4 vForm;\nvarying float vLeft;\nuniform float uClay, uApart, uCut, uHatch, uFill;\nuniform vec3 uClayColor, uCutColor;")
       .replace(
         "#include <color_fragment>",
         `if ( vLeft > uCut ) discard;
@@ -41,6 +43,7 @@ export function robotMaterial(shared: SharedUniforms): RobotMaterial {
       )
       .replace("#include <roughnessmap_fragment>", "float roughnessFactor = mix( vTint.a, .95, uClay );")
       .replace("#include <metalnessmap_fragment>", "float metalnessFactor = vForm.x * ( 1. - uClay );")
+      .replace("#include <lights_fragment_maps>", "#include <lights_fragment_maps>\nradiance += vec3( uFill );")
       .replace(
         "#include <aomap_fragment>",
         `float ambientOcclusion = mix( vForm.y, vForm.z, uApart );

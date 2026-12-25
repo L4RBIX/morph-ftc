@@ -80,11 +80,12 @@ export function Story({ slug }: { slug: string }) {
             </g>
           ))}
         </svg>
-        <div className={s.area} data-leader-area>
+        {/* On the whole robot the labels are the way to each chapter; afterwards the rail takes over. */}
+        <div className={s.area} data-leader-area inert={chapter !== 1}>
           {GROUPS.map((g) => (
-            <div key={g} className={s.label} data-leader={g}>
+            <a key={g} className={s.label} data-leader={g} href={`#${g}`}>
               {names[g]}
-            </div>
+            </a>
           ))}
         </div>
 
@@ -119,7 +120,7 @@ export function Story({ slug }: { slug: string }) {
           ))}
         </div>
 
-        <nav className={s.rail} inert={chapter === 0}>
+        <nav className={s.rail} inert={chapter < 2}>
           <span className={s.railLine} aria-hidden="true" />
           {ui.home.chapters.map((c, i) => (
             <a key={c.id} href={`#${c.id}`} aria-current={chapter === i + 1 ? "step" : undefined}>

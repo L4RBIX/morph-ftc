@@ -129,11 +129,33 @@ function inside(g) {
   }
   return p;
 }
+/**
+ * One point per triangle corner, moved a little way into the triangle. A corner where a shaft enters a plate is itself
+ * completely covered; measured there, the dark would spread as a star over the whole plate.
+ */
 const corners = (g) => {
-  const n = g.pos.length / 3, p = new Float32Array(n * 6);
-  for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) { p[i * 6 + k] = g.pos[i * 3 + k]; p[i * 6 + 3 + k] = g.nor[i * 3 + k]; }
+  const n = g.idx.length, p = new Float32Array(n * 6);
+  for (let i = 0; i < n; i++) {
+    const t = i - (i % 3), [a, b, c] = [g.idx[i], g.idx[t + ((i + 1) % 3)], g.idx[t + ((i + 2) % 3)]];
+    const m = [0, 1, 2].map((k) => 0.6 * g.nor[a * 3 + k] + 0.2 * (g.nor[b * 3 + k] + g.nor[c * 3 + k])), l = Math.hypot(...m) || 1;
+    for (let k = 0; k < 3; k++) {
+      p[i * 6 + k] = 0.6 * g.pos[a * 3 + k] + 0.2 * (g.pos[b * 3 + k] + g.pos[c * 3 + k]);
+      p[i * 6 + 3 + k] = m[k] / l;
+    }
+  }
   return p;
 };
+/** Light at a vertex: the corners that meet there, larger triangles counting for more. */
+function gather(g, light) {
+  const n = g.pos.length / 3, sum = new Float64Array(n), area = new Float64Array(n), P = g.pos;
+  for (let t = 0; t < g.idx.length; t += 3) {
+    const [a, b, c] = [g.idx[t] * 3, g.idx[t + 1] * 3, g.idx[t + 2] * 3];
+    const u = [0, 1, 2].map((k) => P[b + k] - P[a + k]), v = [0, 1, 2].map((k) => P[c + k] - P[a + k]);
+    const s = Math.hypot(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]) + 1e-12;
+    for (let k = 0; k < 3; k++) { sum[g.idx[t + k]] += light[t + k] * s; area[g.idx[t + k]] += s; }
+  }
+  return Uint8Array.from(sum, (x, i) => Math.round(x / (area[i] || 1)));
+}
 
 /** Colours are stored the way the eye sees them, so near-black finishes keep their differences in eight bits. */
 const srgb = (x) => Math.round(255 * (x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055));
@@ -212,7 +234,7 @@ async function pack(level) {
   }));
   const light = await trace(trees, jobs);
   at = 0;
-  for (const n of names) for (const g of nodes.get(n)) { g.whole = light[at++]; g.own = light[at++]; }
+  for (const n of names) for (const g of nodes.get(n)) { g.whole = gather(g, light[at++]); g.own = gather(g, light[at++]); }
   say(level, "occlusion baked");
   // 4. Write the scene: robot frame (x front, y left, z up) becomes glTF (x front, y up, z right).
   const doc = new Document(), buffer = doc.createBuffer(), scene = doc.createScene(robot.name ?? slug);

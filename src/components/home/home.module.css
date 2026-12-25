@@ -60,6 +60,8 @@
 }
 .photo img {
   object-fit: contain;
+  /* The shadow has to run out before the photograph ends. */
+  mask-image: linear-gradient(90deg, transparent, #000 3.6%, #000 97.2%, transparent);
 }
 .canvas {
   position: absolute !important;
@@ -68,6 +70,8 @@
   height: 100%;
   opacity: 0;
   transition: opacity 200ms linear;
+  /* Parts that rise higher than the page fade out below the bar. */
+  mask-image: linear-gradient(transparent var(--nav), #000 calc(var(--nav) + 11svh));
 }
 .pin[data-theme="dark"] .canvas canvas {
   cursor: grab;
@@ -258,12 +262,21 @@
 .area {
   position: absolute;
   z-index: 1;
-  inset: 13% 17% 12% 38%;
+  inset: 11% var(--edge) 10% 35%;
   pointer-events: none;
 }
 .label {
   position: absolute;
   font-weight: 500;
+  text-decoration: underline transparent;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color var(--fast) var(--ease);
+}
+.label:hover {
+  text-decoration-color: var(--accent);
+}
+.pin[data-labels="true"] .label {
+  pointer-events: auto;
 }
 .label[data-side="right"] {
   right: 0;
