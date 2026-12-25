@@ -1,20 +1,66 @@
 [
-  {"slug": "cicada-matrix-31678", "page": "https://github.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-", "files": [
-    {"name": "cicada and matrix robot.zip", "url": "https://raw.githubusercontent.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-/HEAD/cicada%20and%20matrix%20robot.zip"},
-    {"name": "LICENSE", "url": "https://raw.githubusercontent.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-/HEAD/LICENSE"}]},
-  {"slug": "crabby-9384", "page": "https://github.com/AloeVeraZ/FTC9384-2023-Robot-Crabby", "files": [
-    {"name": "final bot.step", "url": "https://media.githubusercontent.com/media/AloeVeraZ/FTC9384-2023-Robot-Crabby/HEAD/cad/final%20bot.step", "sha256": "607cb1101af9b9e85e9158b45a229c0b8836ae94d7d46ccade148c6a369780b0"},
-    {"name": "LICENSE", "url": "https://raw.githubusercontent.com/AloeVeraZ/FTC9384-2023-Robot-Crabby/HEAD/LICENSE"}]},
-  {"slug": "differential-turret", "page": "https://github.com/adisimaimulte1/ftc-cad-archive/releases/tag/diffy-turret", "files": [
-    {"name": "DECODE_Differential_Turret_STEP.stp", "url": "https://github.com/adisimaimulte1/ftc-cad-archive/releases/download/diffy-turret/DECODE_Differential_Turret_STEP.stp"},
-    {"name": "LICENSE.md", "url": "https://raw.githubusercontent.com/adisimaimulte1/ftc-cad-archive/HEAD/LICENSE.md"}]},
-  {"slug": "sideswipe-v3", "page": "https://github.com/adisimaimulte1/ftc-cad-archive/releases/tag/sideswipe-v3", "files": [
-    {"name": "Sideswipe_V3_STEP.stp", "url": "https://github.com/adisimaimulte1/ftc-cad-archive/releases/download/sideswipe-v3/Sideswipe_V3_STEP.stp"},
-    {"name": "LICENSE.md", "url": "https://raw.githubusercontent.com/adisimaimulte1/ftc-cad-archive/HEAD/LICENSE.md"}]},
-  {"slug": "vespa-19705", "page": "https://wxyz19705.xyz/seasons/2027-en.html", "files": [
-    {"name": "2027-cad.zip", "url": "https://wxyz19705.xyz/downloads/2027-cad.zip"}]},
-  {"slug": "ri3d-19705", "page": "https://wxyz19705.xyz/seasons/2027-en.html", "files": [
-    {"name": "2027-ri3d.zip", "url": "https://wxyz19705.xyz/downloads/2027-ri3d.zip"}]},
-  {"slug": "artemis-19705", "page": "https://wxyz19705.xyz/seasons/2026-en.html", "files": [
-    {"name": "2026-cad.zip", "url": "https://wxyz19705.xyz/downloads/2026-cad.zip"}]}
+  {
+    "slug": "enel-32717", "robot": "enel-32717", "by": "ThunderBolts 32717", "page": null, "how": "own",
+    "rights": "Own CAD of ThunderBolts 32717.",
+    "files": [{ "name": "enel+v1.stp", "url": null, "bytes": 411662179, "sha256": "afc32086e181f6813d0341aea72fb4187ff9b019b1b9d26d08fa91f8816b0051", "step": true }]
+  },
+  {
+    "slug": "vespa-19705", "robot": "vespa-19705", "by": "WXYZ 19705", "page": "https://wxyz19705.xyz/seasons/2027-en.html", "how": "download",
+    "rights": "Team statement: this season's design files are open-sourced. No licence named, reposting not mentioned.",
+    "files": [
+      { "name": "2027-cad.zip", "url": "https://wxyz19705.xyz/downloads/2027-cad.zip", "bytes": 17299878, "sha256": "6abfe2f515d5b97d58190f9397337ca94d58aa1a51af6debf238f5c77f516b67" },
+      { "name": "vespa.step", "from": "2027-cad.zip", "original": "19705 2026-27 VESPA.step", "bytes": 94957932, "sha256": "14d648c33dec0b737d3188b86d1fd56d4f3c16fa70edf565c10aa765d35c4ce7", "step": true }
+    ]
+  },
+  {
+    "slug": "ri3d-19705", "robot": "ri3d-19705", "by": "WXYZ 19705", "page": "https://wxyz19705.xyz/seasons/2027-en.html", "how": "download",
+    "rights": "Team statement: the complete Ri3D design files are open-sourced to help more teams. No licence named, reposting not mentioned.",
+    "files": [
+      { "name": "2027-ri3d.zip", "url": "https://wxyz19705.xyz/downloads/2027-ri3d.zip", "bytes": 15589046, "sha256": "31c644028dc32ac1bf571452f69df6f9315b198d9ffdc1eef913747097858698" },
+      { "name": "ri3d.step", "from": "2027-ri3d.zip", "original": "19705 2026-27 Ri3D.step", "bytes": 87240546, "sha256": "d638f39b723cf0a0635eba48f8065dfd095f6c38745820b11832a4afc136ad96", "step": true }
+    ]
+  },
+  {
+    "slug": "artemis-19705", "robot": "artemis-19705", "by": "WXYZ 19705", "page": "https://wxyz19705.xyz/seasons/2026-en.html", "how": "download",
+    "rights": "Team statement: this season's design files are open-sourced. No licence named, reposting not mentioned.",
+    "files": [
+      { "name": "2026-cad.zip", "url": "https://wxyz19705.xyz/downloads/2026-cad.zip", "bytes": 13243199, "sha256": "faaaa51d9eb77332007c859cff918f65415845a142927de7e6cd1a260796deb5" },
+      { "name": "artemis.step", "from": "2026-cad.zip", "original": "19705 2025-26 ARTEMIS.step (two more characters in the archive are unreadable)", "bytes": 79479018, "sha256": "131411231144d2ebcc3a0b136a8e8a00566ce8451ed718dcf59839fdaaa031ec", "step": true }
+    ]
+  },
+  {
+    "slug": "overturn-16095", "robot": "overturn-16095", "by": "Fat Dragon 16095", "page": "https://cad.onshape.com/documents/40637a2b9fc2c8edd36e3ea8/w/b5d09ae35a489304447fe2a9/e/4484509e8693031c2f17779a", "how": "onshape",
+    "rights": "Team statement: the release poster calls the CAD open source. No licence named, reposting not mentioned.",
+    "files": [{ "name": "overturn.step", "url": null, "original": "Full.step", "bytes": 127079002, "sha256": "7f247efad6ef3b12491333ea689e0563647d737bb7603db65977e64eafdd8454", "step": true }]
+  },
+  {
+    "slug": "cypher-23511", "robot": "cypher-23511", "by": "Seattle Solvers 23511", "page": "https://cad.onshape.com/documents/c021b03986672773c2100272/w/e693f3949bf6e50777651f00/e/b8bffd930c2a2d8248794936", "how": "onshape",
+    "rights": "Team statement: the designs are free for any team to study, copy and build on. No licence named, reposting not mentioned.",
+    "files": [{ "name": "cypher.step", "url": null, "original": "Full.step", "bytes": 123171895, "sha256": "44be924f34571f5049ca95933050f2d663bb07c88c63fd6123e95100dc4d5fbf", "step": true }]
+  },
+  {
+    "slug": "sideswipe-v3", "robot": "sideswipe-24310", "by": "EXOROS 24310", "page": "https://github.com/adisimaimulte1/ftc-cad-archive/releases/tag/sideswipe-v3", "how": "download",
+    "rights": "Licence file of the archive: own text, non-commercial use with credit.",
+    "files": [
+      { "name": "Sideswipe_V3_STEP.stp", "url": "https://github.com/adisimaimulte1/ftc-cad-archive/releases/download/sideswipe-v3/Sideswipe_V3_STEP.stp", "bytes": 406033769, "sha256": "5e50db5ec239f3e29bec05b54cb214ba9d50490ab8f006222b87a172f93285af", "step": true },
+      { "name": "LICENSE.md", "url": "https://raw.githubusercontent.com/adisimaimulte1/ftc-cad-archive/HEAD/LICENSE.md", "bytes": 2400, "sha256": "537dde3f4cda9de7037cbd194558b50179849a488abd0018ce3226ad9734a4fa" }
+    ]
+  },
+  {
+    "slug": "cicada-matrix-31678", "robot": "cicada-matrix-31678", "by": "Cicada 31678 and LYBOTICS Matrix 19348", "page": "https://github.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-", "how": "download",
+    "rights": "Unlicense (public domain).",
+    "files": [
+      { "name": "cicada and matrix robot.zip", "url": "https://raw.githubusercontent.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-/HEAD/cicada%20and%20matrix%20robot.zip", "bytes": 23597179, "sha256": "08975875a3eead56af24992029e3de4d135be17334d1111eee79b1755926af9a" },
+      { "name": "unpacked/cicada and matrix robot.step", "from": "cicada and matrix robot.zip", "original": "cicada and matrix robot.step", "bytes": 138233081, "sha256": "8bb84facdad1048aebcabf1635b47577fac8881cfa0dd7cfaa8cb9b0030173c5", "step": true },
+      { "name": "LICENSE", "url": "https://raw.githubusercontent.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-/HEAD/LICENSE", "bytes": 1211, "sha256": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e" }
+    ]
+  },
+  {
+    "slug": "crabby-9384", "robot": "crabby-9384", "by": "Hydraulic Hydras 9384", "page": "https://github.com/AloeVeraZ/FTC9384-2023-Robot-Crabby", "how": "download",
+    "rights": "CC BY 4.0.",
+    "files": [
+      { "name": "final bot.step", "url": "https://media.githubusercontent.com/media/AloeVeraZ/FTC9384-2023-Robot-Crabby/HEAD/cad/final%20bot.step", "bytes": 125262750, "sha256": "607cb1101af9b9e85e9158b45a229c0b8836ae94d7d46ccade148c6a369780b0", "step": true },
+      { "name": "LICENSE", "url": "https://raw.githubusercontent.com/AloeVeraZ/FTC9384-2023-Robot-Crabby/HEAD/LICENSE", "bytes": 18657, "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411" }
+    ]
+  }
 ]

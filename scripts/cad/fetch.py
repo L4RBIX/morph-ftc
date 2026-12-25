@@ -77,7 +77,8 @@ for item in json.loads((ROOT / "cad/sources.json").read_text()):
         dest = folder / f["name"]
         if not dest.exists():
             if not f.get("url"):
-                print("by hand:", item["slug"], f["name"], "from", item["page"], flush=True)
+                how = f"unpack it from {f['from']}" if "from" in f else f"export or copy it by hand from {item['page'] or 'the team drive'}"
+                print("missing:", item["slug"], f["name"], how, flush=True)
                 continue
             fetch(f["url"], dest)
         got = sha(dest)

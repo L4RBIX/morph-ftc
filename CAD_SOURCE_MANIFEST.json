@@ -1,0 +1,595 @@
+{
+  "about": "Origin, conversion and output of every robot model in MORPH. Written by scripts/cad/manifest.mjs. The original files are not in the repository.",
+  "written": "2026-12-25",
+  "robots": [
+    {
+      "slug": "enel-32717",
+      "onSite": true,
+      "by": "ThunderBolts 32717",
+      "source": {
+        "page": null,
+        "how": "Exported from the team's own CAD.",
+        "rights": "Own CAD of ThunderBolts 32717.",
+        "files": [
+          {
+            "name": "enel+v1.stp",
+            "bytes": 411662179,
+            "sha256": "afc32086e181f6813d0341aea72fb4187ff9b019b1b9d26d08fa91f8816b0051",
+            "converted": true,
+            "checked": "2026-12-25"
+          }
+        ]
+      },
+      "robot": "ENEL",
+      "revision": "Version 1, team CAD",
+      "teams": "ThunderBolts 32717",
+      "season": "BIOBUZZ 2026–27",
+      "published": "2026-12-25",
+      "retrieved": "2026-12-25",
+      "conversion": {
+        "spec": "cad/robots/enel-32717.json",
+        "partsInCad": 1184,
+        "uniqueParts": 283,
+        "sizeMm": [
+          509,
+          366,
+          311
+        ],
+        "tessellation": {
+          "linearMm": 0.09,
+          "angularRad": 0.3,
+          "triangles": 20863572
+        },
+        "studio": {
+          "errorLimitMm": 0.05,
+          "uniqueTriangles": 1154354
+        },
+        "web": {
+          "std": {
+            "triangles": 177343,
+            "sourceTriangles": 3128307,
+            "partsInCad": 1237,
+            "tooSmall": 265,
+            "simplified": 280567,
+            "errorLimitMm": 0.6,
+            "largestErrorMm": 0.6,
+            "draws": 37,
+            "finishes": 56,
+            "bytes": 2264160
+          },
+          "fine": {
+            "triangles": 415291,
+            "sourceTriangles": 20825660,
+            "partsInCad": 1237,
+            "tooSmall": 1,
+            "simplified": 683867,
+            "errorLimitMm": 0.25,
+            "largestErrorMm": 0.25,
+            "draws": 37,
+            "finishes": 57,
+            "bytes": 5313612
+          }
+        }
+      },
+      "assets": [
+        {
+          "file": "public/robots/enel-32717/drivetrain.webp",
+          "bytes": 120670,
+          "sha256": "e9923c51efee35cb71308411758539bfd2a731e2b3b546c266e01b4d801971e0"
+        },
+        {
+          "file": "public/robots/enel-32717/exploded.webp",
+          "bytes": 313060,
+          "sha256": "b946e7fd63a4b973553f88a35d2091d82989b41a5094d4f6c12168f2ccf11933"
+        },
+        {
+          "file": "public/robots/enel-32717/front.webp",
+          "bytes": 233258,
+          "sha256": "093708f4ff9d53e3d3da2e5ed92792e89379bb40935dc552d8454883f8a8133d"
+        },
+        {
+          "file": "public/robots/enel-32717/intake.webp",
+          "bytes": 153938,
+          "sha256": "266d811a2b4891787b55ef45b53d4943de84b5f629fed97157ac74917cfd71ce"
+        },
+        {
+          "file": "public/robots/enel-32717/lineup.webp",
+          "bytes": 159494,
+          "sha256": "cd692f70b7f264ae5c705294675fb8451a8c7c247da28e32fbbc54ffc2cb6879"
+        },
+        {
+          "file": "public/robots/enel-32717/rear.webp",
+          "bytes": 134504,
+          "sha256": "d8683bd1f3a405a8b780cf9bc083c00916503b90c391655e95f53b5980f7b43f"
+        },
+        {
+          "file": "public/robots/enel-32717/robot-std.glb",
+          "bytes": 2264160,
+          "sha256": "49db0ca0af4310dcf810a7a14e0d4c52ccbb4133f1994e16616765c9aa3dbb23"
+        },
+        {
+          "file": "public/robots/enel-32717/shooter.webp",
+          "bytes": 100538,
+          "sha256": "0b344a40ee829a539e645442e8ee1b90d4e5ab0716deccf52dae7a9e6d53af2f"
+        },
+        {
+          "file": "public/robots/enel-32717/side.webp",
+          "bytes": 61970,
+          "sha256": "503bd1a0da526a58ca3f6dc98c920fd619403c6998a09d59c2169bec9be9ceb3"
+        },
+        {
+          "file": "public/robots/enel-32717/top.webp",
+          "bytes": 239096,
+          "sha256": "60e0584ab747803079820d6513e9895171fc6b170ba02ab364ed0b47f3c136f1"
+        },
+        {
+          "file": "public/robots/enel-32717/turret.webp",
+          "bytes": 120870,
+          "sha256": "a581512d4dc8d4327475c2f4c4e164ac867b6d3f316f01a1bfe7fe3f39e26df0"
+        }
+      ]
+    },
+    {
+      "slug": "vespa-19705",
+      "onSite": true,
+      "by": "WXYZ 19705",
+      "source": {
+        "page": "https://wxyz19705.xyz/seasons/2027-en.html",
+        "how": "Published by the team as a plain file; fetched with scripts/cad/fetch.py.",
+        "rights": "Team statement: this season's design files are open-sourced. No licence named, reposting not mentioned.",
+        "files": [
+          {
+            "name": "2027-cad.zip",
+            "url": "https://wxyz19705.xyz/downloads/2027-cad.zip",
+            "bytes": 17299878,
+            "sha256": "6abfe2f515d5b97d58190f9397337ca94d58aa1a51af6debf238f5c77f516b67",
+            "checked": "2026-12-25"
+          },
+          {
+            "name": "vespa.step",
+            "from": "2027-cad.zip",
+            "original": "19705 2026-27 VESPA.step",
+            "bytes": 94957932,
+            "sha256": "14d648c33dec0b737d3188b86d1fd56d4f3c16fa70edf565c10aa765d35c4ce7",
+            "converted": true,
+            "checked": "2026-12-25"
+          }
+        ]
+      },
+      "robot": "VESPA",
+      "revision": "CAD exported 17 November 2026",
+      "teams": "WXYZ 19705",
+      "season": "BIOBUZZ 2026–27",
+      "published": "2026-11-26",
+      "retrieved": "2026-12-25",
+      "conversion": {
+        "spec": "cad/robots/vespa-19705.json",
+        "partsInCad": 1037,
+        "uniqueParts": 244,
+        "sizeMm": [
+          422,
+          352,
+          413
+        ],
+        "tessellation": {
+          "linearMm": 0.12,
+          "angularRad": 0.35,
+          "triangles": 10987028
+        },
+        "studio": {
+          "errorLimitMm": 0.05,
+          "uniqueTriangles": 423319
+        },
+        "web": {
+          "std": {
+            "triangles": 177290,
+            "sourceTriangles": 1778154,
+            "partsInCad": 1036,
+            "tooSmall": 261,
+            "simplified": 261534,
+            "errorLimitMm": 0.6,
+            "largestErrorMm": 0.6,
+            "draws": 68,
+            "finishes": 37,
+            "bytes": 2157152
+          }
+        }
+      },
+      "assets": [
+        {
+          "file": "public/robots/vespa-19705/exploded.webp",
+          "bytes": 462080,
+          "sha256": "c7b3a02dc2084f5a93cf3a3deea2abbc7c091067657e4ee5149f9bac9830dfc2"
+        },
+        {
+          "file": "public/robots/vespa-19705/front.webp",
+          "bytes": 284206,
+          "sha256": "868308790a4a716a61c4b583eee95b99215b0d15c5b35be17c6912b7eb90c92b"
+        },
+        {
+          "file": "public/robots/vespa-19705/lineup.webp",
+          "bytes": 190004,
+          "sha256": "1cf67de051c230aebdde00e64a93475eed33af1e90e60424aeb9b86e0699c722"
+        },
+        {
+          "file": "public/robots/vespa-19705/rear.webp",
+          "bytes": 80548,
+          "sha256": "aa463aaabc619c5040353c178a47f6ca79ea93ea2f99d6003cacf21fce6f27d7"
+        },
+        {
+          "file": "public/robots/vespa-19705/robot-std.glb",
+          "bytes": 2157152,
+          "sha256": "8723b2b054bcb8d25e268f8b4782b2d5cd4c341d7912913a2a87230bad2eed6d"
+        }
+      ]
+    },
+    {
+      "slug": "ri3d-19705",
+      "onSite": false,
+      "by": "WXYZ 19705",
+      "source": {
+        "page": "https://wxyz19705.xyz/seasons/2027-en.html",
+        "how": "Published by the team as a plain file; fetched with scripts/cad/fetch.py.",
+        "rights": "Team statement: the complete Ri3D design files are open-sourced to help more teams. No licence named, reposting not mentioned.",
+        "files": [
+          {
+            "name": "2027-ri3d.zip",
+            "url": "https://wxyz19705.xyz/downloads/2027-ri3d.zip",
+            "bytes": 15589046,
+            "sha256": "31c644028dc32ac1bf571452f69df6f9315b198d9ffdc1eef913747097858698",
+            "checked": "2026-12-25"
+          },
+          {
+            "name": "ri3d.step",
+            "from": "2027-ri3d.zip",
+            "original": "19705 2026-27 Ri3D.step",
+            "bytes": 87240546,
+            "sha256": "d638f39b723cf0a0635eba48f8065dfd095f6c38745820b11832a4afc136ad96",
+            "converted": true,
+            "checked": "2026-12-25"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "artemis-19705",
+      "onSite": false,
+      "by": "WXYZ 19705",
+      "source": {
+        "page": "https://wxyz19705.xyz/seasons/2026-en.html",
+        "how": "Published by the team as a plain file; fetched with scripts/cad/fetch.py.",
+        "rights": "Team statement: this season's design files are open-sourced. No licence named, reposting not mentioned.",
+        "files": [
+          {
+            "name": "2026-cad.zip",
+            "url": "https://wxyz19705.xyz/downloads/2026-cad.zip",
+            "bytes": 13243199,
+            "sha256": "faaaa51d9eb77332007c859cff918f65415845a142927de7e6cd1a260796deb5",
+            "checked": "2026-12-25"
+          },
+          {
+            "name": "artemis.step",
+            "from": "2026-cad.zip",
+            "original": "19705 2025-26 ARTEMIS.step (two more characters in the archive are unreadable)",
+            "bytes": 79479018,
+            "sha256": "131411231144d2ebcc3a0b136a8e8a00566ce8451ed718dcf59839fdaaa031ec",
+            "converted": true,
+            "checked": "2026-12-25"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "overturn-16095",
+      "onSite": true,
+      "by": "Fat Dragon 16095",
+      "source": {
+        "page": "https://cad.onshape.com/documents/40637a2b9fc2c8edd36e3ea8/w/b5d09ae35a489304447fe2a9/e/4484509e8693031c2f17779a",
+        "how": "Public Onshape document, exported by hand in the web viewer (Export, STEP, AP242) without an account.",
+        "rights": "Team statement: the release poster calls the CAD open source. No licence named, reposting not mentioned.",
+        "files": [
+          {
+            "name": "overturn.step",
+            "original": "Full.step",
+            "bytes": 127079002,
+            "sha256": "7f247efad6ef3b12491333ea689e0563647d737bb7603db65977e64eafdd8454",
+            "converted": true,
+            "checked": "2026-12-25"
+          }
+        ]
+      },
+      "robot": "Overturn",
+      "revision": "After the Shanghai qualifier",
+      "teams": "Fat Dragon 16095",
+      "season": "BIOBUZZ 2026–27",
+      "published": "2026-11-22",
+      "retrieved": "2026-12-25",
+      "conversion": {
+        "spec": "cad/robots/overturn-16095.json",
+        "partsInCad": 849,
+        "uniqueParts": 108,
+        "sizeMm": [
+          525,
+          372,
+          371
+        ],
+        "tessellation": {
+          "linearMm": 0.12,
+          "angularRad": 0.35,
+          "triangles": 10794649
+        },
+        "studio": {
+          "errorLimitMm": 0.05,
+          "uniqueTriangles": 536756
+        },
+        "web": {
+          "std": {
+            "triangles": 154167,
+            "sourceTriangles": 1736573,
+            "partsInCad": 901,
+            "tooSmall": 236,
+            "simplified": 236087,
+            "errorLimitMm": 0.6,
+            "largestErrorMm": 0.6,
+            "draws": 55,
+            "finishes": 35,
+            "bytes": 2272384
+          }
+        }
+      },
+      "assets": [
+        {
+          "file": "public/robots/overturn-16095/exploded.webp",
+          "bytes": 390822,
+          "sha256": "92e78204f6235dfc467e1a5ae757996a7bf97b269c2ad9fcdc81fd6f2b13b687"
+        },
+        {
+          "file": "public/robots/overturn-16095/front.webp",
+          "bytes": 247538,
+          "sha256": "7f5ae906fc86016c4625006933d14e19041a22341e669c762a336cec6c81d637"
+        },
+        {
+          "file": "public/robots/overturn-16095/lineup.webp",
+          "bytes": 147836,
+          "sha256": "a102afd8d377f221fe4031465296ef0ee865a676322be6ff29f886d6c29698fe"
+        },
+        {
+          "file": "public/robots/overturn-16095/robot-std.glb",
+          "bytes": 2272384,
+          "sha256": "c810194b03674ac477aa69073e95bdccc615717c8a25c2ceb7b5140cc75d16bd"
+        }
+      ]
+    },
+    {
+      "slug": "cypher-23511",
+      "onSite": false,
+      "by": "Seattle Solvers 23511",
+      "source": {
+        "page": "https://cad.onshape.com/documents/c021b03986672773c2100272/w/e693f3949bf6e50777651f00/e/b8bffd930c2a2d8248794936",
+        "how": "Public Onshape document, exported by hand in the web viewer (Export, STEP, AP242) without an account.",
+        "rights": "Team statement: the designs are free for any team to study, copy and build on. No licence named, reposting not mentioned.",
+        "files": [
+          {
+            "name": "cypher.step",
+            "original": "Full.step",
+            "bytes": 123171895,
+            "sha256": "44be924f34571f5049ca95933050f2d663bb07c88c63fd6123e95100dc4d5fbf",
+            "converted": true,
+            "checked": "2026-12-25"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "sideswipe-24310",
+      "onSite": false,
+      "by": "EXOROS 24310",
+      "source": {
+        "page": "https://github.com/adisimaimulte1/ftc-cad-archive/releases/tag/sideswipe-v3",
+        "how": "Published by the team as a plain file; fetched with scripts/cad/fetch.py.",
+        "rights": "Licence file of the archive: own text, non-commercial use with credit.",
+        "files": [
+          {
+            "name": "Sideswipe_V3_STEP.stp",
+            "url": "https://github.com/adisimaimulte1/ftc-cad-archive/releases/download/sideswipe-v3/Sideswipe_V3_STEP.stp",
+            "bytes": 406033769,
+            "sha256": "5e50db5ec239f3e29bec05b54cb214ba9d50490ab8f006222b87a172f93285af",
+            "converted": true,
+            "checked": "2026-12-25"
+          },
+          {
+            "name": "LICENSE.md",
+            "url": "https://raw.githubusercontent.com/adisimaimulte1/ftc-cad-archive/HEAD/LICENSE.md",
+            "bytes": 2400,
+            "sha256": "537dde3f4cda9de7037cbd194558b50179849a488abd0018ce3226ad9734a4fa",
+            "checked": "2026-12-25"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "cicada-matrix-31678",
+      "onSite": true,
+      "by": "Cicada 31678 and LYBOTICS Matrix 19348",
+      "source": {
+        "page": "https://github.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-",
+        "how": "Published by the team as a plain file; fetched with scripts/cad/fetch.py.",
+        "rights": "Unlicense (public domain).",
+        "files": [
+          {
+            "name": "cicada and matrix robot.zip",
+            "url": "https://raw.githubusercontent.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-/HEAD/cicada%20and%20matrix%20robot.zip",
+            "bytes": 23597179,
+            "sha256": "08975875a3eead56af24992029e3de4d135be17334d1111eee79b1755926af9a",
+            "checked": "2026-12-25"
+          },
+          {
+            "name": "unpacked/cicada and matrix robot.step",
+            "from": "cicada and matrix robot.zip",
+            "original": "cicada and matrix robot.step",
+            "bytes": 138233081,
+            "sha256": "8bb84facdad1048aebcabf1635b47577fac8881cfa0dd7cfaa8cb9b0030173c5",
+            "converted": true,
+            "checked": "2026-12-25"
+          },
+          {
+            "name": "LICENSE",
+            "url": "https://raw.githubusercontent.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-/HEAD/LICENSE",
+            "bytes": 1211,
+            "sha256": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
+            "checked": "2026-12-25"
+          }
+        ]
+      },
+      "robot": "Cicada × Matrix",
+      "revision": "The 30-hour robot",
+      "teams": "Cicada 31678, LYBOTICS Matrix 19348",
+      "season": "DECODE 2025–26",
+      "published": "2025-09-10",
+      "retrieved": "2026-12-25",
+      "conversion": {
+        "spec": "cad/robots/cicada-matrix-31678.json",
+        "partsInCad": 203,
+        "uniqueParts": 88,
+        "sizeMm": [
+          568,
+          436,
+          447
+        ],
+        "tessellation": {
+          "linearMm": 0.12,
+          "angularRad": 0.35,
+          "triangles": 3889453
+        },
+        "studio": {
+          "errorLimitMm": 0.05,
+          "uniqueTriangles": 794456
+        },
+        "web": {
+          "std": {
+            "triangles": 98368,
+            "sourceTriangles": 1099844,
+            "partsInCad": 208,
+            "tooSmall": 18,
+            "simplified": 113328,
+            "errorLimitMm": 0.6,
+            "largestErrorMm": 0.6,
+            "draws": 23,
+            "finishes": 15,
+            "bytes": 1010844
+          }
+        }
+      },
+      "assets": [
+        {
+          "file": "public/robots/cicada-matrix-31678/exploded.webp",
+          "bytes": 249362,
+          "sha256": "2ff06b03cd08c7ceb4af1001f5b72dfb1ab57e06766a398ed37e1a780e3097b9"
+        },
+        {
+          "file": "public/robots/cicada-matrix-31678/front.webp",
+          "bytes": 175190,
+          "sha256": "35f723c6114ed2832d438d52bc88a1dead59c986f1ca9fc3b80d5a5eb9c5e939"
+        },
+        {
+          "file": "public/robots/cicada-matrix-31678/lineup.webp",
+          "bytes": 134554,
+          "sha256": "1105c3a6681de6a56c5455f10abd81d44f092a62fd6e4900d4229c28578a7178"
+        },
+        {
+          "file": "public/robots/cicada-matrix-31678/robot-std.glb",
+          "bytes": 1010844,
+          "sha256": "b411ac3692479660496e59ebd556c470b4a1c475514f2572e04dc28ca809fb21"
+        }
+      ]
+    },
+    {
+      "slug": "crabby-9384",
+      "onSite": true,
+      "by": "Hydraulic Hydras 9384",
+      "source": {
+        "page": "https://github.com/AloeVeraZ/FTC9384-2023-Robot-Crabby",
+        "how": "Published by the team as a plain file; fetched with scripts/cad/fetch.py.",
+        "rights": "CC BY 4.0.",
+        "files": [
+          {
+            "name": "final bot.step",
+            "url": "https://media.githubusercontent.com/media/AloeVeraZ/FTC9384-2023-Robot-Crabby/HEAD/cad/final%20bot.step",
+            "bytes": 125262750,
+            "sha256": "607cb1101af9b9e85e9158b45a229c0b8836ae94d7d46ccade148c6a369780b0",
+            "converted": true,
+            "checked": "2026-12-25"
+          },
+          {
+            "name": "LICENSE",
+            "url": "https://raw.githubusercontent.com/AloeVeraZ/FTC9384-2023-Robot-Crabby/HEAD/LICENSE",
+            "bytes": 18657,
+            "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+            "checked": "2026-12-25"
+          }
+        ]
+      },
+      "robot": "Crabby",
+      "revision": "Third and final version",
+      "teams": "Hydraulic Hydras 9384",
+      "season": "POWERPLAY 2022–23",
+      "published": "2024-03-25",
+      "retrieved": "2026-12-25",
+      "conversion": {
+        "spec": "cad/robots/crabby-9384.json",
+        "partsInCad": 1424,
+        "uniqueParts": 173,
+        "sizeMm": [
+          476,
+          431,
+          469
+        ],
+        "tessellation": {
+          "linearMm": 0.12,
+          "angularRad": 0.35,
+          "triangles": 11361500
+        },
+        "studio": {
+          "errorLimitMm": 0.05,
+          "uniqueTriangles": 362075
+        },
+        "web": {
+          "std": {
+            "triangles": 280360,
+            "sourceTriangles": 2228769,
+            "partsInCad": 1434,
+            "tooSmall": 101,
+            "simplified": 341541,
+            "errorLimitMm": 0.6,
+            "largestErrorMm": 0.6,
+            "draws": 26,
+            "finishes": 43,
+            "bytes": 2797236
+          }
+        }
+      },
+      "assets": [
+        {
+          "file": "public/robots/crabby-9384/exploded.webp",
+          "bytes": 385130,
+          "sha256": "1d2de239417052cd9769f2c0d4de8769db4e851306ef5e2acbea7f13b2ab4ba4"
+        },
+        {
+          "file": "public/robots/crabby-9384/front.webp",
+          "bytes": 244064,
+          "sha256": "cb1407424f8d37abaf17772ac2d4366695adabe44f8cc5da0ab32ce2e157480c"
+        },
+        {
+          "file": "public/robots/crabby-9384/lineup.webp",
+          "bytes": 186806,
+          "sha256": "24f696dc6ccfde8af730974cd73110a4b0c150311e4df216f7af86b4e88da111"
+        },
+        {
+          "file": "public/robots/crabby-9384/robot-std.glb",
+          "bytes": 2797236,
+          "sha256": "35f54d79761035805694a771bf95a1f6dc02d667cbc40d439197baa48f7ff41c"
+        }
+      ]
+    }
+  ]
+}
