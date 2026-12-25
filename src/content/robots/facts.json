@@ -53,8 +53,8 @@
   },
   "web": {
    "std": {
-    "bytes": 2743660,
-    "triangles": 277874,
+    "bytes": 2797236,
+    "triangles": 280360,
     "largestErrorMm": 0.6,
     "draws": 26
    }

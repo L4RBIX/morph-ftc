@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test as base, type Page } from "@playwright/test";
+import { readdirSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 
 /** Every test also fails on an uncaught error or a console error. */
@@ -7,7 +8,7 @@ const test = base.extend<{ quiet: string[] }>({
   quiet: [
     async ({ page }, use) => {
       const seen: string[] = [];
-      page.on("pageerror", (e) => seen.push(e.message));
+      page.on("pageerror", (e) => seen.push(e.stack ?? e.message));
       page.on("console", (m) => m.type() === "error" && seen.push(m.text()));
       await use(seen);
       expect(seen.filter((m) => !/404|503|400/.test(m))).toEqual([]);
@@ -16,7 +17,11 @@ const test = base.extend<{ quiet: string[] }>({
   ],
 });
 const ready = (page: Page, n = 1) => expect(page.locator('[data-state="ready"]')).toHaveCount(n, { timeout: 20_000 });
-const PAGES = ["", "/explore", "/explore/single-turret", "/compare", "/build", "/lab", "/sources"];
+const PAGES = ["", "/robots", "/robots/enel-32717", "/robots/vespa-19705", "/explore", "/explore/single-turret", "/compare", "/build", "/lab", "/sources"];
+/** Every robot with a model on the site. */
+const ROBOTS = readdirSync("public/robots");
+/** Two stills of a scene differ in more than a stray pixel. */
+const changed = async (page: Page, before: Buffer) => expect.poll(async () => (await page.locator("canvas").first().screenshot()).equals(before)).toBe(false);
 
 test.describe("routes and language", () => {
   test("the root follows the browser language", async ({ browser }) => {
@@ -30,7 +35,7 @@ test.describe("routes and language", () => {
   });
   test("the menu reaches every section", async ({ page }) => {
     await page.goto("/en/sources");
-    for (const [name, path] of [["Explore", "explore"], ["Compare", "compare"], ["Build", "build"], ["Lab", "lab"], ["Sources", "sources"]]) {
+    for (const [name, path] of [["Robots", "robots"], ["Mechanisms", "explore"], ["Compare", "compare"], ["Build", "build"], ["Lab", "lab"], ["Sources", "sources"]]) {
       await page.locator("#menu").getByRole("link", { name, exact: true }).click();
       await expect(page).toHaveURL(new RegExp(`/en/${path}`));
       await expect(page.locator("h1")).toHaveCount(1);
@@ -76,7 +81,7 @@ test.describe("scroll position", () => {
 });
 
 test.describe("home", () => {
-  test("ENEL loads and comes apart with the scroll", async ({ page }) => {
+  test("the photograph hands over to the live robot, which comes apart with the scroll", async ({ page }) => {
     await page.goto("/en");
     await ready(page);
     const pin = page.locator("[data-nav-clear]");
@@ -86,14 +91,64 @@ test.describe("home", () => {
       await expect(page.locator('article[data-on="true"]')).toContainText(title);
     }
     await expect(pin).toHaveAttribute("data-theme", "light");
+    await expect(page.locator('section[data-live="true"]')).toHaveCount(1);
   });
   test("the rail jumps to a chapter", async ({ page }) => {
     await page.goto("/en");
     await ready(page);
-    await page.evaluate(() => scrollTo({ top: innerHeight, behavior: "instant" }));
-    await page.getByRole("link", { name: "Turret", exact: true }).click();
+    await page.evaluate(() => scrollTo({ top: innerHeight * 2, behavior: "instant" }));
+    await expect(page.locator('article[data-on="true"]')).toContainText("Four mecanum");
+    await page.locator("nav").getByRole("link", { name: "Turret", exact: true }).click();
     await expect(page.locator('article[data-on="true"]')).toContainText("A ring gear", { timeout: 8000 });
   });
+});
+
+test.describe("robots", () => {
+  test("filters narrow the hall, live in the address and can be cleared", async ({ page }) => {
+    await page.goto("/en/robots");
+    const cards = page.locator('main li a[href*="/robots/"]');
+    const all = await cards.count();
+    expect(all).toBeGreaterThan(4);
+    await page.getByRole("combobox", { name: "Season" }).selectOption("biobuzz");
+    await expect(page).toHaveURL(/season=biobuzz/);
+    const some = await cards.count();
+    expect(some).toBeLessThan(all);
+    await page.reload();
+    await expect(cards).toHaveCount(some);
+    await page.getByRole("button", { name: "Clear filters" }).click();
+    await expect(cards).toHaveCount(all);
+  });
+  test("a filter from the address that matches nothing says so", async ({ page }) => {
+    await page.goto("/en/robots?season=powerplay&launcher=turret");
+    await expect(page.getByText("No robot here matches.")).toBeVisible();
+  });
+  test("field notes link to the team that wrote them", async ({ page }) => {
+    await page.goto("/en/robots");
+    await page.getByRole("button", { name: /^Sorting/ }).click();
+    await expect(page.getByRole("button", { name: /^Sorting/ })).toHaveAttribute("aria-pressed", "true");
+    const out = page.locator('main a[href^="https://"]:visible');
+    expect(await out.count()).toBeGreaterThan(2);
+  });
+  for (const slug of ROBOTS)
+    test(`${slug} stands on its stage, comes apart and shows each mechanism`, async ({ page }) => {
+      await page.goto(`/en/robots/${slug}`);
+      await ready(page);
+      const canvas = page.locator("canvas").first();
+      let was = await canvas.screenshot();
+      await page.getByRole("button", { name: "Take apart" }).click();
+      await changed(page, was);
+      await page.getByRole("button", { name: "Take apart" }).click();
+      const parts = page.locator("main ol button[aria-expanded]");
+      for (let i = 0; i < (await parts.count()); i++) {
+        await page.waitForTimeout(500);
+        was = await canvas.screenshot();
+        await parts.nth(i).click();
+        await expect(parts.nth(i)).toHaveAttribute("aria-expanded", "true");
+        await changed(page, was);
+      }
+      // Whose CAD it is, and where it can be found.
+      if (slug !== "enel-32717") await expect(page.locator("#source a").first()).toHaveAttribute("href", /^https:/);
+    });
 });
 
 test.describe("explorer and compare", () => {
@@ -116,7 +171,7 @@ test.describe("explorer and compare", () => {
     await page.waitForTimeout(900);
     expect((await canvas.screenshot()).equals(before)).toBe(false);
   });
-  test("dragging rotates the model and reset brings it back", async ({ page }) => {
+  test("dragging turns the model, and a camera button brings it back", async ({ page }) => {
     await page.goto("/en/explore/mecanum");
     await ready(page);
     const c = page.locator("canvas").first();
@@ -127,14 +182,22 @@ test.describe("explorer and compare", () => {
     await page.mouse.move(box.x + box.width / 2 + 180, box.y + box.height / 2, { steps: 8 });
     await page.mouse.up();
     await page.waitForTimeout(600);
-    expect((await c.screenshot()).equals(a)).toBe(false);
-    await page.getByRole("button", { name: "Reset view" }).click();
+    const turned = await c.screenshot();
+    expect(turned.equals(a)).toBe(false);
+    await page.getByRole("button", { name: "Angle", exact: true }).click();
+    await changed(page, turned);
   });
-  test("ENEL CAD can replace the concept where it exists", async ({ page }) => {
+  test("a mechanism can be seen on every real robot that has it, and as a principle", async ({ page }) => {
     await page.goto("/en/explore/single-turret");
-    await page.getByRole("button", { name: "ENEL CAD" }).click();
     await ready(page);
-    await expect(page.getByText("Real assembly by ThunderBolts 32717")).toBeVisible();
+    const on = page.getByRole("combobox", { name: "Shown on" });
+    await expect(page.getByText("CAD by ThunderBolts 32717, BIOBUZZ")).toBeVisible();
+    await on.selectOption({ label: "VESPA" });
+    await ready(page);
+    await expect(page.getByText("CAD by WXYZ 19705, BIOBUZZ")).toBeVisible();
+    await on.selectOption({ label: "The principle, drawn" });
+    await ready(page);
+    await expect(page.getByText("Concept model.")).toBeVisible();
   });
   test("both sides of a comparison share one playhead", async ({ page }) => {
     await page.goto("/en/compare?a=fixed-shooter&b=single-turret");
@@ -148,6 +211,31 @@ test.describe("explorer and compare", () => {
     await expect(page).toHaveURL(/a=single-turret&b=fixed-shooter/);
     await page.getByRole("combobox", { name: "Left" }).selectOption("dual-turret");
     await expect(page).toHaveURL(/a=dual-turret/);
+  });
+  test("two whole robots: one mechanism on both, and a link that brings the same view back", async ({ browser }) => {
+    const ctx = await browser.newContext({ permissions: ["clipboard-read", "clipboard-write"] });
+    const page = await ctx.newPage();
+    await page.goto("/en/compare?q=robots&a=enel-32717&b=vespa-19705");
+    await ready(page, 2);
+    await page.getByRole("slider", { name: "Cycle position" }).fill("300");
+    await page.getByRole("button", { name: "Side", exact: true }).click();
+    await page.getByRole("combobox", { name: "Show" }).selectOption("intake");
+    await page.getByRole("button", { name: "Open the side" }).click();
+    await page.getByRole("button", { name: "Copy link" }).click();
+    const link = await page.evaluate(() => navigator.clipboard.readText());
+    for (const part of ["a=enel-32717", "b=vespa-19705", "t=30", "view=side", "open=1", "show=intake"]) expect(link).toContain(part);
+    await page.goto(link);
+    await expect(page.getByRole("button", { name: "Side", exact: true })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("combobox", { name: "Show" })).toHaveValue("intake");
+    await expect(page.getByRole("slider", { name: "Cycle position" })).toHaveValue("300");
+    await ctx.close();
+  });
+  test("a real robot can stand next to a drawn principle", async ({ page }) => {
+    await page.goto("/en/compare?q=sorting&a=vespa-19705&b=active-sorting");
+    await ready(page, 2);
+    await page.getByRole("combobox", { name: "Question" }).selectOption("shooter");
+    await expect(page).toHaveURL(/q=shooter&a=vespa-19705/);
+    await ready(page, 2);
   });
 });
 
@@ -164,7 +252,7 @@ test.describe("builder and lab", () => {
     await expect(page.locator('[data-diff="true"]').first()).toBeVisible();
     const [file] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Download summary" }).click()]);
     const text = await readFile(await file.path(), "utf8");
-    for (const part of ["Selected mechanisms", "Fixed shooter", "Rationale", "Limitations", "Questions to answer", "Suggested experiments", "Sources", "https://"]) expect(text).toContain(part);
+    for (const part of ["Selected mechanisms", "Fixed shooter", "Rationale", "Limitations", "Real robots", "Questions to answer", "Suggested experiments", "Sources", "https://"]) expect(text).toContain(part);
     // The address carries the whole state.
     await page.reload();
     await expect(page.getByRole("combobox", { name: "Shooter" })).toHaveValue("fixed-shooter");

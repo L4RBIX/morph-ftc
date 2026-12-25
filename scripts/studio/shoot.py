@@ -2,6 +2,7 @@
 
     Blender -b cad/work/<slug>/model.blend -P scripts/studio/shoot.py -- <slug> <draft|final> [shot ...]
     Blender -b cad/work/<slug>/model.blend -P scripts/studio/shoot.py -- <slug> <assembly|turntable> <frames> <width> <height> <samples>
+    FRAMES=24-47 in front of a film renders only that part, and frames that exist are never rendered again.
 
 Shots come from cad/robots/<slug>.json ("shots") on top of the defaults below. Everything is rendered on a transparent
 background with a caught shadow, so the page background shows through. Drafts are a quarter of the pixels and few samples.
@@ -144,9 +145,10 @@ def film(kind, count, w, h, samples):
         mid = Vector((0, 0, (lo.z + hi.z) / 2))
         dist = r / math.sin(fov / 2) * 1.02
         plan = [({"az": s["az"] + 360 * i / count, "el": s["el"]}, mid, dist) for i in range(count)]
+    first, last = (int(x) for x in os.environ.get("FRAMES", f"0-{count - 1}").split("-"))
     for i, (view, mid, dist) in enumerate(plan):
         path = folder / f"{i:04d}.png"
-        if path.exists():
+        if path.exists() or not first <= i <= last:
             continue
         if kind == "assembly":
             pose({}, along=i / (count - 1))

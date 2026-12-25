@@ -38,7 +38,8 @@ export const FAMILY_SPAN: Record<Exclude<Family, "drivetrain">, readonly number[
   feeding: [0, 0.14, 0.34, 0.6, 0.72, 0.92],
 };
 /** Family progress to robot progress. */
-export function spanned(p: number, span: readonly number[] | null) {
+export function spanned(at: number, span: readonly number[] | null) {
+  const p = Math.min(1, Math.max(0, at));
   if (!span) return p;
   const i = Math.min(4, Math.floor(p * 5));
   return span[i] + (span[i + 1] - span[i]) * (p * 5 - i);

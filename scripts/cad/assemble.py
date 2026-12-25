@@ -76,7 +76,10 @@ def part(key):
     """One unique part from lighten.mjs: vertices (mm), normals, triangles, colour index per triangle."""
     at, verts, tris = (light[str(key)][k] for k in ("at", "verts", "tris"))
     a, b, c = at + verts * 12, at + verts * 24, at + verts * 24 + tris * 12
-    return {"v": raw[at:a].view("<f4").reshape(-1, 3), "n": raw[a:b].view("<f4").reshape(-1, 3), "f": raw[b:c].view("<u4").reshape(-1, 3), "c": raw[c:c + tris * 4].view("<i4")}
+    f, colour = raw[b:c].view("<u4").reshape(-1, 3), raw[c:c + tris * 4].view("<i4")
+    # Tiny parts can end up with triangles that use one corner twice. They have no surface, and Blender crashes on them.
+    real = (f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 2] != f[:, 0])
+    return {"v": raw[at:a].view("<f4").reshape(-1, 3), "n": raw[a:b].view("<f4").reshape(-1, 3), "f": f[real], "c": colour[real]}
 
 
 def mesh_of(key, tints, flip):
