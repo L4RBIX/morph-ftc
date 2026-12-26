@@ -87,7 +87,7 @@ export const UI = {
     compareTitle: l("Same moment", "Один момент", "Бір сәт"),
     compareTail: l("two machines", "две машины", "екі машина"),
     compareBody: l("Drag the line. Both mechanisms move to the same stage of their cycle, so the difference is all that is left.", "Потяните линию. Оба механизма перейдут к одному этапу цикла, и останется только разница.", "Сызықты жылжытыңыз. Екі механизм циклдің бір кезеңіне өтеді, тек айырмашылығы қалады."),
-    indexTitle: l("Fourteen mechanisms", "Четырнадцать механизмов", "Он төрт механизм"),
+    indexTitle: l("Fifteen mechanisms", "Пятнадцать механизмов", "Он бес механизм"),
     indexTail: l("five questions", "пять вопросов", "бес сұрақ"),
     labTitle: l("Change the number", "Измените число", "Санды өзгертіңіз"),
     labTail: l("see the arc", "увидите дугу", "доғаны көресіз"),
@@ -245,7 +245,7 @@ export const UI = {
     untested: l("Untested", "Не проверено", "Сыналмаған"),
   },
   explore: {
-    title: l("Fourteen mechanisms", "Четырнадцать механизмов", "Он төрт механизм"),
+    title: l("Fifteen mechanisms", "Пятнадцать механизмов", "Он бес механизм"),
     tail: l("one question at a time", "по одному вопросу", "бір-бір сұрақтан"),
     intro: l("Start with the question your team is stuck on.", "Начните с вопроса, на котором застряла команда.", "Командаңыз тірелген сұрақтан бастаңыз."),
   },

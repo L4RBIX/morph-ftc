@@ -17,4 +17,5 @@ export const PAIRS: [ArchitectureId, ArchitectureId][] = [
   ["roller-intake", "deployable-intake"],
   ["serial-feed", "indexed-feed"],
   ["mecanum", "tank"],
+  ["mecanum", "swerve"],
 ];

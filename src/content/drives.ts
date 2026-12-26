@@ -101,4 +101,62 @@ export const DRIVES: Architecture[] = [
     ],
     sources: ["gm0-tank", "rev-starter", "manual"],
   },
+  {
+    id: "swerve",
+    family: "drivetrain",
+    name: l("Swerve", "Swerve", "Swerve"),
+    thesis: l("Every wheel steers", "Каждое колесо поворачивается", "Әр дөңгелек өзі бұрылады"),
+    how: l(
+      "Each of the four wheels has one drive to roll and one to steer. All wheels point where the robot is going, so ordinary tread works in every direction.",
+      "У каждого из четырёх колёс два привода: один катит колесо, другой его поворачивает. Все колёса смотрят туда, куда едет робот, поэтому обычный протектор работает в любом направлении.",
+      "Төрт дөңгелектің әрқайсысында екі жетек бар: бірі айналдырады, бірі бұрады. Барлық дөңгелек робот баратын жаққа қарайды, сондықтан кәдімгі протектор кез келген бағытта жұмыс істейді.",
+    ),
+    stages: [
+      l("All wheels point forward and roll.", "Все колёса смотрят вперёд и катятся.", "Барлық дөңгелек алға қарап айналады."),
+      l("The wheels steer first. Then the robot drives sideways.", "Сначала поворачиваются колёса, потом робот едет вбок.", "Алдымен дөңгелектер бұрылады, содан кейін робот бүйірге жүреді."),
+      l("The wheels line up on a circle, and the robot turns on the spot.", "Колёса встают по кругу, и робот поворачивается на месте.", "Дөңгелектер шеңбер бойымен тұрып, робот орнында бұрылады."),
+      l("Each wheel gets its own angle and speed, so the robot drives and turns at once.", "У каждого колеса свой угол и своя скорость: робот едет и поворачивается сразу.", "Әр дөңгелектің өз бұрышы мен жылдамдығы бар: робот бірден жүріп әрі бұрылады."),
+      l("The wheels stand in an X, and the tread resists a push.", "Колёса стоят буквой X, и протектор держит толчок.", "Дөңгелектер X болып тұрып, протектор итеруге қарсы тұрады."),
+    ],
+    parts: [
+      { id: "wheel", name: l("Swerve module", "Поворотный модуль", "Бұрылмалы модуль"), note: l("Wheel, fork and gears turn as one", "Колесо, вилка и шестерни поворачиваются вместе", "Дөңгелек, айыр және тегершіктер бірге бұрылады") },
+      { id: "wheel-motor", name: l("Drive motor", "Мотор хода", "Жүріс моторы"), note: l("One per module. The shaft runs down through the steering axis", "По одному на модуль. Вал идёт вниз через ось поворота", "Әр модульге бір. Білік бұрылу осі арқылы төмен түседі") },
+      { id: "wheel-servo", name: l("Steering servo", "Серво поворота", "Бұру сервосы"), note: l("Needs a sensor that knows the wheel's angle", "Нужен датчик угла колеса", "Дөңгелек бұрышын білетін датчик керек") },
+      { id: "frame", name: l("Frame", "Рама", "Рама"), note: l("Holds four steering axes exactly upright", "Держит четыре оси поворота строго вертикально", "Төрт бұрылу осін дәл тік ұстайды") },
+    ],
+    pros: [
+      { evidence: "verified", source: "kinematics", text: l("Drives any way and turns at the same time, without sliding on its wheels", "Едет куда угодно и одновременно поворачивается, колёса не скользят", "Кез келген жаққа жүріп, бірден бұрылады, дөңгелегі сырғымайды") },
+      { evidence: "judgement", text: l("Keeps the grip of ordinary tread in every direction", "Сохраняет сцепление обычного протектора в любом направлении", "Кәдімгі протектордың ілінісін кез келген бағытта сақтайды") },
+      { evidence: "verified", source: "sideswipe", text: l("Can replace a turret: EXOROS dropped its turret and lets the chassis aim", "Может заменить турель: EXOROS убрали её, и целится само шасси", "Турельді алмастыра алады: EXOROS турельді алып тастап, шассимен көздейді") },
+    ],
+    cons: [
+      { evidence: "verified", source: "ghosttt-16", text: l("Fragile until it is proven: Ghosttt!'s own swerve broke twice in one practice day", "Ненадёжно, пока не отлажено: swerve команды Ghosttt! сломался дважды за день тренировки", "Пысықталғанша сынғыш: Ghosttt! командасының swerve-і бір жаттығу күнінде екі рет сынды") },
+      { evidence: "verified", source: "cameron", text: l("Small play adds up: 0.4 mm between gears became about 3° of drift", "Малые зазоры складываются: 0,4 мм между шестернями дали около 3° увода", "Ұсақ саңылау жиналады: тегершіктер арасындағы 0,4 мм шамамен 3° ауытқу берді") },
+      { evidence: "judgement", text: l("The wheels need a moment to steer before the robot can change direction", "Перед сменой направления колёсам нужно время на поворот", "Бағыт ауыстырар алдында дөңгелектерге бұрылуға уақыт керек") },
+    ],
+    mechanical: { level: 3, why: l("Four modules, each with two drives, bearings and bevel gears or belts", "Четыре модуля, в каждом два привода, подшипники и конические шестерни или ремни", "Төрт модуль, әрқайсысында екі жетек, подшипник, конустық тегершік не белдік") },
+    software: { level: 3, why: l("Four angles and four speeds at once. If a wheel would have to steer more than 90°, it runs backwards instead", "Четыре угла и четыре скорости сразу. Если колесу пришлось бы повернуться больше чем на 90°, оно крутится назад", "Бірден төрт бұрыш пен төрт жылдамдық. Дөңгелекке 90°-тан артық бұрылу керек болса, ол кері айналады") },
+    maintenance: l("Play in the gears, dirt in the bearings, loose screws and the zero angle of every wheel.", "Зазоры в шестернях, грязь в подшипниках, ослабшие винты и нулевой угол каждого колеса.", "Тегершік саңылауы, подшипниктегі кір, босаған бұрандалар және әр дөңгелектің нөлдік бұрышы."),
+    packaging: l("Modules fill the four corners and are taller than a wheel. The middle stays open.", "Модули занимают четыре угла и выше самого колеса. Середина свободна.", "Модульдер төрт бұрышты алады және дөңгелектен биік. Ортасы бос."),
+    failures: [
+      l("Screws shake loose inside a module", "Винты внутри модуля откручиваются от вибрации", "Модуль ішіндегі бұрандалар дірілден босайды"),
+      l("One wheel loses its zero angle and drags sideways", "Одно колесо теряет нулевой угол, и его тащит боком", "Бір дөңгелек нөлдік бұрышын жоғалтып, бүйірімен сүйреледі"),
+      l("A steering gear breaks and the robot can no longer drive straight", "Ломается шестерня поворота, и робот больше не едет прямо", "Бұру тегершігі сынса, робот түзу жүре алмайды"),
+    ],
+    season: [
+      { evidence: "calculated", source: "manual", text: l("Four motors and four steering servos use half of both limits (R503)", "Четыре мотора и четыре серво занимают половину обоих лимитов (R503)", "Төрт мотор мен төрт серво екі шектің де жартысын алады (R503)") },
+      { evidence: "verified", source: "cameron", text: l("After its first BIOBUZZ event Cameron Robotics wrote that this game does not need swerve", "После первого турнира BIOBUZZ Cameron Robotics написали, что для этой игры swerve не нужен", "Алғашқы BIOBUZZ турнирінен кейін Cameron Robotics бұл ойынға swerve керек емес деп жазды") },
+    ],
+    suits: l(
+      "An experienced team that can make its own spare modules and keeps a mecanum chassis as a backup. Not a first robot.",
+      "Опытной команде, которая сама делает запасные модули и держит наготове шасси меканум. Не для первого робота.",
+      "Қосалқы модульдерін өзі жасай алатын, меканум шассиін дайын ұстайтын тәжірибелі командаға. Алғашқы роботқа емес.",
+    ),
+    examples: [
+      { team: "24310 EXOROS", what: l("Sideswipe V3, 3D-printed modules", "Sideswipe V3, модули напечатаны на 3D-принтере", "Sideswipe V3, модульдері 3D-принтерде басылған"), source: "sideswipe" },
+      { team: "23511 Seattle Solvers", what: l("Cypher, wheels steered by servos", "Cypher, колёса поворачивают серво", "Cypher, дөңгелектерін серво бұрады"), source: "cypher" },
+      { team: "37081 Cameron Robotics", what: l("A first robot on self-made swerve. It won an award and was then retired", "Первый робот на своём swerve. Получил награду, потом его списали", "Өз swerve-індегі алғашқы робот. Марапат алып, кейін қолданыстан шықты"), source: "cameron" },
+    ],
+    sources: ["kinematics", "sideswipe", "cypher", "ghosttt-16", "ghosttt-8", "cameron", "perpetuum", "manual"],
+  },
 ];

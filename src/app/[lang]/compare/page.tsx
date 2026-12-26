@@ -62,7 +62,7 @@ export default async function Page({ params, searchParams }: Props) {
       subject: { robot: id, focus: groups ?? null, family: whole ? undefined : principle!.family },
       parts: seen.map((g) => ({ id: g.id, name: GROUP[g.id][lang], note: g.note[lang], n: whole ? numbered.indexOf(g.id) + 1 : undefined })),
       stages: principle ? principle.stages.map((t) => t[lang]) : robot.cycle.map((t, i) => (robot.stages ? `${robot.stages[i][lang]}. ${t[lang]}` : t[lang])),
-      size: whole ? stillWidth(id) / widest : 1,
+      size: whole ? (0.92 * stillWidth(id)) / widest : 1,
     };
   };
   const questions: QuestionChoice[] = (["robots", ...FAMILIES] as Question[]).map((q) => ({

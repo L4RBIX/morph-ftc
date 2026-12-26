@@ -312,7 +312,7 @@
     },
     {
       "slug": "artemis-19705",
-      "onSite": false,
+      "onSite": true,
       "by": "WXYZ 19705",
       "source": {
         "page": "https://wxyz19705.xyz/seasons/2026-en.html",
@@ -336,7 +336,68 @@
             "checked": "2026-12-26"
           }
         ]
-      }
+      },
+      "robot": "ARTEMIS",
+      "revision": "CAD exported 2 July 2026",
+      "teams": "WXYZ 19705",
+      "season": "DECODE 2025–26",
+      "published": "2026-07-02",
+      "retrieved": "2026-12-25",
+      "conversion": {
+        "spec": "cad/robots/artemis-19705.json",
+        "partsInCad": 1260,
+        "uniqueParts": 340,
+        "sizeMm": [
+          449,
+          366,
+          408
+        ],
+        "tessellation": {
+          "linearMm": 0.12,
+          "angularRad": 0.35,
+          "triangles": 3778259
+        },
+        "studio": {
+          "errorLimitMm": 0.05,
+          "uniqueTriangles": 439532
+        },
+        "web": {
+          "std": {
+            "triangles": 154609,
+            "sourceTriangles": 1296907,
+            "partsInCad": 1258,
+            "tooSmall": 184,
+            "simplified": 225958,
+            "errorLimitMm": 0.6,
+            "largestErrorMm": 0.6,
+            "draws": 72,
+            "finishes": 56,
+            "bytes": 1905944
+          }
+        }
+      },
+      "assets": [
+        {
+          "file": "public/robots/artemis-19705/exploded.webp",
+          "bytes": 443638,
+          "sha256": "197166ae776bc13ae7573b148940d5b2bbd5a76cba14468c430bbdab2d167ec1"
+        },
+        {
+          "file": "public/robots/artemis-19705/front.webp",
+          "bytes": 243382,
+          "sha256": "d1666e4f3b19a02799b35bdf1dddf54a253457687ca76f910f6b18af8b7efafb"
+        },
+        {
+          "file": "public/robots/artemis-19705/lineup.webp",
+          "bytes": 165902,
+          "sha256": "42786f278c7173523c7b3bb2489f09521600f49b88bf7f20fc96ae5322f02e6a"
+        },
+        {
+          "file": "public/robots/artemis-19705/robot-std.glb",
+          "bytes": 1905944,
+          "sha256": "ae8247dc466523a39f75c34fabd56e5a876e2be8b9fae622caa4ab7f259d8ddc"
+        }
+      ]
     },
     {
       "slug": "overturn-16095",
@@ -441,7 +502,7 @@
     },
     {
       "slug": "sideswipe-24310",
-      "onSite": false,
+      "onSite": true,
       "by": "EXOROS 24310",
       "source": {
         "page": "https://github.com/adisimaimulte1/ftc-cad-archive/releases/tag/sideswipe-v3",
@@ -464,7 +525,68 @@
             "checked": "2026-12-26"
           }
         ]
-      }
+      },
+      "robot": "Sideswipe",
+      "revision": "V3, CAD published 11 September 2026",
+      "teams": "EXOROS 24310",
+      "season": "DECODE 2025–26",
+      "published": "2026-09-11",
+      "retrieved": "2026-12-25",
+      "conversion": {
+        "spec": "cad/robots/sideswipe-24310.json",
+        "partsInCad": 1977,
+        "uniqueParts": 591,
+        "sizeMm": [
+          452,
+          358,
+          447
+        ],
+        "tessellation": {
+          "linearMm": 0.12,
+          "angularRad": 0.35,
+          "triangles": 14648089
+        },
+        "studio": {
+          "errorLimitMm": 0.05,
+          "uniqueTriangles": 1241600
+        },
+        "web": {
+          "std": {
+            "triangles": 236261,
+            "sourceTriangles": 3948199,
+            "partsInCad": 1980,
+            "tooSmall": 141,
+            "simplified": 396452,
+            "errorLimitMm": 0.6,
+            "largestErrorMm": 0.6,
+            "draws": 79,
+            "finishes": 69,
+            "bytes": 3252232
+          }
+        }
+      },
+      "assets": [
+        {
+          "file": "public/robots/sideswipe-24310/exploded.webp",
+          "bytes": 501846,
+          "sha256": "c271973827c0b8c64937a78cd5f72c6829c93903a675cbda8a1f4f0d89dc0522"
+        },
+        {
+          "file": "public/robots/sideswipe-24310/front.webp",
+          "bytes": 265986,
+          "sha256": "b84a05e035f722ed53e58d19e9fdc9519e3715473c2096e657db7bff27b9e1ad"
+        },
+        {
+          "file": "public/robots/sideswipe-24310/lineup.webp",
+          "bytes": 171972,
+          "sha256": "69aa71aa63768c507fe964fd71f175235a52986f419056a27be440b1ff59ad78"
+        },
+        {
+          "file": "public/robots/sideswipe-24310/robot-std.glb",
+          "bytes": 3252232,
+          "sha256": "4d731a474c736e55dca1ce2635053442731e34ad9f9db68ff0891b86ce27dfc0"
+        }
+      ]
     },
     {
       "slug": "cicada-matrix-31678",

@@ -17,4 +17,5 @@ export const loadMechanism: Record<ArchitectureId, () => Promise<Mechanism>> = {
   "direct-feed": async () => new (await import("./handling")).DirectFeed(),
   mecanum: async () => new (await import("./drives")).MecanumDrive(),
   tank: async () => new (await import("./drives")).TankDrive(),
+  swerve: async () => new (await import("./drives")).SwerveDrive(),
 };

@@ -9,7 +9,7 @@ export type Choice = ArchitectureId | "no-sorting";
 export type Config = Record<Slot, Choice>;
 
 export const OPTIONS: Record<Slot, Choice[]> = {
-  drivetrain: ["mecanum", "tank"],
+  drivetrain: ["mecanum", "tank", "swerve"],
   intake: ["roller-intake", "deployable-intake", "flower-intake"],
   sorting: ["no-sorting", "passive-sorting", "active-sorting"],
   feeding: ["serial-feed", "direct-feed", "indexed-feed"],
@@ -52,6 +52,12 @@ export const RULES: Rule[] = [
   { pick: "mecanum", weight: 2, when: has("parts", "mecanum"), why: l("You already own mecanum wheels", "Колёса меканум у вас уже есть", "Меканум дөңгелектеріңіз бар") },
   { pick: "tank", weight: 3, when: has("goals", "contact"), why: l("You expect contact, and traction wheels resist a side push", "Вы ждёте контакта, а протектор держит толчок сбоку", "Қақтығыс күтесіз, протектор бүйірден итеруге төзеді") },
   { pick: "tank", weight: 1, when: (a) => a.budget === "low" && !a.parts.includes("mecanum"), why: l("It can run on two motors", "Может ехать на двух моторах", "Екі мотормен жүре алады") },
+  { pick: "swerve", weight: 3, when: (a) => a.experience === "veteran" && a.code !== "basic" && a.tools !== "hand" && a.budget === "high", why: l("You have the experience, tools and budget for four modules and spares", "Опыт, инструмент и бюджет позволяют сделать четыре модуля и запасные", "Тәжірибе, құрал және бюджет төрт модуль мен қосалқысына жетеді") },
+  { pick: "swerve", weight: 2, when: (a) => a.priority === "ceiling" && a.experience !== "first", why: l("It drives any way without giving up grip", "Едет куда угодно и не теряет сцепления", "Кез келген жаққа жүреді, ілінісін жоғалтпайды") },
+  { pick: "swerve", weight: 1, when: has("goals", "contact"), why: l("With its wheels in an X it resists a push", "С колёсами буквой X держит толчок", "Дөңгелектері X болып тұрса, итеруге төзеді") },
+  { pick: "swerve", weight: -1, when: () => true, why: l("Two teams in our field notes gave up their own swerve this season", "Две команды из наших заметок отказались от своего swerve в этом сезоне", "Жазбаларымыздағы екі команда осы маусымда өз swerve-інен бас тартты") },
+  { pick: "swerve", weight: -3, when: (a) => a.experience === "first", why: l("Four steering modules on a first robot put the whole season at risk", "Четыре поворотных модуля на первом роботе ставят под риск весь сезон", "Алғашқы роботтағы төрт бұрылмалы модуль бүкіл маусымға қауіп төндіреді") },
+  { pick: "swerve", weight: -1, when: (a) => a.service === "short", why: l("Four gearboxes and eight drives need checking after every match", "После каждого матча нужно проверять четыре редуктора и восемь приводов", "Әр матчтан кейін төрт редуктор мен сегіз жетекті тексеру керек") },
   // Intake
   { pick: "roller-intake", weight: 3, when: () => true, why: l("Everything else depends on a reliable ground intake", "Всё остальное зависит от надёжного напольного захвата", "Қалғанының бәрі сенімді еден жинағышына тәуелді") },
   { pick: "deployable-intake", weight: 3, when: has("goals", "corners"), why: l("You want balls from corners and along walls", "Вам нужны мячи из углов и у стен", "Бұрыштар мен қабырға жанындағы доптар керек") },
@@ -116,6 +122,7 @@ export function recommend(a: Answers): Suggestion {
 export const ACTUATORS: Record<Choice, { motors: number; servos: number }> = {
   mecanum: { motors: 4, servos: 0 },
   tank: { motors: 2, servos: 0 },
+  swerve: { motors: 4, servos: 4 },
   "roller-intake": { motors: 1, servos: 0 },
   "deployable-intake": { motors: 1, servos: 1 },
   "flower-intake": { motors: 1, servos: 1 },
@@ -154,6 +161,10 @@ export function check(c: Config, a: Answers): Issue[] {
     add("caution", l("Two turret circles and a drum compete for the same 18 in", "Два круга турелей и барабан делят одни и те же 45,7 см", "Екі турель шеңбері мен барабан бір 45,7 см орынға таласады"), "manual");
   if (c.drivetrain === "tank" && (c.shooter === "fixed-shooter" || c.shooter === "adjustable-hood"))
     add("caution", l("Without strafing or a turret, every aim correction turns the whole robot", "Без хода вбок и турели любая поправка крутит всего робота", "Бүйірге жүрмей, турельсіз әр түзету бүкіл роботты бұрады"), "gm0-tank");
+  if (c.drivetrain === "swerve")
+    add("caution", l("Build a mecanum chassis first and keep it as a backup. One team's swerve broke twice in one practice day", "Сначала соберите шасси меканум и держите его в запасе. У одной команды swerve сломался дважды за день", "Алдымен меканум шассиін жинап, қосалқыға ұстаңыз. Бір команданың swerve-і бір күнде екі рет сынды"), "ghosttt-16");
+  if (c.drivetrain === "swerve" && (c.shooter === "single-turret" || c.shooter === "dual-turret"))
+    add("caution", l("Swerve and a turret both do the aiming. EXOROS removed its turret and aims with the chassis", "Целятся и swerve, и турель. EXOROS убрали турель и целятся шасси", "Swerve де, турель де көздейді. EXOROS турельді алып тастап, шассимен көздейді"), "sideswipe");
   if (c.sorting === "active-sorting" && c.feeding === "serial-feed")
     add("caution", l("A single lane cannot use sorted order. Plan two lanes or an indexed feed", "Один канал не использует порядок. Нужны два канала или барабан", "Бір арна сұрыпталған ретті қолдана алмайды. Екі арна не барабан керек"));
   if (c.sorting !== "no-sorting" && c.feeding === "direct-feed")

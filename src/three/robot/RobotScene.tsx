@@ -11,15 +11,17 @@ import { Studio, type StudioTone } from "../Studio";
 import { Balls } from "./Balls";
 import { modelUrl, stillHome } from "./config";
 import { DriveDemo } from "./drive";
+import { SwerveDemo } from "./swerve";
 import { loadRobot, releaseGpu } from "./load";
 import { FAMILY_SPAN, MOTIONS, SETUP, spanned } from "./moves";
 import { RobotRig, SCALE } from "./Rig";
 
-type Cast = { rig: RobotRig; balls: Balls | null; drive: DriveDemo | null };
+type Cast = { rig: RobotRig; balls: Balls | null; drive: DriveDemo | SwerveDemo | null };
 const at = new THREE.Vector3();
 const nothing = () => {};
 /** Share of the surrounding robot that stays in the frame when one mechanism is looked at. */
 const KEEP_WHOLE = 0.72;
+const ROOM = new THREE.Vector3(1, 0, 0.8);
 
 function Actor({ slug, cast, head, focus, family }: { slug: string; cast: Cast; head: RefObject<Playhead>; focus: readonly string[] | null; family?: Family }) {
   const { rig, balls, drive } = cast;
@@ -104,8 +106,8 @@ export default function RobotScene({ slug, id, head, container, tone, label, cla
       const old = mine;
       const rig = new RobotRig(scene, tone, SETUP[slug].whole);
       const kinds = MOTIONS[slug]?.balls ?? [];
-      const { wheels, gears } = SETUP[slug];
-      mine = { rig, balls: kinds.length ? new Balls(kinds) : null, drive: driving && wheels ? new DriveDemo(rig, wheels, gears) : null };
+      const { wheels, gears, swerve } = SETUP[slug];
+      mine = { rig, balls: kinds.length ? new Balls(kinds) : null, drive: !driving ? null : swerve ? new SwerveDemo(rig, swerve) : wheels ? new DriveDemo(rig, wheels, gears) : null };
       setCast(mine);
       // The old one is still on screen until React has swapped them.
       if (old) requestAnimationFrame(() => requestAnimationFrame(() => drop(old)));
@@ -142,9 +144,12 @@ export default function RobotScene({ slug, id, head, container, tone, label, cla
     const all = rig.target(null, apart);
     box.min.lerp(all.min, KEEP_WHOLE);
     box.max.lerp(all.max, KEEP_WHOLE);
+    // On a phone a robot that drives about needs room on both sides.
+    const el = container.current;
+    if (driving && el && el.clientWidth < el.clientHeight) box.expandByVector(ROOM);
     return box;
     // eslint-disable-next-line react-hooks/exhaustive-deps -- focus is compared by content
-  }, [focusKey]);
+  }, [focusKey, driving]);
   if (!cast) return null;
   return (
     <Studio key={slug} className={className} label={label} tone={tone} fit={0} camera={home.eye.toArray()} target={home.at.toArray()} shadowScale={13} onReady={() => requestAnimationFrame(() => requestAnimationFrame(() => report.current.onReady()))}>

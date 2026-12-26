@@ -1,5 +1,6 @@
 import type { Gears, Wheels } from "../drive";
 import type { Hands } from "../Rig";
+import type { Swerve } from "../swerve";
 
 /**
  * How each robot moves. Axes, pivots, gear ratios and ball positions are read from the team's CAD; the order of events
@@ -92,4 +93,6 @@ export type RobotSetup = {
   wheels?: Wheels;
   /** Shafts that turn with a wheel: node, wheel index, turns per wheel turn. */
   gears?: Gears;
+  /** Modules of a robot whose wheels steer; it has no `wheels` and `gears`. */
+  swerve?: Swerve;
 };

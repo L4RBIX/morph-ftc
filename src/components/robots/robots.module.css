@@ -7,7 +7,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(300px, 25rem);
   grid-template-rows: minmax(0, 1fr) auto;
   padding-top: var(--nav);
-  background: radial-gradient(62% 58% at 38% 52%, #45423b 0%, #24231f 52%, #0e0e0d 100%) var(--bg);
+  background: radial-gradient(62% 58% at 41% 52%, #45423b 0%, #24231f 52%, #0e0e0d 100%) var(--bg);
 }
 .title {
   position: absolute;
@@ -22,13 +22,21 @@
 .title h1 {
   margin-left: -0.04em;
 }
+.title p {
+  max-width: 25ch;
+  text-wrap: balance;
+}
+/* A little to the right of its column: long names keep their corner to themselves. */
 .view {
   grid-area: 1 / 1;
   position: relative;
   min-height: 0;
+  margin-inline: 4vw -4vw;
 }
 .parts {
   grid-area: 1 / 2;
+  position: relative;
+  z-index: 1;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -301,6 +309,7 @@
   }
   .view {
     grid-area: 2 / 1;
+    margin-inline: 0;
   }
   .controls {
     grid-area: 3 / 1;

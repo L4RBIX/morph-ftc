@@ -1,8 +1,9 @@
 import * as THREE from "three";
 import { Kit, Mechanism, mix, seg, type XYZ } from "../parts";
+import { place, sample, track, type Path } from "../robot/swerve";
 
 /*
- * Five-stage cycle run by both drivetrains, so the same manoeuvre can be compared:
+ * Five-stage cycle run by every drivetrain, so the same manoeuvre can be compared:
  * 0.0 forward, 0.2 move sideways, 0.4 rotate, 0.6 drive and rotate together, 0.8 pushed from the side.
  */
 function frame(k: Kit) {
@@ -37,7 +38,7 @@ abstract class Drive extends Mechanism {
   protected push = this.kit.arrow(this.kit.m.signal);
   view = { camera: [5.3, 7.1, 8.2] as XYZ, target: [0, 0.2, 0] as XYZ };
 
-  constructor() {
+  constructor(body = frame, lift = 1) {
     super();
     const k = this.kit;
     this.root.add(this.bot);
@@ -54,7 +55,7 @@ abstract class Drive extends Mechanism {
       grid.add(a, b);
     }
     this.root.add(grid);
-    this.part("frame", frame(k), [0, 0, 0], [0, 1.0, 0], [-1.7, 0.85, 1.72], this.bot);
+    this.part("frame", body(k), [0, 0, 0], [0, lift, 0], [-1.7, 0.85, 1.72], this.bot);
     this.push.scale.set(1.5, 1, 2.2);
     this.push.rotation.y = -Math.PI / 2;
     this.root.add(this.push);
@@ -178,5 +179,120 @@ export class TankDrive extends Drive {
     }
     this.wheels.forEach((wheel, i) => (wheel.rotation.z = -(i % 2 ? sr : sl) / 0.37));
     this.pushed(p, a.z);
+  }
+}
+
+/** Steering axes: x and z of the four modules, in the order of the other drivetrains. */
+const AXES = [["wheel-fl", 1.42, -1], ["wheel", 1.42, 1], ["wheel-rl", -1.42, -1], ["wheel-rr", -1.42, 1]] as const;
+const TRACK = 1.2, SWERVE_R = 0.42, SIZE = 0.8;
+
+/** A flat deck with cut corners and a round bearing plate over every module, so the wheels stay in sight. */
+function deck(k: Kit) {
+  const g = new THREE.Group();
+  const edge: [number, number][] = [[1.98, 0.42], [1.74, 0.42], [0.62, 1.54], [0.62, 1.72], [-0.62, 1.72], [-0.62, 1.54], [-1.74, 0.42], [-1.98, 0.42]];
+  const top = k.plate([...edge, ...edge.map(([x, y]): [number, number] => [-x, -y])], 0.05, k.m.frame, [[0, 1.2, 0.26], [0, -1.2, 0.26]]);
+  top.rotation.x = -Math.PI / 2;
+  top.position.y = 0.93;
+  g.add(top);
+  for (const [, x, side] of AXES) {
+    const ring = k.disc(0.47, 0.05, k.m.frame, 0.31);
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.set(x, 0.931, side * TRACK);
+    const post = k.box(0.36, 0.5, 0.05, k.m.gunmetal);
+    post.position.set(x, 1.19, side * 0.92);
+    g.add(ring, post);
+  }
+  for (const s of [-1, 1]) {
+    const long = k.plate([[-0.62, 0], [0.62, 0], [0.62, 0.62], [-0.62, 0.62]], 0.05, k.m.frame, [[-0.3, 0.3, 0.14], [0.3, 0.3, 0.14]]);
+    long.position.set(0, 0.28, s * 1.7);
+    const short = k.plate([[-0.42, 0], [0.42, 0], [0.42, 0.62], [-0.42, 0.62]], 0.05, k.m.frame, [[0, 0.3, 0.16]]);
+    short.rotation.y = Math.PI / 2;
+    short.position.set(s * 1.96, 0.28, 0);
+    g.add(long, short);
+  }
+  const hub = k.box(0.9, 0.34, 1.3, k.m.housing);
+  hub.position.set(-0.52, 1.13, 0);
+  const battery = k.box(0.62, 0.46, 1.3, k.m.gunmetal);
+  battery.position.set(0.5, 1.19, 0);
+  const nose = k.plate([[0, 0], [0.3, 0.2], [0, 0.4]], 0.03, k.m.brass);
+  nose.rotation.x = -Math.PI / 2;
+  nose.position.set(1.64, 0.98, 0.2);
+  g.add(hub, battery, nose);
+  return g;
+}
+
+export class SwerveDrive extends Drive {
+  private modules: { steer: THREE.Group; wheel: THREE.Group; pinion: THREE.Mesh; bevel: THREE.Mesh; crown: THREE.Mesh }[] = [];
+  /** The same places as the mecanum robot. The wheels steer at the start of every stage while the robot waits. */
+  private path: Path = { start: [-1, -0.8, 0], legs: [[1.8, 0, 0], [0, 1.6, 0], [0, 0, Math.PI / 2], [-0.8, -0.8, Math.PI / 2]] };
+  private tracks = AXES.map(([, x, side]) => track(x * SIZE, -side * TRACK * SIZE, SWERVE_R * SIZE, true, this.path));
+  private top = Math.max(...this.tracks.map((t) => Math.max(...t.speed)));
+
+  constructor() {
+    super(deck, 0.55);
+    const k = this.kit;
+    for (const [id, x, side] of AXES) {
+      const z = side * TRACK, away = Math.sign(x);
+      const steer = new THREE.Group(), wheel = k.traction(SWERVE_R, 0.24);
+      const ring = k.ring(0.37, 0.2, 48);
+      ring.position.y = 0.58;
+      steer.add(wheel, ring);
+      for (const s of [-1, 1]) {
+        const fork = k.box(0.26, 0.64, 0.05, k.m.gunmetal);
+        fork.position.set(0, 0.22, s * 0.21);
+        steer.add(fork);
+      }
+      const spur = k.gear(0.2, 22, 0.05);
+      spur.position.z = 0.27;
+      wheel.add(spur, k.bar(0.6, 0.035));
+      const idler = k.gear(0.11, 12, 0.05);
+      idler.position.set(0, 0.31, 0.27);
+      steer.add(idler);
+      this.part(id, steer, [x, SWERVE_R, z], [away * 0.55, 0, side * 0.75], [0, 0.6, 0], this.bot);
+
+      const drive = new THREE.Group(), motor = k.motor(0.8, 0.17);
+      if (side < 0) motor.rotation.y = Math.PI;
+      motor.position.z = side * 0.7;
+      const bevel = k.gear(0.14, 14, 0.07);
+      bevel.position.z = side * 1.03;
+      const crown = k.ring(0.14, 0.03, 14);
+      crown.position.set(0, -0.14, side * TRACK);
+      const shaft = k.bar(0.42, 0.035);
+      shaft.rotation.x = Math.PI / 2;
+      shaft.position.set(0, -0.3, side * TRACK);
+      drive.add(motor, bevel, crown, shaft);
+      this.part(`${id}-motor`, drive, [x, 1.3, 0], [0, 1.15, 0], [0, 0.17, side * 0.6], this.bot);
+
+      const servo = new THREE.Group(), body = k.servo(), pinion = k.ring(0.16, 0.03, 20);
+      body.rotation.x = -Math.PI / 2;
+      body.position.set(-0.1, -0.2, 0);
+      if (away < 0) servo.rotation.y = Math.PI;
+      servo.add(body, pinion);
+      this.part(`${id}-servo`, servo, [x - away * 0.52, 1.0, z], [-away * 0.1, 0.95, side * 0.2], [0, 0.05, 0], this.bot);
+
+      const arrow = k.arrow(k.m.signal);
+      arrow.position.set(x, 1.62, z);
+      this.bot.add(arrow);
+      this.arrows.push(arrow);
+      this.modules.push({ steer, wheel, pinion, bevel, crown });
+    }
+  }
+
+  protected animate(p: number) {
+    const [front, left, yaw] = place(p, this.path);
+    this.bot.position.set(front, 0, -left);
+    this.bot.rotation.y = yaw;
+    this.modules.forEach((m, i) => {
+      const { steer, roll, speed, along } = sample(this.tracks[i], p), arrow = this.arrows[i], share = speed / this.top;
+      m.steer.rotation.y = steer;
+      m.wheel.rotation.z = -roll;
+      m.pinion.rotation.y = (-steer * 0.37) / 0.16;
+      m.crown.rotation.y = 2 * roll;
+      m.bevel.rotation.z = 2 * roll * AXES[i][2];
+      arrow.visible = p < 0.8 && share > 0.04;
+      arrow.rotation.y = along;
+      arrow.scale.set(0.3 + 0.8 * share, 1, 1.4);
+    });
+    this.pushed(p, -left);
   }
 }

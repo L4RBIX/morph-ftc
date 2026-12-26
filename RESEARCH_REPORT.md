@@ -5,7 +5,7 @@ ThunderBolts 32717, MORPH. Research done on 25 and 26 December 2026. Written by 
 ## In short
 
 - We read what **47 FTC teams** from 11 countries publish about **71 robots and mechanisms**, plus 7 kit makers and projects without a team number.
-- We found **189 different CAD links**. 10 robots were downloaded, and **6 are on the site**: our own ENEL and 5 from other teams.
+- We found **189 different CAD links**. 10 robots were downloaded, and **8 are on the site**: our own ENEL and 7 from other teams.
 - Only **3 of the outside robots come with a real licence** (Cicada × Matrix, Crabby, Sideswipe). The rest rest on a sentence by the team, such as "open source". That allows looking and learning. Whether it covers a converted copy on our site is not written anywhere. **Ask those teams before the site goes public.**
 - **No dual-turret robot has public CAD.** The best documented one, Hornet by Cartesian Robotics 25153, is not published and all rights are reserved. MORPH shows the dual turret only as a labelled demonstration model.
 
@@ -16,7 +16,7 @@ ThunderBolts 32717, MORPH. Research done on 25 and 26 December 2026. Written by 
 | Found | A CAD address in our records, the CADBase listing or BotSpot | 189 |
 | Read | A robot or mechanism whose published material we read and recorded | 71 |
 | Downloaded | The original file is stored and has a SHA-256 hash | 10 |
-| On the site | Converted, photographed, animated and checked | 6 |
+| On the site | Converted, photographed, animated and checked | 8 |
 
 A link is not a download, and a download is not permission. Hashes, file names, sizes and conversion settings are in [CAD_SOURCE_MANIFEST.json](CAD_SOURCE_MANIFEST.json).
 
@@ -27,10 +27,10 @@ A link is not a download, and a download is not permission. Hashes, file names, 
 | ENEL | ThunderBolts 32717 | enel+v1.stp, 412 MB | Own CAD of ThunderBolts 32717. | On the site |
 | [VESPA](https://wxyz19705.xyz/seasons/2027-en.html) | WXYZ 19705 | 19705 2026-27 VESPA.step, 95 MB | Team statement: this season's design files are open-sourced. No licence named, reposting not mentioned. | On the site |
 | [Ri3D](https://wxyz19705.xyz/seasons/2027-en.html) | WXYZ 19705 | 19705 2026-27 Ri3D.step, 87 MB | Team statement: the complete Ri3D design files are open-sourced to help more teams. No licence named, reposting not mentioned. | On the site |
-| [artemis-19705](https://wxyz19705.xyz/seasons/2026-en.html) | WXYZ 19705 | 19705 2025-26 ARTEMIS.step (two more characters in the archive are unreadable), 79 MB | Team statement: this season's design files are open-sourced. No licence named, reposting not mentioned. | Downloaded, not on the site |
+| [ARTEMIS](https://wxyz19705.xyz/seasons/2026-en.html) | WXYZ 19705 | 19705 2025-26 ARTEMIS.step (two more characters in the archive are unreadable), 79 MB | Team statement: this season's design files are open-sourced. No licence named, reposting not mentioned. | On the site |
 | [Overturn](https://cad.onshape.com/documents/40637a2b9fc2c8edd36e3ea8/w/b5d09ae35a489304447fe2a9/e/4484509e8693031c2f17779a) | Fat Dragon 16095 | Full.step, 127 MB | Team statement: the release poster calls the CAD open source. No licence named, reposting not mentioned. | On the site |
 | [cypher-23511](https://cad.onshape.com/documents/c021b03986672773c2100272/w/e693f3949bf6e50777651f00/e/b8bffd930c2a2d8248794936) | Seattle Solvers 23511 | Full.step, 123 MB | Team statement: the designs are free for any team to study, copy and build on. No licence named, reposting not mentioned. | Downloaded, not on the site |
-| [sideswipe-24310](https://github.com/adisimaimulte1/ftc-cad-archive/releases/tag/sideswipe-v3) | EXOROS 24310 | Sideswipe_V3_STEP.stp, 406 MB | Licence file of the archive: own text, non-commercial use with credit. | Downloaded, not on the site |
+| [Sideswipe](https://github.com/adisimaimulte1/ftc-cad-archive/releases/tag/sideswipe-v3) | EXOROS 24310 | Sideswipe_V3_STEP.stp, 406 MB | Licence file of the archive: own text, non-commercial use with credit. | On the site |
 | [Cicada × Matrix](https://github.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-) | Cicada 31678 and LYBOTICS Matrix 19348 | cicada and matrix robot.step, 138 MB | Unlicense (public domain). | On the site |
 | [Crabby](https://github.com/AloeVeraZ/FTC9384-2023-Robot-Crabby) | Hydraulic Hydras 9384 | final bot.step, 125 MB | CC BY 4.0. | On the site |
 | [everybot-118](https://cad.onshape.com/documents/c40bc43ecc02e7dfec90dc2c/w/9992f4c6dc5bd529d4dfe21f/e/055657638df373143b51c6b2) | Robonauts FTC Everybot (project of FRC 118) | FTC Everybot.step, 83 MB | Team statement: teams are invited to open, study, modify and improve the CAD. No licence named, reposting not mentioned. | Downloaded, not on the site |
@@ -147,10 +147,10 @@ Results belong to the team. Often nobody says which version of the robot played.
 | [23511 Seattle Solvers](https://www.seattlesolvers.com/robots/decode-2025-26) | USA | DECODE | Cypher | swerve | flywheel, servo hood | turret | Team statement | Downloaded |
 | [19705 WXYZ](https://wxyz19705.xyz/seasons/2027-en.html) | China | BIOBUZZ | VESPA | mecanum† | two flywheels | turning deflector over fixed flywheels | Team statement | **On the site** |
 | [19705 WXYZ](https://wxyz19705.xyz/seasons/2027-en.html) | China | BIOBUZZ | WXYZ Ri3D 2026-27 | mecanum† | flywheel† | turret† | Team statement | **On the site** |
-| [19705 WXYZ](https://wxyz19705.xyz/seasons/2026-en.html) | China | DECODE | ARTEMIS | mecanum† | flywheel, servo hood† | turret | Team statement | Downloaded |
+| [19705 WXYZ](https://wxyz19705.xyz/seasons/2026-en.html) | China | DECODE | ARTEMIS | mecanum† | flywheel, servo hood† | turret | Team statement | **On the site** |
 | [24310 EXOROS](https://adriancontras.dev/) | Romania | DECODE | Sideswipe | swerve | flywheel, servo hood | turret | Licence | Link only |
 | [24310 EXOROS](https://adriancontras.dev/) | Romania | DECODE | Sideswipe | swerve | flywheel, fixed | whole robot | Licence | Link only |
-| [24310 EXOROS](https://adriancontras.dev/) | Romania | DECODE | Sideswipe | swerve | flywheel, servo hood | whole robot | Licence | Downloaded |
+| [24310 EXOROS](https://adriancontras.dev/) | Romania | DECODE | Sideswipe | swerve | flywheel, servo hood | whole robot | Licence | **On the site** |
 | [31678 Cicada Robotics team, with 19348 LYBOTICS Matrix Roboteam](https://www.lybotics.com/) | Libya | DECODE | Cicada x Matrix 30-hour robot | mecanum† | flywheel, fixed† | whole robot† | Licence | **On the site** |
 | [16010 Astra Machina](https://roboftc.github.io/robots/2astrari3d.html) | USA | BIOBUZZ | Astra Machina Ri3D (BIOBUZZ) | mecanum | flywheel, fixed | whole robot* | Team statement | Link only |
 | [16010 Astra Machina](https://roboftc.github.io/robots/astrari3d.html) | USA | DECODE | Astra Machina Ri3D (DECODE) | not stated | flywheel, fixed | whole robot* | Team statement | Link only |

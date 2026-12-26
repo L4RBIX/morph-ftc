@@ -8,7 +8,7 @@ export const ARCHITECTURE_IDS = [
   "roller-intake", "deployable-intake", "flower-intake",
   "passive-sorting", "active-sorting",
   "serial-feed", "indexed-feed", "direct-feed",
-  "mecanum", "tank",
+  "mecanum", "tank", "swerve",
 ] as const;
 export type ArchitectureId = (typeof ARCHITECTURE_IDS)[number];
 
