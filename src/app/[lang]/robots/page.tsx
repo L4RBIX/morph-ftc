@@ -77,6 +77,8 @@ export default async function Page({ params }: Props) {
             team: teamsOf(r),
             season: `${SEASON[r.season].name} ${SEASON[r.season].year}`,
             thesis: r.thesis[lang],
+            // Above the starting height once it has unfolded.
+            tall: factsOf(r.slug).mm[2] > 457,
             tags: Object.fromEntries(ids.map((id) => [id, tag[id](r)])) as Record<FilterId, string>,
           }))}
         />

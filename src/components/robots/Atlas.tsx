@@ -7,7 +7,7 @@ import { useLocale } from "@/components/kit/Locale";
 import s from "./atlas.module.css";
 
 export type FilterId = "season" | "drive" | "launcher" | "intake" | "strategy" | "effort";
-export type AtlasRobot = { slug: string; name: string; team: string; season: string; thesis: string; tags: Record<FilterId, string> };
+export type AtlasRobot = { slug: string; name: string; team: string; season: string; thesis: string; tall: boolean; tags: Record<FilterId, string> };
 export type Filter = { id: FilterId; label: string; options: { value: string; label: string }[] };
 
 const read = () => location.search;
@@ -68,7 +68,7 @@ export function Atlas({ robots, filters }: { robots: AtlasRobot[]; filters: Filt
       <div className={s.hall}>
         <ul className={s.shelf}>
           {shown.map((r, i) => (
-            <li key={r.slug}>
+            <li key={r.slug} data-tall={r.tall || undefined}>
               <Link href={`/${locale}/robots/${r.slug}`} className={s.robot}>
                 <span className={s.stand}>
                   <i className={s.floor} />

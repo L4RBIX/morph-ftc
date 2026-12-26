@@ -101,6 +101,8 @@
   display: block;
   width: 100%;
   height: auto;
+  /* It reaches over the filters above and the name below, and must not catch their clicks. */
+  pointer-events: none;
 }
 .floor {
   position: absolute;
@@ -131,6 +133,15 @@
 }
 .shelf li:not(:first-child) .cube span {
   display: none;
+}
+/* A robot taller than the line stands in front of the words, so they go to the free end. */
+.shelf li[data-tall] .cube span {
+  left: auto;
+  right: 0;
+  max-width: 39%;
+  white-space: normal;
+  text-align: right;
+  line-height: 1.25;
 }
 /* A free place: the 457 mm starting cube at the scale of the hall. */
 .slot {
