@@ -1,6 +1,6 @@
 {
- "date": "2026-12-26T04:34:14.741Z",
- "checked": 111,
+ "date": "2026-12-26T13:58:47.398Z",
+ "checked": 142,
  "links": {
   "http://hyperphysics.phy-astr.gsu.edu/hbase/traj.html": {
    "state": "ok",
@@ -26,7 +26,35 @@
    "state": "closed to scripts",
    "pages": 3
   },
+  "https://cad.onshape.com/documents/c021b03986672773c2100272/w/e693f3949bf6e50777651f00/e/b8bffd930c2a2d8248794936": {
+   "state": "closed to scripts",
+   "pages": 3
+  },
+  "https://cad.onshape.com/documents/c40bc43ecc02e7dfec90dc2c/w/9992f4c6dc5bd529d4dfe21f/e/055657638df373143b51c6b2": {
+   "state": "closed to scripts",
+   "pages": 3
+  },
   "https://creativecommons.org/licenses/by/4.0/": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://docs.google.com/document/d/15aQHJDQvTuAgnHOmESaiiWHTNtZgq50UwnIzDrLxdW4/edit": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://docs.google.com/document/d/15dTgP-JaSpS591onDqw0CsaY7c6LzTcZXh2CSY6LoAw/edit": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://docs.google.com/document/d/1JLPNHKP13Rm1SuUwTrGNZyNE5jQ3o-jVSMId8ZIteOo/edit": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://docs.google.com/document/d/1MstO2Llk1x8sqY46ZE-7jjqq5tKF0DyjVkbvauGtflA/edit": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://docs.google.com/document/d/1ObFrXZsZUDIGbVdo20J-RjoKXbCKBqxWSAFxB6-QJ1g/edit": {
    "state": "ok",
    "pages": 3
   },
@@ -34,9 +62,21 @@
    "state": "ok",
    "pages": 3
   },
+  "https://docs.google.com/document/d/1UKIr064mOyhVWhqdhc512tGViR4IItZi7sdrJfMtm9k/edit": {
+   "state": "ok",
+   "pages": 3
+  },
   "https://docs.google.com/presentation/d/1GxxhBzBl_LQl841tJ58Lo9VuUVoH_T0-1kFDdEUiMyM/edit?usp=sharing": {
    "state": "ok",
    "pages": 6
+  },
+  "https://docs.google.com/spreadsheets/d/1dvKgAOESjXkpeG_6tzrsBe2bvbqrbwbwu_sxFWLFsuQ/edit": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://docs.google.com/spreadsheets/d/1vz-5RpuROS-aPabNO95m7qj_UTY7vDBOJyZJIL7TisE/edit": {
+   "state": "ok",
+   "pages": 3
   },
   "https://docs.revrobotics.com/rev-crossover-products/sensors/color-sensor/specs": {
    "state": "ok",
@@ -70,6 +110,10 @@
    "state": "ok",
    "pages": 3
   },
+  "https://ftcscout.org/teams/23511?season=2025": {
+   "state": "ok",
+   "pages": 3
+  },
   "https://ftcscout.org/teams/24310?season=2025": {
    "state": "ok",
    "pages": 3
@@ -98,6 +142,10 @@
    "state": "ok",
    "pages": 9
   },
+  "https://github.com/FTC-23511/Decode-2026": {
+   "state": "ok",
+   "pages": 3
+  },
   "https://github.com/FTC-23849/FTC-23849-DECODE/blob/Worlds/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/opmode/TeleOp/FinalTeleopFixedRecyclingAutoStopIntake.java": {
    "state": "ok",
    "pages": 6
@@ -121,6 +169,10 @@
   "https://github.com/Perpetuum-Mobile-FTC/Decode/blob/main/TeamCode/README.md": {
    "state": "ok",
    "pages": 9
+  },
+  "https://github.com/Robonauts-Everybot/FTC-Everybot-Code-2026-BIOBUZZ": {
+   "state": "ok",
+   "pages": 3
   },
   "https://github.com/TRXAlpha/helix-17860-biobuzz/blob/master/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/Flywheel.java": {
    "state": "ok",
@@ -208,7 +260,7 @@
   },
   "https://roboftc.github.io/robots/cypher.html": {
    "state": "ok",
-   "pages": 9
+   "pages": 12
   },
   "https://roboftc.github.io/robots/explorer.html": {
    "state": "ok",
@@ -245,6 +297,10 @@
   "https://www.chiefdelphi.com/t/506155/7": {
    "state": "ok",
    "pages": 9
+  },
+  "https://www.chiefdelphi.com/t/an-ftc-students-program-retrospective/520303/72": {
+   "state": "ok",
+   "pages": 3
   },
   "https://www.chiefdelphi.com/t/basebot-2026-a-700-ftc-decode-robot-with-a-competitive-upgrade-path/506067": {
    "state": "ok",
@@ -346,6 +402,18 @@
    "state": "ok",
    "pages": 6
   },
+  "https://www.chiefdelphi.com/t/ftc-23511-seattle-solvers-decode-oa-season-thread/506155/13": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://www.chiefdelphi.com/t/ftc-23511-seattle-solvers-decode-oa-season-thread/506155/3": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://www.chiefdelphi.com/t/ftc-23511-seattle-solvers-decode-oa-season-thread/506155/7": {
+   "state": "ok",
+   "pages": 3
+  },
   "https://www.chiefdelphi.com/t/ftc-30501-build-thread/509673": {
    "state": "ok",
    "pages": 12
@@ -390,9 +458,57 @@
    "state": "ok",
    "pages": 6
   },
+  "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/19": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/21": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/32": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/36": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/41": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/42": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/46": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/59": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/64": {
+   "state": "ok",
+   "pages": 3
+  },
   "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/69": {
    "state": "ok",
-   "pages": 6
+   "pages": 9
+  },
+  "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/84": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/86": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/89": {
+   "state": "ok",
+   "pages": 3
   },
   "https://www.firstinspires.org/hubfs/web/about/policy/ip-policy-trademarks-copyrighted-materials-first-lego.pdf": {
    "state": "ok",
@@ -416,11 +532,19 @@
   },
   "https://www.instagram.com/thunderbolts.ftc/": {
    "state": "closed to scripts",
-   "pages": 87
+   "pages": 90
   },
   "https://www.revrobotics.com/content/technical-resources/DUO/FTC-Kickoff-Concepts/2025-26/2025-26_REV_DUO_FTC_Starter_Bot_Build_Guide.pdf": {
    "state": "ok",
    "pages": 6
+  },
+  "https://www.seattlesolvers.com/resources/designs": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://www.seattlesolvers.com/robots/decode-2025-26": {
+   "state": "ok",
+   "pages": 3
   },
   "https://www.youtube.com/shorts/PBvupSeBTzY": {
    "state": "ok",
@@ -432,7 +556,7 @@
   },
   "https://wxyz19705.xyz/downloads/2027-cad.zip": {
    "state": "ok",
-   "pages": 6
+   "pages": 9
   },
   "https://wxyz19705.xyz/downloads/2027-ri3d.zip": {
    "state": "ok",

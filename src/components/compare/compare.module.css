@@ -236,6 +236,10 @@
   .view {
     inset: 0 0 0 34%;
   }
+  /* Drawn models fill the frame to the top. Photographed robots leave room for the name by themselves. */
+  .view:has([data-robot="false"]) {
+    top: 36px;
+  }
   .side[data-theme="dark"] {
     background: radial-gradient(62% 84% at 66% 56%, #45423b 0%, #24231f 54%, #0e0e0d 100%) var(--bg);
   }

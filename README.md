@@ -1,19 +1,20 @@
 # MORPH
 
-**Every design is a decision.** An FTC robot architecture explorer by ThunderBolts 32717, Almaty.
+**Every design is a decision.** An atlas of real FTC robots, by ThunderBolts 32717, Almaty.
 
-MORPH helps FTC teams see how mechanisms work, compare them side by side, and write down why they chose one. No account. English, Russian and Kazakh.
+MORPH takes real competition robots apart, using CAD their own teams published. Students can see how a mechanism works, put two designs side by side and write down why they chose one. No account. English, Russian and Kazakh.
 
 ![Home page](docs/screenshots/desktop/home.jpg)
 
 | Page | What it does |
 |---|---|
-| Home | The ENEL robot comes apart as you scroll |
-| Explore | Fourteen mechanisms: 3D model, cycle, cutaway, gains, costs, failure modes, team examples, sources |
-| Compare | Two mechanisms on one timeline |
-| Build | Eight questions, a suggested robot, conflicts, version B, a summary to download or print |
+| Home | A studio photograph of ENEL turns into the live 3D model and comes apart as you scroll |
+| Robots | Real robots at one scale. Each has a 3D model to run, open and take apart, the decisions behind it, what the team learned, results and terms. Below them, short lessons from other teams |
+| Mechanisms | Fifteen mechanisms: how they work, gains, costs, failure modes, and which real robot shows them |
+| Compare | Two robots or two mechanisms on one timeline, with linked cameras and an address you can share |
+| Build | Eight questions, a suggested robot, real examples of it, conflicts, version B, a summary to download or print |
 | Lab | Shot, gearing, mecanum, balance and roller gap calculators with open formulas |
-| Sources | How claims are labelled, what we do not know, every source, feedback |
+| Sources | How claims are labelled, what we do not know, CAD terms, every source, feedback |
 
 ## Run it
 
@@ -28,9 +29,35 @@ npm run dev        # http://localhost:3000
 |---|---|
 | `npm run check` | Lint, types, unit tests, production build |
 | `npm start` | Serves the production build |
-| `npm run test:e2e` | 31 browser tests against the production build. Needs Google Chrome and a finished build |
+| `npm run test:e2e` | Browser tests against the production build. Needs Google Chrome and a finished build |
 | `npm run perf` | Measures a running production build on port 3000 |
 | `node scripts/posters.mjs [id]` | Redraws the still images. Needs `npm run dev` |
+
+## Reports
+
+| File | Answers |
+|---|---|
+| [RESEARCH_REPORT.md](RESEARCH_REPORT.md) | Which teams and robots we read, what was downloaded, what was blocked, which permissions are open |
+| [CAD_SOURCE_MANIFEST.json](CAD_SOURCE_MANIFEST.json) | Origin, hash and conversion settings of every model |
+| [ASSET_PIPELINE.md](ASSET_PIPELINE.md) | How a STEP file becomes photographs and a web model |
+| [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) | Whose work is in here and under which terms |
+| [VISUAL_QA_REPORT.md](VISUAL_QA_REPORT.md) | What changed on screen, and what was checked |
+| [PERFORMANCE_REPORT.md](PERFORMANCE_REPORT.md) | Measured load, frame rate and memory |
+
+## Robots
+
+**Add one.** Follow [ASSET_PIPELINE.md](ASSET_PIPELINE.md), then:
+
+1. Write `src/content/robots/<name>.ts` in three languages and `src/three/robot/moves/<name>.ts` for the movement.
+2. Register both in the `index.ts` files next to them.
+3. Add origin, terms and hash to `cad/sources.json`.
+4. Run `node scripts/cad/manifest.mjs && node scripts/research.mjs && node scripts/notices.mjs && npm test`.
+
+**Take one down**, for example when its team asks:
+
+1. Remove it from `ROBOTS` in `src/content/robots/index.ts`.
+2. Delete `public/robots/<slug>` and run `node scripts/posters.mjs index`, because mechanism pictures may show it.
+3. Run the scripts from step 4 above, then build and deploy. The model is also in the Git history. If the repository is public, remove it there too.
 
 ## Settings
 
@@ -46,18 +73,17 @@ With neither set, the feedback form says so and offers to copy the text and open
 
 ## Deploy
 
-Nothing has been deployed. When the team agrees:
+Nothing has been deployed. Before the site goes public, ask the teams listed under "Permissions still open" in the research report. Then:
 
 - **Vercel:** import the repository, set `NEXT_PUBLIC_SITE_URL` and `MORPH_WEBHOOK_URL`, deploy. Files written on Vercel do not last, so do not use `MORPH_DATA_DIR` there.
 - **Own server:** `docker compose up -d --build app`. Mount a folder and point `MORPH_DATA_DIR` at it. Put HTTPS and a request limit on `/api/` in front, because the app has no rate limit of its own.
 
 ## Change the content
 
-- Mechanisms: `src/content/{shooters,intakes,handling,drives}.ts`. Every claim carries an evidence label, and verified ones need a source from `src/content/sources.ts`. The tests enforce both, in all three languages.
-- 3D mechanisms: `src/three/mechanisms/`. One scene unit is 100 mm.
+- Mechanisms: `src/content/{shooters,intakes,handling,drives}.ts`. Lessons: `src/content/fieldnotes.ts`. Every claim carries an evidence label, and verified ones need a source. The tests enforce both, in all three languages.
+- Demonstration mechanisms: `src/three/mechanisms/`. One scene unit is 100 mm.
 - Builder rules: `src/lib/builder.ts`. Formulas: `src/lib/physics.ts`.
 - When FIRST publishes a team update, recheck `docs/research/engineering/season-rules.md` and change `MANUAL_VERSION`.
-- Give a changed model a new file name. Models are cached for a year.
 
 ## Design system
 
@@ -65,9 +91,7 @@ Tokens and type roles live in `src/app/globals.css`. Two themes, warm paper and 
 
 ## Credits
 
-- ENEL CAD, concept models, diagrams and text: ThunderBolts 32717. Ask before reusing the ENEL model.
+- ENEL CAD, demonstration models, diagrams and text: ThunderBolts 32717. Ask before reusing the ENEL model.
+- All other robots belong to the teams that designed them: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 - Started from [ai-website-cloner-template](https://github.com/JCodesMore/ai-website-cloner-template), MIT. See `LICENSE`.
-- Layout study of [iyo.ai](https://www.iyo.ai/) in `docs/research/iyo-ai`. No iyO code or assets are used. The study page is at `/reference` in development only.
-- Visual audit with [Unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, CC BY 4.0.
-- Geologica and Martian Mono, SIL Open Font License.
 - An independent student project. FIRST and FIRST Tech Challenge are trademarks of FIRST, which does not sponsor or endorse it.

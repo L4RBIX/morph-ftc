@@ -1,14 +1,14 @@
 {
  "fast": {
-  "date": "2026-12-26T05:09:10.900Z",
+  "date": "2026-12-26T13:56:43.195Z",
   "power": "battery",
-  "loadBefore": 2.2,
+  "loadBefore": 4.6,
   "pages": {
    "home": {
-    "readyMs": 969,
-    "lcpMs": 80,
+    "readyMs": 947,
+    "lcpMs": 76,
     "cls": 0,
-    "blockingMs": 20,
+    "blockingMs": 6,
     "kb": {
      "scriptFirst": 264,
      "script": 587,
@@ -26,10 +26,10 @@
     }
    },
    "mechanism": {
-    "readyMs": 882,
-    "lcpMs": 912,
+    "readyMs": 872,
+    "lcpMs": 904,
     "cls": 0,
-    "blockingMs": 19,
+    "blockingMs": 14,
     "kb": {
      "scriptFirst": 214,
      "script": 569,
@@ -42,17 +42,17 @@
     "motion": {
      "medianFps": 60,
      "p95FrameMs": 16.8,
-     "frames": 241,
+     "frames": 240,
      "drawCallsPerFrame": 113
     }
    },
    "compare principles": {
-    "readyMs": 538,
-    "lcpMs": 300,
+    "readyMs": 1049,
+    "lcpMs": 104,
     "cls": 0,
-    "blockingMs": 41,
+    "blockingMs": 46,
     "kb": {
-     "scriptFirst": 566,
+     "scriptFirst": 214,
      "script": 571,
      "model": 0,
      "font": 61,
@@ -62,21 +62,21 @@
     "idleDrawCalls": 0,
     "motion": {
      "medianFps": 60,
-     "p95FrameMs": 16.7,
+     "p95FrameMs": 16.8,
      "frames": 241,
      "drawCallsPerFrame": 80
     }
    },
    "lab": {
     "readyMs": null,
-    "lcpMs": 44,
+    "lcpMs": 1192,
     "cls": 0,
-    "blockingMs": 0,
+    "blockingMs": 34,
     "kb": {
      "scriptFirst": 214,
      "script": 284,
      "model": 0,
-     "font": 99,
+     "font": 124,
      "image": 0,
      "other": 58
     },
@@ -84,7 +84,7 @@
    },
    "sources": {
     "readyMs": null,
-    "lcpMs": 40,
+    "lcpMs": 44,
     "cls": 0,
     "blockingMs": 0,
     "kb": {
@@ -100,15 +100,15 @@
   }
  },
  "slow": {
-  "date": "2026-12-26T05:09:47.653Z",
+  "date": "2026-12-26T13:57:19.669Z",
   "power": "battery",
   "loadBefore": 3.9,
   "pages": {
    "home": {
-    "readyMs": 3383,
-    "lcpMs": 504,
+    "readyMs": 3379,
+    "lcpMs": 376,
     "cls": 0,
-    "blockingMs": 169,
+    "blockingMs": 191,
     "kb": {
      "scriptFirst": 264,
      "script": 587,
@@ -120,16 +120,16 @@
     "idleDrawCalls": 0,
     "motion": {
      "medianFps": 60,
-     "p95FrameMs": 16.7,
-     "frames": 240,
-     "drawCallsPerFrame": 111
+     "p95FrameMs": 16.8,
+     "frames": 239,
+     "drawCallsPerFrame": 110
     }
    },
    "mechanism": {
-    "readyMs": 1828,
-    "lcpMs": 388,
+    "readyMs": 1816,
+    "lcpMs": 1968,
     "cls": 0,
-    "blockingMs": 330,
+    "blockingMs": 332,
     "kb": {
      "scriptFirst": 214,
      "script": 569,
@@ -141,16 +141,16 @@
     "idleDrawCalls": 0,
     "motion": {
      "medianFps": 60,
-     "p95FrameMs": 16.7,
+     "p95FrameMs": 16.8,
      "frames": 241,
      "drawCallsPerFrame": 113
     }
    },
    "compare principles": {
-    "readyMs": 2069,
-    "lcpMs": 336,
+    "readyMs": 2082,
+    "lcpMs": 284,
     "cls": 0,
-    "blockingMs": 282,
+    "blockingMs": 293,
     "kb": {
      "scriptFirst": 214,
      "script": 571,
@@ -162,21 +162,21 @@
     "idleDrawCalls": 0,
     "motion": {
      "medianFps": 60,
-     "p95FrameMs": 16.8,
-     "frames": 241,
+     "p95FrameMs": 16.7,
+     "frames": 242,
      "drawCallsPerFrame": 80
     }
    },
    "lab": {
     "readyMs": null,
-    "lcpMs": 380,
+    "lcpMs": 368,
     "cls": 0,
-    "blockingMs": 21,
+    "blockingMs": 142,
     "kb": {
      "scriptFirst": 214,
      "script": 284,
      "model": 0,
-     "font": 99,
+     "font": 124,
      "image": 0,
      "other": 58
     },
@@ -184,9 +184,9 @@
    },
    "sources": {
     "readyMs": null,
-    "lcpMs": 256,
+    "lcpMs": 236,
     "cls": 0,
-    "blockingMs": 30,
+    "blockingMs": 20,
     "kb": {
      "scriptFirst": 204,
      "script": 284,

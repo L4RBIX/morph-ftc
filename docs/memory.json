@@ -1,0 +1,198 @@
+{
+ "base": "http://localhost:3400",
+ "date": "2026-12-26T13:58:15.287Z",
+ "rows": [
+  {
+   "loop": 0,
+   "route": "/en",
+   "heapMb": 9.8,
+   "rendererMb": 363,
+   "gpuMb": 119,
+   "canvases": 1
+  },
+  {
+   "loop": 0,
+   "route": "/en/robots/artemis-19705",
+   "heapMb": 12.1,
+   "rendererMb": 390,
+   "gpuMb": 126,
+   "canvases": 1
+  },
+  {
+   "loop": 0,
+   "route": "/en/robots/cicada-matrix-31678",
+   "heapMb": 12,
+   "rendererMb": 389,
+   "gpuMb": 126,
+   "canvases": 1
+  },
+  {
+   "loop": 0,
+   "route": "/en/robots/crabby-9384",
+   "heapMb": 12.4,
+   "rendererMb": 408,
+   "gpuMb": 137,
+   "canvases": 1
+  },
+  {
+   "loop": 0,
+   "route": "/en/robots/cypher-23511",
+   "heapMb": 14.1,
+   "rendererMb": 423,
+   "gpuMb": 141,
+   "canvases": 1
+  },
+  {
+   "loop": 0,
+   "route": "/en/robots/enel-32717",
+   "heapMb": 13.4,
+   "rendererMb": 433,
+   "gpuMb": 130,
+   "canvases": 1
+  },
+  {
+   "loop": 0,
+   "route": "/en/robots/everybot-118",
+   "heapMb": 13.9,
+   "rendererMb": 438,
+   "gpuMb": 133,
+   "canvases": 1
+  },
+  {
+   "loop": 0,
+   "route": "/en/robots/overturn-16095",
+   "heapMb": 14.5,
+   "rendererMb": 446,
+   "gpuMb": 135,
+   "canvases": 1
+  },
+  {
+   "loop": 0,
+   "route": "/en/robots/ri3d-19705",
+   "heapMb": 14.9,
+   "rendererMb": 451,
+   "gpuMb": 134,
+   "canvases": 1
+  },
+  {
+   "loop": 0,
+   "route": "/en/robots/sideswipe-24310",
+   "heapMb": 15.9,
+   "rendererMb": 463,
+   "gpuMb": 135,
+   "canvases": 1
+  },
+  {
+   "loop": 0,
+   "route": "/en/robots/vespa-19705",
+   "heapMb": 16,
+   "rendererMb": 464,
+   "gpuMb": 134,
+   "canvases": 1
+  },
+  {
+   "loop": 0,
+   "route": "/en/compare?q=robots&a=everybot-118&b=cypher-23511",
+   "heapMb": 17.8,
+   "rendererMb": 487,
+   "gpuMb": 150,
+   "canvases": 2
+  },
+  {
+   "loop": 1,
+   "route": "/en",
+   "heapMb": 15.6,
+   "rendererMb": 490,
+   "gpuMb": 147,
+   "canvases": 1
+  },
+  {
+   "loop": 1,
+   "route": "/en/robots/artemis-19705",
+   "heapMb": 16.2,
+   "rendererMb": 495,
+   "gpuMb": 137,
+   "canvases": 1
+  },
+  {
+   "loop": 1,
+   "route": "/en/robots/cicada-matrix-31678",
+   "heapMb": 15.3,
+   "rendererMb": 493,
+   "gpuMb": 138,
+   "canvases": 1
+  },
+  {
+   "loop": 1,
+   "route": "/en/robots/crabby-9384",
+   "heapMb": 15,
+   "rendererMb": 501,
+   "gpuMb": 145,
+   "canvases": 1
+  },
+  {
+   "loop": 1,
+   "route": "/en/robots/cypher-23511",
+   "heapMb": 16.4,
+   "rendererMb": 509,
+   "gpuMb": 144,
+   "canvases": 1
+  },
+  {
+   "loop": 1,
+   "route": "/en/robots/enel-32717",
+   "heapMb": 15.4,
+   "rendererMb": 508,
+   "gpuMb": 138,
+   "canvases": 1
+  },
+  {
+   "loop": 1,
+   "route": "/en/robots/everybot-118",
+   "heapMb": 15.6,
+   "rendererMb": 515,
+   "gpuMb": 139,
+   "canvases": 1
+  },
+  {
+   "loop": 1,
+   "route": "/en/robots/overturn-16095",
+   "heapMb": 15.9,
+   "rendererMb": 517,
+   "gpuMb": 138,
+   "canvases": 1
+  },
+  {
+   "loop": 1,
+   "route": "/en/robots/ri3d-19705",
+   "heapMb": 15.7,
+   "rendererMb": 520,
+   "gpuMb": 134,
+   "canvases": 1
+  },
+  {
+   "loop": 1,
+   "route": "/en/robots/sideswipe-24310",
+   "heapMb": 16.4,
+   "rendererMb": 527,
+   "gpuMb": 143,
+   "canvases": 1
+  },
+  {
+   "loop": 1,
+   "route": "/en/robots/vespa-19705",
+   "heapMb": 16.3,
+   "rendererMb": 528,
+   "gpuMb": 138,
+   "canvases": 1
+  },
+  {
+   "loop": 1,
+   "route": "/en/compare?q=robots&a=everybot-118&b=cypher-23511",
+   "heapMb": 18.1,
+   "rendererMb": 545,
+   "gpuMb": 150,
+   "canvases": 2
+  }
+ ]
+}

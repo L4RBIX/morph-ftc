@@ -1,0 +1,198 @@
+{
+ "base": "http://localhost:3400",
+ "date": "2026-12-26T13:59:38.782Z",
+ "rows": [
+  {
+   "loop": 0,
+   "route": "/en/robots/enel-32717",
+   "heapMb": 9.8,
+   "rendererMb": 363,
+   "gpuMb": 121,
+   "canvases": 1
+  },
+  {
+   "loop": 0,
+   "route": "/en/robots/crabby-9384",
+   "heapMb": 10.8,
+   "rendererMb": 383,
+   "gpuMb": 134,
+   "canvases": 1
+  },
+  {
+   "loop": 0,
+   "route": "/en/robots/cypher-23511",
+   "heapMb": 13,
+   "rendererMb": 400,
+   "gpuMb": 138,
+   "canvases": 1
+  },
+  {
+   "loop": 1,
+   "route": "/en/robots/enel-32717",
+   "heapMb": 12.3,
+   "rendererMb": 399,
+   "gpuMb": 137,
+   "canvases": 1
+  },
+  {
+   "loop": 1,
+   "route": "/en/robots/crabby-9384",
+   "heapMb": 12.2,
+   "rendererMb": 400,
+   "gpuMb": 131,
+   "canvases": 1
+  },
+  {
+   "loop": 1,
+   "route": "/en/robots/cypher-23511",
+   "heapMb": 13.6,
+   "rendererMb": 402,
+   "gpuMb": 136,
+   "canvases": 1
+  },
+  {
+   "loop": 2,
+   "route": "/en/robots/enel-32717",
+   "heapMb": 12.8,
+   "rendererMb": 400,
+   "gpuMb": 135,
+   "canvases": 1
+  },
+  {
+   "loop": 2,
+   "route": "/en/robots/crabby-9384",
+   "heapMb": 12.6,
+   "rendererMb": 401,
+   "gpuMb": 138,
+   "canvases": 1
+  },
+  {
+   "loop": 2,
+   "route": "/en/robots/cypher-23511",
+   "heapMb": 14.2,
+   "rendererMb": 401,
+   "gpuMb": 136,
+   "canvases": 1
+  },
+  {
+   "loop": 3,
+   "route": "/en/robots/enel-32717",
+   "heapMb": 13.5,
+   "rendererMb": 401,
+   "gpuMb": 135,
+   "canvases": 1
+  },
+  {
+   "loop": 3,
+   "route": "/en/robots/crabby-9384",
+   "heapMb": 13.3,
+   "rendererMb": 403,
+   "gpuMb": 138,
+   "canvases": 1
+  },
+  {
+   "loop": 3,
+   "route": "/en/robots/cypher-23511",
+   "heapMb": 14.4,
+   "rendererMb": 403,
+   "gpuMb": 131,
+   "canvases": 1
+  },
+  {
+   "loop": 4,
+   "route": "/en/robots/enel-32717",
+   "heapMb": 13.6,
+   "rendererMb": 404,
+   "gpuMb": 135,
+   "canvases": 1
+  },
+  {
+   "loop": 4,
+   "route": "/en/robots/crabby-9384",
+   "heapMb": 13.4,
+   "rendererMb": 405,
+   "gpuMb": 139,
+   "canvases": 1
+  },
+  {
+   "loop": 4,
+   "route": "/en/robots/cypher-23511",
+   "heapMb": 14.5,
+   "rendererMb": 405,
+   "gpuMb": 137,
+   "canvases": 1
+  },
+  {
+   "loop": 5,
+   "route": "/en/robots/enel-32717",
+   "heapMb": 13.7,
+   "rendererMb": 405,
+   "gpuMb": 136,
+   "canvases": 1
+  },
+  {
+   "loop": 5,
+   "route": "/en/robots/crabby-9384",
+   "heapMb": 13.4,
+   "rendererMb": 406,
+   "gpuMb": 139,
+   "canvases": 1
+  },
+  {
+   "loop": 5,
+   "route": "/en/robots/cypher-23511",
+   "heapMb": 14.6,
+   "rendererMb": 407,
+   "gpuMb": 137,
+   "canvases": 1
+  },
+  {
+   "loop": 6,
+   "route": "/en/robots/enel-32717",
+   "heapMb": 13.7,
+   "rendererMb": 407,
+   "gpuMb": 130,
+   "canvases": 1
+  },
+  {
+   "loop": 6,
+   "route": "/en/robots/crabby-9384",
+   "heapMb": 13.5,
+   "rendererMb": 408,
+   "gpuMb": 137,
+   "canvases": 1
+  },
+  {
+   "loop": 6,
+   "route": "/en/robots/cypher-23511",
+   "heapMb": 14.7,
+   "rendererMb": 408,
+   "gpuMb": 136,
+   "canvases": 1
+  },
+  {
+   "loop": 7,
+   "route": "/en/robots/enel-32717",
+   "heapMb": 13.8,
+   "rendererMb": 408,
+   "gpuMb": 136,
+   "canvases": 1
+  },
+  {
+   "loop": 7,
+   "route": "/en/robots/crabby-9384",
+   "heapMb": 13.5,
+   "rendererMb": 409,
+   "gpuMb": 139,
+   "canvases": 1
+  },
+  {
+   "loop": 7,
+   "route": "/en/robots/cypher-23511",
+   "heapMb": 14.7,
+   "rendererMb": 409,
+   "gpuMb": 137,
+   "canvases": 1
+  }
+ ]
+}
