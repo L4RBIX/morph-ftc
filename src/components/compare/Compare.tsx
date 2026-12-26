@@ -11,6 +11,7 @@ import { Views } from "@/components/kit/Views";
 import { pairHref, type Look, type Question } from "@/lib/pair";
 import { count } from "@/lib/usage";
 import { cameraLink } from "@/three/Director";
+import type { Fit } from "@/three/robot/still";
 import s from "./compare.module.css";
 
 export type Side = {
@@ -22,7 +23,7 @@ export type Side = {
   subject: Subject;
   parts: StagePart[];
   stages: string[];
-  size: number;
+  fit?: Fit;
 };
 export type QuestionChoice = { id: Question; name: string; stages: string[]; options: { id: string; name: string; real: boolean }[] };
 type Props = { a: Side; b: Side; question: QuestionChoice; questions: QuestionChoice[]; look: Look };
@@ -153,7 +154,7 @@ export function Compare({ a, b, question, questions, look }: Props) {
                 view={view.name}
                 viewKey={view.key}
                 link={link}
-                size={x.size}
+                fit={x.fit}
                 compact
                 priority
               />

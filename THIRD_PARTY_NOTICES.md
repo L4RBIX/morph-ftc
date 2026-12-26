@@ -11,6 +11,7 @@ The MIT licence in [LICENSE](LICENSE) covers the program code: it began as [ai-w
 | VESPA, BIOBUZZ | WXYZ 19705 | Opened by the team | [CAD](https://wxyz19705.xyz/downloads/2027-cad.zip), [terms](https://wxyz19705.xyz/seasons/2027-en.html) |
 | Ri3D, BIOBUZZ | WXYZ 19705 | Opened by the team | [CAD](https://wxyz19705.xyz/downloads/2027-ri3d.zip), [terms](https://wxyz19705.xyz/seasons/2027-en.html) |
 | Overturn, BIOBUZZ | Fat Dragon 16095 | Called open source by the team | [CAD](https://cad.onshape.com/documents/40637a2b9fc2c8edd36e3ea8/w/b5d09ae35a489304447fe2a9/e/4484509e8693031c2f17779a), [terms](https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/5) |
+| Everybot, BIOBUZZ | Robonauts Everybot (FRC 118) | Teams are invited to study and change it | [CAD](https://cad.onshape.com/documents/c40bc43ecc02e7dfec90dc2c/w/9992f4c6dc5bd529d4dfe21f/e/055657638df373143b51c6b2), [terms](https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/21) |
 | ARTEMIS, DECODE | WXYZ 19705 | Opened by the team | [CAD](https://wxyz19705.xyz/downloads/2026-cad.zip), [terms](https://wxyz19705.xyz/seasons/2026-en.html) |
 | Sideswipe, DECODE | EXOROS 24310 | FTC Robot CAD Archive License | [CAD](https://github.com/adisimaimulte1/ftc-cad-archive/releases/tag/sideswipe-v3), [terms](https://github.com/adisimaimulte1/ftc-cad-archive/blob/main/LICENSE.md) |
 | Cypher, DECODE | Seattle Solvers 23511 | Free to study and build on | [CAD](https://cad.onshape.com/documents/c021b03986672773c2100272/w/e693f3949bf6e50777651f00/e/b8bffd930c2a2d8248794936), [terms](https://www.seattlesolvers.com/resources/designs) |
@@ -24,6 +25,8 @@ The MIT licence in [LICENSE](LICENSE) covers the program code: it began as [ai-w
 **Ri3D.** The team writes that it has open-sourced the complete Ri3D design files to help more teams, as a place to start from. No licence is named. Take the files from the team, and ask before you publish them again.
 
 **Overturn.** The release poster says the CAD is open source. No licence is named and nothing is said about reposting, so treat this copy as shown for study and use the team's own link.
+
+**Everybot.** The team invites everyone to open the CAD, study it, modify it and improve it. No licence is named and nothing is said about reposting, so treat this copy as shown for study and use the team's own link.
 
 **ARTEMIS.** The team's page says it has open-sourced this season's design files and welcomes exchange. No licence is named. Take the files from the team, and ask before you publish them again.
 

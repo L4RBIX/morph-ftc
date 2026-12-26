@@ -1,0 +1,2931 @@
+{
+ "slug": "everybot-118",
+ "name": "Everybot",
+ "team": null,
+ "frame": {
+  "front": "-y",
+  "up": "+z",
+  "lo": [
+   -223.378,
+   -227.483,
+   0.948
+  ],
+  "hi": [
+   223.378,
+   227.483,
+   577.971
+  ],
+  "why": "full outline as drawn, with the middle of the robot on the origin of the CAD; the floor is the lowest point of the wheels"
+ },
+ "solids": [
+  28,
+  59,
+  644,
+  813,
+  882,
+  884,
+  977,
+  1003
+ ],
+ "solidsWhy": "Onshape exports every Part Studio of the team as one part. Each is cut along the solids of the STEP file, which keep their own names and colours",
+ "travel": {
+  "why": "Read from the CAD: sections every few millimetres of width, laid over each other on a fine grid while the part turns. Degrees; a positive turn rolls forward. Rubber bands, foam and tape are not drawn.",
+  "catapult": {
+   "pivot": [
+    38.1,
+    346.5
+   ],
+   "free": [
+    0,
+    71
+   ],
+   "restStop": "rods on the floor of the hopper, arms on its side ramps",
+   "topStop": "arms meet the main bodies",
+   "bandLineCrossesPivotAt": 10.6,
+   "ballLeavesAtDegreesAboveLevel": 66
+  },
+  "flowerArm": {
+   "pivot": [
+    191,
+    40.5
+   ],
+   "free": [
+    -0.5,
+    90.5
+   ],
+   "stoppedBy": "its own servo mounts at both ends",
+   "programAsksFor": [
+    50,
+    105
+   ],
+   "barAboveFloorAt50": 92.8,
+   "barAboveFloorAt90": 15.5
+  },
+  "lid": {
+   "pivot": [
+    78.9,
+    527.5
+   ],
+   "free": [
+    -70,
+    0
+   ],
+   "aNectarNeeds": -58
+  },
+  "gapsMm": {
+   "lipToSortingBar": 75.6,
+   "secondShaftToLip": 89.1,
+   "bandLineToRamp": 53.1,
+   "lowestRollerToFloor": 54.8,
+   "topShaftToFoldingBack": 94.2
+  }
+ },
+ "pose": [
+  {
+   "node": "Catapult",
+   "axis": "side",
+   "deg": -17.5,
+   "why": "drawn 17.6 degrees above its lower stop, with the rods in mid-air; here it rests in the hopper, ready for four POLLEN"
+  }
+ ],
+ "nodes": {
+  "WheelFL": {
+   "group": "drivetrain",
+   "pivot": [
+    196.5,
+    -79.38,
+    52.99
+   ],
+   "spin": "side",
+   "explode": [
+    0.03,
+    0.13,
+    -0.02
+   ],
+   "step": 3
+  },
+  "WheelFR": {
+   "group": "drivetrain",
+   "pivot": [
+    -196.5,
+    -79.38,
+    52.99
+   ],
+   "spin": "side",
+   "explode": [
+    0.03,
+    -0.13,
+    -0.02
+   ],
+   "step": 3
+  },
+  "WheelRL": {
+   "group": "drivetrain",
+   "pivot": [
+    196.5,
+    168.28,
+    52.99
+   ],
+   "spin": "side",
+   "explode": [
+    -0.05,
+    0.13,
+    -0.02
+   ],
+   "step": 3
+  },
+  "WheelRR": {
+   "group": "drivetrain",
+   "pivot": [
+    -196.5,
+    168.28,
+    52.99
+   ],
+   "spin": "side",
+   "explode": [
+    -0.05,
+    -0.13,
+    -0.02
+   ],
+   "step": 3
+  },
+  "DriveL": {
+   "group": "drivetrain",
+   "explode": [
+    0,
+    0.03,
+    0
+   ],
+   "step": 2
+  },
+  "DriveR": {
+   "group": "drivetrain",
+   "explode": [
+    0,
+    -0.03,
+    0
+   ],
+   "step": 2
+  },
+  "Shells": {
+   "group": "chassis",
+   "explode": [
+    0,
+    0,
+    -0.06
+   ],
+   "step": 1
+  },
+  "Lids": {
+   "group": "chassis",
+   "explode": [
+    0,
+    0,
+    0.055
+   ],
+   "step": 3
+  },
+  "Posts": {
+   "group": "chassis",
+   "explode": [
+    0,
+    0,
+    0.12
+   ],
+   "step": 4
+  },
+  "SignL": {
+   "group": "chassis",
+   "explode": [
+    -0.2,
+    0.17,
+    0.13
+   ],
+   "step": 6
+  },
+  "SignR": {
+   "group": "chassis",
+   "explode": [
+    -0.2,
+    -0.24,
+    0.13
+   ],
+   "step": 6
+  },
+  "Battery": {
+   "group": "control",
+   "explode": [
+    -0.36,
+    0,
+    -0.01
+   ],
+   "step": 4
+  },
+  "Hubs": {
+   "group": "control",
+   "explode": [
+    -0.05,
+    0,
+    0.15
+   ],
+   "step": 5
+  },
+  "Switch": {
+   "group": "control",
+   "explode": [
+    0,
+    -0.1,
+    0.12
+   ],
+   "step": 5
+  },
+  "Hopper": {
+   "group": "feed",
+   "explode": [
+    -0.2,
+    0,
+    0.13
+   ],
+   "step": 5
+  },
+  "BackPanels": {
+   "group": "feed",
+   "explode": [
+    -0.34,
+    0,
+    0.18
+   ],
+   "step": 6
+  },
+  "Chute": {
+   "group": "feed",
+   "explode": [
+    -0.1,
+    0,
+    0.32
+   ],
+   "step": 6
+  },
+  "Ramp": {
+   "group": "intake",
+   "explode": [
+    0.1,
+    0,
+    0.03
+   ],
+   "step": 5
+  },
+  "Pinion": {
+   "group": "intake",
+   "pivot": [
+    -122.2,
+    -52.1,
+    101.9
+   ],
+   "spin": "side",
+   "explode": [
+    0.1,
+    -0.2,
+    0.0
+   ],
+   "step": 5
+  },
+  "IntakeL": {
+   "group": "intake",
+   "explode": [
+    0.1,
+    0.13,
+    0.08
+   ],
+   "step": 6
+  },
+  "IntakeR": {
+   "group": "intake",
+   "explode": [
+    0.1,
+    -0.13,
+    0.08
+   ],
+   "step": 6
+  },
+  "RollerLow": {
+   "group": "intake",
+   "pivot": [
+    0,
+    -179.07,
+    104.14
+   ],
+   "spin": "side",
+   "explode": [
+    0.3,
+    0,
+    0
+   ],
+   "step": 7
+  },
+  "RollerMid": {
+   "group": "intake",
+   "pivot": [
+    0,
+    -179.07,
+    205.7
+   ],
+   "spin": "side",
+   "explode": [
+    0.3,
+    0,
+    0.05
+   ],
+   "step": 7
+  },
+  "RollerHigh": {
+   "group": "intake",
+   "pivot": [
+    0,
+    -163.05,
+    306.1
+   ],
+   "spin": "side",
+   "explode": [
+    0.3,
+    0,
+    0.1
+   ],
+   "step": 7
+  },
+  "Sorter": {
+   "group": "sorting",
+   "explode": [
+    0.26,
+    0,
+    0.31
+   ],
+   "step": 7
+  },
+  "HoodL": {
+   "group": "sorting",
+   "explode": [
+    0.24,
+    0.15,
+    0.38
+   ],
+   "step": 8
+  },
+  "HoodR": {
+   "group": "sorting",
+   "explode": [
+    0.24,
+    -0.15,
+    0.38
+   ],
+   "step": 8
+  },
+  "RollerHood": {
+   "group": "sorting",
+   "pivot": [
+    0,
+    -179.07,
+    406.4
+   ],
+   "spin": "side",
+   "explode": [
+    0.46,
+    0,
+    0.38
+   ],
+   "step": 9
+  },
+  "Hood": {
+   "group": "sorting",
+   "explode": [
+    0.24,
+    0,
+    0.45
+   ],
+   "step": 10
+  },
+  "RollerTop": {
+   "group": "sorting",
+   "pivot": [
+    0,
+    -178.4,
+    508.0
+   ],
+   "spin": "side",
+   "explode": [
+    0.46,
+    0,
+    0.47
+   ],
+   "step": 11
+  },
+  "Backs": {
+   "group": "sorting",
+   "explode": [
+    0.1,
+    0,
+    0.45
+   ],
+   "step": 10
+  },
+  "Flap": {
+   "group": "sorting",
+   "pivot": [
+    0,
+    -78.9,
+    528.5
+   ],
+   "hinge": "side",
+   "explode": [
+    0.22,
+    0,
+    0.54
+   ],
+   "step": 11
+  },
+  "Catapult": {
+   "group": "shooter",
+   "pivot": [
+    0,
+    -38.1,
+    347.45
+   ],
+   "hinge": "side",
+   "explode": [
+    -0.44,
+    0,
+    0.44
+   ],
+   "step": 8
+  },
+  "CatL": {
+   "group": "shooter",
+   "explode": [
+    -0.38,
+    0.15,
+    0.46
+   ],
+   "step": 9
+  },
+  "CatR": {
+   "group": "shooter",
+   "explode": [
+    -0.38,
+    -0.15,
+    0.46
+   ],
+   "step": 9
+  },
+  "AnchorL": {
+   "group": "shooter",
+   "explode": [
+    0,
+    0.08,
+    0.12
+   ],
+   "step": 4
+  },
+  "AnchorR": {
+   "group": "shooter",
+   "explode": [
+    0,
+    -0.08,
+    0.12
+   ],
+   "step": 4
+  },
+  "CatPinL": {
+   "group": "shooter",
+   "pivot": [
+    185,
+    15.0,
+    410.7
+   ],
+   "spin": "side",
+   "explode": [
+    -0.38,
+    0.24,
+    0.46
+   ],
+   "step": 9
+  },
+  "CatPinR": {
+   "group": "shooter",
+   "pivot": [
+    -185,
+    15.0,
+    410.7
+   ],
+   "spin": "side",
+   "explode": [
+    -0.38,
+    -0.24,
+    0.46
+   ],
+   "step": 9
+  },
+  "ArmMountL": {
+   "group": "arm",
+   "explode": [
+    0.3,
+    0.03,
+    -0.1
+   ],
+   "step": 8
+  },
+  "ArmMountR": {
+   "group": "arm",
+   "explode": [
+    0.3,
+    -0.03,
+    -0.1
+   ],
+   "step": 8
+  },
+  "FlowerArm": {
+   "group": "arm",
+   "pivot": [
+    0,
+    -190.97,
+    41.4
+   ],
+   "hinge": "side",
+   "explode": [
+    0.46,
+    0,
+    0
+   ],
+   "step": 9
+  }
+ },
+ "explodeLift": 0.1,
+ "surfaces": {
+  "White": {
+   "kind": "plastic",
+   "rgb": [
+    0.47,
+    0.48,
+    0.49
+   ],
+   "rough": 0.42
+  },
+  "Bearing": {
+   "kind": "steel",
+   "rgb": [
+    0.6,
+    0.6,
+    0.6
+   ]
+  }
+ },
+ "finish": [
+  {
+   "path": "/01_Chassis_[A-Za-z_]+_Top$",
+   "surface": "plastic"
+  },
+  {
+   "path": "/(01_Chassis_[A-Za-z]+_[A-Za-z]+|02_[A-Za-z_]+|03_(Axle_Adapter[A-Za-z_]*|Chute_Side_[LR]|Extrusion_Clamp2?|Filter_Lip|Intake_Side_[LR]|Motor_Axle_Adapter|Motor_Mount|Motor_Washer)|04_(Catapult_Arm|Catapult_Main_Body|Motor_Mount)_[LR]|05_Side_Ramp_[LR]|05_Sign_Holder_[LR]|06_Arm_(Left|Right)|07_(Extension_Plate|Structure)_[LR]|07_Folding_Back|07_Shaft_Collar_Washer|08_Switch_Mount)$",
+   "surface": "White"
+  },
+  {
+   "path": "/0[1-8]_[A-Za-z0-9_-]+$|Custom Sprocket|Robot Sign|Ziptie",
+   "surface": "plastic"
+  },
+  {
+   "path": "links #25 chain$|/REV 5mm Hex( 2)?$|Socket M4x10$",
+   "surface": "steel"
+  },
+  {
+   "path": "/(Revolve|CirPattern)[0-9]+(\\[\\d+\\])?$",
+   "surface": "Bearing"
+  },
+  {
+   "path": "Servo Horn|Sonic Hub|/(Left|Right) Slant Plate$",
+   "surface": "metal"
+  },
+  {
+   "path": "Mecanum Wheel .*/Roller$",
+   "surface": "rubber"
+  },
+  {
+   "path": "Mecanum Wheel .*/(OR|IR|Roller Shim|Roller Pin|M4 x 0.7mm \\(20mm\\))$",
+   "surface": "steel"
+  }
+ ],
+ "shots": {
+  "front": {
+   "az": 38,
+   "el": 11,
+   "size": [
+    2400,
+    1800
+   ]
+  },
+  "exploded": {
+   "az": 40,
+   "el": 13,
+   "size": [
+    2400,
+    2200
+   ],
+   "explode": 1
+  }
+ },
+ "rules": [
+  {
+   "i": [
+    [
+     28,
+     28
+    ],
+    [
+     59,
+     59
+    ],
+    [
+     644,
+     644
+    ],
+    [
+     813,
+     813
+    ],
+    [
+     882,
+     882
+    ],
+    [
+     884,
+     884
+    ],
+    [
+     977,
+     977
+    ],
+    [
+     1003,
+     1003
+    ]
+   ],
+   "piece": [
+    "Origin Cube"
+   ],
+   "skip": true,
+   "why": "2 inch cube that marks the origin in every Part Studio of the team, not a part"
+  },
+  {
+   "i": [
+    [
+     663,
+     663
+    ],
+    [
+     699,
+     699
+    ],
+    [
+     734,
+     734
+    ],
+    [
+     751,
+     751
+    ]
+   ],
+   "skip": true,
+   "why": "four POLLEN drawn as placeholders above the catapult"
+  },
+  {
+   "i": [
+    [
+     59,
+     59
+    ]
+   ],
+   "piece": [
+    "12V Battery (REV)"
+   ],
+   "skip": true,
+   "why": "drawn in the same place as the goBILDA battery, as an alternative. The parts list names the goBILDA one"
+  },
+  {
+   "i": [
+    [
+     65,
+     65
+    ],
+    [
+     99,
+     99
+    ],
+    [
+     118,
+     118
+    ],
+    [
+     152,
+     152
+    ],
+    [
+     170,
+     170
+    ],
+    [
+     177,
+     177
+    ],
+    [
+     423,
+     532
+    ]
+   ],
+   "node": "WheelFL"
+  },
+  {
+   "i": [
+    [
+     92,
+     92
+    ],
+    [
+     109,
+     109
+    ],
+    [
+     149,
+     149
+    ],
+    [
+     154,
+     154
+    ],
+    [
+     190,
+     190
+    ],
+    [
+     192,
+     192
+    ],
+    [
+     534,
+     643
+    ]
+   ],
+   "node": "WheelFR"
+  },
+  {
+   "i": [
+    [
+     84,
+     84
+    ],
+    [
+     86,
+     86
+    ],
+    [
+     103,
+     103
+    ],
+    [
+     112,
+     112
+    ],
+    [
+     117,
+     117
+    ],
+    [
+     172,
+     172
+    ],
+    [
+     313,
+     422
+    ]
+   ],
+   "node": "WheelRL"
+  },
+  {
+   "i": [
+    [
+     61,
+     61
+    ],
+    [
+     91,
+     91
+    ],
+    [
+     94,
+     94
+    ],
+    [
+     96,
+     96
+    ],
+    [
+     129,
+     129
+    ],
+    [
+     179,
+     179
+    ],
+    [
+     201,
+     310
+    ]
+   ],
+   "node": "WheelRR"
+  },
+  {
+   "i": [
+    [
+     68,
+     68
+    ],
+    [
+     76,
+     76
+    ],
+    [
+     78,
+     78
+    ],
+    [
+     82,
+     82
+    ],
+    [
+     108,
+     108
+    ],
+    [
+     111,
+     111
+    ],
+    [
+     113,
+     115
+    ],
+    [
+     120,
+     120
+    ],
+    [
+     127,
+     127
+    ],
+    [
+     132,
+     132
+    ],
+    [
+     146,
+     146
+    ],
+    [
+     150,
+     150
+    ],
+    [
+     159,
+     159
+    ],
+    [
+     166,
+     166
+    ],
+    [
+     168,
+     168
+    ],
+    [
+     173,
+     176
+    ],
+    [
+     188,
+     188
+    ],
+    [
+     312,
+     312
+    ],
+    [
+     533,
+     533
+    ]
+   ],
+   "node": "DriveL"
+  },
+  {
+   "i": [
+    [
+     69,
+     69
+    ],
+    [
+     71,
+     71
+    ],
+    [
+     74,
+     74
+    ],
+    [
+     89,
+     89
+    ],
+    [
+     101,
+     101
+    ],
+    [
+     104,
+     104
+    ],
+    [
+     110,
+     110
+    ],
+    [
+     116,
+     116
+    ],
+    [
+     123,
+     123
+    ],
+    [
+     137,
+     138
+    ],
+    [
+     164,
+     164
+    ],
+    [
+     169,
+     169
+    ],
+    [
+     171,
+     171
+    ],
+    [
+     180,
+     185
+    ],
+    [
+     193,
+     196
+    ]
+   ],
+   "node": "DriveR"
+  },
+  {
+   "i": [
+    [
+     60,
+     60
+    ],
+    [
+     63,
+     63
+    ],
+    [
+     66,
+     67
+    ],
+    [
+     72,
+     73
+    ],
+    [
+     79,
+     79
+    ],
+    [
+     81,
+     81
+    ],
+    [
+     83,
+     83
+    ],
+    [
+     85,
+     85
+    ],
+    [
+     90,
+     90
+    ],
+    [
+     93,
+     93
+    ],
+    [
+     97,
+     98
+    ],
+    [
+     100,
+     100
+    ],
+    [
+     105,
+     106
+    ],
+    [
+     121,
+     122
+    ],
+    [
+     124,
+     125
+    ],
+    [
+     134,
+     136
+    ],
+    [
+     141,
+     142
+    ],
+    [
+     144,
+     144
+    ],
+    [
+     147,
+     148
+    ],
+    [
+     151,
+     151
+    ],
+    [
+     153,
+     153
+    ],
+    [
+     155,
+     155
+    ],
+    [
+     158,
+     158
+    ],
+    [
+     160,
+     160
+    ],
+    [
+     163,
+     163
+    ],
+    [
+     167,
+     167
+    ],
+    [
+     186,
+     187
+    ],
+    [
+     191,
+     191
+    ],
+    [
+     197,
+     200
+    ]
+   ],
+   "node": "Shells"
+  },
+  {
+   "i": [
+    [
+     644,
+     644
+    ]
+   ],
+   "piece": [
+    "01_Chassis_Front_Left",
+    "01_Chassis_Front_Right",
+    "01_Chassis_Back_Left",
+    "01_Chassis_Back_Right"
+   ],
+   "node": "Shells"
+  },
+  {
+   "i": [
+    [
+     62,
+     62
+    ],
+    [
+     64,
+     64
+    ],
+    [
+     70,
+     70
+    ],
+    [
+     75,
+     75
+    ],
+    [
+     88,
+     88
+    ],
+    [
+     102,
+     102
+    ],
+    [
+     107,
+     107
+    ],
+    [
+     119,
+     119
+    ],
+    [
+     126,
+     126
+    ],
+    [
+     128,
+     128
+    ],
+    [
+     131,
+     131
+    ],
+    [
+     140,
+     140
+    ],
+    [
+     143,
+     143
+    ],
+    [
+     157,
+     157
+    ],
+    [
+     161,
+     162
+    ],
+    [
+     165,
+     165
+    ],
+    [
+     178,
+     178
+    ],
+    [
+     189,
+     189
+    ],
+    [
+     311,
+     311
+    ]
+   ],
+   "node": "Lids"
+  },
+  {
+   "i": [
+    [
+     644,
+     644
+    ]
+   ],
+   "piece": [
+    "01_Chassis_Front_Left_Top",
+    "01_Chassis_Front_Right_Top",
+    "01_Chassis_Back_Left_Top",
+    "01_Chassis_Back_Right_Top"
+   ],
+   "node": "Lids"
+  },
+  {
+   "i": [
+    [
+     0,
+     2
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     6,
+     27
+    ]
+   ],
+   "node": "Posts"
+  },
+  {
+   "i": [
+    [
+     28,
+     28
+    ]
+   ],
+   "piece": [
+    "02_Rear_Angled_Support",
+    "02_Rear_Right_Angled_Support",
+    "02_Front_Left_Vertical_Support",
+    "02_Front_Right_Vertical_Support"
+   ],
+   "node": "Posts"
+  },
+  {
+   "i": [
+    [
+     43,
+     43
+    ]
+   ],
+   "node": "SignL"
+  },
+  {
+   "i": [
+    [
+     59,
+     59
+    ]
+   ],
+   "piece": [
+    "05_Sign_Holder_L"
+   ],
+   "node": "SignL"
+  },
+  {
+   "i": [
+    [
+     31,
+     31
+    ]
+   ],
+   "node": "SignR"
+  },
+  {
+   "i": [
+    [
+     59,
+     59
+    ]
+   ],
+   "piece": [
+    "05_Sign_Holder_R"
+   ],
+   "node": "SignR"
+  },
+  {
+   "i": [
+    [
+     59,
+     59
+    ]
+   ],
+   "piece": [
+    "12V Battery (GB)"
+   ],
+   "node": "Battery"
+  },
+  {
+   "i": [
+    [
+     883,
+     883
+    ]
+   ],
+   "node": "Hubs"
+  },
+  {
+   "i": [
+    [
+     884,
+     884
+    ]
+   ],
+   "piece": [
+    "Control Hub REV-31-1152",
+    "Expansion Hub"
+   ],
+   "node": "Hubs"
+  },
+  {
+   "i": [
+    [
+     884,
+     884
+    ]
+   ],
+   "piece": [
+    "08_Switch_Mount"
+   ],
+   "node": "Switch"
+  },
+  {
+   "i": [
+    [
+     29,
+     30
+    ],
+    [
+     32,
+     32
+    ],
+    [
+     35,
+     42
+    ],
+    [
+     45,
+     47
+    ],
+    [
+     49,
+     51
+    ],
+    [
+     55,
+     55
+    ],
+    [
+     57,
+     58
+    ]
+   ],
+   "node": "Hopper"
+  },
+  {
+   "i": [
+    [
+     59,
+     59
+    ]
+   ],
+   "piece": [
+    "05_Middle_Ramp",
+    "05_Side_Ramp_L",
+    "05_Side_Ramp_R"
+   ],
+   "node": "Hopper"
+  },
+  {
+   "i": [
+    [
+     33,
+     34
+    ],
+    [
+     44,
+     44
+    ],
+    [
+     48,
+     48
+    ],
+    [
+     52,
+     54
+    ],
+    [
+     56,
+     56
+    ]
+   ],
+   "node": "BackPanels"
+  },
+  {
+   "i": [
+    [
+     59,
+     59
+    ]
+   ],
+   "piece": [
+    "05_Back_Panel",
+    "05_Back_Panel2"
+   ],
+   "node": "BackPanels"
+  },
+  {
+   "i": [
+    [
+     977,
+     977
+    ]
+   ],
+   "piece": [
+    "03_Chute_Mid",
+    "03_Chute_Side_L",
+    "03_Chute_Side_R"
+   ],
+   "node": "Chute"
+  },
+  {
+   "i": [
+    [
+     899,
+     899
+    ],
+    [
+     921,
+     924
+    ],
+    [
+     935,
+     935
+    ],
+    [
+     940,
+     940
+    ],
+    [
+     942,
+     942
+    ],
+    [
+     956,
+     956
+    ],
+    [
+     958,
+     958
+    ],
+    [
+     969,
+     969
+    ],
+    [
+     972,
+     972
+    ]
+   ],
+   "node": "Ramp"
+  },
+  {
+   "i": [
+    [
+     977,
+     977
+    ]
+   ],
+   "piece": [
+    "03_Intake_Ramp",
+    "03_Motor_Mount"
+   ],
+   "node": "Ramp"
+  },
+  {
+   "i": [
+    [
+     920,
+     920
+    ],
+    [
+     941,
+     941
+    ]
+   ],
+   "node": "Pinion"
+  },
+  {
+   "i": [
+    [
+     977,
+     977
+    ]
+   ],
+   "piece": [
+    "03_Motor_Axle_Adapter",
+    "03_Motor_Washer",
+    " Socket M4x10"
+   ],
+   "node": "Pinion"
+  },
+  {
+   "i": [
+    [
+     887,
+     887
+    ],
+    [
+     893,
+     893
+    ],
+    [
+     901,
+     901
+    ],
+    [
+     908,
+     908
+    ],
+    [
+     910,
+     910
+    ],
+    [
+     912,
+     912
+    ],
+    [
+     916,
+     917
+    ],
+    [
+     929,
+     929
+    ],
+    [
+     933,
+     933
+    ],
+    [
+     948,
+     948
+    ],
+    [
+     951,
+     955
+    ],
+    [
+     959,
+     959
+    ],
+    [
+     965,
+     966
+    ],
+    [
+     970,
+     971
+    ],
+    [
+     974,
+     975
+    ]
+   ],
+   "node": "IntakeL"
+  },
+  {
+   "i": [
+    [
+     977,
+     977
+    ]
+   ],
+   "piece": [
+    "03_Intake_Side_L"
+   ],
+   "node": "IntakeL"
+  },
+  {
+   "i": [
+    [
+     889,
+     892
+    ],
+    [
+     898,
+     898
+    ],
+    [
+     900,
+     900
+    ],
+    [
+     902,
+     905
+    ],
+    [
+     911,
+     911
+    ],
+    [
+     926,
+     926
+    ],
+    [
+     932,
+     932
+    ],
+    [
+     938,
+     938
+    ],
+    [
+     943,
+     943
+    ],
+    [
+     945,
+     945
+    ],
+    [
+     949,
+     950
+    ],
+    [
+     957,
+     957
+    ],
+    [
+     960,
+     960
+    ],
+    [
+     976,
+     976
+    ]
+   ],
+   "node": "IntakeR"
+  },
+  {
+   "i": [
+    [
+     977,
+     977
+    ]
+   ],
+   "piece": [
+    "03_Intake_Side_R",
+    "52 links #25 chain"
+   ],
+   "node": "IntakeR"
+  },
+  {
+   "i": [
+    [
+     885,
+     885
+    ],
+    [
+     896,
+     896
+    ],
+    [
+     918,
+     918
+    ],
+    [
+     930,
+     930
+    ],
+    [
+     934,
+     934
+    ],
+    [
+     961,
+     961
+    ],
+    [
+     963,
+     963
+    ],
+    [
+     973,
+     973
+    ]
+   ],
+   "node": "RollerLow"
+  },
+  {
+   "i": [
+    [
+     977,
+     977
+    ]
+   ],
+   "piece": [
+    "REV 5mm Hex",
+    "03_Rubber_Band_Wheel_Low_L",
+    "03_Rubber_Band_Wheel_Low_R",
+    "03_Axle_Adapter_Low",
+    "03_Axle_Adapter_Low_R"
+   ],
+   "node": "RollerLow"
+  },
+  {
+   "i": [
+    [
+     888,
+     888
+    ],
+    [
+     894,
+     894
+    ],
+    [
+     915,
+     915
+    ],
+    [
+     925,
+     925
+    ],
+    [
+     927,
+     928
+    ],
+    [
+     937,
+     937
+    ],
+    [
+     944,
+     944
+    ],
+    [
+     964,
+     964
+    ]
+   ],
+   "node": "RollerMid"
+  },
+  {
+   "i": [
+    [
+     977,
+     977
+    ]
+   ],
+   "piece": [
+    "03_Rubber_Band_Wheel_Mid_L",
+    "03_Rubber_Band_Wheel_Mid_R",
+    "03_Axle_Adapter_Mid",
+    "03_Axle_Adapter_Mid_R"
+   ],
+   "node": "RollerMid"
+  },
+  {
+   "i": [
+    [
+     895,
+     895
+    ],
+    [
+     906,
+     907
+    ],
+    [
+     913,
+     913
+    ],
+    [
+     939,
+     939
+    ],
+    [
+     946,
+     946
+    ],
+    [
+     962,
+     962
+    ],
+    [
+     967,
+     968
+    ]
+   ],
+   "node": "RollerHigh"
+  },
+  {
+   "i": [
+    [
+     977,
+     977
+    ]
+   ],
+   "piece": [
+    "03_Rubber_Band_Wheel_High_L",
+    "03_Rubber_Band_Wheel_High_R",
+    "03_Axle_Adapter_High",
+    "03_Axle_Adapter_High_R"
+   ],
+   "node": "RollerHigh"
+  },
+  {
+   "i": [
+    [
+     886,
+     886
+    ],
+    [
+     897,
+     897
+    ],
+    [
+     909,
+     909
+    ],
+    [
+     914,
+     914
+    ],
+    [
+     919,
+     919
+    ],
+    [
+     931,
+     931
+    ],
+    [
+     936,
+     936
+    ],
+    [
+     947,
+     947
+    ]
+   ],
+   "node": "Sorter"
+  },
+  {
+   "i": [
+    [
+     977,
+     977
+    ]
+   ],
+   "piece": [
+    "03_Filter_Lip",
+    "03_Upper_Sorting_Bar"
+   ],
+   "node": "Sorter"
+  },
+  {
+   "i": [
+    [
+     847,
+     848
+    ],
+    [
+     851,
+     851
+    ],
+    [
+     858,
+     859
+    ],
+    [
+     864,
+     864
+    ],
+    [
+     870,
+     870
+    ],
+    [
+     880,
+     880
+    ]
+   ],
+   "node": "HoodL"
+  },
+  {
+   "i": [
+    [
+     882,
+     882
+    ]
+   ],
+   "piece": [
+    "07_Structure_L",
+    "07_Rubber_Band_Washer"
+   ],
+   "node": "HoodL"
+  },
+  {
+   "i": [
+    [
+     832,
+     835
+    ],
+    [
+     838,
+     839
+    ],
+    [
+     855,
+     856
+    ]
+   ],
+   "node": "HoodR"
+  },
+  {
+   "i": [
+    [
+     882,
+     882
+    ]
+   ],
+   "piece": [
+    "07_Structure_R",
+    "07_Rubber_Band_Washer2"
+   ],
+   "node": "HoodR"
+  },
+  {
+   "i": [
+    [
+     814,
+     815
+    ],
+    [
+     825,
+     825
+    ],
+    [
+     829,
+     829
+    ],
+    [
+     836,
+     836
+    ],
+    [
+     846,
+     846
+    ],
+    [
+     862,
+     863
+    ],
+    [
+     865,
+     865
+    ],
+    [
+     867,
+     867
+    ],
+    [
+     871,
+     871
+    ],
+    [
+     874,
+     874
+    ]
+   ],
+   "node": "RollerHood"
+  },
+  {
+   "i": [
+    [
+     882,
+     882
+    ]
+   ],
+   "piece": [
+    "REV 5mm Hex",
+    "07_Rubber_Band_Wheel_Pivot",
+    "07_Rubber_Band_Wheel_Pivot-2"
+   ],
+   "node": "RollerHood"
+  },
+  {
+   "i": [
+    [
+     817,
+     817
+    ],
+    [
+     819,
+     819
+    ],
+    [
+     822,
+     823
+    ],
+    [
+     827,
+     828
+    ],
+    [
+     830,
+     831
+    ],
+    [
+     840,
+     845
+    ],
+    [
+     852,
+     853
+    ],
+    [
+     866,
+     866
+    ],
+    [
+     868,
+     869
+    ],
+    [
+     872,
+     873
+    ],
+    [
+     879,
+     879
+    ]
+   ],
+   "node": "Hood"
+  },
+  {
+   "i": [
+    [
+     882,
+     882
+    ]
+   ],
+   "piece": [
+    "07_Extension_Plate_L",
+    "07_Extension_Plate_R",
+    "07_Cross_Support",
+    "56 links #25 chain"
+   ],
+   "node": "Hood"
+  },
+  {
+   "i": [
+    [
+     977,
+     977
+    ]
+   ],
+   "piece": [
+    "50 links #25 chain"
+   ],
+   "node": "Hood"
+  },
+  {
+   "i": [
+    [
+     818,
+     818
+    ],
+    [
+     821,
+     821
+    ],
+    [
+     826,
+     826
+    ],
+    [
+     837,
+     837
+    ],
+    [
+     850,
+     850
+    ],
+    [
+     857,
+     857
+    ],
+    [
+     877,
+     877
+    ],
+    [
+     881,
+     881
+    ]
+   ],
+   "node": "RollerTop"
+  },
+  {
+   "i": [
+    [
+     882,
+     882
+    ]
+   ],
+   "piece": [
+    "REV 5mm Hex 2"
+   ],
+   "node": "RollerTop"
+  },
+  {
+   "i": [
+    [
+     816,
+     816
+    ],
+    [
+     820,
+     820
+    ],
+    [
+     824,
+     824
+    ],
+    [
+     849,
+     849
+    ],
+    [
+     875,
+     876
+    ]
+   ],
+   "node": "Backs"
+  },
+  {
+   "i": [
+    [
+     854,
+     854
+    ],
+    [
+     860,
+     861
+    ],
+    [
+     878,
+     878
+    ]
+   ],
+   "node": "Flap"
+  },
+  {
+   "i": [
+    [
+     882,
+     882
+    ]
+   ],
+   "piece": [
+    "07_Flap"
+   ],
+   "node": "Flap"
+  },
+  {
+   "i": [
+    [
+     652,
+     653
+    ],
+    [
+     658,
+     659
+    ],
+    [
+     662,
+     662
+    ],
+    [
+     666,
+     666
+    ],
+    [
+     670,
+     670
+    ],
+    [
+     673,
+     674
+    ],
+    [
+     682,
+     683
+    ],
+    [
+     685,
+     685
+    ],
+    [
+     687,
+     689
+    ],
+    [
+     692,
+     694
+    ],
+    [
+     696,
+     696
+    ],
+    [
+     698,
+     698
+    ],
+    [
+     710,
+     710
+    ],
+    [
+     714,
+     714
+    ],
+    [
+     717,
+     717
+    ],
+    [
+     720,
+     720
+    ],
+    [
+     727,
+     728
+    ],
+    [
+     731,
+     731
+    ],
+    [
+     733,
+     733
+    ],
+    [
+     735,
+     735
+    ],
+    [
+     746,
+     746
+    ],
+    [
+     750,
+     750
+    ],
+    [
+     754,
+     754
+    ],
+    [
+     761,
+     761
+    ],
+    [
+     763,
+     763
+    ],
+    [
+     769,
+     773
+    ],
+    [
+     776,
+     776
+    ],
+    [
+     781,
+     781
+    ],
+    [
+     783,
+     783
+    ],
+    [
+     798,
+     798
+    ],
+    [
+     809,
+     809
+    ]
+   ],
+   "node": "Catapult"
+  },
+  {
+   "i": [
+    [
+     813,
+     813
+    ]
+   ],
+   "piece": [
+    "04_Catapult_Arm_L",
+    "04_Catapult_Arm_R",
+    "04_Elastic_Anchor_L",
+    "04_Elastic_Anchor_R",
+    "04_Pivot_Axle",
+    "04_Pivot_Axle2",
+    "04_Axle_Bearing_Cap",
+    "04_Axle_Bearing_Cap2"
+   ],
+   "node": "Catapult"
+  },
+  {
+   "i": [
+    [
+     647,
+     647
+    ],
+    [
+     650,
+     650
+    ],
+    [
+     655,
+     657
+    ],
+    [
+     664,
+     664
+    ],
+    [
+     668,
+     669
+    ],
+    [
+     672,
+     672
+    ],
+    [
+     676,
+     678
+    ],
+    [
+     684,
+     684
+    ],
+    [
+     690,
+     690
+    ],
+    [
+     702,
+     705
+    ],
+    [
+     707,
+     707
+    ],
+    [
+     713,
+     713
+    ],
+    [
+     718,
+     718
+    ],
+    [
+     721,
+     721
+    ],
+    [
+     723,
+     725
+    ],
+    [
+     730,
+     730
+    ],
+    [
+     738,
+     738
+    ],
+    [
+     743,
+     743
+    ],
+    [
+     747,
+     747
+    ],
+    [
+     753,
+     753
+    ],
+    [
+     756,
+     756
+    ],
+    [
+     759,
+     760
+    ],
+    [
+     766,
+     766
+    ],
+    [
+     768,
+     768
+    ],
+    [
+     775,
+     775
+    ],
+    [
+     777,
+     777
+    ],
+    [
+     779,
+     780
+    ],
+    [
+     784,
+     785
+    ],
+    [
+     787,
+     789
+    ],
+    [
+     792,
+     792
+    ],
+    [
+     794,
+     795
+    ],
+    [
+     807,
+     807
+    ],
+    [
+     812,
+     812
+    ]
+   ],
+   "node": "CatL"
+  },
+  {
+   "i": [
+    [
+     813,
+     813
+    ]
+   ],
+   "piece": [
+    "04_Catapult_Main_Body_L",
+    "04_Motor_Mount_L"
+   ],
+   "node": "CatL"
+  },
+  {
+   "i": [
+    [
+     645,
+     646
+    ],
+    [
+     648,
+     649
+    ],
+    [
+     651,
+     651
+    ],
+    [
+     660,
+     660
+    ],
+    [
+     667,
+     667
+    ],
+    [
+     675,
+     675
+    ],
+    [
+     679,
+     681
+    ],
+    [
+     691,
+     691
+    ],
+    [
+     695,
+     695
+    ],
+    [
+     697,
+     697
+    ],
+    [
+     700,
+     701
+    ],
+    [
+     711,
+     711
+    ],
+    [
+     715,
+     715
+    ],
+    [
+     719,
+     719
+    ],
+    [
+     722,
+     722
+    ],
+    [
+     736,
+     736
+    ],
+    [
+     739,
+     740
+    ],
+    [
+     742,
+     742
+    ],
+    [
+     744,
+     745
+    ],
+    [
+     749,
+     749
+    ],
+    [
+     752,
+     752
+    ],
+    [
+     758,
+     758
+    ],
+    [
+     765,
+     765
+    ],
+    [
+     767,
+     767
+    ],
+    [
+     774,
+     774
+    ],
+    [
+     778,
+     778
+    ],
+    [
+     782,
+     782
+    ],
+    [
+     791,
+     791
+    ],
+    [
+     793,
+     793
+    ],
+    [
+     796,
+     797
+    ],
+    [
+     799,
+     799
+    ],
+    [
+     801,
+     804
+    ],
+    [
+     806,
+     806
+    ],
+    [
+     808,
+     808
+    ]
+   ],
+   "node": "CatR"
+  },
+  {
+   "i": [
+    [
+     813,
+     813
+    ]
+   ],
+   "piece": [
+    "04_Catapult_Main_Body_R",
+    "04_Motor_Mount_R"
+   ],
+   "node": "CatR"
+  },
+  {
+   "i": [
+    [
+     3,
+     3
+    ],
+    [
+     654,
+     654
+    ]
+   ],
+   "node": "AnchorL"
+  },
+  {
+   "i": [
+    [
+     813,
+     813
+    ]
+   ],
+   "piece": [
+    "04_Lower_Anchor"
+   ],
+   "node": "AnchorL"
+  },
+  {
+   "i": [
+    [
+     5,
+     5
+    ],
+    [
+     686,
+     686
+    ]
+   ],
+   "node": "AnchorR"
+  },
+  {
+   "i": [
+    [
+     813,
+     813
+    ]
+   ],
+   "piece": [
+    "04_Lower_Anchor2"
+   ],
+   "node": "AnchorR"
+  },
+  {
+   "i": [
+    [
+     661,
+     661
+    ],
+    [
+     665,
+     665
+    ],
+    [
+     706,
+     706
+    ],
+    [
+     709,
+     709
+    ],
+    [
+     737,
+     737
+    ],
+    [
+     748,
+     748
+    ],
+    [
+     755,
+     755
+    ],
+    [
+     757,
+     757
+    ],
+    [
+     762,
+     762
+    ],
+    [
+     786,
+     786
+    ],
+    [
+     790,
+     790
+    ],
+    [
+     810,
+     810
+    ]
+   ],
+   "node": "CatPinL"
+  },
+  {
+   "i": [
+    [
+     671,
+     671
+    ],
+    [
+     708,
+     708
+    ],
+    [
+     712,
+     712
+    ],
+    [
+     716,
+     716
+    ],
+    [
+     726,
+     726
+    ],
+    [
+     729,
+     729
+    ],
+    [
+     732,
+     732
+    ],
+    [
+     741,
+     741
+    ],
+    [
+     764,
+     764
+    ],
+    [
+     800,
+     800
+    ],
+    [
+     805,
+     805
+    ],
+    [
+     811,
+     811
+    ]
+   ],
+   "node": "CatPinR"
+  },
+  {
+   "i": [
+    [
+     130,
+     130
+    ],
+    [
+     133,
+     133
+    ],
+    [
+     980,
+     980
+    ],
+    [
+     985,
+     985
+    ],
+    [
+     989,
+     989
+    ],
+    [
+     992,
+     992
+    ],
+    [
+     996,
+     997
+    ],
+    [
+     999,
+     999
+    ]
+   ],
+   "node": "ArmMountL"
+  },
+  {
+   "i": [
+    [
+     1003,
+     1003
+    ]
+   ],
+   "piece": [
+    "06_Servo_Mount_L"
+   ],
+   "node": "ArmMountL"
+  },
+  {
+   "i": [
+    [
+     145,
+     145
+    ],
+    [
+     156,
+     156
+    ],
+    [
+     978,
+     978
+    ],
+    [
+     986,
+     986
+    ],
+    [
+     993,
+     995
+    ],
+    [
+     998,
+     998
+    ],
+    [
+     1001,
+     1001
+    ]
+   ],
+   "node": "ArmMountR"
+  },
+  {
+   "i": [
+    [
+     1003,
+     1003
+    ]
+   ],
+   "piece": [
+    "06_Servo_Mount_R"
+   ],
+   "node": "ArmMountR"
+  },
+  {
+   "i": [
+    [
+     979,
+     979
+    ],
+    [
+     981,
+     984
+    ],
+    [
+     987,
+     988
+    ],
+    [
+     990,
+     991
+    ],
+    [
+     1000,
+     1000
+    ],
+    [
+     1002,
+     1002
+    ]
+   ],
+   "node": "FlowerArm"
+  },
+  {
+   "i": [
+    [
+     1003,
+     1003
+    ]
+   ],
+   "piece": [
+    "06_Arm_Left",
+    "06_Arm_Right",
+    "Fiberglass Rod"
+   ],
+   "node": "FlowerArm"
+  }
+ ]
+}

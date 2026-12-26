@@ -62,43 +62,43 @@
       "assets": [
         {
           "file": "public/robots/enel-32717/assembly-97.mp4",
-          "bytes": 1516105,
-          "sha256": "20896867891433e46af25196711cbd83677a6fc136c0edb6e23a3983ab03b7f9"
+          "bytes": 1552423,
+          "sha256": "4ad1f74cdf6dcb80a671b3ff07a5628f6399daecb8c03e55413fabcfd75ed958"
         },
         {
           "file": "public/robots/enel-32717/assembly-97.webp",
-          "bytes": 52396,
-          "sha256": "cc4f8e79eaedf09ce74ad3599c8f31a37eff28290e99cabfb979214e0924a15f"
+          "bytes": 53226,
+          "sha256": "7c998b669e5115957a595a047d95c3b784b5afd0496483fb742699af571dcb0f"
         },
         {
           "file": "public/robots/enel-32717/drivetrain.webp",
-          "bytes": 120670,
-          "sha256": "e9923c51efee35cb71308411758539bfd2a731e2b3b546c266e01b4d801971e0"
+          "bytes": 122460,
+          "sha256": "38bfddae41af68383534e4d4faa1047e1a5fbacc7a2052ff88d27f55a04704c9"
         },
         {
           "file": "public/robots/enel-32717/exploded.webp",
-          "bytes": 313060,
-          "sha256": "b946e7fd63a4b973553f88a35d2091d82989b41a5094d4f6c12168f2ccf11933"
+          "bytes": 315004,
+          "sha256": "bbd1faf47fb7067922a58bbe8e00b860282599842a0d18a6070868129e94ec84"
         },
         {
           "file": "public/robots/enel-32717/front.webp",
-          "bytes": 233258,
-          "sha256": "093708f4ff9d53e3d3da2e5ed92792e89379bb40935dc552d8454883f8a8133d"
+          "bytes": 234114,
+          "sha256": "83a1aee7bebdb4911972d3c2da4dd37cb573511cc569441086abc956ec6b4e2f"
         },
         {
           "file": "public/robots/enel-32717/intake.webp",
-          "bytes": 153938,
-          "sha256": "266d811a2b4891787b55ef45b53d4943de84b5f629fed97157ac74917cfd71ce"
+          "bytes": 155930,
+          "sha256": "aff2ba8358e0c037cd5148bb2d2fb1ed11e61c933dbe5c6318a46ceeb648d4a9"
         },
         {
           "file": "public/robots/enel-32717/lineup.webp",
-          "bytes": 159494,
-          "sha256": "cd692f70b7f264ae5c705294675fb8451a8c7c247da28e32fbbc54ffc2cb6879"
+          "bytes": 157858,
+          "sha256": "2f7503f3d53e0fed4a3e7929ccb43d4f5da1c4e4ee13bf9446ec53edb79d4195"
         },
         {
           "file": "public/robots/enel-32717/rear.webp",
-          "bytes": 134504,
-          "sha256": "d8683bd1f3a405a8b780cf9bc083c00916503b90c391655e95f53b5980f7b43f"
+          "bytes": 135150,
+          "sha256": "25ba8e243100c49241cd179b9e7be9f2ac881badaf4fd54f1b9d1c4b1075dcd0"
         },
         {
           "file": "public/robots/enel-32717/robot-std.glb",
@@ -107,23 +107,23 @@
         },
         {
           "file": "public/robots/enel-32717/shooter.webp",
-          "bytes": 100538,
-          "sha256": "0b344a40ee829a539e645442e8ee1b90d4e5ab0716deccf52dae7a9e6d53af2f"
+          "bytes": 100680,
+          "sha256": "64a39dd970ec367de146e01e47fc999e22bdd684d8525ab0e4d889c8d6595449"
         },
         {
           "file": "public/robots/enel-32717/side.webp",
-          "bytes": 61970,
-          "sha256": "503bd1a0da526a58ca3f6dc98c920fd619403c6998a09d59c2169bec9be9ceb3"
+          "bytes": 62730,
+          "sha256": "da1f2e3c20c19fdb5d95d0428003ca279d3a8374840077c7ed2d32a9d406419d"
         },
         {
           "file": "public/robots/enel-32717/top.webp",
-          "bytes": 239096,
-          "sha256": "60e0584ab747803079820d6513e9895171fc6b170ba02ab364ed0b47f3c136f1"
+          "bytes": 241498,
+          "sha256": "83cee11ddfc85fbd14f62427a1991b3949bd058ceb4db8de55c5e381a2ff2bd7"
         },
         {
           "file": "public/robots/enel-32717/turret.webp",
-          "bytes": 120870,
-          "sha256": "a581512d4dc8d4327475c2f4c4e164ac867b6d3f316f01a1bfe7fe3f39e26df0"
+          "bytes": 119264,
+          "sha256": "e7ecfcb021e16e71c42b0b738a9e077cc69be236b88f1d786128470ca6b10a16"
         }
       ]
     },
@@ -196,23 +196,18 @@
       "assets": [
         {
           "file": "public/robots/vespa-19705/exploded.webp",
-          "bytes": 462080,
-          "sha256": "c7b3a02dc2084f5a93cf3a3deea2abbc7c091067657e4ee5149f9bac9830dfc2"
+          "bytes": 461076,
+          "sha256": "ecb1753005b9c88175f7d1dae1b5573c6497fbb56cf4b0e734a45243abc2a7aa"
         },
         {
           "file": "public/robots/vespa-19705/front.webp",
-          "bytes": 284206,
-          "sha256": "868308790a4a716a61c4b583eee95b99215b0d15c5b35be17c6912b7eb90c92b"
+          "bytes": 284982,
+          "sha256": "8393fa605051b635b474b922527ba359ee3ad3b9c9e6aa80362af9de690ae164"
         },
         {
           "file": "public/robots/vespa-19705/lineup.webp",
-          "bytes": 190004,
-          "sha256": "1cf67de051c230aebdde00e64a93475eed33af1e90e60424aeb9b86e0699c722"
-        },
-        {
-          "file": "public/robots/vespa-19705/rear.webp",
-          "bytes": 80548,
-          "sha256": "aa463aaabc619c5040353c178a47f6ca79ea93ea2f99d6003cacf21fce6f27d7"
+          "bytes": 191306,
+          "sha256": "25d52362f15ae333d9625dd048ae246c1eb865de0f58cd446bf747583d157ffe"
         },
         {
           "file": "public/robots/vespa-19705/robot-std.glb",
@@ -290,18 +285,18 @@
       "assets": [
         {
           "file": "public/robots/ri3d-19705/exploded.webp",
-          "bytes": 356870,
-          "sha256": "24ac6837fb6ee818c227dce57b6efbba701b2530de3e082d4d3da965a6407ce7"
+          "bytes": 361016,
+          "sha256": "6d5c08f45c39e46ff6fb5290b444447d4f5739e367266b6265f5907d259e06fa"
         },
         {
           "file": "public/robots/ri3d-19705/front.webp",
-          "bytes": 238944,
-          "sha256": "bd37680327387ea7131dd43818abc7bcae8bd58907715974dbe4ad5d78990040"
+          "bytes": 241676,
+          "sha256": "003d1c83494376d02ad5e7fbc948791ae9e936707d8b52f4cc6f251f80bb21ad"
         },
         {
           "file": "public/robots/ri3d-19705/lineup.webp",
-          "bytes": 159416,
-          "sha256": "e7493e954fabe2200d273f98e05af340f55dc4e98c07b03d34b5c3189804fc22"
+          "bytes": 162796,
+          "sha256": "ad09643319825dabac89056ca39d6682012e4d2227de46ec5aa4f67813767fef"
         },
         {
           "file": "public/robots/ri3d-19705/robot-std.glb",
@@ -379,18 +374,18 @@
       "assets": [
         {
           "file": "public/robots/artemis-19705/exploded.webp",
-          "bytes": 443638,
-          "sha256": "197166ae776bc13ae7573b148940d5b2bbd5a76cba14468c430bbdab2d167ec1"
+          "bytes": 445194,
+          "sha256": "f5c0b7a87949a4bf80317db6dfd451405fa27051b9a8ac523decaefc93559578"
         },
         {
           "file": "public/robots/artemis-19705/front.webp",
-          "bytes": 243382,
-          "sha256": "d1666e4f3b19a02799b35bdf1dddf54a253457687ca76f910f6b18af8b7efafb"
+          "bytes": 246172,
+          "sha256": "77386b314ee2ef2dce8a851b6b189a15bd42fc521279ffef7bf32b244f51da86"
         },
         {
           "file": "public/robots/artemis-19705/lineup.webp",
-          "bytes": 165902,
-          "sha256": "42786f278c7173523c7b3bb2489f09521600f49b88bf7f20fc96ae5322f02e6a"
+          "bytes": 167354,
+          "sha256": "1fb0787d97c2bacc2ff2883a1c17d6be54eb2a3f058073e8830ceff9afc81616"
         },
         {
           "file": "public/robots/artemis-19705/robot-std.glb",
@@ -460,18 +455,18 @@
       "assets": [
         {
           "file": "public/robots/overturn-16095/exploded.webp",
-          "bytes": 390822,
-          "sha256": "92e78204f6235dfc467e1a5ae757996a7bf97b269c2ad9fcdc81fd6f2b13b687"
+          "bytes": 397246,
+          "sha256": "49d22493ebd8de5b950ca90d9e0134aa6bb9f1398a85e805f0caace48b96e56c"
         },
         {
           "file": "public/robots/overturn-16095/front.webp",
-          "bytes": 247538,
-          "sha256": "7f5ae906fc86016c4625006933d14e19041a22341e669c762a336cec6c81d637"
+          "bytes": 250120,
+          "sha256": "6613a96a38e5c0ccc0aa5de81ed62bd2f63e9c9f4208cb8f4d4f03c272e43c9e"
         },
         {
           "file": "public/robots/overturn-16095/lineup.webp",
-          "bytes": 147836,
-          "sha256": "a102afd8d377f221fe4031465296ef0ee865a676322be6ff29f886d6c29698fe"
+          "bytes": 158866,
+          "sha256": "5ff36f7673a427c4a748494321ebb944f382df90115eb161a804783afa942940"
         },
         {
           "file": "public/robots/overturn-16095/robot-std.glb",
@@ -541,23 +536,23 @@
       "assets": [
         {
           "file": "public/robots/cypher-23511/exploded.webp",
-          "bytes": 564682,
-          "sha256": "eb4804eec57ca8332410509c8e3510ebc46a256b72fb3feb2bc2eb211ad94540"
+          "bytes": 576168,
+          "sha256": "28f4d9010ea265e839076b2a4f7d970e0c3865b979182613b9ac02cfb6ca1e42"
         },
         {
           "file": "public/robots/cypher-23511/front.webp",
-          "bytes": 359402,
-          "sha256": "3a63706149c0cb62eda659a5c1b1d2d8f47e77ed6e5edd9d453faa6d6e50e928"
+          "bytes": 371962,
+          "sha256": "a2f57565017a3e54dc02dce38a4f1197660df80f9f62a568b708083463beef13"
         },
         {
           "file": "public/robots/cypher-23511/lineup.webp",
-          "bytes": 211856,
-          "sha256": "c77d4f3ffe15b5e5b60c199b9b20e40fe17b026246d722c2968715f844cf2806"
+          "bytes": 220260,
+          "sha256": "01f2ce90b3ddb04adadd6dcaefa8cfe84cf8c77a6b70848351abf2f5e559ef75"
         },
         {
           "file": "public/robots/cypher-23511/rear.webp",
-          "bytes": 274182,
-          "sha256": "e1d4bdc7435af233f4f51d049c55e9a166007dd4259446c2a6218005fcf0742a"
+          "bytes": 283386,
+          "sha256": "2493c0a449ccf1f5e5a345fc0d4d5b3f5912dfc4840f8a599f5f951579235c8e"
         },
         {
           "file": "public/robots/cypher-23511/robot-std.glb",
@@ -634,18 +629,18 @@
       "assets": [
         {
           "file": "public/robots/sideswipe-24310/exploded.webp",
-          "bytes": 501846,
-          "sha256": "c271973827c0b8c64937a78cd5f72c6829c93903a675cbda8a1f4f0d89dc0522"
+          "bytes": 505796,
+          "sha256": "f76b2180f77abf0c723de3b90ccd6352335fb9d90f2601f65d24df9473077a2c"
         },
         {
           "file": "public/robots/sideswipe-24310/front.webp",
-          "bytes": 265986,
-          "sha256": "b84a05e035f722ed53e58d19e9fdc9519e3715473c2096e657db7bff27b9e1ad"
+          "bytes": 267122,
+          "sha256": "54e98b0a1975464ca7be5e9ddc79478d38d3abb04d47ef1fdc8b09a80e6f5674"
         },
         {
           "file": "public/robots/sideswipe-24310/lineup.webp",
-          "bytes": 171972,
-          "sha256": "69aa71aa63768c507fe964fd71f175235a52986f419056a27be440b1ff59ad78"
+          "bytes": 172218,
+          "sha256": "f2bd5133c5451f7f61126cb4d472207ad76afdc76965f0b6b9cc10bc634da9f9"
         },
         {
           "file": "public/robots/sideswipe-24310/robot-std.glb",
@@ -730,18 +725,18 @@
       "assets": [
         {
           "file": "public/robots/cicada-matrix-31678/exploded.webp",
-          "bytes": 249362,
-          "sha256": "2ff06b03cd08c7ceb4af1001f5b72dfb1ab57e06766a398ed37e1a780e3097b9"
+          "bytes": 252856,
+          "sha256": "c0b5017519328269e10a0fceb3ed1c57cb19ef17fe0519e5d983f0af9468c584"
         },
         {
           "file": "public/robots/cicada-matrix-31678/front.webp",
-          "bytes": 175190,
-          "sha256": "35f723c6114ed2832d438d52bc88a1dead59c986f1ca9fc3b80d5a5eb9c5e939"
+          "bytes": 179206,
+          "sha256": "51cf2e5cbe1df6d7c72f3c264f55b88580c94bf267d997e0fa6be5ef8d820a81"
         },
         {
           "file": "public/robots/cicada-matrix-31678/lineup.webp",
-          "bytes": 134554,
-          "sha256": "1105c3a6681de6a56c5455f10abd81d44f092a62fd6e4900d4229c28578a7178"
+          "bytes": 137036,
+          "sha256": "9d38e82c086cfdeac28f9dda7c161c192a0432dc0b3c77bd6d58bd34f2c01aba"
         },
         {
           "file": "public/robots/cicada-matrix-31678/robot-std.glb",
@@ -818,18 +813,18 @@
       "assets": [
         {
           "file": "public/robots/crabby-9384/exploded.webp",
-          "bytes": 385130,
-          "sha256": "1d2de239417052cd9769f2c0d4de8769db4e851306ef5e2acbea7f13b2ab4ba4"
+          "bytes": 392154,
+          "sha256": "53397731eefb9ae3f9eeec82872e6244bd21f8369f9f4401b2861d1cfce38989"
         },
         {
           "file": "public/robots/crabby-9384/front.webp",
-          "bytes": 244064,
-          "sha256": "cb1407424f8d37abaf17772ac2d4366695adabe44f8cc5da0ab32ce2e157480c"
+          "bytes": 246030,
+          "sha256": "2adc54d4db2bb582553b470d9642185cba12a517927884ca0be61b17f8eba165"
         },
         {
           "file": "public/robots/crabby-9384/lineup.webp",
-          "bytes": 186806,
-          "sha256": "24f696dc6ccfde8af730974cd73110a4b0c150311e4df216f7af86b4e88da111"
+          "bytes": 189794,
+          "sha256": "2364d4b8093e4a6bf32aae6b2d3550ae687082354353ba7322cda6691822bd3d"
         },
         {
           "file": "public/robots/crabby-9384/robot-std.glb",
@@ -840,7 +835,7 @@
     },
     {
       "slug": "everybot-118",
-      "onSite": false,
+      "onSite": true,
       "by": "Robonauts FTC Everybot (project of FRC 118)",
       "source": {
         "page": "https://cad.onshape.com/documents/c40bc43ecc02e7dfec90dc2c/w/9992f4c6dc5bd529d4dfe21f/e/055657638df373143b51c6b2",
@@ -856,7 +851,68 @@
             "checked": "2026-12-26"
           }
         ]
-      }
+      },
+      "robot": "Everybot",
+      "revision": "CAD exported 25 December 2026",
+      "teams": "Robonauts Everybot (FRC 118)",
+      "season": "BIOBUZZ 2026–27",
+      "published": "2026-10-21",
+      "retrieved": "2026-12-25",
+      "conversion": {
+        "spec": "cad/robots/everybot-118.json",
+        "partsInCad": 1004,
+        "uniqueParts": 91,
+        "sizeMm": [
+          454,
+          447,
+          577
+        ],
+        "tessellation": {
+          "linearMm": 0.12,
+          "angularRad": 0.35,
+          "triangles": 9746013
+        },
+        "studio": {
+          "errorLimitMm": 0.05,
+          "uniqueTriangles": 578918
+        },
+        "web": {
+          "std": {
+            "triangles": 193375,
+            "sourceTriangles": 1617448,
+            "partsInCad": 1074,
+            "tooSmall": 268,
+            "simplified": 253548,
+            "errorLimitMm": 0.6,
+            "largestErrorMm": 0.6,
+            "draws": 43,
+            "finishes": 57,
+            "bytes": 2195224
+          }
+        }
+      },
+      "assets": [
+        {
+          "file": "public/robots/everybot-118/exploded.webp",
+          "bytes": 361082,
+          "sha256": "a2f0cd61d70e5b35e113a2c406aacc9532d2d1655e7d9b8e5a0ca2fbcceb87db"
+        },
+        {
+          "file": "public/robots/everybot-118/front.webp",
+          "bytes": 235658,
+          "sha256": "ed2f32cdd00b91b92286f289e8d489aa8742e4ae3ee81cb04cd8039ab998d2ef"
+        },
+        {
+          "file": "public/robots/everybot-118/lineup.webp",
+          "bytes": 184028,
+          "sha256": "79e057838866569b708739fa9ccf88a0e5482acadcb541df0f836a97c0960dba"
+        },
+        {
+          "file": "public/robots/everybot-118/robot-std.glb",
+          "bytes": 2195224,
+          "sha256": "40a1d45c54ce59bea4f0d98fe6fc869b4a364b1d0db69314163d5bab7f93cf25"
+        }
+      ]
     }
   ]
 }

@@ -3,12 +3,13 @@
 //   slow  a stand-in for a school laptop: processor slowed 4 times, 10 Mbit/s, 40 ms. The graphics chip is not slowed.
 //   soft  the worst case: no graphics chip, the processor draws every pixel (SwiftShader), 1366 x 768. MORPH shows
 //         photographs there and asks first, so this measures the visitor who switches 3D on anyway.
+// ONLY="home,lab" measures those pages, OUT=<file> writes elsewhere. Both are for putting an older version next to this one.
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { loadavg } from "node:os";
 import { chromium } from "@playwright/test";
 
-const base = process.argv[2] ?? "http://localhost:3000", mode = process.argv[3] ?? "fast", file = "docs/performance.json";
+const base = process.argv[2] ?? "http://localhost:3000", mode = process.argv[3] ?? "fast", file = process.env.OUT ?? "docs/performance.json", only = process.env.ONLY?.split(",");
 const PAGES = [
   ["home", "/en"], ["robots", "/en/robots"], ["robot", "/en/robots/enel-32717"], ["mechanism", "/en/explore/single-turret"],
   ["compare robots", "/en/compare?q=robots&a=enel-32717&b=vespa-19705"], ["compare principles", "/en/compare?q=sorting&a=passive-sorting&b=active-sorting"],
@@ -19,7 +20,7 @@ const kb = (n) => Math.round(n / 1024);
 const out = {}, before = loadavg()[0];
 const soft = mode === "soft", slow = mode === "slow";
 const browser = await chromium.launch({ channel: "chrome", args: soft ? ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] : ["--use-angle=metal"] });
-for (const [name, path] of soft ? PAGES.filter(([n]) => ["home", "robot", "compare robots"].includes(n)) : PAGES) {
+for (const [name, path] of PAGES.filter(([n]) => (only ? only.includes(n) : !soft || ["home", "robot", "compare robots"].includes(n)))) {
   const ctx = await browser.newContext({ viewport: slow || soft ? { width: 1366, height: 768 } : { width: 1440, height: 900 }, deviceScaleFactor: slow || soft ? 1 : 2 });
   const page = await ctx.newPage(), cdp = await ctx.newCDPSession(page);
   await cdp.send("Network.enable");

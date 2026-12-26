@@ -33,6 +33,12 @@
   min-height: 0;
   margin-inline: 4vw -4vw;
 }
+/* A long robot reaches far to the left when it raises an arm or turns, and a tall one reaches up to the name. */
+@media (min-width: 861px) {
+  .viewer[data-large] .view {
+    margin: 6svh -6vw 0 6vw;
+  }
+}
 .parts {
   grid-area: 1 / 2;
   position: relative;

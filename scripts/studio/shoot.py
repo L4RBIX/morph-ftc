@@ -27,7 +27,8 @@ DEFAULTS = {
     "rear": {"az": 218, "el": 18, "size": [2400, 1600]},
     "side": {"az": 90, "el": 0.5, "size": [2400, 1400], "lens": 200},
     "top": {"az": 0.01, "el": 89.9, "size": [2000, 2000], "lens": 200},
-    "lineup": {"az": 32, "el": 9, "size": [1760, 1400], "tone": "light", "scale": 2200},
+    # room: rows added above and below without moving the camera, for a raised tower and for arms that reach forward.
+    "lineup": {"az": 32, "el": 9, "size": [1760, 1400], "tone": "light", "scale": 2200, "room": [120, 40]},
 }
 shots = {**DEFAULTS, **spec.get("shots", {})}
 
@@ -102,7 +103,11 @@ def main():
         else:
             mid, dist = fit(s, corners(), fov, w / h)
             dist *= s.get("margin", 1.1)
-        studio.camera(studio.orbit(s["az"], s["el"], dist, mid), mid, lens, s.get("shift", (0, 0)))
+        above, below = s.get("room", (0, 0))
+        side, rise = s.get("shift", (0, 0))
+        h += above + below
+        assert w >= h or not (above or below), "the lens measures the longer side"
+        studio.camera(studio.orbit(s["az"], s["el"], dist, mid), mid, lens, (side, rise + (above - below) / 2 / w))
         if s.get("blur"):
             cam = bpy.context.scene.camera.data
             cam.dof.use_dof, cam.dof.focus_distance, cam.dof.aperture_fstop = True, dist, s["blur"]

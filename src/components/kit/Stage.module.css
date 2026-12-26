@@ -17,14 +17,16 @@
   scale: 0.8;
   transition: opacity 360ms var(--ease);
 }
-/* A photograph fills 90% of the frame. The live camera uses the same number, so the two line up to the pixel. */
+/* The live camera works with the same two numbers, so photograph and model line up to the pixel. */
 .photo {
   position: absolute;
-  inset: 5%;
-  width: 90%;
-  height: 90%;
-  object-fit: contain;
-  scale: var(--size, 1);
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: min(100cqw * var(--across), 100cqh * var(--up));
+  max-width: none;
+  height: auto;
+  aspect-ratio: var(--shape);
   transition: opacity 500ms var(--ease);
 }
 .photo[data-part="true"] {

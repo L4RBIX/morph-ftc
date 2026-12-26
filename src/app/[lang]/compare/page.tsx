@@ -8,13 +8,13 @@ import s from "@/components/compare/compare.module.css";
 import { Notes } from "@/components/notes/Notes";
 import { FAMILY } from "@/content/families";
 import { notesOn } from "@/content/fieldnotes";
-import { creditOf, CYCLE, DRIVE, factsOf, GROUP, HOOD, INTAKE, LAUNCHER, type GroupId, type Robot } from "@/content/robots";
+import { creditOf, CYCLE, DRIVE, factsOf, framed, GROUP, HOOD, INTAKE, LAUNCHER, type GroupId, type Robot } from "@/content/robots";
 import { FAMILIES, type Architecture, type Claim } from "@/content/types";
 import { UI } from "@/content/ui";
 import { formatNumber, isLocale, resolve } from "@/lib/i18n";
 import { choices, readLook, readPair, type Pick, type Question } from "@/lib/pair";
 import { pageMeta } from "@/lib/site";
-import { stillWidth } from "@/three/robot/still";
+import { sideBySide } from "@/three/robot/still";
 
 type Props = { params: Promise<{ lang: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 
@@ -39,8 +39,8 @@ export default async function Page({ params, searchParams }: Props) {
 
   // The same mechanism carries the same number on both sides.
   const numbered = whole ? ORDER.filter((g) => [a, b].some((x) => x.robot!.groups.some((r) => r.id === g))) : [];
-  // The photographs leave air around a robot; here the wider one may fill its side.
-  const widest = whole ? Math.max(stillWidth(a.id), stillWidth(b.id)) / 1.24 : 1;
+  // The names above and the captions below reach a little into the stage.
+  const fits = whole ? sideBySide([a, b].map((x) => framed(x.id)), [0.84, 0.86]) : null;
   const side = ({ id, robot, arch: principle, groups }: Pick): Side => {
     if (!robot)
       return {
@@ -51,7 +51,6 @@ export default async function Page({ params, searchParams }: Props) {
         subject: { concept: principle!.id },
         parts: resolve(principle!.parts, lang),
         stages: principle!.stages.map((t) => t[lang]),
-        size: 1,
       };
     const seen = robot.groups.filter((g) => !groups || groups.includes(g.id));
     return {
@@ -62,7 +61,7 @@ export default async function Page({ params, searchParams }: Props) {
       subject: { robot: id, focus: groups ?? null, family: whole ? undefined : principle!.family },
       parts: seen.map((g) => ({ id: g.id, name: GROUP[g.id][lang], note: g.note[lang], n: whole ? numbered.indexOf(g.id) + 1 : undefined })),
       stages: principle ? principle.stages.map((t) => t[lang]) : robot.cycle.map((t, i) => (robot.stages ? `${robot.stages[i][lang]}. ${t[lang]}` : t[lang])),
-      size: whole ? (0.92 * stillWidth(id)) / widest : 1,
+      fit: fits?.[id === a.id ? 0 : 1],
     };
   };
   const questions: QuestionChoice[] = (["robots", ...FAMILIES] as Question[]).map((q) => ({

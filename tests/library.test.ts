@@ -1,9 +1,10 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { ARCHITECTURES, byId } from "@/content/architectures";
 import { NOTES } from "@/content/fieldnotes";
-import { creditOf, factsOf, resultsOf, ROBOTS, showing, type Robot } from "@/content/robots";
+import { creditOf, factsOf, framed, resultsOf, ROBOTS, showing, type Robot } from "@/content/robots";
 import { ARCHITECTURE_IDS, FAMILIES } from "@/content/types";
 import { DEFAULT_ANSWERS, recommend } from "@/lib/builder";
 import { LOCALES } from "@/lib/i18n";
@@ -14,6 +15,7 @@ import { FAMILY_SPAN, MOTIONS, SETUP, spanned } from "@/three/robot/moves";
 import cameras from "@/three/robot/cameras.json";
 import models from "@/three/robot/models.json";
 import type { Hands } from "@/three/robot/Rig";
+import { sideBySide, STILL, stillWidth } from "@/three/robot/still";
 
 const PUBLIC = join(import.meta.dirname, "../public");
 /** Names and extras of every node in a model, read from the JSON chunk of the GLB. */
@@ -167,6 +169,47 @@ describe("evidence for the builder", () => {
       expect(n.url, n.text.en).toMatch(/^https:\/\//);
       for (const lang of LOCALES) expect(n.text[lang].trim()).not.toBe("");
       for (const id of n.about) expect(byId(id), id).toBeTruthy();
+    }
+  });
+});
+
+describe("photographs", () => {
+  it.each(ROBOTS.flatMap((r) => ["front", "lineup", "exploded"].map((shot) => [r.slug, shot])))("%s, %s: nothing is cut off at the edge", async (slug, shot) => {
+    const { data, info } = await sharp(join(PUBLIC, "robots", slug, `${shot}.webp`)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    const { width: w, height: h } = info, solid = (x: number, y: number) => data[(y * w + x) * 4 + 3] > 250;
+    let touching = 0;
+    for (let x = 0; x < w; x++) touching += Number(solid(x, 0)) + Number(solid(x, h - 1));
+    for (let y = 0; y < h; y++) touching += Number(solid(0, y)) + Number(solid(w - 1, y));
+    expect(touching).toBe(0);
+  });
+});
+
+describe("two robots side by side", () => {
+  const room = [0.84, 0.86] as const;
+  it("stand at one scale and leave the words alone, whatever the shape of the stage", () => {
+    for (const a of ROBOTS)
+      for (const b of ROBOTS) {
+        if (a === b) continue;
+        const pair = [framed(a.slug), framed(b.slug)], fits = sideBySide(pair, room);
+        for (const [w, h] of [[720, 640], [683, 470], [390, 230], [960, 900], [500, 900]]) {
+          const drawn = pair.map(({ slug, box }, i) => {
+            const wide = Math.min(w * fits[i][0], h * fits[i][1]), high = (wide * STILL[slug].size[1]) / STILL[slug].size[0];
+            return { scale: wide / stillWidth(slug), across: 2 * wide * Math.max(0.5 - box[0], box[2] - 0.5), up: 2 * high * Math.max(0.5 - box[1], box[3] - 0.5) };
+          });
+          expect(drawn[0].scale).toBeCloseTo(drawn[1].scale, 6);
+          for (const d of drawn) {
+            expect(d.across).toBeLessThanOrEqual(w * room[0] + 1e-6);
+            expect(d.up).toBeLessThanOrEqual(h * room[1] + 1e-6);
+          }
+        }
+      }
+  });
+  it("knows where every robot ends in its photograph", () => {
+    for (const r of ROBOTS) {
+      const [left, top, right, bottom] = framed(r.slug).box;
+      expect(right - left, r.slug).toBeGreaterThan(0.4);
+      expect(bottom - top, r.slug).toBeGreaterThan(0.4);
+      expect(Math.min(left, top, 1 - right, 1 - bottom), `${r.slug} touches the edge of its photograph`).toBeGreaterThan(0);
     }
   });
 });

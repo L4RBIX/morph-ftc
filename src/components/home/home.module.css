@@ -318,22 +318,30 @@
   margin-top: 24px;
 }
 .duo > div {
-  position: relative;
-  height: clamp(320px, 62svh, 640px);
+  display: grid;
+  grid-template-rows: clamp(264px, 50svh, 540px) auto;
 }
 .duo > div + div {
   border-left: 1px solid var(--line);
 }
+/* The stage above arrives only when it is needed; the words keep to their own row, so nothing moves. */
 .duo p {
-  position: absolute;
-  z-index: 1;
-  left: var(--edge);
-  right: var(--edge);
-  bottom: 16px;
+  grid-row: 2;
   display: grid;
-  font-size: var(--t-sm);
-  min-height: 4.5em;
   align-content: start;
+  padding: 0 var(--edge) 16px;
+  font-size: var(--t-sm);
+}
+/* All captions share one place, so the longest sets the height and nothing jumps while the robots run. */
+.captions {
+  display: grid;
+}
+.captions > span {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.captions > span[data-on="true"] {
+  visibility: visible;
 }
 .duo b {
   font-weight: 500;
@@ -459,10 +467,7 @@
     display: block;
   }
   .duo > div {
-    height: 46svh;
-  }
-  .duo p {
-    min-height: 7em;
+    grid-template-rows: 52vw auto;
   }
   .questions li,
   .lab,

@@ -14,10 +14,10 @@ import tools from "@/components/kit/Scrub.module.css";
 import s from "./robots.module.css";
 
 export type ViewerGroup = { id: string; name: string; note: string; what: PlainClaim[] };
-type Props = { slug: string; name: string; thesis: string; who: string[]; groups: ViewerGroup[]; stageNames: string[]; stageTexts: string[] };
+type Props = { slug: string; name: string; thesis: string; who: string[]; groups: ViewerGroup[]; stageNames: string[]; stageTexts: string[]; large?: boolean };
 
 /** A robot on its stage with its list of mechanisms. Picking one leaves it in full finish and turns the rest to clay. */
-export function RobotViewer({ slug, name, thesis, who, groups, stageNames, stageTexts }: Props) {
+export function RobotViewer({ slug, name, thesis, who, groups, stageNames, stageTexts, large }: Props) {
   const { locale, ui } = useLocale();
   const root = useRef<HTMLElement>(null);
   const player = usePlayer(undefined, { cutaway: 0 });
@@ -33,7 +33,7 @@ export function RobotViewer({ slug, name, thesis, who, groups, stageNames, stage
   };
 
   return (
-    <section ref={root} className={s.viewer} data-theme="dark">
+    <section ref={root} className={s.viewer} data-theme="dark" data-large={large || undefined}>
       <header className={s.title}>
         <h1 className="t-xl" style={hang(name)}>{name}</h1>
         <p className="t-md fg-2">{thesis}</p>

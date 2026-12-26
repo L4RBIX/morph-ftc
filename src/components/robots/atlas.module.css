@@ -91,9 +91,13 @@
   display: block;
   grid-column: 1 / -1;
   width: var(--cell);
+  aspect-ratio: 1760 / 1400;
 }
+/* The picture carries 120 rows more above, for raised towers, and 40 below, for arms that reach forward. */
 .stand img {
-  position: relative;
+  position: absolute;
+  left: 0;
+  bottom: calc(-100% * 40 / 1400);
   display: block;
   width: 100%;
   height: auto;
@@ -129,9 +133,6 @@
   display: none;
 }
 /* A free place: the 457 mm starting cube at the scale of the hall. */
-.stand[data-free="true"] {
-  aspect-ratio: 1600 / 1273;
-}
 .slot {
   position: absolute;
   inset: 17% 21.44% 12%;

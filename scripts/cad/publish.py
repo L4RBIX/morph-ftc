@@ -68,10 +68,14 @@ for name, png in sorted(found.items()):
     width = {"front": 2000, "exploded": 1800}.get(name, 1600)
     if im.width > width:
         im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
-    if name in ("side", "top"):  # where the robot itself ends, for the dimension lines on the page
+    if name in ("side", "top", "front"):  # where the robot itself ends: dimension lines, and the common scale in Compare
         solid = im.getchannel("A").point(lambda a: 255 if a > 250 else 0).getbbox()
         outline[name] = [round(v / (im.height if i % 2 else im.width), 4) for i, v in enumerate(solid)]
     im = grade(soften(im), table)
+    if name == "lineup" and im.height < round(width * 1560 / 1760):  # one canvas for the whole hall; older renders lack the room
+        tall = Image.new("RGBA", (width, round(width * 1560 / 1760)))
+        tall.paste(im, (0, round(width * 120 / 1760)))
+        im = tall
     im.save(out / f"{name}.webp", quality=84, alpha_quality=90, method=6)
     shots[name] = [im.width, im.height, (out / f"{name}.webp").stat().st_size]
     if name == "front":

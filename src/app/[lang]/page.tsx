@@ -6,11 +6,11 @@ import { BuildTeaser, CompareTeaser, LabTeaser } from "@/components/home/Teasers
 import s from "@/components/home/home.module.css";
 import { Fill } from "@/components/kit/Fill";
 import { groupsFor } from "@/content/groups";
-import { CYCLE, ROBOTS, teamsOf } from "@/content/robots";
+import { CYCLE, framed, ROBOTS, teamsOf } from "@/content/robots";
 import { UI } from "@/content/ui";
 import { isLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/site";
-import { stillWidth } from "@/three/robot/still";
+import { sideBySide } from "@/three/robot/still";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -23,12 +23,12 @@ export default async function Home({ params }: Props) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const pair = [ROBOTS[0], ROBOTS[1]];
-  const widest = Math.max(...pair.map((r) => stillWidth(r.slug)));
-  const [a, b] = pair.map((r) => ({
+  const fits = sideBySide(pair.map((r) => framed(r.slug)), [0.84, 0.84]);
+  const [a, b] = pair.map((r, i) => ({
     id: r.slug,
     name: r.name,
     kind: UI.compare.cadBy[lang].replace("{team}", teamsOf(r)),
-    size: stillWidth(r.slug) / widest,
+    fit: fits[i],
     stages: r.cycle.map((t) => t[lang]),
   }));
   return (

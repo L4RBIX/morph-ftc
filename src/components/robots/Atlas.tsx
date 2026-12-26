@@ -75,7 +75,7 @@ export function Atlas({ robots, filters }: { robots: AtlasRobot[]; filters: Filt
                   <i className={s.cube}>
                     <span>{ui.robots.cube}</span>
                   </i>
-                  <Image src={`/robots/${r.slug}/lineup.webp`} alt="" width={1600} height={1273} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 34vw" loading={i < 3 ? "eager" : "lazy"} />
+                  <Image src={`/robots/${r.slug}/lineup.webp`} alt="" width={1600} height={1418} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 34vw" loading={i < 3 ? "eager" : "lazy"} />
                 </span>
                 <span className={s.name}>{r.name}</span>
                 <span className={s.team}>{r.team}</span>

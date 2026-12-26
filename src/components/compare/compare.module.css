@@ -36,6 +36,10 @@
   font-size: var(--t-body);
   background-color: transparent;
 }
+/* As wide as what is chosen, not as the longest choice. */
+.compare select {
+  field-sizing: content;
+}
 .compare option {
   color: #151514;
   background: #e6e4df;
@@ -232,6 +236,11 @@
   .cameras {
     flex: none;
     flex-wrap: nowrap;
+  }
+  /* A piece of the next control stays in sight, so the row shows that it scrolls. */
+  .question select {
+    max-width: 68vw;
+    text-overflow: ellipsis;
   }
   .facts > div {
     grid-template-columns: minmax(0, 1fr);

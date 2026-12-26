@@ -10,6 +10,7 @@ import type { Playhead } from "../playhead";
 import { Studio, type StudioTone } from "../Studio";
 import { Balls } from "./Balls";
 import { modelUrl, stillHome } from "./config";
+import { alone, type Fit } from "./still";
 import { DriveDemo } from "./drive";
 import { SwerveDemo } from "./swerve";
 import { loadRobot, releaseGpu } from "./load";
@@ -30,7 +31,7 @@ function Actor({ slug, cast, head, focus, family }: { slug: string; cast: Cast; 
   const covers = family === "drivetrain" || focus?.join() === "drivetrain" ? SETUP[slug].covers : null;
   const cut = covers?.cut ?? SETUP[slug].cut;
   const dpr = useThree((s) => s.viewport.dpr);
-  const span = family && family !== "drivetrain" ? FAMILY_SPAN[family] : null;
+  const span = family && family !== "drivetrain" ? (SETUP[slug].span?.[family] ?? FAMILY_SPAN[family]) : null;
   useEffect(() => invalidate(), [cast, focus, family, invalidate]);
   useFrame(() => {
     const h = head.current;
@@ -72,7 +73,7 @@ export type RobotSceneProps = {
   exploded?: boolean;
   view?: View;
   viewKey?: number;
-  size?: number;
+  fit?: Fit;
   link?: RefObject<CameraLink>;
   zoom?: boolean;
   drag?: boolean;
@@ -85,7 +86,7 @@ export type RobotSceneProps = {
 
 const strong = () => !matchMedia("(pointer: coarse), (max-width: 860px)").matches && ((navigator as { deviceMemory?: number }).deviceMemory ?? 8) >= 8;
 
-export default function RobotScene({ slug, id, head, container, tone, label, className, focus = null, family, exploded = false, view = "hero", viewKey = 0, size = 1, link, zoom = true, drag = true, fine = false, onReady, onProgress, onError }: RobotSceneProps) {
+export default function RobotScene({ slug, id, head, container, tone, label, className, focus = null, family, exploded = false, view = "hero", viewKey = 0, fit, link, zoom = true, drag = true, fine = false, onReady, onProgress, onError }: RobotSceneProps) {
   const [cast, setCast] = useState<Cast | null>(null);
   const report = useRef({ onReady, onProgress, onError });
   useEffect(() => {
@@ -133,7 +134,8 @@ export default function RobotScene({ slug, id, head, container, tone, label, cla
     now.current = cast;
   }, [cast]);
   const anchor = useCallback((group: string, out: THREE.Vector3) => now.current?.rig.anchor(SETUP[slug].pins[group] ?? "", out) ?? false, [slug]);
-  const home = useMemo(() => stillHome(slug, size), [slug, size]);
+  const [across, up] = fit ?? alone(slug);
+  const home = useMemo(() => stillHome(slug, [across, up]), [slug, across, up]);
   const focusKey = focus?.join() ?? "";
   const measure = useCallback((apart: boolean) => {
     const rig = now.current?.rig;

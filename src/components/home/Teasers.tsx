@@ -7,6 +7,7 @@ import { Fill } from "@/components/kit/Fill";
 import { useLocale } from "@/components/kit/Locale";
 import { Scrub } from "@/components/kit/Scrub";
 import { Stage } from "@/components/kit/Stage";
+import type { Fit } from "@/three/robot/still";
 import { reducedMotion, usePlayer } from "@/components/kit/usePlayer";
 import { Dial } from "@/components/lab/Module";
 import { crossing, ShotFigure } from "@/components/lab/ShotFigure";
@@ -18,7 +19,7 @@ import { pairHref } from "@/lib/pair";
 import { choiceName } from "@/lib/summary";
 import s from "./home.module.css";
 
-type Side = { id: string; name: string; kind: string; size: number; stages: string[] };
+type Side = { id: string; name: string; kind: string; fit: Fit; stages: string[] };
 
 /** True once the element has come near the viewport. */
 function useNear<T extends HTMLElement>(margin = "400px") {
@@ -67,11 +68,17 @@ export function CompareTeaser({ a, b, stages }: { a: Side; b: Side; stages: stri
       <div className={s.duo}>
         {[a, b].map((x) => (
           <div key={x.id}>
-            {near && <Stage subject={{ robot: x.id }} id={`home-${x.id}`} name={x.name} kind={x.kind} parts={[]} player={player} tone="dark" size={x.size} compact drag={false} zoom={false} />}
+            {near && <Stage subject={{ robot: x.id }} id={`home-${x.id}`} name={x.name} kind={x.kind} parts={[]} player={player} tone="dark" fit={x.fit} compact drag={false} zoom={false} />}
             <p>
               <b>{x.name}</b>
               <span className="fg-3">{x.kind}</span>
-              <span className="fg-2">{x.stages[player.stage]}</span>
+              <span className={`${s.captions} fg-2`}>
+                {x.stages.map((t, i) => (
+                  <span key={i} data-on={i === player.stage}>
+                    {t}
+                  </span>
+                ))}
+              </span>
             </p>
           </div>
         ))}

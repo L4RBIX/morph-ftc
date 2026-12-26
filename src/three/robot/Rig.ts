@@ -7,7 +7,7 @@ export type Tone = "dark" | "light";
 export type Axis = "side" | "up" | "front";
 
 type Extras = { group?: string; spin?: Axis; hinge?: Axis; explode?: [number, number, number]; slide?: number };
-type Node = { name: string; o: THREE.Object3D; group: string; axis: Axis; home: THREE.Vector3; explode: THREE.Vector3; top: boolean; mat: RobotMaterial | null; box: THREE.Box3; whole: boolean };
+type Node = { name: string; o: THREE.Object3D; group: string; axis: Axis; home: THREE.Vector3; explode: THREE.Vector3; top: boolean; mat: RobotMaterial | null; box: THREE.Box3; whole: boolean; swings: boolean; parent: Node | null; free: number };
 
 /** Robot frame: x to the front, y up, z to the right. A positive turn about "side" rolls forward. */
 const TURN: Record<Axis, (o: THREE.Object3D, a: number) => void> = {
@@ -17,6 +17,7 @@ const TURN: Record<Axis, (o: THREE.Object3D, a: number) => void> = {
 };
 
 const ZERO = new THREE.Vector3();
+const { smoothstep } = THREE.MathUtils;
 const rest = new THREE.Box3();
 const toBody = new THREE.Matrix4();
 const spot = new THREE.Vector3();
@@ -78,6 +79,9 @@ export class RobotRig {
         mat: null,
         box: new THREE.Box3(),
         whole: whole.includes(o.name),
+        swings: !!x.hinge && x.hinge !== "up",
+        parent: this.nodes.get(o.parent?.name ?? "") ?? null,
+        free: 0,
       };
       if (mesh) {
         node.mat = robotMaterial(node.whole ? { ...this.shared, uCut: { value: NO_CUT } } : this.shared);
@@ -94,10 +98,14 @@ export class RobotRig {
     this.hands = {
       turn: (name, a) => {
         const n = this.nodes.get(name);
-        if (n) TURN[n.axis](n.o, a);
+        if (!n) return;
+        TURN[n.axis](n.o, a);
+        if (n.swings) n.free = smoothstep(Math.abs(a), 0.1, 0.8);
       },
       raise: (name, m) => {
         this.off.set(name, new THREE.Vector3(0, m, 0));
+        const n = this.nodes.get(name);
+        if (n) n.free = smoothstep(m, 0.01, 0.12);
       },
       shift: (name, f, l, u) => {
         this.off.set(name, new THREE.Vector3(f, u, -l).multiplyScalar(0.001));
@@ -122,7 +130,8 @@ export class RobotRig {
     this.body.position.set(0, 0, 0);
     this.body.rotation.y = 0;
     move(this.hands);
-    this.shared.uApart.value = THREE.MathUtils.smoothstep(explode, 0, 0.35);
+    // Light also comes in through an open side.
+    this.shared.uApart.value = Math.max(smoothstep(explode, 0, 0.35), 0.5 * open);
     // Taken apart, everything can be seen anyway: the plane leaves as the parts travel.
     const cleared = !!covers && open > 0.999 && explode < 0.001;
     const slicing = open > 0.001 && explode < 0.999 && !cleared;
@@ -141,6 +150,9 @@ export class RobotRig {
       if (off) n.o.position.add(off);
       if (!n.mat) continue;
       const u = n.mat.uniforms;
+      let free = 0;
+      for (let k: Node | null = n; k; k = k.parent) free = Math.max(free, k.free);
+      u.uFree.value = free;
       const want = focus && !focus.includes(n.group) ? 1 : 0;
       if (u.uClay.value !== want) {
         u.uClay.value = instant ? want : THREE.MathUtils.lerp(u.uClay.value, want, 0.16);

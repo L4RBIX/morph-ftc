@@ -7,6 +7,7 @@ import type { ArchitectureId, Family } from "@/content/types";
 import { allowSlow, useWebgl } from "@/lib/gl";
 import type { CameraLink, View } from "@/three/Director";
 import type { StudioTone } from "@/three/Studio";
+import { alone, STILL, type Fit } from "@/three/robot/still";
 import { useLocale } from "./Locale";
 import s from "./Stage.module.css";
 import type { Player } from "./usePlayer";
@@ -53,8 +54,8 @@ type Props = {
   view?: View;
   viewKey?: number;
   link?: RefObject<CameraLink>;
-  /** Below 1 the robot is drawn smaller, to keep a common scale with its neighbour. */
-  size?: number;
+  /** How large the photograph and the live robot stand, to keep one scale with a neighbour. Alone, a robot fills the stage. */
+  fit?: Fit;
   fine?: boolean;
   children?: ReactNode;
 };
@@ -63,7 +64,7 @@ type Props = {
  * One robot or mechanism. The photograph is there first; the live model takes its place, from the same camera,
  * once it has loaded. Loading shows as the datum line filling along the bottom edge, clear of every caption.
  */
-export function Stage({ subject, id, name, kind, parts, player, tone = "light", labels = true, drag = true, zoom = true, compact = false, priority = false, view, viewKey, link, size = 1, fine, children }: Props) {
+export function Stage({ subject, id, name, kind, parts, player, tone = "light", labels = true, drag = true, zoom = true, compact = false, priority = false, view, viewKey, link, fit, fine, children }: Props) {
   const { ui } = useLocale();
   const box = useRef<HTMLDivElement>(null);
   const gl = useWebgl();
@@ -74,9 +75,10 @@ export function Stage({ subject, id, name, kind, parts, player, tone = "light", 
   const fail = useCallback(() => setState("failed"), []);
   const progress = useCallback((v: number) => box.current?.style.setProperty("--load", v.toFixed(3)), []);
   const robot = "robot" in subject ? subject : null;
+  const [across, up] = robot ? (fit ?? alone(robot.robot)) : [0, 0];
   const shared = { className: s.canvas, id, head: player.head, container: box, tone, drag, zoom, exploded: player.explode, view, viewKey, link, label: `${name}. ${kind}`, onReady: ready, onError: fail };
   return (
-    <div className={s.stage} ref={box} data-state={supported ? state : "off"} data-labels={labels} data-compact={compact} data-robot={!!robot} style={{ "--size": size } as React.CSSProperties}>
+    <div className={s.stage} ref={box} data-state={supported ? state : "off"} data-labels={labels} data-compact={compact} data-robot={!!robot} style={robot ? ({ "--across": across, "--up": up, "--shape": STILL[robot.robot].size.join(" / ") } as React.CSSProperties) : undefined}>
       {robot ? (
         <Image className={s.photo} data-part={!!robot.focus} src={`/robots/${robot.robot}/front.webp`} alt="" width={2000} height={1375} priority={priority} sizes={compact ? "50vw" : "90vw"} />
       ) : (
@@ -85,7 +87,7 @@ export function Stage({ subject, id, name, kind, parts, player, tone = "light", 
       {supported && state !== "failed" && (
         <SceneBoundary key={tries} onError={fail}>
           {robot ? (
-            <RobotScene {...shared} slug={robot.robot} focus={robot.focus} family={robot.family} size={size} fine={fine} onProgress={progress} />
+            <RobotScene {...shared} slug={robot.robot} focus={robot.focus} family={robot.family} fit={fit} fine={fine} onProgress={progress} />
           ) : (
             <MechanismScene {...shared} mechanism={(subject as { concept: ArchitectureId }).concept} />
           )}

@@ -1,3 +1,4 @@
+import type { Family } from "@/content/types";
 import type { Gears, Wheels } from "../drive";
 import type { Hands } from "../Rig";
 import type { Swerve } from "../swerve";
@@ -81,6 +82,8 @@ export const lengthOf = (path: readonly P3[]) => path.slice(1).reduce((s, b, i) 
 
 /** What the 3D layer needs to know about each robot. Words live in src/content/robots. */
 export type RobotSetup = {
+  /** Where the five stages of a mechanism family fall in this robot's cycle, if the usual FAMILY_SPAN does not suit it. */
+  span?: Partial<Record<Exclude<Family, "drivetrain">, readonly number[]>>;
   /** Where the section plane stops, metres to the left of the middle. */
   cut: number;
   /** Left uncut by the section plane, as drawings do with wheels and shafts. */

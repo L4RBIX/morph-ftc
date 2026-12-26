@@ -3,6 +3,7 @@ import { cicada } from "./cicada";
 import { crabby } from "./crabby";
 import { cypher } from "./cypher";
 import { enel } from "./enel";
+import { everybot } from "./everybot";
 import { overturn } from "./overturn";
 import { ri3d } from "./ri3d";
 import { sideswipe } from "./sideswipe";
@@ -19,7 +20,7 @@ export * from "./names";
 export type * from "./types";
 
 /** Robots with a model on the site. ENEL first, then by season, newest first. */
-export const ROBOTS: Robot[] = [enel, vespa, ri3d, overturn, artemis, sideswipe, cypher, cicada, crabby];
+export const ROBOTS: Robot[] = [enel, vespa, ri3d, overturn, everybot, artemis, sideswipe, cypher, cicada, crabby];
 /** Team names with their numbers. */
 export const teamsOf = (r: Robot) => r.teams.map((t) => `${t.name}${t.number ? ` ${t.number}` : ""}`).join(", ");
 /** Whose work this is, wherever a robot is shown. */
@@ -36,9 +37,11 @@ export type Facts = {
   web: Partial<Record<"std" | "fine", { bytes: number; triangles: number; largestErrorMm: number; draws: number }>>;
   shots: Record<string, [number, number, number]>;
   /** Edges of the robot in the side and top pictures, as shares: left, top, right, bottom. */
-  outline?: Partial<Record<"side" | "top", [number, number, number, number]>>;
+  outline?: Partial<Record<"side" | "top" | "front", [number, number, number, number]>>;
 };
 export const factsOf = (slug: string) => (facts as unknown as Record<string, Facts>)[slug];
+/** Where a robot ends in its photograph, to stand two of them side by side at one scale. */
+export const framed = (slug: string) => ({ slug, box: factsOf(slug).outline?.front ?? [0, 0, 1, 1] });
 
 export type EventResult = { code: string; name: string; type: string; date: string; rank: number; record: [number, number, number]; played: number; npOPR: number | null; awards: { type: string; place: number }[] };
 export type TeamResults = { team: number; name: string; season: number; retrieved: string; source: string; events: EventResult[] };
