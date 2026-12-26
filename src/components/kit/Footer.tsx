@@ -12,6 +12,7 @@ export function Footer({ locale }: { locale: Locale }) {
     ["build", ui.nav.build],
     ["lab", ui.nav.lab],
     ["sources", ui.nav.sources],
+    ["submit", ui.nav.submit],
   ];
   return (
     <footer className={`${s.foot} noprint`} data-theme="dark">

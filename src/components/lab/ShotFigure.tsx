@@ -1,12 +1,19 @@
-import { CELL, deg, heightAt } from "@/lib/physics";
+import { useLocale } from "@/components/kit/Locale";
+import { LAB } from "@/content/lab";
+import { formatNumber } from "@/lib/i18n";
+import { CELL, deg, G, heightAt } from "@/lib/physics";
 import s from "./lab.module.css";
 
-const S = 172; // px per metre
+/** Pixels per metre: as drawn, and the smallest at which the robot can still be read. */
+const SCALE = 172;
+const SMALLEST = 112;
 const FLOOR = 470;
 const X0 = 100;
+/** Room above the highest ball, px. */
+const HEAD = 30;
 export const RELEASE = 0.35;
-const px = (x: number) => X0 + x * S;
-const py = (y: number) => FLOOR - y * S;
+/** Radius of a POLLEN, m. */
+const BALL = 0.0356;
 
 /** Distance along the leaning opening where the ball centre crosses it, or null. */
 export function crossing(distance: number, v: number, angle: number) {
@@ -27,19 +34,28 @@ export function crossing(distance: number, v: number, angle: number) {
 
 /** Side view, to scale: 18 in robot, field height, CELL opening from the manual. */
 export function ShotFigure({ v, angle, distance, ok, label }: { v: number; angle: number; distance: number; ok: boolean; label: string }) {
+  const { locale } = useLocale();
+  const metres = (n: number, digits: number) => `${formatNumber(n, locale, digits)} ${LAB.units.m[locale]}`;
   const a = deg(angle);
+  // A steep, fast shot climbs past the top of the drawing. The drawing then takes a smaller scale, the same both ways.
+  // Beyond that the arc ends at the upper edge, and the height it would reach is written there.
+  const peak = RELEASE + (v * Math.sin(a)) ** 2 / (2 * G);
+  const S = Math.max(SMALLEST, Math.min(SCALE, (FLOOR - HEAD) / (peak + BALL)));
+  const ceiling = (FLOOR - HEAD) / S - BALL;
+  const px = (x: number) => X0 + x * S;
+  const py = (y: number) => FLOOR - y * S;
   const pts: string[] = [];
   const stop = ok ? crossing(distance, v, a).x + 0.12 : 4;
   for (let x = 0; x <= stop; x += 0.03) {
     const y = heightAt(x, v, a, RELEASE);
-    if (y < 0) break;
+    if (y < 0 || y > ceiling + 1e-6) break;
     pts.push(`${px(x).toFixed(1)},${py(y).toFixed(1)}`);
   }
   const lean = Math.tan(deg(CELL.tilt));
   const topX = distance + (CELL.top - CELL.bottom) * lean;
   const depth = 0.3;
   const back = [Math.cos(deg(30)) * depth, -Math.sin(deg(30)) * depth];
-  const ball = 0.0356 * S;
+  const ball = BALL * S;
   return (
     <svg viewBox="0 0 900 520" role="img" aria-label={label} className={s.svg}>
       <line x1="0" x2="900" y1={FLOOR} y2={FLOOR} className={s.ink} />
@@ -63,11 +79,14 @@ export function ShotFigure({ v, angle, distance, ok, label }: { v: number; angle
         <path d={`M${px(0)} ${FLOOR + 14}V${FLOOR + 30}M${px(distance)} ${FLOOR + 14}V${FLOOR + 30}M${px(0)} ${FLOOR + 22}H${px(distance)}`} />
         <path d={`M${px(distance)} ${py(CELL.bottom) + 8}V${FLOOR}`} strokeDasharray="3 5" />
       </g>
-      <text x={px(distance / 2)} y={FLOOR + 42} className={s.txt} textAnchor="middle">{`${distance.toFixed(2)} m`}</text>
+      <text x={px(distance / 2)} y={FLOOR + 42} className={s.txt} textAnchor="middle">{metres(distance, 2)}</text>
       <text x={px(distance) + 8} y={FLOOR - 90} className={s.txt}>
-        1.36 m
+        {metres(CELL.bottom, 2)}
       </text>
       <polyline points={pts.join(" ")} className={s.path} />
+      {peak > ceiling + 1e-6 && (
+        <text x={Number(pts[pts.length - 1].split(",")[0]) + 16} y={HEAD + 5} className={s.txt}>{`↑ ${metres(peak, 1)}`}</text>
+      )}
       {pts.filter((_, i) => i % 9 === 0).map((p) => {
         const [x, y] = p.split(",");
         return <circle key={p} cx={x} cy={y} r={ball} className={s.ball} />;

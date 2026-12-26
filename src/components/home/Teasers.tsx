@@ -17,7 +17,7 @@ import { deg, exitSpeed } from "@/lib/physics";
 import { pairHref } from "@/lib/address";
 import s from "./home.module.css";
 
-type Side = { id: string; name: string; kind: string; fit: Fit; stages: string[] };
+export type Side = { id: string; name: string; kind: string; fit: Fit; stages: string[] };
 
 /** True once the element has come near the viewport. */
 function useNear<T extends HTMLElement>(margin = "400px") {
@@ -32,9 +32,9 @@ function useNear<T extends HTMLElement>(margin = "400px") {
   return [ref, near] as const;
 }
 
-export function CompareTeaser({ a, b, stages }: { a: Side; b: Side; stages: string[] }) {
-  const { locale, ui } = useLocale();
-  const [ref, near] = useNear<HTMLElement>();
+/** Two robots on one timeline. It runs one cycle by itself the first time it is seen. */
+export function Pair({ a, b, stages }: { a: Side; b: Side; stages: string[] }) {
+  const [ref, near] = useNear<HTMLDivElement>();
   const player = usePlayer();
   const { toggle } = player;
   // Runs one cycle the first time it is really in view, so the idea explains itself.
@@ -53,16 +53,7 @@ export function CompareTeaser({ a, b, stages }: { a: Side; b: Side; stages: stri
     // eslint-disable-next-line react-hooks/exhaustive-deps -- starts once
   }, [near]);
   return (
-    <section ref={ref} className={s.compare} data-theme="dark">
-      <header className="wrap">
-        <Fill text={ui.home.compareTitle} tail={ui.home.compareTail} className="t-xl" />
-        <div>
-          <p className="fg-2">{ui.home.compareBody}</p>
-          <Link className="btn" href={pairHref(locale, "robots", a.id, b.id)}>
-            {ui.home.cta}
-          </Link>
-        </div>
-      </header>
+    <div ref={ref}>
       <div className={s.duo}>
         {[a, b].map((x) => (
           <div key={x.id}>
@@ -84,6 +75,24 @@ export function CompareTeaser({ a, b, stages }: { a: Side; b: Side; stages: stri
       <div className="wrap">
         <Scrub player={player} stages={stages} />
       </div>
+    </div>
+  );
+}
+
+export function CompareTeaser({ a, b, stages }: { a: Side; b: Side; stages: string[] }) {
+  const { locale, ui } = useLocale();
+  return (
+    <section className={s.compare} data-theme="dark">
+      <header className="wrap">
+        <Fill text={ui.home.compareTitle} tail={ui.home.compareTail} className="t-xl" />
+        <div>
+          <p className="fg-2">{ui.home.compareBody}</p>
+          <Link className="btn" href={pairHref(locale, "robots", a.id, b.id)}>
+            {ui.home.cta}
+          </Link>
+        </div>
+      </header>
+      <Pair a={a} b={b} stages={stages} />
     </section>
   );
 }

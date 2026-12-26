@@ -10,7 +10,7 @@ const MAX_BYTES = 20_000_000;
  *   MORPH_DATA_DIR     a writable folder for JSON Lines files
  * With neither set the route answers 503 and the page offers another way.
  */
-export async function store(name: "feedback" | "events", record: Record<string, unknown>): Promise<boolean> {
+export async function store(name: "feedback" | "events" | "robots", record: Record<string, unknown>): Promise<boolean> {
   const row = { ...record, at: new Date().toISOString() };
   const hook = process.env.MORPH_WEBHOOK_URL;
   const dir = process.env.MORPH_DATA_DIR;

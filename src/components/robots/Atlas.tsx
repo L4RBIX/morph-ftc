@@ -2,12 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useLocale } from "@/components/kit/Locale";
 import s from "./atlas.module.css";
 
 export type FilterId = "season" | "drive" | "launcher" | "intake" | "strategy" | "effort";
-export type AtlasRobot = { slug: string; name: string; team: string; season: string; thesis: string; tall: boolean; tags: Record<FilterId, string> };
+export type AtlasRobot = { slug: string; name: string; team: string; season: string; thesis: string; tall: boolean; shelf: string; tags: Record<FilterId, string> };
+export type ShelfTab = { id: string; name: string; about: string; below?: ReactNode };
 export type Filter = { id: FilterId; label: string; options: { value: string; label: string }[] };
 
 const read = () => location.search;
@@ -21,26 +22,48 @@ const listen = (f: () => void) => {
   };
 };
 
-/** Every robot on one floor line, at one scale. Filters live in the address, so a selection can be shared. */
-export function Atlas({ robots, filters }: { robots: AtlasRobot[]; filters: Filter[] }) {
+/** One shelf at a time on one floor line, at one scale. Shelf and filters live in the address, so a selection can be shared. */
+export function Atlas({ robots, filters: every, shelves }: { robots: AtlasRobot[]; filters: Filter[]; shelves: ShelfTab[] }) {
   const { locale, ui } = useLocale();
   const query = useSyncExternalStore(listen, read, () => "");
   const [touched, setTouched] = useState(false);
-  const wanted = useMemo(() => {
-    const q = new URLSearchParams(query);
-    return Object.fromEntries(filters.map((f) => [f.id, f.options.find((o) => o.value === q.get(f.id))?.value ?? ""])) as Record<FilterId, string>;
-  }, [query, filters]);
-  const set = (next: Partial<Record<FilterId, string>>) => {
+  const q = useMemo(() => new URLSearchParams(query), [query]);
+  // The first shelf is the current season. A link that asks for a season looks through all of them.
+  const shelf = shelves.find((x) => x.id === q.get("shelf")) ?? (q.get("season") ? shelves[shelves.length - 1] : shelves[0]);
+  const here = useMemo(() => robots.filter((r) => shelf.id === "all" || r.shelf === shelf.id), [robots, shelf]);
+  const wanted = useMemo(
+    () => Object.fromEntries(every.map((f) => [f.id, f.options.find((o) => o.value === q.get(f.id))?.value ?? ""])) as Record<FilterId, string>,
+    [q, every],
+  );
+  // Only what differs on this shelf can be chosen, and whatever the address already asks for.
+  const filters = useMemo(
+    () => every.map((f) => ({ ...f, options: f.options.filter((o) => o.value === wanted[f.id] || here.some((r) => r.tags[f.id] === o.value)) })).filter((f) => f.options.length > 1 || wanted[f.id]),
+    [every, here, wanted],
+  );
+  const go = (to: string, next: Partial<Record<FilterId, string>>) => {
     const q = new URLSearchParams();
-    for (const [k, v] of Object.entries({ ...wanted, ...next })) if (v) q.set(k, v);
+    if (to !== shelves[0].id || next.season) q.set("shelf", to);
+    for (const [k, v] of Object.entries(next)) if (v) q.set(k, v);
     history.replaceState(null, "", q.size ? `?${q}` : location.pathname);
     setTouched(true);
     listeners.forEach((f) => f());
   };
-  const shown = robots.filter((r) => filters.every((f) => !wanted[f.id] || r.tags[f.id] === wanted[f.id]));
+  const set = (next: Partial<Record<FilterId, string>>) => go(shelf.id, { ...wanted, ...next });
+  const shown = here.filter((r) => every.every((f) => !wanted[f.id] || r.tags[f.id] === wanted[f.id]));
   const filtered = Object.values(wanted).some(Boolean);
   return (
     <>
+      <div className={s.shelves}>
+        <div role="group" aria-label={ui.robots.shelves}>
+          {shelves.map((x) => (
+            <button key={x.id} type="button" aria-pressed={x.id === shelf.id} onClick={() => go(x.id, {})}>
+              <b>{x.name}</b>
+              <span>{x.id === "all" ? robots.length : robots.filter((r) => r.shelf === x.id).length}</span>
+            </button>
+          ))}
+        </div>
+        <p className="fg-2">{shelf.about}</p>
+      </div>
       <div className={s.filters}>
         {filters.map((f) => (
           <label key={f.id} data-on={!!wanted[f.id]}>
@@ -56,9 +79,9 @@ export function Atlas({ robots, filters }: { robots: AtlasRobot[]; filters: Filt
           </label>
         ))}
         <p className={s.count} role={touched ? "status" : undefined}>
-          {`${ui.robots.shown} ${shown.length} / ${robots.length}`}
+          {`${ui.robots.shown} ${shown.length} / ${here.length}`}
           {filtered && (
-            <button type="button" className="lk" onClick={() => set(Object.fromEntries(filters.map((f) => [f.id, ""])))}>
+            <button type="button" className="lk" onClick={() => go(shelf.id, {})}>
               {ui.robots.clear}
             </button>
           )}
@@ -86,7 +109,7 @@ export function Atlas({ robots, filters }: { robots: AtlasRobot[]; filters: Filt
           ))}
           {!filtered && (
             <li>
-              <Link href={`/${locale}/sources#feedback`} className={s.robot}>
+              <Link href={`/${locale}/submit`} className={s.robot}>
                 <span className={s.stand} data-free="true">
                   <i className={s.floor} />
                   <i className={s.cube} />
@@ -99,6 +122,12 @@ export function Atlas({ robots, filters }: { robots: AtlasRobot[]; filters: Filt
           )}
         </ul>
       </div>
+      {/* Words only, so all of it can stay in the page, where search engines and the link check find it. */}
+      {shelves.map((x) => x.below && (
+        <div key={x.id} hidden={x.id !== shelf.id}>
+          {x.below}
+        </div>
+      ))}
     </>
   );
 }

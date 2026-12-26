@@ -4,11 +4,12 @@ import { notFound } from "next/navigation";
 import { Atlas, type Filter, type FilterId } from "@/components/robots/Atlas";
 import s from "@/components/robots/atlas.module.css";
 import tables from "@/components/robots/robots.module.css";
+import { References } from "@/components/robots/References";
 import { FieldNotes } from "@/components/notes/FieldNotes";
 import { Notes } from "@/components/notes/Notes";
 import { Title } from "@/components/kit/Title";
 import { NOTES, NOTE_TEAMS, TOPIC, TOPICS } from "@/content/fieldnotes";
-import { DRIVE, factsOf, INTAKE, LAUNCHER, ROBOTS, SEASON, STRATEGY, teamsOf, type Robot } from "@/content/robots";
+import { DRIVE, factsOf, INTAKE, LAUNCHER, ROBOTS, SEASON, SHELF, SHELVES, STRATEGY, teamsOf, type Robot } from "@/content/robots";
 import { UI } from "@/content/ui";
 import { formatNumber, isLocale, resolve } from "@/lib/i18n";
 import { pageMeta } from "@/lib/site";
@@ -71,11 +72,16 @@ export default async function Page({ params }: Props) {
         </header>
         <Atlas
           filters={filters}
+          shelves={[
+            ...SHELVES.map((id) => ({ id, name: SHELF[id].name[lang], about: SHELF[id].about[lang], below: id === "archive" ? undefined : <References shelf={id} locale={lang} /> })),
+            { id: "all", name: ui.robots.everything, about: ui.robots.everythingAbout },
+          ]}
           robots={ROBOTS.map((r) => ({
             slug: r.slug,
             name: r.name,
             team: teamsOf(r),
             season: `${SEASON[r.season].name} ${SEASON[r.season].year}`,
+            shelf: r.shelf,
             thesis: r.thesis[lang],
             // Above the starting height once it has unfolded.
             tall: factsOf(r.slug).mm[2] > 457,
@@ -116,6 +122,16 @@ export default async function Page({ params }: Props) {
               ))}
             </tbody>
           </table>
+        </div>
+      </section>
+      <section data-theme="light" className="wrap sec">
+        <div className={s.head} style={{ paddingTop: 0 }}>
+          <Title as="h2" text={ui.robots.evolution} tail={ui.robots.evolutionTail} />
+          <p>
+            <Link className="btn" href={`/${lang}/robots/evolution`}>
+              {ui.robots.evolutionLink}
+            </Link>
+          </p>
         </div>
       </section>
       <section id="notes" data-theme="light" className="wrap sec">

@@ -64,7 +64,7 @@ export default async function Page({ params }: Props) {
         groups={r.groups.map((g) => ({ id: g.id, name: GROUP[g.id][lang], note: g.note[lang], what: claims(g.what) }))}
         stageNames={(r.stages ?? CYCLE).map((t) => t[lang])}
         stageTexts={r.cycle.map((t) => t[lang])}
-        large={Math.max(...facts.mm) > 500}
+        large={Math.max(...facts.mm) > 500 || facts.mm[2] < 300}
       />
 
       <section data-theme="light" className="wrap sec">

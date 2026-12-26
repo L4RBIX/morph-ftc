@@ -9,13 +9,106 @@
   max-width: 34ch;
 }
 
+/* The shelves are headings that can be pressed. */
+.shelves {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 48px;
+  padding-top: clamp(40px, 5vw, 80px);
+}
+.shelves > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(20px, 2.8vw, 44px);
+}
+.shelves button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 48px;
+  color: var(--fg-3);
+  transition: color var(--fast) var(--ease);
+}
+.shelves b {
+  font-size: var(--t-md);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.shelves button span {
+  font-size: var(--t-sm);
+  font-variant-numeric: tabular-nums;
+}
+.shelves button:hover,
+.shelves button[aria-pressed="true"] {
+  color: var(--fg);
+}
+.shelves button[aria-pressed="true"] b {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 9px;
+}
+.shelves > p {
+  max-width: 44ch;
+  padding-bottom: 12px;
+  font-size: var(--t-sm);
+}
+
+/* Robots without a model: words only, and no empty frame that would look like a missing picture. */
+.refs {
+  margin-top: clamp(64px, 8vw, 128px);
+}
+.refs > header {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: 16px 48px;
+  padding-bottom: clamp(24px, 3vw, 48px);
+}
+.refs > header p {
+  max-width: 44ch;
+}
+.refs ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+  gap: 0 clamp(24px, 3.4vw, 56px);
+}
+.refs li {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding-block: 18px clamp(28px, 3vw, 44px);
+  border-top: 1px solid var(--line-2);
+}
+.refs h3 {
+  font-size: var(--t-md);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.refs h3 + p,
+.refs .why {
+  font-size: var(--t-sm);
+}
+.refs .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font-size: var(--t-note);
+  color: var(--fg-3);
+}
+.refs .meta a {
+  color: var(--fg);
+}
+
 /* Filters read as one line of text, not as a control panel. */
 .filters {
   display: flex;
   flex-wrap: wrap;
   align-items: end;
   gap: 8px clamp(20px, 2.6vw, 40px);
-  padding-block: clamp(32px, 4.4vw, 64px) 8px;
+  padding-block: clamp(20px, 2.4vw, 36px) 8px;
 }
 .filters label {
   display: grid;
@@ -202,7 +295,8 @@
   }
 }
 @media (max-width: 860px) {
-  .head {
+  .head,
+  .refs > header {
     grid-template-columns: minmax(0, 1fr);
   }
   .filters {
@@ -227,4 +321,17 @@
   .stand::after {
     transition: none;
   }
+}
+
+/* Two seasons in two equal columns. */
+.change {
+  table-layout: fixed;
+  min-width: 40rem;
+}
+.change :is(th, td) {
+  white-space: normal;
+  vertical-align: top;
+}
+.change th:first-child {
+  width: 24%;
 }
