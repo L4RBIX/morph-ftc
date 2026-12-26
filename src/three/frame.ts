@@ -4,8 +4,8 @@ import type { Mechanism } from "./parts";
 /** Width by height of the stills. A narrower canvas keeps this whole width, so still and live model line up. */
 export const SHAPE = 4 / 3;
 const LENS = Math.tan(THREE.MathUtils.degToRad(12));
-/** Share of the frame a mechanism may fill. */
-const FILL = 0.95;
+/** Share of the frame a mechanism may fill, across and up. The name stands right above it, so there is more room there. */
+const FILL = { x: 0.95, y: 0.86 };
 const MOMENTS = 24;
 
 /** In the mechanism's own axes. `lens` is the tangent of half the angle of view, for a frame of the shape above. */
@@ -64,7 +64,7 @@ export function frame(mech: Mechanism, scale: number): Frame {
     const [lo, hi] = reach(axis, by);
     return { by, wide: Math.max(hi, -lo) / half };
   };
-  const x = fit("x", base * SHAPE * FILL), y = fit("y", base * FILL);
+  const x = fit("x", base * SHAPE * FILL.x), y = fit("y", base * FILL.y);
   const move = new THREE.Vector3(x.by, y.by, 0).applyQuaternion(camera.quaternion);
   return { eye: camera.position.clone().add(move), at: at.add(move), lens: base * Math.max(1, x.wide, y.wide) };
 }
