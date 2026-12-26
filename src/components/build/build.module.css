@@ -1,0 +1,360 @@
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+}
+.questions {
+  padding: calc(var(--nav) + clamp(32px, 4vw, 56px)) var(--edge) 80px;
+  display: grid;
+  gap: 32px;
+  align-content: start;
+}
+.questions h1 {
+  margin-bottom: 8px;
+}
+.field legend {
+  padding-bottom: 8px;
+  font-weight: 500;
+}
+.field > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.opt {
+  position: relative;
+}
+.opt input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.opt span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: var(--t-sm);
+  line-height: 1.25;
+  color: var(--fg-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition:
+    background-color var(--fast) var(--ease),
+    color var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease);
+}
+.opt:hover span {
+  color: var(--fg);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.opt input:checked + span {
+  background: var(--fg);
+  color: var(--bg);
+  box-shadow: none;
+}
+.opt input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.stick {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  padding: calc(var(--nav) + 32px) var(--edge) 32px;
+  display: grid;
+  align-content: space-between;
+  gap: 16px;
+}
+.slots li {
+  border-top: 1px solid var(--line);
+}
+.slots label {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  align-items: center;
+}
+.slots label > span {
+  font-size: var(--t-sm);
+  color: var(--fg-3);
+}
+.slots select {
+  min-height: 44px;
+  width: 100%;
+  background-color: transparent;
+  font-weight: 500;
+  text-overflow: ellipsis;
+}
+.slots option {
+  color: #151514;
+  background: #e6e4df;
+}
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  font-size: var(--t-sm);
+  color: var(--fg-2);
+  font-variant-numeric: tabular-nums;
+}
+.status[data-bad="true"] a {
+  color: var(--bad);
+}
+
+/* Sketch */
+.sketch {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 46svh;
+}
+.sketch .line {
+  fill: none;
+  stroke: var(--fg-2);
+  stroke-width: 1.5;
+}
+.sketch .thin {
+  fill: none;
+  stroke: var(--line-2);
+}
+.sketch .dash {
+  fill: none;
+  stroke: var(--fg-3);
+  stroke-dasharray: 4 6;
+}
+.sketch .lane {
+  fill: none;
+  stroke: #8d8c87;
+  stroke-width: 5;
+}
+.sketch .dark {
+  fill: #3a3a37;
+  stroke: var(--fg-3);
+}
+.sketch .wheel {
+  fill: #2c2c2a;
+  stroke: var(--fg-3);
+  stroke-width: 1.5;
+}
+.sketch .rim {
+  fill: none;
+  stroke: #8d8c87;
+  stroke-width: 2;
+}
+.sketch .roll {
+  stroke: #8d8c87;
+  stroke-width: 3;
+}
+.sketch .metal {
+  fill: #bcc0c0;
+}
+.sketch .pollen {
+  fill: #e3ab12;
+}
+.sketch .nectar {
+  fill: #b3271e;
+}
+.sketch .drum {
+  fill: #1a1a19;
+  stroke: #8d8c87;
+  stroke-width: 2;
+}
+.sketch .arm {
+  fill: none;
+  stroke: #8d8c87;
+  stroke-width: 9;
+}
+.sketch .hood {
+  fill: none;
+  stroke: #bcc0c0;
+  stroke-width: 4;
+}
+.sketch .frame {
+  fill: none;
+  stroke: #8d8c87;
+  stroke-width: 6;
+}
+.sketch .brass {
+  fill: var(--brass);
+}
+.sketch .accent {
+  fill: none;
+  stroke: var(--brass);
+  stroke-width: 3;
+}
+.sketch .txt {
+  font-family: var(--font-mono), monospace;
+  font-stretch: 75%;
+  font-size: 13px;
+  fill: var(--fg-3);
+}
+
+/* Reasons */
+.reason {
+  scroll-margin-top: 80px;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 20px 48px;
+  padding-block: clamp(28px, 3.4vw, 48px);
+  border-top: 1px solid var(--line);
+}
+.reason > header {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+/* The real robot stands beside the advice. */
+.near {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  gap: 24px 48px;
+  padding-bottom: clamp(40px, 5vw, 80px);
+}
+.near > img,
+.seen img {
+  width: 100%;
+  height: auto;
+}
+.near > div {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+.near dl {
+  display: grid;
+  gap: 12px;
+  padding-block: 16px 20px;
+}
+.near dt {
+  font-size: var(--t-sm);
+  color: var(--fg-3);
+}
+.seen {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  max-width: 25rem;
+  margin-top: 16px;
+  font-size: var(--t-sm);
+  line-height: 1.4;
+}
+.seen > span {
+  display: grid;
+}
+.seen b {
+  font-weight: 500;
+  font-size: var(--t-body);
+}
+.seen:hover b {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.28em;
+}
+.why > div {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 4px 24px;
+  padding-block: 12px;
+  border-top: 1px solid var(--line);
+}
+.why > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.why dt {
+  font-size: var(--t-sm);
+  line-height: 1.6;
+  color: var(--fg-3);
+}
+.why dd {
+  display: grid;
+  gap: 8px;
+  max-width: 54ch;
+}
+.why b {
+  font-weight: 500;
+}
+.why .alt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: var(--t-sm);
+}
+.alt button {
+  min-height: 28px;
+}
+.issues {
+  display: grid;
+}
+.issues li {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 4px 24px;
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+}
+.issues li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.issues b {
+  font-weight: 500;
+}
+.issues li[data-level="blocked"] b {
+  color: var(--bad);
+}
+.issues small {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--t-note);
+  color: var(--fg-3);
+}
+.versions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  padding-bottom: 56px;
+}
+.versions dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--fg-3);
+  font-size: var(--t-sm);
+}
+.versions dl div[data-diff="true"] dd {
+  color: var(--accent);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (max-width: 860px) {
+  .top,
+  .near,
+  .reason {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .why > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stick {
+    position: static;
+    min-height: 0;
+    padding-top: 40px;
+  }
+  .versions {
+    gap: 20px;
+  }
+  .versions dl div {
+    display: block;
+  }
+  .issues li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

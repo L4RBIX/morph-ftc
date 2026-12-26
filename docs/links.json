@@ -1,0 +1,450 @@
+{
+ "date": "2026-12-26T04:34:14.741Z",
+ "checked": 111,
+ "links": {
+  "http://hyperphysics.phy-astr.gsu.edu/hbase/traj.html": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://adriancontras.dev/": {
+   "state": "ok",
+   "pages": 18
+  },
+  "https://andymark.com/products/biobuzz-scoring-elements": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://beargineers.nl/assets/27628_Decode_Portfolio.pdf": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://blueprint.hackclub.com/projects/1302": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://cad.onshape.com/documents/40637a2b9fc2c8edd36e3ea8/w/b5d09ae35a489304447fe2a9/e/4484509e8693031c2f17779a": {
+   "state": "closed to scripts",
+   "pages": 3
+  },
+  "https://creativecommons.org/licenses/by/4.0/": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://docs.google.com/document/d/1PKQALR0TrZ2ekg5y8P_hhYa0WFBcnJzk6AaXHi_3EC0/edit": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://docs.google.com/presentation/d/1GxxhBzBl_LQl841tJ58Lo9VuUVoH_T0-1kFDdEUiMyM/edit?usp=sharing": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://docs.revrobotics.com/rev-crossover-products/sensors/color-sensor/specs": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://ftc-resources.firstinspires.org/ftc/archive/2027/field/field-check": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://ftc-resources.firstinspires.org/ftc/game/manual": {
+   "state": "ok",
+   "pages": 48
+  },
+  "https://ftc.game/qa": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://ftcscout.org/teams/16095?season=2026": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://ftcscout.org/teams/19348?season=2025": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://ftcscout.org/teams/19705?season=2025": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://ftcscout.org/teams/19705?season=2026": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://ftcscout.org/teams/24310?season=2025": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://ftcscout.org/teams/31678?season=2025": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://ftcscout.org/teams/32717?season=2026": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://ftcscout.org/teams/9384?season=2022": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://github.com/AloeVeraZ/FTC9384-2023-Robot-Crabby": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://github.com/AloeVeraZ/FTC9384-2023-Robot-Crabby/blob/main/docs/design-history.md": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://github.com/Andover-Robotics/4410-Decode/blob/v3-pre-worlds/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/teleop/subsystems/Indexer.java": {
+   "state": "ok",
+   "pages": 9
+  },
+  "https://github.com/FTC-23849/FTC-23849-DECODE/blob/Worlds/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/opmode/TeleOp/FinalTeleopFixedRecyclingAutoStopIntake.java": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://github.com/FTC-37152-Universal-Genesis/Biobuzz": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://github.com/FTC-5214/Decode2026": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://github.com/FelixYBW/FTC11138": {
+   "state": "ok",
+   "pages": 15
+  },
+  "https://github.com/Meta-Infinity/DecodePublicRelease/blob/main/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/util/RobotConstants.java": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://github.com/Perpetuum-Mobile-FTC/Decode/blob/main/TeamCode/README.md": {
+   "state": "ok",
+   "pages": 9
+  },
+  "https://github.com/TRXAlpha/helix-17860-biobuzz/blob/master/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/Flywheel.java": {
+   "state": "ok",
+   "pages": 9
+  },
+  "https://github.com/Talos-Edurobots/BIOBUZZ/commits/bccdbefd4f7a571142a9229aa99f4794b8cf3098/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Turret.java": {
+   "state": "closed to scripts",
+   "pages": 6
+  },
+  "https://github.com/acmerobotics/road-runner/blob/master/doc/pdf/Mobile_Robot_Kinematics_for_FTC.pdf": {
+   "state": "ok",
+   "pages": 9
+  },
+  "https://github.com/adisimaimulte1/ftc-cad-archive/blob/main/LICENSE.md": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://github.com/adisimaimulte1/ftc-cad-archive/releases/tag/sideswipe-v3": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://github.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://github.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-/blob/main/LICENSE": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://github.com/exorosFTC/DeCodE": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://gm0.org/en/latest/docs/common-mechanisms/active-intake/types-of-intakes.html": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://gm0.org/en/latest/docs/common-mechanisms/drivetrains/holonomic.html": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://gm0.org/en/latest/docs/common-mechanisms/drivetrains/tank.html": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://gm0.org/en/latest/docs/common-mechanisms/transfers/transfer-types.html": {
+   "state": "ok",
+   "pages": 9
+  },
+  "https://gm0.org/en/latest/docs/common-mechanisms/turrets/full-turret.html": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://gobilda.com/5203-series-yellow-jacket-motor-1-1-ratio-24mm-length-8mm-rex-shaft-6000-rpm-3-3-5v-encoder": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://herorobotics.netlify.app/robots": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://luojopwsakebynwwvaav.supabase.co/storage/v1/object/public/materials/Antares_FTC/robot/portfolio/1770029312719-anta.pdf": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://luojopwsakebynwwvaav.supabase.co/storage/v1/object/public/materials/Hot_Wheels_FTC/robot/portfolio/1769958466828-portfolio--.pdf": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://pixelraptors.pages.dev/robot": {
+   "state": "ok",
+   "pages": 9
+  },
+  "https://roboftc.github.io/robots/2astrari3d.html": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://roboftc.github.io/robots/astrari3d.html": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://roboftc.github.io/robots/cant.html": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://roboftc.github.io/robots/cypher.html": {
+   "state": "ok",
+   "pages": 9
+  },
+  "https://roboftc.github.io/robots/explorer.html": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://robot.mbhs.edu/media/whitepapers/2026/flywheel-calculations-latest.pdf": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://team25153.com/portfolios/canopy.pdf": {
+   "state": "ok",
+   "pages": 15
+  },
+  "https://team25153.com/starterbot": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://wccarobotics.github.io/ftc/ftc-decode-portfolio-32314-v1.0.pdf": {
+   "state": "ok",
+   "pages": 9
+  },
+  "https://www.chiefdelphi.com/t/12736-electric-mayhem-green-2026-27-build-thread/524051/3": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://www.chiefdelphi.com/t/12737-2026-2027-season-build-thread-biobuzz/524059/10": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://www.chiefdelphi.com/t/12737-2026-2027-season-build-thread-biobuzz/524059/4": {
+   "state": "ok",
+   "pages": 9
+  },
+  "https://www.chiefdelphi.com/t/506155/7": {
+   "state": "ok",
+   "pages": 9
+  },
+  "https://www.chiefdelphi.com/t/basebot-2026-a-700-ftc-decode-robot-with-a-competitive-upgrade-path/506067": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://www.chiefdelphi.com/t/cameron-robotics-37081-biobuzz-2026-2027-build-thread/525091/5": {
+   "state": "ok",
+   "pages": 12
+  },
+  "https://www.chiefdelphi.com/t/emu-robotics-ftc/506276/2": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://www.chiefdelphi.com/t/emu-robotics-ftc/506276/5": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/2": {
+   "state": "ok",
+   "pages": 9
+  },
+  "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/20": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/4": {
+   "state": "ok",
+   "pages": 9
+  },
+  "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/5": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/6": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://www.chiefdelphi.com/t/ftc-12527-prototype-2026-build-thread/506197": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://www.chiefdelphi.com/t/ftc-12527-prototype-2026-build-thread/506197/22": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://www.chiefdelphi.com/t/ftc-12737-2025-26-decode-build-thread/505298/14": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://www.chiefdelphi.com/t/ftc-12862-build-thread-2025-decode/505789/10": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://www.chiefdelphi.com/t/ftc-12862-build-thread-2025-decode/505789/17": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://www.chiefdelphi.com/t/ftc-12862-build-thread-2025-decode/505789/36": {
+   "state": "ok",
+   "pages": 12
+  },
+  "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/12": {
+   "state": "ok",
+   "pages": 12
+  },
+  "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/26": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/27": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/31": {
+   "state": "ok",
+   "pages": 12
+  },
+  "https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080/32": {
+   "state": "ok",
+   "pages": 21
+  },
+  "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/15": {
+   "state": "ok",
+   "pages": 9
+  },
+  "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/16": {
+   "state": "ok",
+   "pages": 12
+  },
+  "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/17": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/8": {
+   "state": "ok",
+   "pages": 9
+  },
+  "https://www.chiefdelphi.com/t/ftc-23414-the-pinions-2026-2027-build-thread/523925/3": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://www.chiefdelphi.com/t/ftc-30501-build-thread/509673": {
+   "state": "ok",
+   "pages": 12
+  },
+  "https://www.chiefdelphi.com/t/fun-ftc-biobuzz-content-thread/524050/20": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://www.chiefdelphi.com/t/fun-ftc-biobuzz-content-thread/524050/22": {
+   "state": "ok",
+   "pages": 9
+  },
+  "https://www.chiefdelphi.com/t/overture-23619-ftc-build-blog-2026-2027-open-alliance/524046/7": {
+   "state": "ok",
+   "pages": 9
+  },
+  "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/1": {
+   "state": "ok",
+   "pages": 9
+  },
+  "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/12": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/19": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/20": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/24": {
+   "state": "ok",
+   "pages": 9
+  },
+  "https://www.chiefdelphi.com/t/stuy-ftc-37244-37245-37246-37247-build-blog-26-27/525071/30": {
+   "state": "ok",
+   "pages": 9
+  },
+  "https://www.chiefdelphi.com/t/team-9072-tigerbots-2026-cad-and-code-release/521421": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/69": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://www.firstinspires.org/hubfs/web/about/policy/ip-policy-trademarks-copyrighted-materials-first-lego.pdf": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://www.ftcteamorange.com/ri1w-biobuzz-2026-2027-robot": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://www.gobilda.com/ftc-starter-bot-resource-guide-2026-2027-season/": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://www.gobilda.com/strafer-chassis-kit-v5/": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://www.infinitytechrobotics.com/wp-content/uploads/2025-26-Decode-Team-Portfolio-Worlds-1.pdf": {
+   "state": "ok",
+   "pages": 15
+  },
+  "https://www.instagram.com/thunderbolts.ftc/": {
+   "state": "closed to scripts",
+   "pages": 87
+  },
+  "https://www.revrobotics.com/content/technical-resources/DUO/FTC-Kickoff-Concepts/2025-26/2025-26_REV_DUO_FTC_Starter_Bot_Build_Guide.pdf": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://www.youtube.com/shorts/PBvupSeBTzY": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://wxyz19705.xyz/downloads/2026-cad.zip": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://wxyz19705.xyz/downloads/2027-cad.zip": {
+   "state": "ok",
+   "pages": 6
+  },
+  "https://wxyz19705.xyz/downloads/2027-ri3d.zip": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://wxyz19705.xyz/seasons/2026-en.html": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://wxyz19705.xyz/seasons/2027-en.html": {
+   "state": "ok",
+   "pages": 12
+  }
+ }
+}

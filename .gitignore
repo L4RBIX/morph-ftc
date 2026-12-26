@@ -5,9 +5,10 @@ node_modules/
 
 # Build
 .next/
-out/
-build/
-dist/
+.next-*/
+/out/
+/build/
+/dist/
 
 # Environment
 .env

@@ -5,6 +5,7 @@ import { EvidenceMark, SourceLink } from "@/components/arch/Evidence";
 import arch from "@/components/arch/arch.module.css";
 import { Feedback, UsageSwitch } from "@/components/sources/Feedback";
 import s from "@/components/sources/sources.module.css";
+import { Title } from "@/components/kit/Title";
 import { EVIDENCE_TEXT, KIND_NAMES, KITS, METHOD } from "@/content/method";
 import { ROBOTS, teamsOf } from "@/content/robots";
 import { SOURCES } from "@/content/sources";
@@ -26,11 +27,7 @@ export default async function Page({ params }: Props) {
   return (
     <>
       <section data-theme="light" className="wrap" style={{ paddingBottom: "clamp(56px, 7vw, 112px)" }}>
-        <h1 className={`t-xl ${s.head}`}>
-          {UI.sources.title[lang]}
-          <br />
-          <span className="fg-3">{UI.sources.tail[lang]}</span>
-        </h1>
+        <Title text={UI.sources.title[lang]} tail={UI.sources.tail[lang]} className={`t-xl ${s.head}`} />
         <ul className={s.kinds} style={{ marginBottom: "clamp(56px, 7vw, 112px)" }}>
           {(Object.keys(EVIDENCE_TEXT) as Evidence[]).map((k) => (
             <li key={k}>

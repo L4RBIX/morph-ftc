@@ -6,6 +6,7 @@ import s from "@/components/robots/atlas.module.css";
 import tables from "@/components/robots/robots.module.css";
 import { FieldNotes } from "@/components/notes/FieldNotes";
 import { Notes } from "@/components/notes/Notes";
+import { Title } from "@/components/kit/Title";
 import { NOTES, NOTE_TEAMS, TOPIC, TOPICS } from "@/content/fieldnotes";
 import { DRIVE, factsOf, INTAKE, LAUNCHER, ROBOTS, SEASON, STRATEGY, teamsOf, type Robot } from "@/content/robots";
 import { UI } from "@/content/ui";
@@ -63,11 +64,7 @@ export default async function Page({ params }: Props) {
     <>
       <section data-theme="light" className="wrap" style={{ paddingBottom: "clamp(64px, 8vw, 128px)" }}>
         <header className={s.head}>
-          <h1 className="t-xl">
-            {ui.robots.title}
-            <br />
-            <span className="fg-3">{ui.robots.tail}</span>
-          </h1>
+          <Title text={ui.robots.title} tail={ui.robots.tail} />
           <p className="t-md fg-2" style={{ fontWeight: 400 }}>
             {ui.robots.intro}
           </p>
@@ -121,11 +118,7 @@ export default async function Page({ params }: Props) {
       </section>
       <section id="notes" data-theme="light" className="wrap sec">
         <header className={s.head} style={{ paddingTop: 0 }}>
-          <h2 className="t-xl">
-            {ui.notes.title}
-            <br />
-            <span className="fg-3">{ui.notes.tail.replace("{n}", String(NOTE_TEAMS))}</span>
-          </h2>
+          <Title as="h2" text={ui.notes.title} tail={ui.notes.tail.replace("{n}", String(NOTE_TEAMS))} />
           <p className="fg-2">{ui.notes.intro}</p>
         </header>
         <FieldNotes

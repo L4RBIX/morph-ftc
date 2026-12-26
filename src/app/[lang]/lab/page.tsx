@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Balance, Drive, Gap, Motor, Shot } from "@/components/lab/Lab";
 import s from "@/components/lab/lab.module.css";
+import { Title } from "@/components/kit/Title";
 import { LAB } from "@/content/lab";
 import { UI } from "@/content/ui";
 import { isLocale } from "@/lib/i18n";
@@ -27,11 +28,7 @@ export default async function Page({ params }: Props) {
   return (
     <div data-theme="light">
       <header className={`${s.head} wrap`}>
-        <h1 className="t-xl">
-          {UI.lab.title[lang]}
-          <br />
-          <span className="fg-3">{UI.lab.tail[lang]}</span>
-        </h1>
+        <Title text={UI.lab.title[lang]} tail={UI.lab.tail[lang]} />
       </header>
       <nav className={s.jump} aria-label={UI.nav.lab[lang]}>
         {jumps.map(([id, name]) => (

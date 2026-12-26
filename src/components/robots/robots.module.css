@@ -19,9 +19,6 @@
   max-width: min(44rem, 58vw);
   pointer-events: none;
 }
-.title h1 {
-  margin-left: -0.04em;
-}
 .title p {
   max-width: 19ch;
   text-wrap: balance;

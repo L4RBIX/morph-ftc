@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale } from "@/components/kit/Locale";
 import { SceneBoundary, useWebgl } from "@/components/kit/Stage";
 import { useScrollProgress } from "@/components/kit/useScrollProgress";
+import { hang } from "@/lib/optical";
 import { requestDraw } from "@/three/playhead";
 import s from "./home.module.css";
 
@@ -56,8 +57,8 @@ export function Story({ slug }: { slug: string }) {
       ))}
       <div ref={pin} className={s.pin} data-theme={chapter === 0 ? "dark" : "light"} data-nav-clear data-labels={chapter === 1 && settled}>
         <h1 className={s.headline} lang={locale}>
-          <span>{ui.home.headline[0]}</span>
-          <span>{ui.home.headlineTail}</span>
+          <span style={hang(ui.home.headline[0])}>{ui.home.headline[0]}</span>
+          <span style={hang(ui.home.headlineTail)}>{ui.home.headlineTail}</span>
         </h1>
 
         <div ref={photo} className={s.photo}>

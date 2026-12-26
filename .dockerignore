@@ -6,6 +6,7 @@ yarn-debug.log*
 
 # Build output
 .next
+.next-*
 out
 build
 dist
@@ -35,9 +36,12 @@ Thumbs.db
 AGENTS.md
 CLAUDE.md
 
-# Docs / research (large, not needed at runtime)
+# Docs, research and CAD work files (large, not needed at runtime)
 docs
 scripts
+cad
+tests
+test-results
 
 # Docker files themselves (no need to copy into image)
 Dockerfile

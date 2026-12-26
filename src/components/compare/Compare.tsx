@@ -161,7 +161,7 @@ export function Compare({ a, b, question, questions, look }: Props) {
             <div className={s.now}>
               <p aria-live="polite">{x.stages[player.stage]}</p>
               <ol className={s.legend} data-on={labels}>
-                {x.parts.map((p, i) => (
+                {[...x.parts].sort((p, q) => (p.n ?? 0) - (q.n ?? 0)).map((p, i) => (
                   <li key={p.id} title={p.note} data-off={!!only && p.id !== only}>
                     <b>{p.n ?? i + 1}</b> {p.name}
                   </li>

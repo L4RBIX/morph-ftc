@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Index } from "@/components/explore/Index";
 import s from "@/components/explore/index.module.css";
+import { Title } from "@/components/kit/Title";
 import { groupsFor } from "@/content/groups";
 import { UI } from "@/content/ui";
 import { isLocale } from "@/lib/i18n";
@@ -21,11 +22,7 @@ export default async function Page({ params }: Props) {
     <section data-theme="light" className="wrap" style={{ paddingBottom: 40 }}>
       <Index groups={groupsFor(lang)}>
         <header className={s.head}>
-          <h1 className="t-xl">
-            {UI.explore.title[lang]}
-            <br />
-            <span className="fg-3">{UI.explore.tail[lang]}</span>
-          </h1>
+          <Title text={UI.explore.title[lang]} tail={UI.explore.tail[lang]} />
           <p className="t-md fg-2" style={{ fontWeight: 400, margin: "24px 0 clamp(56px, 7vw, 112px)", maxWidth: "32ch" }}>
             {UI.explore.intro[lang]}
           </p>

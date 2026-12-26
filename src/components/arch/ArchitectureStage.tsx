@@ -7,6 +7,7 @@ import { Scrub, Transport } from "@/components/kit/Scrub";
 import { Stage, type StagePart } from "@/components/kit/Stage";
 import { usePlayer } from "@/components/kit/usePlayer";
 import { Views } from "@/components/kit/Views";
+import { hang } from "@/lib/optical";
 import type { ArchitectureId, Family } from "@/content/types";
 import type { View } from "@/three/Director";
 import s from "./arch.module.css";
@@ -29,7 +30,7 @@ export function ArchitectureStage({ id, family, name, thesis, parts, stageNames,
   return (
     <section className={s.hero} data-theme="light">
       <header className={s.title}>
-        <h1 className="t-lg">{name}</h1>
+        <h1 className="t-lg" style={hang(name)}>{name}</h1>
         <p className="t-md fg-3">{thesis}</p>
       </header>
       <div className={s.view}>

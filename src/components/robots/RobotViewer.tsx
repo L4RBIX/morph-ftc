@@ -8,6 +8,7 @@ import { Stage } from "@/components/kit/Stage";
 import { useFullscreen } from "@/components/kit/useFullscreen";
 import { usePlayer } from "@/components/kit/usePlayer";
 import { Views } from "@/components/kit/Views";
+import { hang } from "@/lib/optical";
 import type { View } from "@/three/Director";
 import tools from "@/components/kit/Scrub.module.css";
 import s from "./robots.module.css";
@@ -34,7 +35,7 @@ export function RobotViewer({ slug, name, thesis, who, groups, stageNames, stage
   return (
     <section ref={root} className={s.viewer} data-theme="dark">
       <header className={s.title}>
-        <h1 className="t-xl">{name}</h1>
+        <h1 className="t-xl" style={hang(name)}>{name}</h1>
         <p className="t-md fg-2">{thesis}</p>
       </header>
       <div className={s.view}>
