@@ -110,7 +110,7 @@ export const everybot: Robot = {
     l("POLLEN falls back through the gap into the hopper. NECTAR rides on up and leaves at the top.", "POLLEN проваливается через зазор назад, в бункер. NECTAR едет дальше вверх и выходит наверху.", "POLLEN саңылау арқылы артқа, бункерге түседі. NECTAR одан әрі көтеріліп, жоғарыдан шығады."),
     l("There is no turret. The driver turns the whole robot to the goal.", "Турели нет. Водитель поворачивает к цели всего робота.", "Турель жоқ. Жүргізуші нысанаға бүкіл роботты бұрады."),
     l("All four POLLEN lie side by side on two rods. The motors lift them against the rubber bands, 11° up.", "Все четыре POLLEN лежат в ряд на двух стержнях. Моторы поднимают их на 11°, пока резинки тянут вниз.", "Төрт POLLEN да екі өзекте қатар жатыр. Резеңкелер төмен тартып тұрғанда моторлар оларды 11° көтереді."),
-    l("From here the bands pull up too. The arms hit the frame, four balls fly on, and the motors pull the arms back down.", "Дальше резинки тоже тянут вверх. Рычаги упираются в корпус, четыре мяча летят, и моторы тянут рычаги обратно.", "Осы жерден резеңкелер де жоғары тартады. Иінтіректер корпусқа тіреліп, төрт доп ұшады, моторлар оларды қайта түсіреді."),
+    l("From here the bands pull up too. The arms hit the frame, four balls fly on, and the motors pull the arms back down.", "Дальше помогают и резинки. Рычаги упираются в корпус, мячи летят, моторы опускают рычаги.", "Осы жерден резеңкелер де жоғары тартады. Иінтірек корпусқа тіреліп, төрт доп ұшады, моторлар оны қайта түсіреді."),
   ],
   decisions: [
     {
