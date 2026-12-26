@@ -5,12 +5,21 @@ import { Story } from "@/components/home/Story";
 import { BuildTeaser, CompareTeaser, LabTeaser } from "@/components/home/Teasers";
 import s from "@/components/home/home.module.css";
 import { Fill } from "@/components/kit/Fill";
+import { SLOT_NAMES } from "@/content/build";
 import { groupsFor } from "@/content/groups";
 import { CYCLE, framed, ROBOTS, teamsOf } from "@/content/robots";
 import { UI } from "@/content/ui";
+import type { Config } from "@/lib/builder";
 import { isLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/site";
+import { choiceName } from "@/lib/summary";
 import { sideBySide } from "@/three/robot/still";
+
+const SETS: Config[] = [
+  { drivetrain: "mecanum", intake: "roller-intake", sorting: "no-sorting", feeding: "serial-feed", shooter: "fixed-shooter" },
+  { drivetrain: "mecanum", intake: "deployable-intake", sorting: "no-sorting", feeding: "serial-feed", shooter: "single-turret" },
+  { drivetrain: "tank", intake: "flower-intake", sorting: "passive-sorting", feeding: "direct-feed", shooter: "adjustable-hood" },
+];
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -57,7 +66,13 @@ export default async function Home({ params }: Props) {
           ))}
         </ul>
       </section>
-      <BuildTeaser />
+      <BuildTeaser
+        sets={SETS.map((config) => ({
+          config,
+          label: Object.values(config).map((x) => choiceName(x, lang)).join(", "),
+          button: `${SLOT_NAMES.shooter[lang]}: ${choiceName(config.shooter, lang).toLocaleLowerCase(lang)}`,
+        }))}
+      />
       <LabTeaser />
     </>
   );

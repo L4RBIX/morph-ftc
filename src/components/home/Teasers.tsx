@@ -11,12 +11,10 @@ import type { Fit } from "@/three/robot/still";
 import { reducedMotion, usePlayer } from "@/components/kit/usePlayer";
 import { Dial } from "@/components/lab/Module";
 import { crossing, ShotFigure } from "@/components/lab/ShotFigure";
-import { SLOT_NAMES } from "@/content/build";
 import { LAB } from "@/content/lab";
 import type { Config } from "@/lib/builder";
 import { deg, exitSpeed } from "@/lib/physics";
 import { pairHref } from "@/lib/address";
-import { choiceName } from "@/lib/summary";
 import s from "./home.module.css";
 
 type Side = { id: string; name: string; kind: string; fit: Fit; stages: string[] };
@@ -110,24 +108,18 @@ export function LabTeaser() {
   );
 }
 
-const SETS: Config[] = [
-  { drivetrain: "mecanum", intake: "roller-intake", sorting: "no-sorting", feeding: "serial-feed", shooter: "fixed-shooter" },
-  { drivetrain: "mecanum", intake: "deployable-intake", sorting: "no-sorting", feeding: "serial-feed", shooter: "single-turret" },
-  { drivetrain: "tank", intake: "flower-intake", sorting: "passive-sorting", feeding: "direct-feed", shooter: "adjustable-hood" },
-];
-
-export function BuildTeaser() {
+/** Names come from the server, so the home page does not download every mechanism to show three. */
+export function BuildTeaser({ sets }: { sets: { config: Config; label: string; button: string }[] }) {
   const { locale, ui } = useLocale();
   const [i, setI] = useState(0);
-  const c = SETS[i];
   return (
     <section className={`${s.build} wrap sec`} data-theme="dark">
       <div className={s.sketch}>
-        <RobotSketch config={c} label={Object.values(c).map((x) => choiceName(x, locale)).join(", ")} />
+        <RobotSketch config={sets[i].config} label={sets[i].label} />
         <div role="group" aria-label={ui.home.buildTitle}>
-          {SETS.map((x, k) => (
-            <button key={x.shooter} type="button" aria-pressed={k === i} onClick={() => setI(k)}>
-              {`${SLOT_NAMES.shooter[locale]}: ${choiceName(x.shooter, locale).toLocaleLowerCase(locale)}`}
+          {sets.map((x, k) => (
+            <button key={x.button} type="button" aria-pressed={k === i} onClick={() => setI(k)}>
+              {x.button}
             </button>
           ))}
         </div>

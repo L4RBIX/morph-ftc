@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test as base, type Browser, type Page } from "@playwright/test";
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 
 /** Machines without a graphics chip start with still images. There the tests ask for 3D the way a visitor would. */
@@ -39,6 +39,49 @@ const PAGES = ["", "/robots", "/robots/enel-32717", "/robots/vespa-19705", "/exp
 const ROBOTS = readdirSync("public/robots");
 /** Two stills of a scene differ in more than a stray pixel. */
 const changed = async (page: Page, before: Buffer) => expect.poll(async () => (await page.locator("canvas").first().screenshot()).equals(before)).toBe(false);
+
+test.describe("home in every window", () => {
+  // Where the robot ends inside its photograph, from 0 to 1.
+  const [left, top, , bottom] = JSON.parse(readFileSync("src/content/robots/facts.json", "utf8"))["enel-32717"].outline.front as number[];
+  // Laptops with the browser's own bars taken off, tablets both ways up, phones both ways up.
+  const WINDOWS = [[1920, 1080], [1440, 900], [1366, 625], [1280, 600], [1180, 820], [1024, 768], [1000, 900], [1024, 1366], [820, 1180], [768, 1024], [600, 960], [390, 844], [844, 340], [667, 320]];
+  for (const lang of ["en", "ru", "kk"])
+    test(`the robot leaves the headline and the words readable, ${lang}`, async ({ page }) => {
+      await page.goto(`/${lang}`);
+      await page.evaluate(() => document.fonts.ready);
+      for (const [width, height] of WINDOWS) {
+        await page.setViewportSize({ width, height });
+        const at = await page.evaluate(() => {
+          const ink = (e: Element) => {
+            const range = document.createRange();
+            range.selectNodeContents(e);
+            const { left, top, right, bottom } = range.getBoundingClientRect();
+            return { left, top, right, bottom };
+          };
+          const h1 = document.querySelector("h1")!;
+          const photo = h1.nextElementSibling!.getBoundingClientRect();
+          return {
+            size: parseFloat(getComputedStyle(h1).fontSize),
+            head: { right: Math.max(...[...h1.children].map((x) => ink(x).right)), bottom: h1.getBoundingClientRect().bottom },
+            words: ink(document.querySelector("section a.btn")!.previousElementSibling!),
+            photo: { left: photo.left, top: photo.top, width: photo.width, height: photo.height },
+          };
+        });
+        const robot = { left: at.photo.left + left * at.photo.width, top: at.photo.top + top * at.photo.height, bottom: at.photo.top + bottom * at.photo.height };
+        const where = `${width} x ${height}`;
+        if (height > width) {
+          expect(robot.top, `${where}: robot under the headline`).toBeGreaterThanOrEqual(at.head.bottom);
+          expect(at.words.top, `${where}: words under the robot`).toBeGreaterThanOrEqual(robot.bottom);
+        } else {
+          // Side by side on a phone, a touch at the foot of the letters on anything larger.
+          if (height < 480) expect(robot.left, `${where}: robot beside the headline`).toBeGreaterThanOrEqual(at.head.right);
+          else expect(at.head.bottom - robot.top, `${where}: robot over the headline`).toBeLessThanOrEqual(0.25 * at.size);
+          expect(robot.left, `${where}: robot beside the words`).toBeGreaterThanOrEqual(at.words.right);
+          expect(at.words.top, `${where}: words under the headline`).toBeGreaterThanOrEqual(at.head.bottom);
+        }
+      }
+    });
+});
 
 test.describe("routes and language", () => {
   test("the root follows the browser language", async ({ browser }) => {

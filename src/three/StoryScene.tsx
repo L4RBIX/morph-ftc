@@ -28,8 +28,8 @@ const reach = Math.hypot(...from);
  */
 export const KEYS: Key[] = [
   { az: THREE.MathUtils.radToDeg(Math.atan2(from[1], from[0])), el: THREE.MathUtils.radToDeg(Math.asin(from[2] / reach)), look: at, size: [1, 1], apart: 0, open: 0, focus: null },
-  { az: 40, el: 15, look: [0.03, 0, 0.36], size: [1.16, 0.98], apart: 1, open: 0, focus: null },
-  { az: 47, el: 27, look: [0, 0, 0.15], size: [1.05, 0.64], apart: 1, open: 0, focus: ["drivetrain"] },
+  { az: 40, el: 15, look: [0.03, 0, 0.45], size: [1.16, 0.98], apart: 1, open: 0, focus: null },
+  { az: 47, el: 27, look: [0, 0, 0.15], size: [1.16, 0.64], apart: 1, open: 0, focus: ["drivetrain"] },
   { az: 16, el: 9, look: [0.06, 0, 0.15], size: [0.54, 0.42], apart: 0, open: 0, focus: ["intake"] },
   { az: 78, el: 5, look: [0.005, 0, 0.16], size: [0.56, 0.38], apart: 0, open: 1, focus: ["feed", "intake"] },
   { az: -40, el: 27, look: [-0.02, 0, 0.2], size: [0.56, 0.44], apart: 0, open: 0, focus: ["turret"] },
@@ -151,7 +151,9 @@ function Actor({ slug, cast, goal, photo, container, reduced, onChapter, onSettl
     const { width: w, height: g } = size;
     const narrow = w / g < 1;
     const still = frame.current;
-    const room = narrow ? { x: w * 0.5, y: g * 0.36, w: w * 0.96, h: g * 0.46 } : { x: w * 0.605, y: g * 0.53, w: w * 0.54, h: g * 0.82 };
+    // On a low window the bar at the top (56 px) takes a larger share.
+    const [top, foot] = [Math.max(g * 0.12, 64), g * 0.94];
+    const room = narrow ? { x: w * 0.5, y: g * 0.36, w: w * 0.96, h: g * 0.46 } : { x: w * (w / g > 2 ? 0.64 : 0.605), y: (top + foot) / 2, w: w * 0.54, h: foot - top };
     const pixels = (k: Key, n: number) => (n === 0 ? still.w / stillWidth(slug) : Math.min(room.w / k.size[0], room.h / k.size[1]));
     const perMetre = Math.exp(mix(Math.log(pixels(a, i)), Math.log(pixels(b, i + 1))));
     const tan = g / (2 * reach * (still.w / stillWidth(slug)));

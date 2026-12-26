@@ -119,7 +119,7 @@ export function Motor() {
       onReset={() => set(MOTOR)}
       verdict={word}
       figure={
-        <svg viewBox="0 0 900 520" role="img" aria-label={`${t.motor.title} ${word}`} className={`${s.svg} ${s.dragX}`} onPointerDown={drag} onPointerMove={drag}>
+        <svg viewBox="0 0 900 530" role="img" aria-label={`${t.motor.title} ${word}`} className={`${s.svg} ${s.dragX}`} onPointerDown={drag} onPointerMove={drag}>
           {[0, 500, 1000, 1500].map((v) => (
             <g key={v}>
               <line x1="70" x2="850" y1={Y(v)} y2={Y(v)} className={s.gridl} />
@@ -136,7 +136,7 @@ export function Motor() {
           {[0, 1, 2, 3, 4, 5, 6].map((v) => (
             <text key={v} x={X(v)} y="492" textAnchor="middle" className={s.txt}>{v}</text>
           ))}
-          <text x="850" y="514" textAnchor="end" className={s.txt}>{`${t.motor.axis}, ${t.units.nm}`}</text>
+          <text x="850" y="522" textAnchor="end" className={s.txt}>{`${t.motor.axis}, ${t.units.nm}`}</text>
           {!m.stalled && Y(m.rpm) > 30 && <circle cx={X(load)} cy={Y(m.rpm)} r="7" className={s.point} />}
           {!m.stalled && <circle cx={X(load)} cy={YP(m.powerW)} r="7" className={s.point} />}
         </svg>

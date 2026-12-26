@@ -177,6 +177,13 @@
   padding: 0 24px 10px 0;
   white-space: nowrap;
 }
+/* Wide enough for the whole table once long column names may take two lines. */
+@media (min-width: 700px) {
+  .table thead th {
+    white-space: normal;
+    vertical-align: bottom;
+  }
+}
 .table td,
 .table tbody th {
   padding: 13px 24px 13px 0;
@@ -319,7 +326,7 @@
     height: auto;
     min-height: 0;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto min(56svh, 100vw) auto auto;
+    grid-template-rows: auto max(300px, min(56svh, 100vw)) auto auto;
     background: linear-gradient(#0e0e0d, #34322d 24%, #1c1b19 48%, #0e0e0d 70%) var(--bg);
   }
   .title {

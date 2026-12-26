@@ -149,7 +149,7 @@
 }
 
 /* Not enough room for text beside the model: numbered dots, with the list below the stage. */
-@container (max-width: 700px) {
+@container (max-width: 700px) or (max-height: 360px) {
   .area {
     display: none;
   }

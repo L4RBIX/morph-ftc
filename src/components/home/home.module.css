@@ -10,11 +10,26 @@
   position: sticky;
   top: 0;
   height: 100svh;
-  min-height: 560px;
+  min-height: 300px;
   overflow: clip;
+  /* The size of the headline, and what it leaves free below. The photograph takes its size from that, so the robot
+     never covers the words, whatever the window. */
+  --size: min(11.4vw, 17.5svh);
+  --lead: 0.92;
+  --lines: 2;
+  --from: calc(var(--nav) + 1svh);
+  --free: calc(100svh - var(--from) - var(--lines) * var(--lead) * var(--size));
   transition:
     background-color 700ms var(--ease),
     color 700ms var(--ease);
+}
+.pin:lang(ru) {
+  --size: min(8.6vw, 16svh);
+  --lead: 0.98;
+}
+.pin:lang(kk) {
+  --size: min(11vw, 17svh);
+  --lead: 0.98;
 }
 
 /* The studio wall behind the photograph. It is gone before the page turns pale. */
@@ -26,34 +41,28 @@
   opacity: calc(1 - var(--t) * 2.4);
 }
 
-/* Two lines above the robot. Only its highest part reaches into the second one. */
+/* Two lines above the robot. Its highest part only touches the foot of the second one. */
 .headline {
   position: absolute;
-  inset: calc(var(--nav) + 1svh) var(--edge) auto;
+  inset: var(--from) var(--edge) auto;
   display: grid;
-  font-size: min(11.4vw, 17.5svh);
-  line-height: 0.92;
+  font-size: var(--size);
+  line-height: var(--lead);
   letter-spacing: -0.05em;
   font-variation-settings: "SHRP" 100;
   opacity: calc(1 - var(--t) * 2.6);
-}
-.headline:lang(ru) {
-  font-size: min(8.6vw, 16svh);
-  line-height: 0.98;
-}
-.headline:lang(kk) {
-  font-size: min(11vw, 17svh);
-  line-height: 0.98;
 }
 .headline span:last-child {
   text-align: right;
 }
 /* The live camera measures this box, so photograph and model line up to the pixel. */
 .photo {
+  --at: 50vw;
   position: absolute;
-  left: 50%;
+  left: var(--at);
   bottom: 0;
-  height: 67svh;
+  /* Top: the robot starts 2.5 % below the edge of its photograph. Left: its arm ends before the line of text in the corner. */
+  height: min(67svh, (var(--free) + 0.2 * var(--size)) / 0.975, (var(--at) - var(--edge) - 246px) / 0.673);
   aspect-ratio: 2400 / 1650;
   translate: -50% 0;
   transition: opacity 200ms linear;
@@ -69,7 +78,7 @@
   opacity: 0;
   transition: opacity 200ms linear;
   /* Parts that rise higher than the page fade out below the bar. */
-  mask-image: linear-gradient(transparent var(--nav), #000 calc(var(--nav) + 11svh));
+  mask-image: linear-gradient(transparent var(--nav), #000 calc(var(--nav) + 5svh));
 }
 .pin[data-theme="dark"] .canvas canvas {
   cursor: grab;
@@ -415,21 +424,34 @@
   text-underline-offset: 7px;
 }
 
-@media (max-width: 860px), (max-aspect-ratio: 1/1) {
-  .headline {
-    top: calc(var(--nav) + 4vh);
-    font-size: 14.4vw;
+/* Nearly square windows: a step to the right, away from the text in the corner. */
+@media (max-aspect-ratio: 3/2) {
+  .photo {
+    --at: 59vw;
   }
-  .headline:lang(ru) {
-    font-size: 10.6vw;
+}
+/* Upright screens: robot above, words below. The scene uses the same border. */
+@media (max-aspect-ratio: 1/1) {
+  .pin {
+    --size: 14.4vw;
+    --from: calc(var(--nav) + 4vh);
+  }
+  .pin:lang(ru) {
+    --size: 10.6vw;
+    --lines: 3;
+  }
+  .pin:lang(kk) {
+    --size: 11vw;
   }
   .headline span:last-child {
     text-align: left;
   }
+  /* Where the headline needs the room, the photograph first moves down and then gets smaller. */
   .photo {
-    bottom: 24svh;
-    width: 112vw;
-    height: auto;
+    --at: 50vw;
+    --tall: min(77vw, (var(--free) - 18svh) / 0.975);
+    bottom: clamp(17svh, var(--free) - 1svh - 0.975 * var(--tall), 24svh);
+    height: var(--tall);
   }
   .pin[data-theme="light"] .photo img {
     translate: 0 -30%;
@@ -466,6 +488,64 @@
   .leaders text {
     display: block;
   }
+}
+/* A phone held sideways: words on the left, robot on the right, all the way down. */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .pin {
+    --size: min(7.4vw, 15svh);
+  }
+  .pin:lang(kk) {
+    --size: min(6.6vw, 14svh);
+  }
+  .pin:lang(ru) {
+    --size: min(6vw, 12.5svh);
+  }
+  .headline {
+    max-width: 42vw;
+  }
+  .headline span:last-child {
+    text-align: left;
+  }
+  .photo {
+    --at: 69vw;
+    height: min(80svh, 42vw);
+  }
+  .pin[data-theme="light"] .photo img {
+    translate: 0 0;
+    scale: 1;
+  }
+  .hero {
+    bottom: 16px;
+  }
+  .hero > div {
+    max-width: 40vw;
+    gap: 12px;
+    font-size: var(--t-sm);
+  }
+  .robot,
+  .rail {
+    display: none;
+  }
+  .chapters {
+    bottom: 20px;
+    width: 36vw;
+  }
+  .area {
+    left: 42%;
+    font-size: var(--t-sm);
+  }
+  .chapters article {
+    gap: 8px;
+  }
+  .chapters h2 {
+    font-size: 1.375rem;
+  }
+  .chapters p {
+    font-size: var(--t-sm);
+    line-height: 1.4;
+  }
+}
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
   .duo > div {
     grid-template-rows: 52vw auto;
   }

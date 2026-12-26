@@ -3,10 +3,13 @@
 //   slow  a stand-in for a school laptop: processor slowed 4 times, 10 Mbit/s, 40 ms. The graphics chip is not slowed.
 //   soft  the worst case: no graphics chip, the processor draws every pixel (SwiftShader), 1366 x 768. MORPH shows
 //         photographs there and asks first, so this measures the visitor who switches 3D on anyway.
+// Chrome's Energy Saver holds every page, even an empty one, at 30 frames a second on a low battery, so it is off in the
+// throwaway profile used here.
 // ONLY="home,lab" measures those pages, OUT=<file> writes elsewhere. Both are for putting an older version next to this one.
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { loadavg } from "node:os";
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { loadavg, tmpdir } from "node:os";
+import { join } from "node:path";
 import { chromium } from "@playwright/test";
 
 const base = process.argv[2] ?? "http://localhost:3000", mode = process.argv[3] ?? "fast", file = process.env.OUT ?? "docs/performance.json", only = process.env.ONLY?.split(",");
@@ -19,11 +22,18 @@ const STAGE = ["home", "robot", "mechanism", "compare robots", "compare principl
 const kb = (n) => Math.round(n / 1024);
 const out = {}, before = loadavg()[0];
 const soft = mode === "soft", slow = mode === "slow";
-const browser = await chromium.launch({ channel: "chrome", args: soft ? ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] : ["--use-angle=metal"] });
+const profile = mkdtempSync(join(tmpdir(), "morph-perf-"));
+writeFileSync(join(profile, "Local State"), JSON.stringify({ performance_tuning: { battery_saver_mode: { state: 0 } } }));
+const ctx = await chromium.launchPersistentContext(profile, {
+  channel: "chrome",
+  args: soft ? ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] : ["--use-angle=metal"],
+  viewport: slow || soft ? { width: 1366, height: 768 } : { width: 1440, height: 900 },
+  deviceScaleFactor: slow || soft ? 1 : 2,
+});
 for (const [name, path] of PAGES.filter(([n]) => (only ? only.includes(n) : !soft || ["home", "robot", "compare robots"].includes(n)))) {
-  const ctx = await browser.newContext({ viewport: slow || soft ? { width: 1366, height: 768 } : { width: 1440, height: 900 }, deviceScaleFactor: slow || soft ? 1 : 2 });
   const page = await ctx.newPage(), cdp = await ctx.newCDPSession(page);
   await cdp.send("Network.enable");
+  await cdp.send("Network.clearBrowserCache"); // every page is a first visit
   if (slow) {
     await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
     await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 40, downloadThroughput: 10e6 / 8, uploadThroughput: 5e6 / 8 });
@@ -68,9 +78,9 @@ for (const [name, path] of PAGES.filter(([n]) => (only ? only.includes(n) : !sof
     }), name === "home");
   }
   out[name] = row;
-  await ctx.close();
+  await page.close();
 }
-await browser.close();
+await ctx.close();
 const all = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
 const power = execFileSync("pmset", ["-g", "batt"]).toString().includes("AC Power") ? "mains" : "battery";
 writeFileSync(file, JSON.stringify({ ...all, [mode]: { date: new Date().toISOString(), power, loadBefore: +before.toFixed(1), pages: out } }, null, 1) + "\n");

@@ -216,7 +216,7 @@
 
 @media (max-width: 860px) {
   .hero {
-    grid-template-rows: auto 62svh auto auto;
+    grid-template-rows: auto max(62svh, 300px) auto auto;
     min-height: 0;
   }
   .title,
