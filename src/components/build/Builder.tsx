@@ -9,7 +9,7 @@ import { byId } from "@/content/architectures";
 import { NEXT_STEPS, QUESTIONS, SLOT_NAMES, SUMMARY } from "@/content/build";
 import { actuatorTotal, check, decodeConfig, DEFAULT_ANSWERS, encodeConfig, LIMITS, OPTIONS, recommend, SLOTS, type Answers, type Choice, type Config, type Slot } from "@/lib/builder";
 import { hang } from "@/lib/optical";
-import { nearest, type Proof } from "@/lib/proof";
+import { nearest, readyMade, type Proof } from "@/lib/proof";
 import { choiceName, decodeAnswers, encodeAnswers, summaryMarkdown } from "@/lib/summary";
 import { count } from "@/lib/usage";
 import { RobotSketch } from "./RobotSketch";
@@ -32,6 +32,7 @@ export function Builder({ proof, initialAnswers, initialConfig }: { proof: Proof
   const total = actuatorTotal(config);
   const changed = SLOTS.some((k) => config[k] !== base[k]);
   const near = useMemo(() => nearest(config, proof.robots), [config, proof]);
+  const ready = readyMade(answers, proof);
   const robotOf = (slug: string) => proof.robots.find((r) => r.slug === slug)!;
 
   useEffect(() => {
@@ -144,6 +145,16 @@ export function Builder({ proof, initialAnswers, initialConfig }: { proof: Proof
               </Link>
             </div>
           </div>
+        )}
+        {ready && (
+          <Link className={s.ready} href={`/${locale}/robots/${ready.slug}`}>
+            <Image src={`/robots/${ready.slug}/front.webp`} alt="" width={robotOf(ready.slug).photo[0]} height={robotOf(ready.slug).photo[1]} sizes="(max-width: 860px) 60vw, 22vw" />
+            <span>
+              <span className="t-sm fg-3">{ui.build.ready}</span>
+              <b>{robotOf(ready.slug).name}</b>
+              <span className="fg-2">{ready.text}</span>
+            </span>
+          </Link>
         )}
         <div className={s.reasons}>
           {SLOTS.map((k) => {

@@ -230,6 +230,35 @@
   font-size: var(--t-sm);
   color: var(--fg-3);
 }
+.ready {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  align-items: center;
+  gap: 16px 48px;
+  padding-block: 32px;
+  border-top: 1px solid var(--line);
+}
+.ready img {
+  width: 100%;
+  height: auto;
+}
+.ready > span {
+  display: grid;
+  gap: 6px;
+  max-width: 62ch;
+}
+.ready b {
+  font-size: var(--t-lg);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+}
+.ready:hover b {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
 .seen {
   display: grid;
   grid-template-columns: 132px minmax(0, 1fr);
@@ -337,8 +366,12 @@
 @media (max-width: 860px) {
   .top,
   .near,
+  .ready,
   .reason {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .ready img {
+    width: 60%;
   }
   .why > div {
     grid-template-columns: minmax(0, 1fr);

@@ -25,6 +25,8 @@ export type Robot = {
   /** One line under the name. */
   thesis: L;
   intro: L;
+  /** Only for designs published so that other teams can build them: what there is, what it costs, who it is for. */
+  toBuild?: L;
   tags: { drive: Drive; launcher: Launcher; hood: "servo" | "fixed" | "none"; intake: IntakeKind; strategy: Strategy };
   /** Motors and servos counted in the CAD, or stated by the team. */
   motors: number | null;

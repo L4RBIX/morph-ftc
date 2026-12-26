@@ -4,7 +4,7 @@ import { MANUAL_VERSION, SOURCES, type SourceId } from "@/content/sources";
 import { UI } from "@/content/ui";
 import { actuatorTotal, check, LIMITS, recommend, SLOTS, type Answers, type Choice, type Config } from "./builder";
 import type { Locale } from "./i18n";
-import type { Proof } from "./proof";
+import { readyMade, type Proof } from "./proof";
 
 export const choiceName = (c: Choice, lang: Locale) => (c === "no-sorting" ? UI.build.noSorting[lang] : byId(c)!.name[lang]);
 
@@ -57,6 +57,11 @@ export function summaryMarkdown(config: Config, answers: Answers, lang: Locale, 
         const r = proof.robots.find((p) => p.slug === x.slug)!;
         out.push(`- ${choiceName(config[s], lang)}: ${r.name}, ${r.team}, ${r.season}. ${x.note}.${r.cad ? ` ${r.cad}` : ""}`);
       }
+    const ready = readyMade(answers, proof);
+    if (ready) {
+      const r = proof.robots.find((p) => p.slug === ready.slug)!;
+      out.push("", `**${UI.build.ready[lang]}: ${r.name}.** ${ready.text} ${r.cad}`);
+    }
     h(SUMMARY.notes[lang]);
     const said = new Set<string>();
     for (const s of SLOTS)

@@ -1,7 +1,7 @@
 import { NOTES } from "@/content/fieldnotes";
 import { factsOf, ROBOTS, SEASON, teamsOf } from "@/content/robots";
 import { ARCHITECTURE_IDS } from "@/content/types";
-import { SLOTS, type Choice, type Config } from "./builder";
+import { SLOTS, type Answers, type Choice, type Config } from "./builder";
 import type { Locale } from "./i18n";
 
 /** What real teams did, cut down to one language, so the builder does not ship the whole robot library to the browser. */
@@ -11,6 +11,8 @@ export type Proof = {
   /** Per mechanism: which robots show it, with the caption of the group that does. */
   on: Partial<Record<Choice, { slug: string; note: string }[]>>;
   notes: Partial<Record<Choice, { text: string; team: string; url: string }[]>>;
+  /** Designs published for other teams to build. */
+  toBuild: { slug: string; text: string }[];
 };
 
 export function proof(lang: Locale): Proof {
@@ -37,8 +39,11 @@ export function proof(lang: Locale): Proof {
     });
     notes[id] = NOTES.filter((n) => n.about.includes(id)).map((n) => ({ text: n.text[lang], team: `${n.team}${n.number ? ` ${n.number}` : ""}`, url: n.url }));
   }
-  return { robots, on, notes };
+  return { robots, on, notes, toBuild: ROBOTS.flatMap((r) => (r.toBuild ? [{ slug: r.slug, text: r.toBuild[lang] }] : [])) };
 }
+
+/** A first robot, or one built from what is at hand, does not have to be designed from zero. */
+export const readyMade = (a: Answers, p: Proof) => (a.experience === "first" || a.budget === "low" ? p.toBuild[0] : undefined);
 
 /** The robot that shares most mechanisms with a plan. One in common is chance, so at least two are needed. */
 export function nearest(config: Config, robots: readonly ProofRobot[]) {

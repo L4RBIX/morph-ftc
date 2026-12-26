@@ -317,6 +317,7 @@ export const UI = {
     same: l("Same as your plan", "Совпадает с вашим планом", "Жоспарыңызбен бірдей"),
     differs: l("Different", "Отличается", "Өзгеше"),
     openRobot: l("Take it apart", "Разобрать его", "Оны бөлшектеу"),
+    ready: l("Or build a design that is ready", "Или соберите готовый проект", "Немесе дайын жобаны жинаңыз"),
     noSortingNote: l("Balls leave in the order they came in", "Мячи выходят в порядке входа", "Доптар кірген ретімен шығады"),
   },
   sources: {

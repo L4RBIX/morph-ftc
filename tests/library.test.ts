@@ -9,7 +9,7 @@ import { ARCHITECTURE_IDS, FAMILIES } from "@/content/types";
 import { DEFAULT_ANSWERS, recommend } from "@/lib/builder";
 import { LOCALES } from "@/lib/i18n";
 import { choices, pairHref, readLook, readPair } from "@/lib/pair";
-import { nearest, proof } from "@/lib/proof";
+import { nearest, proof, readyMade } from "@/lib/proof";
 import { summaryMarkdown } from "@/lib/summary";
 import { FAMILY_SPAN, MOTIONS, SETUP, spanned } from "@/three/robot/moves";
 import cameras from "@/three/robot/cameras.json";
@@ -142,6 +142,16 @@ describe("comparisons", () => {
 });
 
 describe("evidence for the builder", () => {
+  it("shows a ready design to first-year teams and tight budgets, and to nobody else", () => {
+    for (const lang of LOCALES) {
+      const p = proof(lang);
+      expect(readyMade({ ...DEFAULT_ANSWERS, experience: "first" }, p)?.slug).toBe("everybot-118");
+      expect(readyMade({ ...DEFAULT_ANSWERS, budget: "low" }, p)?.slug).toBe("everybot-118");
+      expect(readyMade(DEFAULT_ANSWERS, p)).toBeUndefined();
+      const first = { ...DEFAULT_ANSWERS, experience: "first" as const };
+      expect(summaryMarkdown(recommend(first).config, first, lang, "https://example.test/x", p)).toContain("Everybot");
+    }
+  });
   it("names a robot only when it shares at least two mechanisms", () => {
     const { robots } = proof("en");
     expect(nearest({ drivetrain: "tank", intake: "deployable-intake", sorting: "active-sorting", feeding: "indexed-feed", shooter: "dual-turret" }, [{ ...robots[0], has: ["tank"] }])).toBeNull();
