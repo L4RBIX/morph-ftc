@@ -80,6 +80,7 @@ A 1366 × 768 screen never gives a page all 768 rows. Tabs and address bar take 
 - Names of neighbouring robots touched in the hall.
 - Models were cut off at the edge of the canvas. They now fade out.
 - In real laptop windows the home robot stood over the headline, and on a phone held sideways the page fell apart. Both have their own layout now.
+- In low windows the list of parts looked complete at five of seven. The rows are tighter now, and the list fades out where it goes on.
 - In low windows Compare showed small robots, and Play was below the edge of the screen.
 - In Russian and Kazakh, captions in Compare ran into each other in low windows.
 - ENEL's results table was cut off on a tablet.

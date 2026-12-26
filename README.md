@@ -56,7 +56,7 @@ npm run dev        # http://localhost:3000
 **Take one down**, for example when its team asks:
 
 1. Remove it from `ROBOTS` in `src/content/robots/index.ts`.
-2. Delete `public/robots/<slug>` and run `node scripts/posters.mjs index`, because mechanism pictures may show it.
+2. Delete `public/robots/<slug>` and run `node scripts/posters.mjs` with `npm run dev` open, because mechanism pictures may show it.
 3. Run the scripts from step 4 above, then build and deploy. The model is also in the Git history. If the repository is public, remove it there too.
 
 ## Settings
