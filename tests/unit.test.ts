@@ -12,9 +12,11 @@ import * as B from "@/lib/builder";
 import { DEFAULT_ANSWERS, OPTIONS, recommend, SLOTS, type Answers } from "@/lib/builder";
 import { formatNumber, LOCALES, matchLocale, resolve } from "@/lib/i18n";
 import * as P from "@/lib/physics";
+import { asText, EMPTY, faults, read } from "@/lib/submission";
 import { store } from "@/lib/store";
 import { decodeAnswers, encodeAnswers, summaryMarkdown } from "@/lib/summary";
 import { frame, SHAPE } from "@/three/frame";
+import { speeds, TANK } from "@/three/robot/drive";
 import { loadMechanism } from "@/three/mechanisms";
 
 describe("physics", () => {
@@ -223,5 +225,43 @@ describe("drawn mechanisms", () => {
     mech.dispose();
     expect(worst, where).toBeLessThan(0.985);
     expect(worst, "far too small in its frame").toBeGreaterThan(0.6);
+  });
+});
+
+describe("a robot sent in by a team", () => {
+  const good = { ...EMPTY, team: "Test Team", number: "1", country: "Somewhere", contact: "team@example.test", robot: "Tester", cad: "https://example.test/cad", works: "It collects, stores and throws one ball.", use: "link" as const, may: true, adult: true };
+  it("passes when it is complete, and names every field that is not", () => {
+    expect(faults(good)).toEqual({});
+    expect(Object.keys(faults(EMPTY)).sort()).toEqual(["adult", "cad", "contact", "country", "may", "number", "robot", "team", "use", "works"]);
+    expect(faults({ ...good, cad: "http://example.test" }).cad).toBe("url");
+    expect(faults({ ...good, cad: "javascript:alert(1)" }).cad).toBe("url");
+    expect(faults({ ...good, docs: "https://a.test/1\nnot a link" }).docs).toBe("url");
+    expect(faults({ ...good, number: "012" }).number).toBe("number");
+  });
+  it("asks for terms and a credit line before a model may be shown", () => {
+    expect(faults({ ...good, use: "model" })).toEqual({ licence: "choose", credit: "empty" });
+    expect(faults({ ...good, use: "model", licence: "other", credit: "Test Team 1" })).toEqual({ terms: "empty" });
+    expect(faults({ ...good, use: "model", licence: "cc-by", credit: "Test Team 1" })).toEqual({});
+  });
+  it("drops whatever does not belong and never invents a permission", () => {
+    expect(read({ team: 5, use: "everything", licence: "cc0", may: "yes", adult: 1, extra: "x" })).toEqual(EMPTY);
+    expect(asText({ ...good, licence: "cc-by" }, (k) => k, (k) => String(good[k]))).not.toContain("licence");
+  });
+});
+
+describe("tank drive", () => {
+  it("drives both wheels of a side at one speed", () => {
+    for (let p = 0; p <= 1; p += 0.01) {
+      const [fl, fr, rl, rr] = speeds(p, 0.3, TANK);
+      expect(fl).toBeCloseTo(rl, 6);
+      expect(fr).toBeCloseTo(rr, 6);
+    }
+  });
+  it("never slides the wheels that grip sideways", () => {
+    const d = 1e-4;
+    for (let p = 0.01; p < 0.8; p += 0.005) {
+      const vx = (TANK.x(p + d) - TANK.x(p - d)) / (2 * d), vy = (TANK.y(p + d) - TANK.y(p - d)) / (2 * d), a = TANK.yaw(p);
+      expect(Math.abs(vy * Math.cos(a) - vx * Math.sin(a)), `at ${p.toFixed(3)}`).toBeLessThan(12);
+    }
   });
 });

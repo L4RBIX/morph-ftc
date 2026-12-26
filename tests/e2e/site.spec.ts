@@ -34,7 +34,7 @@ const test = base.extend<{ quiet: string[] }, { browser: Browser }>({
   ],
 });
 const ready = (page: Page, n = 1) => expect(page.locator('[data-state="ready"]')).toHaveCount(n, { timeout: 20_000 });
-const PAGES = ["", "/robots", "/robots/enel-32717", "/robots/vespa-19705", "/explore", "/explore/single-turret", "/compare", "/build", "/lab", "/sources"];
+const PAGES = ["", "/robots", "/robots/enel-32717", "/robots/vespa-19705", "/explore", "/explore/single-turret", "/compare", "/build", "/lab", "/sources", "/submit", "/robots/evolution"];
 /** Every robot with a model on the site. */
 const ROBOTS = readdirSync("public/robots");
 /** Two stills of a scene differ in more than a stray pixel. */
@@ -163,12 +163,61 @@ test.describe("home", () => {
   });
 });
 
+test.describe("submit a robot", () => {
+  const fill = async (page: Page) => {
+    await page.getByLabel("Team name").fill("Test Team");
+    await page.getByLabel("Team number").fill("1x2");
+    await page.getByLabel("City and country").fill("Somewhere");
+    await page.getByLabel(/^Team email/).fill("team@example.test");
+    await page.getByLabel("Robot name").fill("Tester");
+    await page.getByLabel("Link to the CAD").fill("https://example.test/cad");
+    await page.getByLabel(/^How does it collect/).fill("It collects, stores and throws one ball at a time.");
+  };
+  test("says what is missing and keeps the draft, but never the permission", async ({ page }) => {
+    await page.goto("/en/submit");
+    await fill(page);
+    await expect(page.getByLabel("Team number")).toHaveValue("12");
+    await page.getByLabel(/^A coach or mentor/).check();
+    await page.getByRole("button", { name: "Send the robot" }).click();
+    await expect(page.getByText("Fields to check: 2")).toBeVisible();
+    await expect(page.getByRole("radio", { name: /^Show our robot in 3D/ })).toBeFocused();
+    await page.reload();
+    await expect(page.getByLabel("Robot name")).toHaveValue("Tester");
+    await expect(page.getByLabel(/^A coach or mentor/)).not.toBeChecked();
+  });
+  test("asks for terms only when the model may be shown, and offers the text if the server cannot take it", async ({ page }) => {
+    let sent: Record<string, unknown> = {};
+    await page.route("**/api/submit", (r) => ((sent = r.request().postDataJSON()), r.fulfill({ status: 503, json: { error: "unavailable" } })));
+    await page.goto("/en/submit");
+    await fill(page);
+    await page.getByRole("radio", { name: /^Only describe it/ }).check();
+    await expect(page.getByLabel("On what terms?")).toHaveCount(0);
+    await page.getByRole("radio", { name: /^Show our robot in 3D/ }).check();
+    await page.getByLabel("On what terms?").selectOption("cc-by");
+    await page.getByLabel(/^Credit line/).fill("Test Team 12");
+    await page.getByLabel(/^The robot is our team/).check();
+    await page.getByLabel(/^A coach or mentor/).check();
+    await page.getByRole("button", { name: "Send the robot" }).click();
+    await expect(page.getByText("The form could not be delivered.")).toBeVisible();
+    expect(sent).toMatchObject({ robot: "Tester", use: "model", licence: "cc-by", may: true, adult: true });
+    const file = page.waitForEvent("download");
+    await page.getByRole("button", { name: "Save as a file" }).click();
+    expect((await file).suggestedFilename()).toBe("morph-robot-12.txt");
+  });
+  test("the server refuses a robot without permission", async ({ request }) => {
+    const r = await request.post("/api/submit", { data: { team: "Test Team", number: "1", robot: "Tester" } });
+    expect(r.status()).toBe(400);
+    expect((await r.json()).fields).toMatchObject({ may: "confirm", use: "choose" });
+  });
+});
+
 test.describe("robots", () => {
   test("filters narrow the hall, live in the address and can be cleared", async ({ page }) => {
     await page.goto("/en/robots");
     const cards = page.locator('main li a[href*="/robots/"]');
+    await page.getByRole("group", { name: "Shelves" }).getByRole("button", { name: /^All/ }).click();
     const all = await cards.count();
-    expect(all).toBeGreaterThan(4);
+    expect(all).toBeGreaterThan(10);
     await page.getByRole("combobox", { name: "Season" }).selectOption("biobuzz");
     await expect(page).toHaveURL(/season=biobuzz/);
     const some = await cards.count();
@@ -177,6 +226,27 @@ test.describe("robots", () => {
     await expect(cards).toHaveCount(some);
     await page.getByRole("button", { name: "Clear filters" }).click();
     await expect(cards).toHaveCount(all);
+  });
+  test("opens on this season, and every shelf has its own address", async ({ page }) => {
+    await page.goto("/en/robots");
+    const cards = page.locator('main li a[href*="/robots/"]'), shelf = (name: RegExp) => page.getByRole("group", { name: "Shelves" }).getByRole("button", { name });
+    await expect(shelf(/^BIOBUZZ/)).toHaveAttribute("aria-pressed", "true");
+    await expect(cards.filter({ hasText: "ENEL" })).toHaveCount(1);
+    await expect(cards.filter({ hasText: "Crabby" })).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Hornet" })).toBeVisible();
+    await shelf(/^Archive/).click();
+    await expect(page).toHaveURL(/shelf=archive/);
+    await page.reload();
+    await expect(cards.filter({ hasText: "Crabby" })).toHaveCount(1);
+    await expect(cards.filter({ hasText: "ENEL" })).toHaveCount(0);
+    await shelf(/^Starter/).click();
+    await expect(cards.filter({ hasText: "Kaboom" })).toHaveCount(1);
+  });
+  test("one team, two seasons: both robots stand on one timeline", async ({ page }) => {
+    await page.goto("/en/robots/evolution");
+    await expect(page.getByRole("row", { name: /^Exit angle/ })).toContainText("41° to 67°");
+    await page.getByRole("link", { name: "Open in Compare" }).click();
+    await expect(page).toHaveURL(/a=artemis-19705&b=vespa-19705/);
   });
   test("a filter from the address that matches nothing says so", async ({ page }) => {
     await page.goto("/en/robots?season=powerplay&launcher=turret");
@@ -317,6 +387,21 @@ test.describe("builder and lab", () => {
     await page.reload();
     await expect(page.getByRole("combobox", { name: "Shooter" })).toHaveValue("fixed-shooter");
     await expect(page.getByRole("radio", { name: "This is the first" })).toBeChecked();
+  });
+  test("the ball's path stays inside its drawing, below both bars, at any setting", async ({ page }) => {
+    await page.goto("/en/lab");
+    const drawing = page.locator('svg[viewBox="0 0 900 520"]').first(), sliders = page.locator("section", { has: drawing }).first().locator("input[type=range]");
+    const clear = () =>
+      drawing.evaluate((el) => {
+        el.scrollIntoView({ block: "start", behavior: "instant" });
+        const top = Math.min(...[...el.querySelectorAll("circle, polyline, text")].map((x) => x.getBoundingClientRect().top));
+        return top - el.getBoundingClientRect().top;
+      });
+    expect(await clear()).toBeGreaterThan(0);
+    for (const key of ["End", "Home"]) {
+      for (let i = 0; i < (await sliders.count()); i++) await sliders.nth(i).press(key);
+      expect(await clear(), key).toBeGreaterThan(0);
+    }
   });
   test("lab sliders drive the numbers", async ({ page }) => {
     await page.goto("/ru/lab");

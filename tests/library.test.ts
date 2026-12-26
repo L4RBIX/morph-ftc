@@ -1,10 +1,12 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { ARCHITECTURES, byId } from "@/content/architectures";
 import { NOTES } from "@/content/fieldnotes";
-import { creditOf, factsOf, framed, resultsOf, ROBOTS, showing, type Robot } from "@/content/robots";
+import { EVOLUTION } from "@/content/evolution";
+import { creditOf, factsOf, framed, latestOf, resultsOf, ROBOTS, robotBySlug, SHELVES, showing, type Robot } from "@/content/robots";
+import { REFERENCES } from "@/content/robots/references";
 import { ARCHITECTURE_IDS, FAMILIES } from "@/content/types";
 import { DEFAULT_ANSWERS, recommend } from "@/lib/builder";
 import { LOCALES } from "@/lib/i18n";
@@ -106,6 +108,54 @@ describe.each(ROBOTS.map((r) => [r.slug, r] as const))("robot %s", (slug, r) => 
     }
     expect([...wrong].slice(0, 12)).toEqual([]);
     expect(seen > 0).toBe(motion.balls.length > 0);
+  });
+});
+
+describe("the library", () => {
+  it("puts every robot on the shelf its season belongs to", () => {
+    for (const r of ROBOTS) expect(r.shelf === "archive", r.slug).toBe(r.season !== "biobuzz");
+    for (const id of SHELVES) expect(ROBOTS.some((r) => r.shelf === id), id).toBe(true);
+  });
+  it("describes robots without a model in three languages, with a link, and never offers one it also shows", () => {
+    expect(new Set(REFERENCES.map((r) => r.id)).size).toBe(REFERENCES.length);
+    for (const r of REFERENCES) {
+      for (const lang of LOCALES) expect(r.text[lang].trim(), r.id).not.toBe("");
+      expect(r.links.length, r.id).toBeGreaterThan(0);
+      for (const x of r.links) expect(x.url, r.id).toMatch(/^https:\/\//);
+      expect(ROBOTS.map((x) => x.name), r.id).not.toContain(r.name);
+      expect(existsSync(join(PUBLIC, "robots", r.id)), r.id).toBe(false);
+      if (r.results) expect(latestOf(r.results), r.id).toBeTruthy();
+    }
+  });
+  it("compares two robots of the same team", () => {
+    const [a, b] = [EVOLUTION.from, EVOLUTION.to].map((x) => robotBySlug(x)!);
+    expect(a.teams).toEqual(b.teams);
+    expect(a.season).not.toBe(b.season);
+  });
+  // The hall says "one scale", so every photograph in it must come from the same camera.
+  it("draws every robot in the hall at one scale", async () => {
+    const turn = (32 * Math.PI) / 180;
+    for (const r of ROBOTS) {
+      const spec = JSON.parse(readFileSync(join(PUBLIC, "../cad/robots", `${r.slug}.json`), "utf8")) as { shots?: Record<string, unknown> };
+      expect(spec.shots?.lineup, `${r.slug} has its own camera`).toBeUndefined();
+      const { data, info } = await sharp(join(PUBLIC, "robots", r.slug, "lineup.webp")).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+      expect([info.width, info.height], r.slug).toEqual([1600, 1418]);
+      let left = info.width, right = 0;
+      for (let i = 3; i < data.length; i += 4) {
+        if (data[i] <= 250) continue;
+        const x = ((i - 3) / 4) % info.width;
+        left = Math.min(left, x);
+        right = Math.max(right, x);
+      }
+      // Width of the measured box seen from 32 degrees. Corners are rarely filled and near ones look larger, hence the margin.
+      const [length, width] = factsOf(r.slug).mm;
+      const perMm = (right - left + 1) / (length * Math.sin(turn) + width * Math.cos(turn));
+      expect(perMm, `${r.slug} is drawn at another scale`).toBeGreaterThan(1.65);
+      expect(perMm, `${r.slug} is drawn at another scale`).toBeLessThan(2.05);
+    }
+  });
+  it("keeps drafts out of the public folder", () => {
+    for (const slug of readdirSync(join(PUBLIC, "robots"))) if (!slug.startsWith(".")) expect(robotBySlug(slug), slug).toBeTruthy();
   });
 });
 
