@@ -1,6 +1,6 @@
 // Pictures for VISUAL_QA_REPORT.md and the README: node scripts/screens.mjs [base]
 // Same pages, window sizes and scroll positions as docs/baseline-phase1, so every "before" has its "after".
-// Writes docs/screenshots/<window width>/<page>[-<scroll>].jpg
+// Writes docs/screenshots/<window width>/<page>[-<scroll>].jpg. "window" is a 1366 x 768 laptop with the browser's own bars taken off.
 import { mkdirSync } from "node:fs";
 import { chromium } from "@playwright/test";
 
@@ -12,12 +12,14 @@ const PAGES = {
 const SIZES = [
   [1366, 768, { home: [0, 2300, 3600], arch: [0, 2300, 3600], compare: [0, 2300], robot: [0, 2300], default: [0] }],
   [1920, 1080, { home: [0, 2500], arch: [0, 2500], compare: [0], robots: [0], robot: [0] }],
+  [1366, 625, { home: [0, 625], compare: [0], robot: [0], arch: [0] }, "window"],
+  [820, 1180, { home: [0, 1180], compare: [0], robots: [0], robot: [0], arch: [0] }],
   [390, 844, { home: [0, 1800], arch: [0, 1800], compare: [0, 1800], default: [0] }],
 ];
 const browser = await chromium.launch({ channel: "chrome", args: ["--use-angle=metal"] });
 const problems = [];
-const jobs = SIZES.flatMap(([w, h, spots]) => Object.entries(PAGES).filter(([n]) => spots[n] ?? spots.default).map(([name, path]) => ({ w, h, name, path, at: spots[name] ?? spots.default })));
-async function take({ w, h, name, path, at }) {
+const jobs = SIZES.flatMap(([w, h, spots, folder = w]) => Object.entries(PAGES).filter(([n]) => spots[n] ?? spots.default).map(([name, path]) => ({ w, h, folder, name, path, at: spots[name] ?? spots.default })));
+async function take({ w, h, folder, name, path, at }) {
   const phone = w < 700;
   const page = await browser.newPage({ viewport: { width: w, height: h }, isMobile: phone, hasTouch: phone });
   page.on("pageerror", (e) => problems.push(`${name} ${w}: ${e.message.slice(0, 200)}`));
@@ -27,13 +29,13 @@ async function take({ w, h, name, path, at }) {
   for (const y of at) {
     await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), y);
     await page.waitForTimeout(1100);
-    await page.screenshot({ path: `docs/screenshots/${w}/${name}${y ? `-${y}` : ""}.jpg`, type: "jpeg", quality: 82 });
+    await page.screenshot({ path: `docs/screenshots/${folder}/${name}${y ? `-${y}` : ""}.jpg`, type: "jpeg", quality: 82 });
   }
   const wider = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   if (wider > 0) problems.push(`${name} ${w}: ${wider} px wider than the window`);
   await page.close();
 }
-for (const [w] of SIZES) mkdirSync(`docs/screenshots/${w}`, { recursive: true });
+for (const { folder } of jobs) mkdirSync(`docs/screenshots/${folder}`, { recursive: true });
 for (let i = 0; i < jobs.length; i += 4) await Promise.all(jobs.slice(i, i + 4).map(take));
 await browser.close();
 console.log(problems.join("\n") || `${jobs.length} pages, no problems`);

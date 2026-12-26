@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } fro
 import * as THREE from "three";
 import type { ArchitectureId } from "@/content/types";
 import { Director, type CameraLink, type Home, type View } from "./Director";
+import { frame, SHAPE, type Frame } from "./frame";
 import { Leaders } from "./Leaders";
 import { MechanismModel } from "./MechanismView";
 import { loadMechanism } from "./mechanisms";
@@ -32,11 +33,10 @@ export type SceneProps = {
   onError: () => void;
 };
 
-const LENS = Math.tan(THREE.MathUtils.degToRad(12));
-
 /** One concept mechanism in the studio. Split from the page bundle, so three.js loads only here. */
 export default function MechanismScene({ mechanism, id, head, container, tone, label, className, exploded = false, view = "hero", viewKey = 0, link, drag = true, zoom = true, scale = 0.8, onReady, onError }: SceneProps) {
-  const [mech, setMech] = useState<Mechanism | null>(null);
+  const [shown, setShown] = useState<{ mech: Mechanism; frame: Frame } | null>(null);
+  const mech = shown?.mech;
   const report = useRef({ onReady, onError });
   useEffect(() => {
     report.current = { onReady, onError };
@@ -48,20 +48,21 @@ export default function MechanismScene({ mechanism, id, head, container, tone, l
       .then((m) => {
         if (!live) return m.dispose();
         made = m;
-        setMech(m);
+        setShown({ mech: m, frame: frame(m, scale) });
       })
       .catch(() => live && report.current.onError());
     return () => {
       live = false;
       made?.dispose();
     };
-  }, [mechanism]);
+  }, [mechanism, scale]);
   const home = useMemo<Home | null>(() => {
-    if (!mech) return null;
-    const [x, y, z] = mech.view.camera, [tx, ty, tz] = mech.view.target;
-    // Zooms out on narrow canvases, so the whole mechanism stays in view.
-    return { eye: new THREE.Vector3(x, y, -z), at: new THREE.Vector3(tx, ty, -tz), fov: (w, h) => THREE.MathUtils.radToDeg(2 * Math.atan(LENS / (scale * Math.min(1, w / h / 1.3)))) };
-  }, [mech, scale]);
+    if (!shown) return null;
+    const { eye, at, lens } = shown.frame;
+    const mirror = new THREE.Vector3(1, 1, -1);
+    // A canvas narrower than the still zooms out by as much as the still shrinks.
+    return { eye: eye.clone().multiply(mirror), at: at.clone().multiply(mirror), fov: (w, h) => THREE.MathUtils.radToDeg(2 * Math.atan(lens / Math.min(1, w / h / SHAPE))) };
+  }, [shown]);
   const measure = useCallback(
     (apart: boolean) => {
       const box = new THREE.Box3();

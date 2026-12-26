@@ -174,6 +174,7 @@ export class Kit {
     cone.rotation.x = -Math.PI / 2;
     cone.position.x = 0.18;
     cone.name = "fov";
+    cone.userData.loose = true;
     g.add(this.box(0.22, 0.24, 0.42, this.m.housing), lens, cone);
     return g;
   }

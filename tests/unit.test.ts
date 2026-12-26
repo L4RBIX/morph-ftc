@@ -1,6 +1,7 @@
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { ARCHITECTURES, PAIRS, byId } from "@/content/architectures";
 import { SOURCES } from "@/content/sources";
@@ -13,6 +14,8 @@ import { formatNumber, LOCALES, matchLocale, resolve } from "@/lib/i18n";
 import * as P from "@/lib/physics";
 import { store } from "@/lib/store";
 import { decodeAnswers, encodeAnswers, summaryMarkdown } from "@/lib/summary";
+import { frame, SHAPE } from "@/three/frame";
+import { loadMechanism } from "@/three/mechanisms";
 
 describe("physics", () => {
   it("halves surface speed for a static hood", () => {
@@ -191,5 +194,34 @@ describe("store", () => {
     expect(JSON.parse(await readFile(join(dir, "events.jsonl"), "utf8"))).toMatchObject({ event: "lab_open" });
     delete process.env.MORPH_DATA_DIR;
     await rm(dir, { recursive: true });
+  });
+});
+
+describe("drawn mechanisms", () => {
+  it.each(ARCHITECTURE_IDS)("%s stays in its frame for the whole cycle", async (id) => {
+    const mech = await loadMechanism[id]();
+    const { eye, at, lens } = frame(mech, 0.8);
+    const camera = new THREE.PerspectiveCamera(THREE.MathUtils.radToDeg(2 * Math.atan(lens)), SHAPE);
+    camera.position.copy(eye);
+    camera.lookAt(at);
+    camera.updateMatrixWorld();
+    let worst = 0, where = "";
+    const v = new THREE.Vector3();
+    for (let i = 0; i <= 100; i++) {
+      mech.update(i / 100, 0, 1);
+      mech.root.updateMatrixWorld(true);
+      mech.root.traverseVisible((o) => {
+        if (!(o instanceof THREE.Mesh) || o instanceof THREE.InstancedMesh || o.userData.loose || o.parent?.userData.loose) return;
+        const spots = (o.geometry as THREE.BufferGeometry).attributes.position;
+        for (let n = 0; n < spots.count; n += Math.ceil(spots.count / 60)) {
+          v.fromBufferAttribute(spots, n).applyMatrix4(o.matrixWorld).project(camera);
+          const out = Math.max(Math.abs(v.x), Math.abs(v.y));
+          if (out > worst) [worst, where] = [out, `at ${i} %: ${v.x.toFixed(2)}, ${v.y.toFixed(2)}`];
+        }
+      });
+    }
+    mech.dispose();
+    expect(worst, where).toBeLessThan(0.985);
+    expect(worst, "far too small in its frame").toBeGreaterThan(0.6);
   });
 });

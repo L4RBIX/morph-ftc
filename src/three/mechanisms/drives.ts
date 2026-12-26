@@ -45,6 +45,7 @@ abstract class Drive extends Mechanism {
     this.bot.scale.setScalar(0.8);
     // Floor tiles, 24 in. pitch at the robot's own scale.
     const grid = new THREE.Group();
+    grid.userData.loose = true;
     const pitch = 6.096 * 0.72 * 0.5;
     const mat = new THREE.MeshBasicMaterial({ color: "#8d8c87", transparent: true, opacity: 0.35 });
     for (let i = -2; i <= 2; i++) {

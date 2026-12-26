@@ -14,7 +14,6 @@
 }
 .poster {
   object-fit: contain;
-  scale: 0.8;
   transition: opacity 360ms var(--ease);
 }
 /* The live camera works with the same two numbers, so photograph and model line up to the pixel. */
@@ -32,13 +31,11 @@
 .photo[data-part="true"] {
   opacity: 0.35;
 }
+/* Whatever reaches past the frame, taken apart or seen close, fades out instead of being cut off. */
 .canvas {
   opacity: 0;
   transition: opacity 360ms var(--ease);
   touch-action: pan-y;
-}
-/* Whatever reaches past the frame, taken apart or seen close, fades out instead of being cut off. */
-.stage[data-robot="true"] .canvas {
   mask-image: linear-gradient(transparent, #000 5%, #000 91%, transparent), linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
   mask-composite: intersect;
 }
@@ -174,7 +171,4 @@
   .canvas canvas {
     cursor: auto;
   }
-}
-.stage[data-compact="true"] .poster {
-  scale: 0.82;
 }

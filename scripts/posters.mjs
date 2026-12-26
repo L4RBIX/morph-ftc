@@ -15,14 +15,16 @@ const base = process.env.BASE ?? "http://localhost:3000";
 mkdirSync("public/posters/index", { recursive: true });
 const browser = await chromium.launch({ channel: "chrome", args: ["--use-angle=metal"] });
 
-/** The floor shadow is wider than the picture. Let it run out before the edge; the robot itself is opaque and stays. */
+/** Floor shadow and floor lines are wider than the picture. Let them run out before the edge; the model itself stays. */
 async function soften(png) {
   const { data, info } = await sharp(png).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const { width: w, height: h } = info, reach = 0.12 * w;
   for (let y = 0; y < h; y++)
     for (let x = 0; x < w; x++) {
       const i = (y * w + x) * 4;
-      if (!data[i + 3] || data[i + 3] > 249 || Math.max(data[i], data[i + 1], data[i + 2]) > 40) continue;
+      const [r, g, b, a] = data.subarray(i, i + 4);
+      const shadow = a < 250 && Math.max(r, g, b) <= 40, line = a < 130 && Math.abs(r - 141) < 16 && Math.abs(g - 140) < 16 && Math.abs(b - 135) < 16;
+      if (!a || !(shadow || line)) continue;
       const t = Math.min(1, Math.min(x, w - 1 - x, y, h - 1 - y) / reach);
       data[i + 3] *= t * t * (3 - 2 * t);
     }
@@ -50,7 +52,7 @@ const one = (job) => {
   if (job === "og") return share();
   if (!job.startsWith("index:")) return shoot(`m=${job}&p=0&c=1&bg=none`, `public/posters/${job}.webp`, 1, 700);
   const id = job.slice(6), file = `public/posters/index/${id}.webp`;
-  return id in REAL ? shoot(`real=1&whole=1&m=${id}&p=${REAL[id]}&c=1&bg=none`, file, 4 / 3, 1600) : shoot(`m=${id}&p=0&c=0&bg=none&whole=1`, file, 4 / 3, 900);
+  return id in REAL ? shoot(`real=1&whole=1&m=${id}&p=${REAL[id]}&c=1&bg=none`, file, 4 / 3, 1600) : shoot(`m=${id}&p=0&c=0&bg=none&scale=1`, file, 4 / 3, 900);
 };
 // Two at a time: each one holds a GPU context.
 for (let i = 0; i < jobs.length; i += 2) await Promise.all(jobs.slice(i, i + 2).map(one));

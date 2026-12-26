@@ -1,45 +1,22 @@
 "use client";
 import dynamic from "next/dynamic";
-import { useEffect, useMemo, useRef, useState } from "react";
-import * as THREE from "three";
+import { useEffect, useRef, useState } from "react";
 import { byId } from "@/content/architectures";
 import { showing } from "@/content/robots";
 import type { ArchitectureId } from "@/content/types";
-import { MechanismModel } from "@/three/MechanismView";
-import { loadMechanism } from "@/three/mechanisms";
-import type { Mechanism } from "@/three/parts";
-import { Studio } from "@/three/Studio";
 
+const MechanismScene = dynamic(() => import("@/three/MechanismScene"), { ssr: false });
 const RobotScene = dynamic(() => import("@/three/robot/RobotScene"), { ssr: false });
 
-/** Same direction as the page's own camera, far enough back for the whole model; lines on the floor do not count. */
-function framed(m: Mechanism, p: number) {
-  m.update(p, 0, 0);
-  const box = new THREE.Box3();
-  m.root.updateWorldMatrix(true, true);
-  m.root.traverse((o) => {
-    if (o instanceof THREE.Mesh) box.union(new THREE.Box3().setFromBufferAttribute(o.geometry.attributes.position).applyMatrix4(o.matrixWorld));
-  });
-  const ball = box.getBoundingSphere(new THREE.Sphere());
-  const from = new THREE.Vector3(...m.view.camera).sub(new THREE.Vector3(...m.view.target)).normalize();
-  const at = ball.center;
-  return { camera: from.multiplyScalar(ball.radius / Math.sin((12 * Math.PI) / 180)).add(at).toArray() as [number, number, number], target: at.toArray() as [number, number, number] };
-}
-
-/** One concept model on a bare page: ?m=<id>&p=&e=&c=&tone=&bg=none&whole=1. scripts/posters.mjs photographs it. */
+/** One concept model exactly as the site draws it: ?m=<id>&p=&e=&c=&tone=&bg=none&scale=. scripts/posters.mjs photographs it. */
 function Concept({ q }: { q: URLSearchParams }) {
-  const [m, setM] = useState<Mechanism | null>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(false);
   const head = useRef({ p: Number(q.get("p") ?? 0), explode: Number(q.get("e") ?? 0), cutaway: Number(q.get("c") ?? 0) });
-  useEffect(() => {
-    loadMechanism[(q.get("m") ?? "single-turret") as ArchitectureId]().then(setM);
-  }, [q]);
-  const view = useMemo(() => (m && q.get("whole") ? framed(m, Number(q.get("p") ?? 0)) : m?.view), [m, q]);
-  if (!m || !view) return null;
+  const id = (q.get("m") ?? "single-turret") as ArchitectureId;
   return (
-    <div data-state="ready" style={{ height: "100%" }}>
-    <Studio className="c" label="Concept model" tone={q.get("tone") === "dark" ? "dark" : "light"} orbit camera={view.camera} target={view.target}>
-      <MechanismModel mech={m} head={head} />
-    </Studio>
+    <div ref={box} data-state={ready ? "ready" : "loading"} style={{ height: "100%" }}>
+      <MechanismScene className="c" mechanism={id} id={id} head={head} container={box} tone={q.get("tone") === "dark" ? "dark" : "light"} label="Concept model" scale={Number(q.get("scale") ?? 0.8)} onReady={() => setReady(true)} onError={() => {}} />
     </div>
   );
 }
