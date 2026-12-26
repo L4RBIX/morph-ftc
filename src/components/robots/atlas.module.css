@@ -128,6 +128,16 @@
 .shelf li:not(:first-child) .cube span {
   display: none;
 }
+/* A free place: the 457 mm starting cube at the scale of the hall. */
+.stand[data-free="true"] {
+  aspect-ratio: 1600 / 1273;
+}
+.slot {
+  position: absolute;
+  inset: 17% 21.44% 12%;
+  border: 1px dashed var(--line-2);
+  border-bottom: 0;
+}
 .name {
   font-size: clamp(1.625rem, 2.7vw, 2.625rem);
   line-height: 1.12;

@@ -23,7 +23,7 @@
   margin-left: -0.04em;
 }
 .title p {
-  max-width: 25ch;
+  max-width: 19ch;
   text-wrap: balance;
 }
 /* A little to the right of its column: long names keep their corner to themselves. */

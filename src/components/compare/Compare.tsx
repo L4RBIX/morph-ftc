@@ -125,7 +125,7 @@ export function Compare({ a, b, question, questions, look }: Props) {
             <div className={s.name}>
               <label>
                 <span className="vh">{label}</span>
-                <select value={x.id} onChange={(e) => pick(side, e.target.value)}>
+                <select value={x.id} data-long={x.name.length > 22} onChange={(e) => pick(side, e.target.value)}>
                   {whole ? (
                     list(question.options)
                   ) : (

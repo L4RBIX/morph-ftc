@@ -1,9 +1,9 @@
 import { deg, seg, type Motion, type RobotSetup } from "./common";
 
 export const setup: RobotSetup = {
-  cut: 0.045,
+  cut: 0.015,
   covers: { nodes: [], cut: 1 },
-  pins: { drivetrain: "WheelFL", turret: "Bearing", lift: "Rail3", claw: "Claw", control: "Control" },
+  pins: { drivetrain: "WheelFR", turret: "Bearing", lift: "Rail3", claw: "Claw", control: "Control" },
   wheels: ["WheelFL", "WheelFR", "WheelRL", "WheelRR"],
 };
 

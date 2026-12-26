@@ -219,6 +219,8 @@ export const UI = {
     none: l("No robot here matches. Loosen one of the filters.", "Таких роботов здесь нет. Ослабьте один из фильтров.", "Мұндай робот жоқ. Сүзгінің бірін босатыңыз."),
     clear: l("Clear filters", "Сбросить фильтры", "Сүзгіні тазалау"),
     shown: l("Shown", "Показано", "Көрсетілгені"),
+    yours: l("Your robot?", "Ваш робот?", "Сіздің робот?"),
+    yoursHow: l("Publish its CAD under a licence that lets others show it, then write to us.", "Опубликуйте CAD с лицензией, которая разрешает его показывать, и напишите нам.", "CAD-ты көрсетуге рұқсат беретін лицензиямен жариялап, бізге жазыңыз."),
     cube: l("457 mm, the starting height limit", "457 мм, предел высоты на старте", "457 мм, бастапқы биіктік шегі"),
     rights: l("CAD terms", "Условия CAD", "CAD шарттары"),
     table: l("Side by side", "В таблице", "Кестеде"),

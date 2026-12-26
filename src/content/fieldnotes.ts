@@ -89,7 +89,7 @@ export const NOTES: FieldNote[] = [
     url: "https://github.com/Meta-Infinity/DecodePublicRelease/blob/main/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/util/RobotConstants.java",
   },
   {
-    topic: "turret", team: "EXOROS", number: 24310, country: "ro", season: "decode", about: ["single-turret", "fixed-shooter"],
+    topic: "turret", team: "EXOROS", number: 24310, country: "ro", season: "decode", about: ["swerve", "single-turret", "fixed-shooter"],
     text: l("The second robot has no turret. A swerve base does the aiming instead.", "У второго робота турели нет. Вместо неё целится всё шасси на swerve.", "Екінші роботта турель жоқ. Оның орнына swerve шассидің өзі көздейді."),
     url: "https://adriancontras.dev/",
   },
@@ -194,14 +194,24 @@ export const NOTES: FieldNote[] = [
     url: "https://www.chiefdelphi.com/t/ftc-30501-build-thread/509673",
   },
   {
-    topic: "drivetrain", team: "Ghosttt!", number: 17134, country: "nl", season: "biobuzz", about: ["mecanum", "tank"],
+    topic: "drivetrain", team: "Ghosttt!", number: 17134, country: "nl", season: "biobuzz", about: ["swerve", "mecanum"],
     text: l("Their own swerve broke twice in one practice day. Have a backup drivetrain before you need it.", "Самодельный swerve сломался дважды за один день тренировки. Запасное шасси нужно готовить заранее.", "Өздері жасаған swerve бір жаттығу күнінде екі рет сынды. Қосалқы шассиді алдын ала дайындаңыз."),
     url: "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/16",
   },
   {
-    topic: "drivetrain", team: "Cameron Robotics", number: 37081, country: "ca", season: "biobuzz", about: ["mecanum"],
+    topic: "drivetrain", team: "Cameron Robotics", number: 37081, country: "ca", season: "biobuzz", about: ["swerve"],
     text: l("In their swerve, 0.4 mm of play between gears became about 3° of drift.", "В их swerve зазор 0,4 мм между шестернями превратился примерно в 3° увода.", "Олардың swerve-інде тегершіктер арасындағы 0,4 мм саңылау шамамен 3° ауытқуға айналды."),
     url: "https://www.chiefdelphi.com/t/cameron-robotics-37081-biobuzz-2026-2027-build-thread/525091/5",
+  },
+  {
+    topic: "drivetrain", team: "Ghosttt!", number: 17134, country: "nl", season: "biobuzz", about: ["swerve"],
+    text: l("Vibration kept loosening the bolts in their swerve until they glued them with Loctite 243.", "Болты в их swerve откручивались от вибрации, пока их не посадили на Loctite 243.", "Олардың swerve-індегі болттар Loctite 243 жағылғанша дірілден босай берді."),
+    url: "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/8",
+  },
+  {
+    topic: "drivetrain", team: "Perpetuum Mobile", number: 17870, country: "ro", season: "decode", about: ["swerve"],
+    text: l("When a swerve wheel would have to steer more than 90°, their code runs it backwards instead. That saves time.", "Если колесу swerve пришлось бы повернуться больше чем на 90°, их код крутит его назад. Так быстрее.", "Swerve дөңгелегіне 90°-тан артық бұрылу керек болса, олардың коды оны кері айналдырады. Бұл уақыт үнемдейді."),
+    url: "https://github.com/Perpetuum-Mobile-FTC/Decode/blob/main/TeamCode/README.md",
   },
   {
     topic: "parts", team: "Robonauts Everybot", number: null, country: "us", season: "biobuzz", about: [],

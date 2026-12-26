@@ -84,6 +84,19 @@ export function Atlas({ robots, filters }: { robots: AtlasRobot[]; filters: Filt
               </Link>
             </li>
           ))}
+          {!filtered && (
+            <li>
+              <Link href={`/${locale}/sources#feedback`} className={s.robot}>
+                <span className={s.stand} data-free="true">
+                  <i className={s.floor} />
+                  <i className={s.cube} />
+                  <i className={s.slot} />
+                </span>
+                <span className={s.name}>{ui.robots.yours}</span>
+                <span className={s.thesis}>{ui.robots.yoursHow}</span>
+              </Link>
+            </li>
+          )}
         </ul>
       </div>
     </>

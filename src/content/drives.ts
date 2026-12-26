@@ -155,7 +155,7 @@ export const DRIVES: Architecture[] = [
     examples: [
       { team: "24310 EXOROS", what: l("Sideswipe V3, 3D-printed modules", "Sideswipe V3, модули напечатаны на 3D-принтере", "Sideswipe V3, модульдері 3D-принтерде басылған"), source: "sideswipe" },
       { team: "23511 Seattle Solvers", what: l("Cypher, wheels steered by servos", "Cypher, колёса поворачивают серво", "Cypher, дөңгелектерін серво бұрады"), source: "cypher" },
-      { team: "37081 Cameron Robotics", what: l("A first robot on self-made swerve. It won an award and was then retired", "Первый робот на своём swerve. Получил награду, потом его списали", "Өз swerve-індегі алғашқы робот. Марапат алып, кейін қолданыстан шықты"), source: "cameron" },
+      { team: "37081 Cameron Robotics", what: l("First robot of the season on self-made swerve, given up after one event", "Первый робот сезона на своём swerve, от него отказались после одного турнира", "Маусымның өз swerve-індегі алғашқы роботы, бір турнирден кейін одан бас тартты"), source: "cameron" },
     ],
     sources: ["kinematics", "sideswipe", "cypher", "ghosttt-16", "ghosttt-8", "cameron", "perpetuum", "manual"],
   },

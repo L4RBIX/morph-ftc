@@ -1,15 +1,29 @@
-// Measures the production build: node scripts/perf.mjs [base]   Writes docs/performance.json
+// Measures the production build: node scripts/perf.mjs [base] [fast|slow]   Adds to docs/performance.json
+//   fast  this computer as it is
+//   slow  a stand-in for a school laptop: processor slowed 4 times, 10 Mbit/s, 40 ms. The graphics chip is not slowed.
+import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { loadavg } from "node:os";
 import { chromium } from "@playwright/test";
-import { writeFileSync } from "node:fs";
-const base = process.argv[2] ?? "http://localhost:3000";
-const browser = await chromium.launch({ channel: "chrome", args: ["--use-angle=metal"] });
+
+const base = process.argv[2] ?? "http://localhost:3000", mode = process.argv[3] ?? "fast", file = "docs/performance.json";
+const PAGES = [
+  ["home", "/en"], ["robots", "/en/robots"], ["robot", "/en/robots/enel-32717"], ["mechanism", "/en/explore/single-turret"],
+  ["compare robots", "/en/compare?q=robots&a=enel-32717&b=vespa-19705"], ["compare principles", "/en/compare?q=sorting&a=passive-sorting&b=active-sorting"],
+  ["build", "/en/build"], ["lab", "/en/lab"], ["sources", "/en/sources"],
+];
+const STAGE = ["home", "robot", "mechanism", "compare robots", "compare principles"];
 const kb = (n) => Math.round(n / 1024);
-const out = {};
-for (const [name, path] of [["home", "/en"], ["architecture", "/en/explore/single-turret"], ["compare", "/en/compare"], ["lab", "/en/lab"], ["sources", "/en/sources"]]) {
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
-  const page = await ctx.newPage();
-  const cdp = await ctx.newCDPSession(page);
+const out = {}, before = loadavg()[0];
+const browser = await chromium.launch({ channel: "chrome", args: ["--use-angle=metal"] });
+for (const [name, path] of PAGES) {
+  const slow = mode === "slow", ctx = await browser.newContext({ viewport: slow ? { width: 1366, height: 768 } : { width: 1440, height: 900 }, deviceScaleFactor: slow ? 1 : 2 });
+  const page = await ctx.newPage(), cdp = await ctx.newCDPSession(page);
   await cdp.send("Network.enable");
+  if (slow) {
+    await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+    await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 40, downloadThroughput: 10e6 / 8, uploadThroughput: 5e6 / 8 });
+  }
   const kind = {}, bytes = { script: 0, model: 0, font: 0, image: 0, other: 0 };
   cdp.on("Network.responseReceived", (e) => (kind[e.requestId] = /\.glb/.test(e.response.url) ? "model" : { Script: "script", Font: "font", Image: "image" }[e.type] ?? "other"));
   cdp.on("Network.loadingFinished", (e) => (bytes[kind[e.requestId] ?? "other"] += e.encodedDataLength));
@@ -23,25 +37,26 @@ for (const [name, path] of [["home", "/en"], ["architecture", "/en/explore/singl
       WebGL2RenderingContext.prototype[k] = function (...a) { window.__m.draws++; return f.apply(this, a); };
     }
   });
-  const t0 = Date.now();
+  const t0 = Date.now(), has3d = STAGE.includes(name);
   await page.goto(base + path, { waitUntil: "load" });
-  const has3d = ["home", "architecture", "compare"].includes(name);
-  if (has3d) await page.waitForSelector('[data-state="ready"]');
+  // The home page starts as a photograph; its model is live when the stage says so.
+  if (has3d) await page.waitForSelector(name === "home" ? '[data-live="true"]' : '[data-state="ready"]', { state: "attached" });
   const readyMs = has3d ? Date.now() - t0 : null;
-  await page.waitForTimeout(2500);
+  if (name.startsWith("compare")) await page.waitForFunction(() => document.querySelectorAll('[data-state="ready"]').length > 1);
+  await page.waitForTimeout(1500);
   const idle0 = await page.evaluate(() => window.__m.draws);
-  await page.waitForTimeout(2000);
+  await page.waitForTimeout(1500);
   const m = await page.evaluate(() => window.__m);
-  const row = { readyMs, lcpMs: Math.round(m.lcp), cls: +m.cls.toFixed(3), blockingMs: Math.round(m.long), kb: Object.fromEntries(Object.entries(bytes).map(([k, v]) => [k, kb(v)])), idleDrawCallsIn2s: m.draws - idle0 };
+  const row = { readyMs, lcpMs: Math.round(m.lcp), cls: +m.cls.toFixed(3), blockingMs: Math.round(m.long), kb: Object.fromEntries(Object.entries(bytes).map(([k, v]) => [k, kb(v)])), idleDrawCalls: m.draws - idle0 };
   // Frame pacing while something moves.
   if (has3d) {
     if (name !== "home") await page.getByRole("button", { name: "Play", exact: true }).click();
     row.motion = await page.evaluate((home) => new Promise((done) => {
-      const d = []; let last = performance.now(); const start = last;
+      const d = [], d0 = window.__m.draws; let last = performance.now(); const start = last;
       const step = (t) => { d.push(t - last); last = t;
-        if (home) scrollTo({ top: ((t - start) / 5000) * innerHeight * 6, behavior: "instant" });
-        if (t - start < 5000) requestAnimationFrame(step);
-        else { d.sort((a, b) => a - b); done({ medianFps: Math.round(1000 / d[d.length >> 1]), p95FrameMs: +d[Math.floor(d.length * 0.95)].toFixed(1), frames: d.length }); } };
+        if (home) scrollTo({ top: ((t - start) / 4000) * innerHeight * 6, behavior: "instant" });
+        if (t - start < 4000) requestAnimationFrame(step);
+        else { d.sort((a, b) => a - b); done({ medianFps: Math.round(1000 / d[d.length >> 1]), p95FrameMs: +d[Math.floor(d.length * 0.95)].toFixed(1), frames: d.length, drawCallsPerFrame: Math.round((window.__m.draws - d0) / d.length) }); } };
       requestAnimationFrame(step);
     }), name === "home");
   }
@@ -49,5 +64,7 @@ for (const [name, path] of [["home", "/en"], ["architecture", "/en/explore/singl
   await ctx.close();
 }
 await browser.close();
-writeFileSync("docs/performance.json", JSON.stringify(out, null, 2) + "\n");
-console.log(JSON.stringify(out));
+const all = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
+const power = execFileSync("pmset", ["-g", "batt"]).toString().includes("AC Power") ? "mains" : "battery";
+writeFileSync(file, JSON.stringify({ fast: all.fast, slow: all.slow, [mode]: { date: new Date().toISOString(), power, loadBefore: +before.toFixed(1), pages: out } }, null, 1) + "\n");
+console.table(Object.fromEntries(Object.entries(out).map(([k, r]) => [k, { ready: r.readyMs, lcp: r.lcpMs, cls: r.cls, script: r.kb.script, model: r.kb.model, image: r.kb.image, idle: r.idleDrawCalls, fps: r.motion?.medianFps, p95: r.motion?.p95FrameMs, draws: r.motion?.drawCallsPerFrame }])));

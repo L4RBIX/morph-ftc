@@ -70,6 +70,9 @@
   background-color: transparent;
   text-overflow: ellipsis;
 }
+.name select[data-long="true"] {
+  font-size: clamp(1.25rem, 2vw, 2rem);
+}
 .kind {
   margin-top: 2px;
 }
