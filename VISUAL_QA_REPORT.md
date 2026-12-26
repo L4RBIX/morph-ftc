@@ -25,22 +25,30 @@ What was looked at after the Phase II rebuild, what was wrong, and what is still
 
 The 1920 × 1080 pairs are in `docs/baseline-phase1/1920` and `docs/screenshots/1920`.
 
+### The same laptop with the browser's own bars, 1366 × 625
+
+A 1366 × 768 screen never gives a page all 768 rows. Tabs and address bar take about 140 of them. The first rounds missed that, and this is where most of the late faults were. There are no "before" pictures at this size.
+
+| Home | Compare | One robot |
+|---|---|---|
+| ![](docs/screenshots/window/home.jpg) | ![](docs/screenshots/window/compare.jpg) | ![](docs/screenshots/window/robot.jpg) |
+
 ## The eight complaints in the brief
 
 | Complaint | What changed |
 |---|---|
-| The hero robot hides the headline | The robot stands lower and to one side. It crosses the foot of two letters, and every word reads at every size and in all three languages |
+| The hero robot hides the headline | The robot stands lower and to one side, and its size follows the headline. In wide windows it may cross the foot of a letter or two, by a fifth of a letter at most. In upright windows it does not touch the headline. A test checks 14 windows in three languages |
 | Comparison robots look worse than ENEL | Compare opens on two real robots from their teams' CAD, in the same studio light as ENEL. Drawn models remain only where they explain a principle, and say so |
 | Loading labels overlap the interface | No label is drawn. A photograph from the same camera stands in place until the model is ready, with a thin line for progress. Screen readers still hear that a model is loading |
 | Transparent exploded parts look muddy | Nothing is transparent. Parts outside the mechanism in question turn to matt clay |
 | Parts disappear into dark backgrounds | Dark pages have a lit backdrop and a rim light. Black plates carry a visible edge |
-| Compare wastes space | Robots fill their half at one common scale. The drawn drivetrains keep their size, because their longest move already nearly reaches the edge of the pane |
+| Compare wastes space | Robots fill their half at one common scale. In low laptop windows the words stand to the left, so the robot gets the whole height and is nearly twice as large |
 | Captions are too faint | Secondary text is at least 4.5 : 1 against its background. The accessibility tests check it on every main page |
 | Quality differs from section to section | One studio for everything: same lamps, same materials, same colour curve in photographs, films and live models |
 
 ## How it was checked
 
-- In the installed Chrome, on the running site, by looking at screenshots of every page. Sizes: 390 × 844, 820 × 1180, 1280 × 720, 1366 × 768, 1440 × 900, 1920 × 1080.
+- In the installed Chrome, on the running site, by looking at screenshots of every page. Main sizes: 390 × 844, 820 × 1180, 1280 × 720, 1366 × 768, 1440 × 900, 1920 × 1080. Browser windows on laptops: 1366 × 625, 1280 × 600. The home page and Compare also at 1180 × 820, 1024 × 768, 1000 × 900, 1024 × 1366, 768 × 1024, 600 × 960, and on sideways phones.
 - Every robot: whole, taken apart, cut open, and at five to eight moments of its cycle. The moments show whether balls pass through walls, rollers touch what they should, and arms stop where the CAD says.
 - Every mechanism page on every real robot that has the mechanism, and as a drawn principle.
 - English, Russian and Kazakh on every page type. Kazakh is the longest and broke the most.
@@ -57,6 +65,10 @@ The 1920 × 1080 pairs are in `docs/baseline-phase1/1920` and `docs/screenshots/
 - The drawn tank slid sideways on its curve. Its wheels cannot do that. It now follows a true arc.
 - Swerve and mecanum robots ended their demonstration with the closed side to the viewer, so the wheels in an X could not be seen.
 - In Cypher's raised lettering the team's own colours were painted over.
+- In the hall, an enlarged photograph lay over "Clear filters" and caught the click. A test found it.
+- The loading pictures of the drawn models were mirrored, so each model flipped over once it had loaded. Picture and model now come from the same scene.
+- Five of the fifteen drawn models drove or reached out of the picture during their cycle. The camera now measures the whole path first, and a test follows all fifteen.
+- Every page downloaded the texts of the whole robot library. They now stay on the server.
 
 **Layout**
 
@@ -67,6 +79,13 @@ The 1920 × 1080 pairs are in `docs/baseline-phase1/1920` and `docs/screenshots/
 - The Kazakh Compare page was wider than a phone.
 - Names of neighbouring robots touched in the hall.
 - Models were cut off at the edge of the canvas. They now fade out.
+- In real laptop windows the home robot stood over the headline, and on a phone held sideways the page fell apart. Both have their own layout now.
+- In low windows Compare showed small robots, and Play was below the edge of the screen.
+- In Russian and Kazakh, captions in Compare ran into each other in low windows.
+- ENEL's results table was cut off on a tablet.
+- In the lab, the title of an axis touched its numbers.
+- On a phone held sideways, part labels lay on top of each other. They are numbers there now.
+- The "457 mm" label stood behind Everybot when filters left it first in the row.
 
 **Light and colour**
 
@@ -75,9 +94,15 @@ The 1920 × 1080 pairs are in `docs/baseline-phase1/1920` and `docs/screenshots/
 
 ## Automated
 
-`npx vitest run` checks the numbers, the wording in three languages, file hashes, rights, and 20,000 positions of each robot's movement. `npx playwright test` drives the production build: menus, languages, scroll, every robot, playing, pausing, dragging, comparing, Build, downloads, the lab, feedback, broken models, phone and tablet sizes, and accessibility. `node scripts/links.mjs` opens every outside link. Results of the last full run are in the table below.
+`npx vitest run` checks the numbers, the wording in three languages, file hashes, rights, and 20,000 positions of each robot's movement. `npx playwright test` drives the production build: menus, languages, scroll, every robot, playing, pausing, dragging, comparing, Build, downloads, the lab, feedback, broken models, phone and tablet sizes, and accessibility. `node scripts/links.mjs` opens every outside link. Last full run, 26 December 2026, on the finished build:
 
-<!-- results -->
+| Check | Result |
+|---|---|
+| Unit tests | 131 of 131 |
+| Browser tests | 53 of 53 |
+| Types and lint | no complaints |
+| Outside links | 142 on 32 sites. 137 open, 5 are closed to scripts by the site's own rules and were not tried: our Instagram, three Onshape documents, one GitHub history page |
+| Words against robots in Compare | every drawn pair and all ten robots, three languages, low windows, through the cycle: nothing behind words |
 
 ## Not checked
 

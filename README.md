@@ -4,7 +4,7 @@
 
 MORPH takes real competition robots apart, using CAD their own teams published. Students can see how a mechanism works, put two designs side by side and write down why they chose one. No account. English, Russian and Kazakh.
 
-![Home page](docs/screenshots/desktop/home.jpg)
+![Home page](docs/screenshots/1920/home.jpg)
 
 | Page | What it does |
 |---|---|

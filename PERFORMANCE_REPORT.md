@@ -7,7 +7,7 @@ Measured on 26 December 2026 on a MacBook Air M2 with 16 GB, in Chrome 159, on t
 - Every 3D page moves at 60 frames a second, also with the processor slowed to a quarter.
 - Nothing is drawn while nothing moves: 0 draw calls on every page.
 - The home page downloads 2.5 to 2.6 MB. It was 2.9 MB when the site had one robot. It now has ten.
-- A picture or headline is there within 0.6 seconds on every page, even on the slowed computer. The live robot follows after about 3.5 seconds there, and two robots in Compare after 4.2.
+- A picture or headline is there within 0.7 seconds on every page, even on the slowed computer. The live robot follows after about 3.5 seconds there, and two robots in Compare after 4.2.
 - Without a graphics chip 3D is not usable: 4 to 20 frames a second. Those computers get photographs, and a button for people who want to try anyway.
 
 ## A fast and a slow computer
@@ -94,7 +94,7 @@ File sizes are on disk. The server compresses them again, so ENEL arrives as 1.6
 - **Simplified with a limit.** No surface moves by more than 0.6 mm. Screws under 5.5 mm and parts nobody can see are left out. Meshopt compresses the rest.
 - **Few pieces.** Everything that moves together is one mesh for its painted parts and one for its metal ones. A robot with a thousand parts takes 23 to 89 draw calls.
 - **3D comes last.** Text and photograph first, then three.js, then the model. Pages without 3D never load three.js.
-- **The robot library stays on the server.** For a while every page downloaded the texts of all robots in three languages. That was found by measuring and is fixed. Text pages went from 403 to 309 KB of script and are at 258 KB now.
+- **The robot library stays on the server.** For a while every page downloaded the texts of all robots in three languages. That was found by measuring and is fixed: about 90 KB less script on text pages and 145 KB less on the home page.
 - **Sharpness follows speed.** If frames get slow, the site draws fewer pixels and goes back up when it can.
 
 ## Left out on purpose
