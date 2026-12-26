@@ -34,7 +34,7 @@ type Step = readonly [front: number, left: number, turn: number];
 /** Where the robot starts and what each stage adds, on the field; radians to the left. */
 export type Path = { start: Step; legs: readonly [Step, Step, Step, Step] };
 /** Millimetres. The same places as in drive.ts. */
-const FIELD: Path = { start: [-160, 130, 0], legs: [[320, 0, 0], [0, -260, 0], [0, 0, -Math.PI / 2], [-160, 130, -Math.PI / 2]] };
+const FIELD: Path = { start: [-160, 130, 0], legs: [[320, 0, 0], [0, -260, 0], [0, 0, -Math.PI / 2], [-160, 130, Math.PI / 2]] };
 const stage = (p: number, i: number) => clamp(p / 0.2 - i);
 const done = (t: number) => ease((t - STEER) / (1 - STEER));
 const near = (from: number, to: number) => from + Math.atan2(Math.sin(to - from), Math.cos(to - from));

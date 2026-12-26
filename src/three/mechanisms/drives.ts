@@ -104,7 +104,7 @@ export class MecanumDrive extends Drive {
   }
   private x = (p: number) => mix(-1.0, 0.8, seg(p, 0, 0.2)) - 0.8 * seg(p, 0.6, 0.8);
   private z = (p: number) => mix(0.8, -0.8, seg(p, 0.2, 0.4)) + 0.8 * seg(p, 0.6, 0.8) + 0.7 * seg(p, 0.86, 1);
-  private yaw = (p: number) => (Math.PI / 2) * seg(p, 0.4, 0.6) + (Math.PI / 2) * seg(p, 0.6, 0.8);
+  private yaw = (p: number) => (Math.PI / 2) * (seg(p, 0.4, 0.6) - seg(p, 0.6, 0.8));
   protected animate(p: number) {
     this.bot.position.set(this.x(p), 0, this.z(p));
     this.bot.rotation.y = this.yaw(p);
@@ -149,13 +149,13 @@ export class TankDrive extends Drive {
   }
   private pose(p: number) {
     // Sideways needs turn, drive, turn back. That is the point of the comparison.
-    const yaw = (Math.PI / 2) * seg(p, 0.2, 0.26) - (Math.PI / 2) * seg(p, 0.34, 0.4) + (Math.PI / 2) * seg(p, 0.4, 0.6) + (Math.PI / 2) * seg(p, 0.6, 0.8);
+    const yaw = (Math.PI / 2) * (seg(p, 0.2, 0.26) - seg(p, 0.34, 0.4) + seg(p, 0.4, 0.6) - seg(p, 0.6, 0.8));
     let x = mix(-1.0, 0.8, seg(p, 0, 0.2));
     let z = mix(0.8, -0.8, seg(p, 0.26, 0.34));
     const a = seg(p, 0.6, 0.8) * (Math.PI / 2);
-    // Combined motion is limited to an arc along the heading.
-    x -= 1.1 * (1 - Math.cos(a));
-    z -= 0.6 * Math.sin(a);
+    // Turning and driving at once can only be an arc along the heading: it backs up on a quarter circle to the middle.
+    x -= 0.8 * (1 - Math.cos(a));
+    z += 0.8 * Math.sin(a);
     return { x, z, yaw };
   }
   protected animate(p: number) {
@@ -224,7 +224,7 @@ function deck(k: Kit) {
 export class SwerveDrive extends Drive {
   private modules: { steer: THREE.Group; wheel: THREE.Group; pinion: THREE.Mesh; bevel: THREE.Mesh; crown: THREE.Mesh }[] = [];
   /** The same places as the mecanum robot. The wheels steer at the start of every stage while the robot waits. */
-  private path: Path = { start: [-1, -0.8, 0], legs: [[1.8, 0, 0], [0, 1.6, 0], [0, 0, Math.PI / 2], [-0.8, -0.8, Math.PI / 2]] };
+  private path: Path = { start: [-1, -0.8, 0], legs: [[1.8, 0, 0], [0, 1.6, 0], [0, 0, Math.PI / 2], [-0.8, -0.8, -Math.PI / 2]] };
   private tracks = AXES.map(([, x, side]) => track(x * SIZE, -side * TRACK * SIZE, SWERVE_R * SIZE, true, this.path));
   private top = Math.max(...this.tracks.map((t) => Math.max(...t.speed)));
 

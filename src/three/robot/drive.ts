@@ -3,7 +3,8 @@ import type { RobotRig } from "./Rig";
 
 /**
  * The manoeuvre every drivetrain runs in Compare, concept or real: forward, sideways, turn, all at once, pushed.
- * Millimetres and radians in the field frame; left is positive, a turn to the right is negative.
+ * Millimetres and radians in the field frame; left is positive, a turn to the right is negative. The second turn goes back,
+ * so the opened side stays towards the camera.
  */
 const ease = (p: number, a: number, b: number) => {
   const t = Math.min(1, Math.max(0, (p - a) / (b - a)));
@@ -11,7 +12,7 @@ const ease = (p: number, a: number, b: number) => {
 };
 const X = (p: number) => -160 + 320 * ease(p, 0, 0.2) - 160 * ease(p, 0.6, 0.8);
 const Y = (p: number) => 130 - 260 * ease(p, 0.2, 0.4) + 130 * ease(p, 0.6, 0.8);
-const YAW = (p: number) => (-Math.PI / 2) * (ease(p, 0.4, 0.6) + ease(p, 0.6, 0.8));
+const YAW = (p: number) => (-Math.PI / 2) * (ease(p, 0.4, 0.6) - ease(p, 0.6, 0.8));
 const PUSH = (p: number) => 115 * ease(p, 0.86, 1);
 const rate = (f: (p: number) => number, p: number) => (f(Math.min(1, p + 0.004)) - f(Math.max(0, p - 0.004))) / 0.008;
 

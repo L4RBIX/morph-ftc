@@ -1,7 +1,8 @@
 // Measures the production build: node scripts/perf.mjs [base] [fast|slow|soft]   Adds to docs/performance.json
 //   fast  this computer as it is
 //   slow  a stand-in for a school laptop: processor slowed 4 times, 10 Mbit/s, 40 ms. The graphics chip is not slowed.
-//   soft  the worst case: no graphics chip, the processor draws every pixel (SwiftShader), 1366 x 768
+//   soft  the worst case: no graphics chip, the processor draws every pixel (SwiftShader), 1366 x 768. MORPH shows
+//         photographs there and asks first, so this measures the visitor who switches 3D on anyway.
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { loadavg } from "node:os";
@@ -29,6 +30,7 @@ for (const [name, path] of soft ? PAGES.filter(([n]) => ["home", "robot", "compa
   const kind = {}, bytes = { script: 0, model: 0, font: 0, image: 0, other: 0 };
   cdp.on("Network.responseReceived", (e) => (kind[e.requestId] = /\.glb/.test(e.response.url) ? "model" : { Script: "script", Font: "font", Image: "image" }[e.type] ?? "other"));
   cdp.on("Network.loadingFinished", (e) => (bytes[kind[e.requestId] ?? "other"] += e.encodedDataLength));
+  if (soft) await page.addInitScript(() => sessionStorage.setItem("morph-3d", "on"));
   await page.addInitScript(() => {
     window.__m = { lcp: 0, cls: 0, draws: 0, long: 0 };
     new PerformanceObserver((l) => l.getEntries().forEach((e) => (window.__m.lcp = e.startTime))).observe({ type: "largest-contentful-paint", buffered: true });
