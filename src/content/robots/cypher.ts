@@ -13,6 +13,7 @@ export const cypher: Robot = {
   teams: [{ number: 23511, name: "Seattle Solvers" }],
   place: l("Sammamish, Washington, USA", "Саммамиш, штат Вашингтон, США", "Саммамиш, Вашингтон штаты, АҚШ"),
   season: "decode",
+  shelf: "archive",
   published: "2025-09-10",
   retrieved: "2026-12-25",
   thesis: l("A ramp decides when to shoot", "Когда бросать, решает рампа", "Қашан лақтыру керегін еңіс шешеді"),

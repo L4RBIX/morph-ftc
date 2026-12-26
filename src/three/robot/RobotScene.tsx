@@ -108,7 +108,7 @@ export default function RobotScene({ slug, id, head, container, tone, label, cla
       const rig = new RobotRig(scene, tone, SETUP[slug].whole);
       const kinds = MOTIONS[slug]?.balls ?? [];
       const { wheels, gears, swerve } = SETUP[slug];
-      mine = { rig, balls: kinds.length ? new Balls(kinds) : null, drive: !driving ? null : swerve ? new SwerveDemo(rig, swerve) : wheels ? new DriveDemo(rig, wheels, gears) : null };
+      mine = { rig, balls: kinds.length ? new Balls(kinds) : null, drive: !driving ? null : swerve ? new SwerveDemo(rig, swerve) : wheels ? new DriveDemo(rig, wheels, gears, SETUP[slug].tank) : null };
       setCast(mine);
       // The old one is still on screen until React has swapped them.
       if (old) requestAnimationFrame(() => requestAnimationFrame(() => drop(old)));

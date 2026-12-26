@@ -11,6 +11,7 @@ export const crabby: Robot = {
   school: "John Dewey High School",
   place: l("Brooklyn, New York, USA", "Бруклин, Нью-Йорк, США", "Бруклин, Нью-Йорк, АҚШ"),
   season: "powerplay",
+  shelf: "archive",
   published: "2024-03-25",
   retrieved: "2026-12-25",
   thesis: l("Three versions, each repairs the last", "Три версии, каждая исправляет прошлую", "Үш нұсқа, әрқайсысы алдыңғысын түзетеді"),

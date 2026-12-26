@@ -92,8 +92,9 @@ export type RobotSetup = {
   covers: { nodes: readonly string[]; cut: number };
   /** Node each group's number is pinned to. */
   pins: Record<string, string>;
-  /** Mecanum wheels: front left, front right, rear left, rear right. */
+  /** Wheels: front left, front right, rear left, rear right. Mecanum, unless `tank` says that they cannot slide. */
   wheels?: Wheels;
+  tank?: boolean;
   /** Shafts that turn with a wheel: node, wheel index, turns per wheel turn. */
   gears?: Gears;
   /** Modules of a robot whose wheels steer; it has no `wheels` and `gears`. */

@@ -9,6 +9,7 @@ export const enel: Robot = {
   school: "Liceum 166",
   place: l("Almaty, Kazakhstan", "Алматы, Казахстан", "Алматы, Қазақстан"),
   season: "biobuzz",
+  shelf: "current",
   published: "2026-12-25",
   retrieved: "2026-12-25",
   thesis: l("The turret aims, not the driver", "Целится турель, а не водитель", "Жүргізуші емес, турель көздейді"),

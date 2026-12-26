@@ -913,6 +913,195 @@
           "sha256": "40a1d45c54ce59bea4f0d98fe6fc869b4a364b1d0db69314163d5bab7f93cf25"
         }
       ]
+    },
+    {
+      "slug": "dino-buzz-27572",
+      "onSite": true,
+      "by": "FTC 27572 Dinonaut",
+      "source": {
+        "page": "https://github.com/Siwachanat/DINO_BUZZ",
+        "how": "Published by the team as a plain file; fetched with scripts/cad/fetch.py.",
+        "rights": "CC BY 4.0, credit \"Team Dinonaut (FTC 27572)\". Models of bought parts belong to their makers.",
+        "files": [
+          {
+            "name": "DINO-BUZZ_CAD.7z",
+            "original": "DINO-BUZZ_CAD.7z",
+            "bytes": 12973047,
+            "sha256": "9b1570fee96b7ff5d90f731f4e816a02d42514ff1038bd70127f54e03b3019f9",
+            "checked": "2026-12-26"
+          },
+          {
+            "name": "DINO-BUZZ.step",
+            "original": "DINO-BUZZ.step, unpacked from DINO-BUZZ_CAD.7z",
+            "bytes": 181932768,
+            "sha256": "a5fbfab11c77795c4048ed9c4d96c548aec7cfe1b919f8e53c42432c04bdb849",
+            "converted": true,
+            "checked": "2026-12-26"
+          }
+        ]
+      },
+      "robot": "DINO-BUZZ",
+      "revision": "Concept, not built yet",
+      "teams": "Dinonaut 27572",
+      "season": "BIOBUZZ 2026–27",
+      "published": "2026-11-21",
+      "retrieved": "2026-12-26",
+      "conversion": {
+        "spec": "cad/robots/dino-buzz-27572.json",
+        "partsInCad": 587,
+        "uniqueParts": 180,
+        "sizeMm": [
+          428,
+          391,
+          285
+        ],
+        "tessellation": {
+          "linearMm": 0.12,
+          "angularRad": 0.35,
+          "triangles": 4319649
+        },
+        "studio": {
+          "errorLimitMm": 0.05,
+          "uniqueTriangles": 620178
+        },
+        "web": {
+          "std": {
+            "triangles": 94963,
+            "sourceTriangles": 1158497,
+            "partsInCad": 598,
+            "tooSmall": 93,
+            "simplified": 146082,
+            "errorLimitMm": 0.6,
+            "largestErrorMm": 0.6,
+            "draws": 31,
+            "finishes": 53,
+            "bytes": 1089980
+          }
+        }
+      },
+      "assets": [
+        {
+          "file": "public/robots/dino-buzz-27572/exploded.webp",
+          "bytes": 311850,
+          "sha256": "736421009bf5d4d96a2ebed60b03485ee1f91e664522fe4c07538655c01ffaf6"
+        },
+        {
+          "file": "public/robots/dino-buzz-27572/front.webp",
+          "bytes": 237220,
+          "sha256": "95d5f93d1164197383eb9f12a88c3abc4b127df0af555c9fabddbdb043e1706d"
+        },
+        {
+          "file": "public/robots/dino-buzz-27572/lineup.webp",
+          "bytes": 143046,
+          "sha256": "a0abd3992ae3c2892b3e34a5d7e90e04936bdc4778e14ba6e03d102841bb77a0"
+        },
+        {
+          "file": "public/robots/dino-buzz-27572/robot-std.glb",
+          "bytes": 1089980,
+          "sha256": "6e4e55bd7fb0ad956417016b892da1db40f8abae9b16f7892fda9f7e1fda1557"
+        },
+        {
+          "file": "public/robots/dino-buzz-27572/side.webp",
+          "bytes": 83898,
+          "sha256": "323e463635259061779b2aaeddb209ac21cefcff6f5256da0d201f6ac4ab31f9"
+        },
+        {
+          "file": "public/robots/dino-buzz-27572/top.webp",
+          "bytes": 207524,
+          "sha256": "2773d467e44eb59541b139b62d186bcb4c128f489b68795f5bba3119f4f94a3f"
+        }
+      ]
+    },
+    {
+      "slug": "kaboom-25153",
+      "onSite": true,
+      "by": "FTC 25153 Cartesian Robotics and NFR Products",
+      "source": {
+        "page": "https://cad.onshape.com/documents/17509b83e990e2a10bd6c702/w/4ac065ba4f054a424f70f2f5/e/bac0efc49da2f2d61088f516",
+        "how": "Public Onshape document, exported by hand in the web viewer (Export, STEP, AP242) without an account.",
+        "rights": "Team statement: open source, teams may manufacture, modify and improve it. No licence named, and the site's footer reserves all rights. Ask before publishing.",
+        "files": [
+          {
+            "name": "kaboom.step",
+            "original": "KABOOM with Drive Base(Gobilda Motors)",
+            "bytes": 53964246,
+            "sha256": "ffc798c0ec906467e8d746c817c5a142b6594d913dabb5099a40b02e6a93e7f7",
+            "converted": true,
+            "checked": "2026-12-26"
+          }
+        ]
+      },
+      "robot": "Kaboom",
+      "revision": "With drive base, goBILDA motors",
+      "teams": "Cartesian Robotics 25153, NFR Products",
+      "season": "BIOBUZZ 2026–27",
+      "published": "2026-12-03",
+      "retrieved": "2026-12-26",
+      "conversion": {
+        "spec": "cad/robots/kaboom-25153.json",
+        "partsInCad": 648,
+        "uniqueParts": 75,
+        "sizeMm": [
+          404,
+          400,
+          270
+        ],
+        "tessellation": {
+          "linearMm": 0.12,
+          "angularRad": 0.35,
+          "triangles": 2066547
+        },
+        "studio": {
+          "errorLimitMm": 0.05,
+          "uniqueTriangles": 438938
+        },
+        "web": {
+          "std": {
+            "triangles": 120843,
+            "sourceTriangles": 687625,
+            "partsInCad": 737,
+            "tooSmall": 13,
+            "simplified": 142405,
+            "errorLimitMm": 0.6,
+            "largestErrorMm": 0.6,
+            "draws": 27,
+            "finishes": 39,
+            "bytes": 1237340
+          }
+        }
+      },
+      "assets": [
+        {
+          "file": "public/robots/kaboom-25153/exploded.webp",
+          "bytes": 295462,
+          "sha256": "1f6065d7c37e57118066e25042aa3b7c7ebf4bce0b025120741c3c337953db4d"
+        },
+        {
+          "file": "public/robots/kaboom-25153/front.webp",
+          "bytes": 224164,
+          "sha256": "5d628dc65edd05f84d888f96c3b82620db936ceb4108ee789c9c13ef5b0359c1"
+        },
+        {
+          "file": "public/robots/kaboom-25153/lineup.webp",
+          "bytes": 140960,
+          "sha256": "77fcc6889825cf92279dbd58ba79899163f6040f9d2f87f161f0c0c3988d2e16"
+        },
+        {
+          "file": "public/robots/kaboom-25153/robot-std.glb",
+          "bytes": 1237340,
+          "sha256": "23e9a7fe6b0091fc57fbcfcce097c18db188bf7ec71d32069dbda69fcc3fe1a6"
+        },
+        {
+          "file": "public/robots/kaboom-25153/side.webp",
+          "bytes": 77202,
+          "sha256": "732cc114ffcdcc43b57772be18a4da05faf1c1d108e8379f142e743e574bd15d"
+        },
+        {
+          "file": "public/robots/kaboom-25153/top.webp",
+          "bytes": 168952,
+          "sha256": "6603c29db2b348396dc037a70b3cf62a4dfae13aba3a0ede97dce6bdd467af99"
+        }
+      ]
     }
   ]
 }

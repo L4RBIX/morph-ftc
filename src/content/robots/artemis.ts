@@ -10,6 +10,7 @@ export const artemis: Robot = {
   teams: [{ number: 19705, name: "WXYZ" }],
   place: l("Beijing, China", "Пекин, Китай", "Бейжің, Қытай"),
   season: "decode",
+  shelf: "archive",
   published: "2026-07-02",
   retrieved: "2026-12-25",
   thesis: l("The whole shooter turns", "Шутер поворачивается целиком", "Атқыш тұтас бұрылады"),

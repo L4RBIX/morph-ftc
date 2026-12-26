@@ -11,6 +11,7 @@ export const overturn: Robot = {
   school: "The High School Affiliated to Renmin University of China",
   place: l("Beijing, China", "Пекин, Китай", "Бейжің, Қытай"),
   season: "biobuzz",
+  shelf: "current",
   published: "2026-11-22",
   retrieved: "2026-12-25",
   thesis: l("One kind of ball, done well", "Один вид мяча, зато надёжно", "Доптың бір түрі, бірақ сенімді"),

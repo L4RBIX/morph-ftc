@@ -6,7 +6,7 @@
   "city": "Beijing",
   "country": "China",
   "season": 2026,
-  "retrieved": "2026-12-25",
+  "retrieved": "2026-12-26",
   "source": "https://ftcscout.org/teams/12527?season=2026",
   "events": [
    {
@@ -58,7 +58,7 @@
   "city": "Buffalo",
   "country": "USA",
   "season": 2026,
-  "retrieved": "2026-12-25",
+  "retrieved": "2026-12-26",
   "source": "https://ftcscout.org/teams/12737?season=2026",
   "events": [
    {
@@ -90,7 +90,7 @@
   "city": "Bellevue",
   "country": "USA",
   "season": 2026,
-  "retrieved": "2026-12-25",
+  "retrieved": "2026-12-26",
   "source": "https://ftcscout.org/teams/14343?season=2026",
   "events": [
    {
@@ -171,7 +171,7 @@
   "city": "Beijing",
   "country": "China",
   "season": 2026,
-  "retrieved": "2026-12-25",
+  "retrieved": "2026-12-26",
   "source": "https://ftcscout.org/teams/16095?season=2026",
   "events": [
    {
@@ -220,6 +220,53 @@
    }
   ]
  },
+ "16409/2026": {
+  "team": 16409,
+  "name": "Team Orange",
+  "school": "Newmancollege",
+  "city": "Breda",
+  "country": "Netherlands",
+  "season": 2026,
+  "retrieved": "2026-12-26",
+  "source": "https://ftcscout.org/teams/16409?season=2026",
+  "events": [
+   {
+    "code": "NLRON",
+    "name": "Scrimmage Roermond",
+    "type": "NonAdvancement",
+    "date": "2026-11-15",
+    "rank": 11,
+    "record": [
+     2,
+     4,
+     0
+    ],
+    "played": 6,
+    "npOPR": 23.39,
+    "awards": []
+   },
+   {
+    "code": "NLBRN",
+    "name": "Scrimmage Breda",
+    "type": "NonAdvancement",
+    "date": "2026-11-21",
+    "rank": 1,
+    "record": [
+     5,
+     1,
+     0
+    ],
+    "played": 6,
+    "npOPR": 27.51,
+    "awards": [
+     {
+      "type": "Finalist",
+      "place": 1
+     }
+    ]
+   }
+  ]
+ },
  "17134/2026": {
   "team": 17134,
   "name": "Ghosttt!",
@@ -227,7 +274,7 @@
   "city": "Beek en Donk",
   "country": "Netherlands",
   "season": 2026,
-  "retrieved": "2026-12-25",
+  "retrieved": "2026-12-26",
   "source": "https://ftcscout.org/teams/17134?season=2026",
   "events": [
    {
@@ -276,6 +323,48 @@
    }
   ]
  },
+ "18365/2026": {
+  "team": 18365,
+  "name": "RoboNoodles",
+  "school": "Family/Community",
+  "city": "San Diego",
+  "country": "USA",
+  "season": 2026,
+  "retrieved": "2026-12-26",
+  "source": "https://ftcscout.org/teams/18365?season=2026",
+  "events": [
+   {
+    "code": "USCASDSDMLM2",
+    "name": "SDFTC Bombus Week 1",
+    "type": "LeagueMeet",
+    "date": "2026-11-21",
+    "rank": 2,
+    "record": [
+     5,
+     1,
+     0
+    ],
+    "played": 6,
+    "npOPR": 31.73,
+    "awards": []
+   },
+   {
+    "code": "USCASDSDMLM8",
+    "name": "SDFTC Bombus Meet 2",
+    "type": "LeagueMeet",
+    "date": "2026-12-12",
+    "rank": 3,
+    "record": [
+     4,
+     1,
+     1
+    ],
+    "played": 6,
+    "npOPR": 45.18,
+    "awards": []
+   }
+  ]
+ },
  "18858/2026": {
   "team": 18858,
   "name": "ARC",
@@ -283,7 +372,7 @@
   "city": "Las Vegas",
   "country": "USA",
   "season": 2026,
-  "retrieved": "2026-12-25",
+  "retrieved": "2026-12-26",
   "source": "https://ftcscout.org/teams/18858?season=2026",
   "events": [
    {
@@ -370,7 +459,7 @@
   "city": "Tripoli",
   "country": "Libya",
   "season": 2025,
-  "retrieved": "2026-12-25",
+  "retrieved": "2026-12-26",
   "source": "https://ftcscout.org/teams/19348?season=2025",
   "events": [
    {
@@ -399,6 +488,77 @@
    }
   ]
  },
+ "19429/2026": {
+  "team": 19429,
+  "name": "Infrared",
+  "school": "Mona Shores Middle School",
+  "city": "Muskegon",
+  "country": "USA",
+  "season": 2026,
+  "retrieved": "2026-12-26",
+  "source": "https://ftcscout.org/teams/19429?season=2026",
+  "events": [
+   {
+    "code": "USMIBEQ",
+    "name": "Belding Qualifier",
+    "type": "Qualifier",
+    "date": "2026-11-07",
+    "rank": 14,
+    "record": [
+     3,
+     2,
+     0
+    ],
+    "played": 5,
+    "npOPR": 42.94,
+    "awards": [
+     {
+      "type": "Inspire",
+      "place": 3
+     },
+     {
+      "type": "Finalist",
+      "place": 2
+     }
+    ]
+   },
+   {
+    "code": "USMIFRQ2",
+    "name": "Fruitport Qualifier",
+    "type": "Qualifier",
+    "date": "2026-11-21",
+    "rank": 14,
+    "record": [
+     3,
+     2,
+     0
+    ],
+    "played": 5,
+    "npOPR": 65.82,
+    "awards": [
+     {
+      "type": "Think",
+      "place": 2
+     }
+    ]
+   },
+   {
+    "code": "USMINWCMPWF",
+    "name": "Michigan - FiM Championship NW - Woodie Flowers Division",
+    "type": "Championship",
+    "date": "2026-12-12",
+    "rank": 8,
+    "record": [
+     6,
+     2,
+     0
+    ],
+    "played": 8,
+    "npOPR": 66.39,
+    "awards": []
+   }
+  ]
+ },
  "19705/2025": {
   "team": 19705,
   "name": "WXYZ",
@@ -406,7 +566,7 @@
   "city": "Beijing",
   "country": "China",
   "season": 2025,
-  "retrieved": "2026-12-25",
+  "retrieved": "2026-12-26",
   "source": "https://ftcscout.org/teams/19705?season=2025",
   "events": [
    {
@@ -536,7 +696,7 @@
   "city": "Beijing",
   "country": "China",
   "season": 2026,
-  "retrieved": "2026-12-25",
+  "retrieved": "2026-12-26",
   "source": "https://ftcscout.org/teams/19705?season=2026",
   "events": [
    {
@@ -585,6 +745,148 @@
    }
   ]
  },
+ "20245/2026": {
+  "team": 20245,
+  "name": "Ultraviolet",
+  "school": "Mona Shores Middle School",
+  "city": "Norton Shores ",
+  "country": "USA",
+  "season": 2026,
+  "retrieved": "2026-12-26",
+  "source": "https://ftcscout.org/teams/20245?season=2026",
+  "events": [
+   {
+    "code": "USMIBEQ",
+    "name": "Belding Qualifier",
+    "type": "Qualifier",
+    "date": "2026-11-07",
+    "rank": 1,
+    "record": [
+     5,
+     0,
+     0
+    ],
+    "played": 5,
+    "npOPR": 59.16,
+    "awards": [
+     {
+      "type": "Inspire",
+      "place": 2
+     },
+     {
+      "type": "Winner",
+      "place": 1
+     }
+    ]
+   },
+   {
+    "code": "USMIFRQ2",
+    "name": "Fruitport Qualifier",
+    "type": "Qualifier",
+    "date": "2026-11-21",
+    "rank": 4,
+    "record": [
+     4,
+     1,
+     0
+    ],
+    "played": 5,
+    "npOPR": 81.71,
+    "awards": [
+     {
+      "type": "Winner",
+      "place": 2
+     },
+     {
+      "type": "Think",
+      "place": 1
+     }
+    ]
+   },
+   {
+    "code": "USMINWCMPMC",
+    "name": "Michigan - FiM Championship NW - Marie Curie Division",
+    "type": "Championship",
+    "date": "2026-12-12",
+    "rank": 3,
+    "record": [
+     6,
+     2,
+     0
+    ],
+    "played": 8,
+    "npOPR": 102.94,
+    "awards": []
+   }
+  ]
+ },
+ "21094/2026": {
+  "team": 21094,
+  "name": "SWB",
+  "school": "Riviera International School",
+  "city": "Astana",
+  "country": "Kazakhstan",
+  "season": 2026,
+  "retrieved": "2026-12-26",
+  "source": "https://ftcscout.org/teams/21094?season=2026",
+  "events": [
+   {
+    "code": "KZASN1",
+    "name": "AI & Digital Bridge Cup 2026",
+    "type": "NonAdvancement",
+    "date": "2026-09-25",
+    "rank": 7,
+    "record": [
+     4,
+     1,
+     0
+    ],
+    "played": 5,
+    "npOPR": 66.58,
+    "awards": []
+   },
+   {
+    "code": "KZBUQ",
+    "name": "IQanat FIRST Regional",
+    "type": "Qualifier",
+    "date": "2026-11-07",
+    "rank": 10,
+    "record": [
+     3,
+     3,
+     0
+    ],
+    "played": 6,
+    "npOPR": 54.47,
+    "awards": [
+     {
+      "type": "Inspire",
+      "place": 3
+     }
+    ]
+   },
+   {
+    "code": "KZASQ1",
+    "name": "Astana FIRST Regional",
+    "type": "Qualifier",
+    "date": "2026-11-22",
+    "rank": 4,
+    "record": [
+     5,
+     1,
+     0
+    ],
+    "played": 6,
+    "npOPR": 75.02,
+    "awards": [
+     {
+      "type": "Reach",
+      "place": 2
+     }
+    ]
+   }
+  ]
+ },
  "23414/2026": {
   "team": 23414,
   "name": "The Pinions",
@@ -592,7 +894,7 @@
   "city": "Kansas City",
   "country": "USA",
   "season": 2026,
-  "retrieved": "2026-12-25",
+  "retrieved": "2026-12-26",
   "source": "https://ftcscout.org/teams/23414?season=2026",
   "events": [
    {
@@ -649,7 +951,7 @@
   "city": "Sammamish",
   "country": "USA",
   "season": 2025,
-  "retrieved": "2026-12-25",
+  "retrieved": "2026-12-26",
   "source": "https://ftcscout.org/teams/23511?season=2025",
   "events": [
    {
@@ -813,7 +1115,7 @@
   "city": "Monterrey",
   "country": "Mexico",
   "season": 2026,
-  "retrieved": "2026-12-25",
+  "retrieved": "2026-12-26",
   "source": "https://ftcscout.org/teams/23619?season=2026",
   "events": [
    {
@@ -849,7 +1151,7 @@
   "city": "Baia Mare",
   "country": "Romania",
   "season": 2025,
-  "retrieved": "2026-12-25",
+  "retrieved": "2026-12-26",
   "source": "https://ftcscout.org/teams/24310?season=2025",
   "events": [
    {
@@ -964,6 +1266,68 @@
    }
   ]
  },
+ "24620/2026": {
+  "team": 24620,
+  "name": "Deep Charge",
+  "school": "Maywood Middle School",
+  "city": "Renton",
+  "country": "USA",
+  "season": 2026,
+  "retrieved": "2026-12-26",
+  "source": "https://ftcscout.org/teams/24620?season=2026",
+  "events": [
+   {
+    "code": "USWANOM1",
+    "name": "Noddack League Meet 1",
+    "type": "LeagueMeet",
+    "date": "2026-10-24",
+    "rank": 4,
+    "record": [
+     4,
+     2,
+     0
+    ],
+    "played": 6,
+    "npOPR": 40.69,
+    "awards": []
+   },
+   {
+    "code": "USWANOM2",
+    "name": "Noddack League Meet 2",
+    "type": "LeagueMeet",
+    "date": "2026-11-14",
+    "rank": 10,
+    "record": [
+     2,
+     4,
+     0
+    ],
+    "played": 6,
+    "npOPR": 44.89,
+    "awards": []
+   },
+   {
+    "code": "USWAWULT",
+    "name": "Wu League Tournament",
+    "type": "LeagueTournament",
+    "date": "2026-12-12",
+    "rank": 10,
+    "record": [
+     4,
+     1,
+     0
+    ],
+    "played": 5,
+    "npOPR": 58.39,
+    "awards": [
+     {
+      "type": "Control",
+      "place": 1
+     }
+    ]
+   }
+  ]
+ },
  "25070/2026": {
   "team": 25070,
   "name": "TALOS EduRobots",
@@ -971,7 +1335,7 @@
   "city": "Ierapetra",
   "country": "Greece",
   "season": 2026,
-  "retrieved": "2026-12-25",
+  "retrieved": "2026-12-26",
   "source": "https://ftcscout.org/teams/25070?season=2026",
   "events": []
  },
@@ -982,7 +1346,7 @@
   "city": "Çankaya",
   "country": "Türkiye",
   "season": 2026,
-  "retrieved": "2026-12-25",
+  "retrieved": "2026-12-26",
   "source": "https://ftcscout.org/teams/25153?season=2026",
   "events": [
    {
@@ -1079,6 +1443,71 @@
    }
   ]
  },
+ "25300/2026": {
+  "team": 25300,
+  "name": "URAN 92",
+  "school": "М. Ганди атындағы №92 мамандандырылған лицей",
+  "city": "Almaty",
+  "country": "Kazakhstan",
+  "season": 2026,
+  "retrieved": "2026-12-26",
+  "source": "https://ftcscout.org/teams/25300?season=2026",
+  "events": [
+   {
+    "code": "KZALQ2",
+    "name": "Almaty Palantyr FIRST Regional",
+    "type": "Qualifier",
+    "date": "2026-11-29",
+    "rank": 20,
+    "record": [
+     3,
+     3,
+     0
+    ],
+    "played": 6,
+    "npOPR": 39.26,
+    "awards": [
+     {
+      "type": "Innovate",
+      "place": 1
+     }
+    ]
+   }
+  ]
+ },
+ "27572/2026": {
+  "team": 27572,
+  "name": "Dinonaut",
+  "school": "Khon Kaen University Demonstration School",
+  "city": "Khon Kaen",
+  "country": "Thailand",
+  "season": 2026,
+  "retrieved": "2026-12-26",
+  "source": "https://ftcscout.org/teams/27572?season=2026",
+  "events": []
+ },
+ "27628/2026": {
+  "team": 27628,
+  "name": "Beargineers",
+  "school": "International School of Amsterdam",
+  "city": "Amstelveen",
+  "country": "Netherlands",
+  "season": 2026,
+  "retrieved": "2026-12-26",
+  "source": "https://ftcscout.org/teams/27628?season=2026",
+  "events": []
+ },
+ "30380/2026": {
+  "team": 30380,
+  "name": "Bitflip",
+  "school": "Family/Community",
+  "city": "Charleston",
+  "country": "USA",
+  "season": 2026,
+  "retrieved": "2026-12-26",
+  "source": "https://ftcscout.org/teams/30380?season=2026",
+  "events": []
+ },
  "31678/2025": {
   "team": 31678,
   "name": "Cicada Robotics team",
@@ -1086,7 +1515,7 @@
   "city": "Tripoli",
   "country": "Libya",
   "season": 2025,
-  "retrieved": "2026-12-25",
+  "retrieved": "2026-12-26",
   "source": "https://ftcscout.org/teams/31678?season=2025",
   "events": [
    {
@@ -1142,7 +1571,7 @@
   "city": "Almaty",
   "country": "Kazakhstan",
   "season": 2025,
-  "retrieved": "2026-12-25",
+  "retrieved": "2026-12-26",
   "source": "https://ftcscout.org/teams/32717?season=2025",
   "events": [
    {
@@ -1303,7 +1732,7 @@
   "city": "Almaty",
   "country": "Kazakhstan",
   "season": 2026,
-  "retrieved": "2026-12-25",
+  "retrieved": "2026-12-26",
   "source": "https://ftcscout.org/teams/32717?season=2026",
   "events": [
    {
@@ -1374,7 +1803,7 @@
   "city": "Kitchener",
   "country": "Canada",
   "season": 2026,
-  "retrieved": "2026-12-25",
+  "retrieved": "2026-12-26",
   "source": "https://ftcscout.org/teams/37081?season=2026",
   "events": [
    {
@@ -1399,6 +1828,44 @@
    }
   ]
  },
+ "37152/2026": {
+  "team": 37152,
+  "name": "Team Universal Genesis",
+  "school": "Family/Community",
+  "city": "Bensalem",
+  "country": "USA",
+  "season": 2026,
+  "retrieved": "2026-12-26",
+  "source": "https://ftcscout.org/teams/37152?season=2026",
+  "events": []
+ },
+ "37245/2026": {
+  "team": 37245,
+  "name": "StuyPoofs",
+  "school": "Stuyvesant High School",
+  "city": "New York",
+  "country": "USA",
+  "season": 2026,
+  "retrieved": "2026-12-26",
+  "source": "https://ftcscout.org/teams/37245?season=2026",
+  "events": [
+   {
+    "code": "USNYNYBRQ6",
+    "name": "NYC Qualifier 6",
+    "type": "Qualifier",
+    "date": "2026-12-20",
+    "rank": 13,
+    "record": [
+     3,
+     2,
+     0
+    ],
+    "played": 5,
+    "npOPR": 36.75,
+    "awards": []
+   }
+  ]
+ },
  "39635/2026": {
   "team": 39635,
   "name": "Sublight",
@@ -1406,7 +1873,7 @@
   "city": "Lockport",
   "country": "USA",
   "season": 2026,
-  "retrieved": "2026-12-25",
+  "retrieved": "2026-12-26",
   "source": "https://ftcscout.org/teams/39635?season=2026",
   "events": [
    {
@@ -1438,7 +1905,7 @@
   "city": "Brooklyn",
   "country": "USA",
   "season": 2022,
-  "retrieved": "2026-12-25",
+  "retrieved": "2026-12-26",
   "source": "https://ftcscout.org/teams/9384?season=2022",
   "events": [
    {

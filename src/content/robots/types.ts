@@ -3,6 +3,8 @@ import type { ArchitectureId, Claim, Level } from "../types";
 
 export type SeasonId = "biobuzz" | "decode" | "powerplay";
 export type GroupId = "drivetrain" | "intake" | "arm" | "flap" | "sorting" | "feed" | "turret" | "shooter" | "lift" | "claw" | "control";
+/** Where a robot stands in the library: competing this season, made to be copied or tried out, or from an earlier season. */
+export type Shelf = "current" | "starter" | "archive";
 export type Drive = "mecanum" | "swerve" | "tank";
 export type Launcher = "fixed" | "turret" | "dual" | "catapult" | "none";
 export type IntakeKind = "roller" | "roller-arm" | "claw";
@@ -19,6 +21,7 @@ export type Robot = {
   school?: string;
   place: L;
   season: SeasonId;
+  shelf: Shelf;
   /** When the team published the CAD, and when we took it. ISO dates. */
   published: string;
   retrieved: string;

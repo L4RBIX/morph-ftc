@@ -12,6 +12,7 @@ export const everybot: Robot = {
   teams: [{ number: null, name: CREW }],
   place: l("USA", "США", "АҚШ"),
   season: "biobuzz",
+  shelf: "starter",
   published: "2026-10-21",
   retrieved: "2026-12-25",
   thesis: l("Four balls in one throw", "Четыре мяча одним броском", "Төрт доп бір лақтырумен"),

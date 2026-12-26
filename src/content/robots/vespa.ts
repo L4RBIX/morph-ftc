@@ -10,6 +10,7 @@ export const vespa: Robot = {
   teams: [{ number: 19705, name: "WXYZ" }],
   place: l("Beijing, China", "Пекин, Китай", "Бейжің, Қытай"),
   season: "biobuzz",
+  shelf: "current",
   published: "2026-11-26",
   retrieved: "2026-12-25",
   thesis: l("A gap does the sorting", "Сортирует зазор", "Сұрыптайтын — саңылау"),

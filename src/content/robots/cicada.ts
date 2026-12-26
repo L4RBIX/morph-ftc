@@ -13,6 +13,7 @@ export const cicada: Robot = {
   ],
   place: l("Tripoli, Libya", "Триполи, Ливия", "Триполи, Ливия"),
   season: "decode",
+  shelf: "archive",
   published: "2025-09-10",
   retrieved: "2026-12-25",
   thesis: l("As few parts as it can be", "Настолько мало деталей, насколько можно", "Мүмкіндігінше аз бөлшек"),

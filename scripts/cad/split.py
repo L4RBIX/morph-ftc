@@ -56,7 +56,11 @@ for i, p in enumerate(data["parts"]):
     found.sort(key=lambda x: -len(x["f"]))
     for rule in spec.get("cuts", []):
         if rule["occ"] == p["occ"]:
-            found[rule["piece"]] = list(cut(found[rule["piece"]], m, rule))
+            sides = list(cut(found[rule["piece"]], m, rule))
+            if "then" in rule:  # one side is cut once more, along another axis
+                k = rule["then"]["side"]
+                sides[k:k + 1] = cut(sides[k], m, rule["then"])
+            found[rule["piece"]] = sides
     found = [(f"{k}{'abcdefgh'[j]}" if isinstance(x, list) else str(k), y) for k, x in enumerate(found) for j, y in enumerate(x if isinstance(x, list) else [x])]
     for k, x in found:
         key = f"{p['key']}.{k}"

@@ -9,6 +9,8 @@ import * as cypher from "./cypher";
 import * as everybot from "./everybot";
 import * as sideswipe from "./sideswipe";
 import * as ri3d from "./ri3d";
+import * as dinobuzz from "./dinobuzz";
+import * as kaboom from "./kaboom";
 import type { Motion, RobotSetup } from "./common";
 
 const ALL: Record<string, { setup: RobotSetup; motion: Motion }> = {
@@ -22,6 +24,8 @@ const ALL: Record<string, { setup: RobotSetup; motion: Motion }> = {
   "everybot-118": everybot,
   "sideswipe-24310": sideswipe,
   "ri3d-19705": ri3d,
+  "dino-buzz-27572": dinobuzz,
+  "kaboom-25153": kaboom,
 };
 const pick = <K extends "setup" | "motion">(k: K) => Object.fromEntries(Object.entries(ALL).map(([slug, r]) => [slug, r[k]])) as Record<string, (typeof ALL)[string][K]>;
 export const SETUP = pick("setup");

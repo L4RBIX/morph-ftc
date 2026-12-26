@@ -12,6 +12,7 @@ export const sideswipe: Robot = {
   school: "Colegiul Tehnic \"George Baritiu\" Baia Mare",
   place: l("Baia Mare, Romania", "Бая-Маре, Румыния", "Бая-Маре, Румыния"),
   season: "decode",
+  shelf: "archive",
   published: "2026-09-11",
   retrieved: "2026-12-25",
   thesis: l("One drum sorts, stores and feeds", "Один барабан сортирует, хранит и подаёт", "Бір барабан сұрыптайды, сақтайды және береді"),

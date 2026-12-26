@@ -2,8 +2,10 @@ import { artemis } from "./artemis";
 import { cicada } from "./cicada";
 import { crabby } from "./crabby";
 import { cypher } from "./cypher";
+import { dinobuzz } from "./dinobuzz";
 import { enel } from "./enel";
 import { everybot } from "./everybot";
+import { kaboom } from "./kaboom";
 import { overturn } from "./overturn";
 import { ri3d } from "./ri3d";
 import { sideswipe } from "./sideswipe";
@@ -19,8 +21,8 @@ import type { GroupId, Robot } from "./types";
 export * from "./names";
 export type * from "./types";
 
-/** Robots with a model on the site. ENEL first, then by season, newest first. */
-export const ROBOTS: Robot[] = [enel, vespa, ri3d, overturn, everybot, artemis, sideswipe, cypher, cicada, crabby];
+/** Robots with a model on the site, shelf by shelf. ENEL first. */
+export const ROBOTS: Robot[] = [enel, vespa, overturn, everybot, kaboom, ri3d, dinobuzz, artemis, sideswipe, cypher, cicada, crabby];
 /** Team names with their numbers. */
 export const teamsOf = (r: Robot) => r.teams.map((t) => `${t.name}${t.number ? ` ${t.number}` : ""}`).join(", ");
 /** Whose work this is, wherever a robot is shown. */
@@ -46,6 +48,13 @@ export const framed = (slug: string) => ({ slug, box: factsOf(slug).outline?.fro
 export type EventResult = { code: string; name: string; type: string; date: string; rank: number; record: [number, number, number]; played: number; npOPR: number | null; awards: { type: string; place: number }[] };
 export type TeamResults = { team: number; name: string; season: number; retrieved: string; source: string; events: EventResult[] };
 export const resultsOf = (r: Robot) => r.results.map((k) => (results as unknown as Record<string, TeamResults>)[k]).filter(Boolean);
+
+/** A team's most recent event with a ranking. */
+export function latestOf(key: string): { event: EventResult; source: string } | null {
+  const t = (results as unknown as Record<string, TeamResults>)[key];
+  const event = t?.events.filter((e) => e.rank).sort((a, b) => b.date.localeCompare(a.date))[0];
+  return event ? { event, source: t.source } : null;
+}
 
 /** The robot that explains a mechanism most clearly comes first; the others follow in the usual order. */
 const LEAD: Partial<Record<ArchitectureId, string>> = {

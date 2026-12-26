@@ -67,5 +67,28 @@
     "slug": "everybot-118", "robot": "everybot-118", "by": "Robonauts FTC Everybot (project of FRC 118)", "page": "https://cad.onshape.com/documents/c40bc43ecc02e7dfec90dc2c/w/9992f4c6dc5bd529d4dfe21f/e/055657638df373143b51c6b2", "how": "onshape",
     "rights": "Team statement: teams are invited to open, study, modify and improve the CAD. No licence named, reposting not mentioned.",
     "files": [{ "name": "everybot.step", "url": null, "original": "FTC Everybot.step", "bytes": 82958606, "sha256": "63c9f7777e9542dc1b475ace108b7ba5a4947c6f70b4b26ecb993bebf5ea2eeb", "step": true }]
+  },
+  {
+    "slug": "dino-buzz-27572",
+    "robot": "dino-buzz-27572",
+    "by": "FTC 27572 Dinonaut",
+    "page": "https://github.com/Siwachanat/DINO_BUZZ",
+    "how": "download",
+    "rights": "CC BY 4.0, credit \"Team Dinonaut (FTC 27572)\". Models of bought parts belong to their makers.",
+    "files": [
+      { "name": "DINO-BUZZ_CAD.7z", "url": null, "original": "DINO-BUZZ_CAD.7z", "bytes": 12973047, "sha256": "9b1570fee96b7ff5d90f731f4e816a02d42514ff1038bd70127f54e03b3019f9" },
+      { "name": "DINO-BUZZ.step", "url": null, "original": "DINO-BUZZ.step, unpacked from DINO-BUZZ_CAD.7z", "bytes": 181932768, "sha256": "a5fbfab11c77795c4048ed9c4d96c548aec7cfe1b919f8e53c42432c04bdb849", "step": true }
+    ]
+  },
+  {
+    "slug": "kaboom-25153",
+    "robot": "kaboom-25153",
+    "by": "FTC 25153 Cartesian Robotics and NFR Products",
+    "page": "https://cad.onshape.com/documents/17509b83e990e2a10bd6c702/w/4ac065ba4f054a424f70f2f5/e/bac0efc49da2f2d61088f516",
+    "how": "onshape",
+    "rights": "Team statement: open source, teams may manufacture, modify and improve it. No licence named, and the site's footer reserves all rights. Ask before publishing.",
+    "files": [
+      { "name": "kaboom.step", "url": null, "original": "KABOOM with Drive Base(Gobilda Motors)", "bytes": 53964246, "sha256": "ffc798c0ec906467e8d746c817c5a142b6594d913dabb5099a40b02e6a93e7f7", "step": true }
+    ]
   }
 ]
