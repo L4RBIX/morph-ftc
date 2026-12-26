@@ -62,6 +62,7 @@ If mechanism groups change in step 5, repeat steps 6, 7 and 10. An old model wit
 | `size` | Parts left out of the measured size, such as a game piece in the CAD |
 | `pose` | Arms and lifts turned or moved to a driving position, with the reason |
 | `nodes` | Moving pieces: mechanism group, pivot in CAD millimetres, axis, parent, direction in the exploded view |
+| `cuts` | For CAD where two mechanisms are fused into one body: a cut plane, and with `then` a second cut of one half. Triangles are sorted by side, none are moved |
 | `rules` | Which CAD parts go to which piece, by part number, name or position. `skip` needs a reason |
 | `surfaces`, `finish` | How a material looks. The colour comes from the CAD unless a reason is given. `bare` colours only what the CAD leaves uncoloured, so raised lettering keeps its own colour |
 | `shots` | Cameras for the renders |

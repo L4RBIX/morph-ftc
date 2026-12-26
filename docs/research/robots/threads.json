@@ -2367,7 +2367,8 @@
       "drive": "tank",
       "shooter": "flywheel",
       "aim": "whole robot"
-    }
+    },
+    "model": "kaboom-25153"
   },
   {
     "team": 25070,

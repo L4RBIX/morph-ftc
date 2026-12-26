@@ -7,11 +7,14 @@ import { join } from "node:path";
 
 const ROOT = join(import.meta.dirname, "..");
 const read = (f) => JSON.parse(readFileSync(join(ROOT, f), "utf8"));
-const [releases, starters, threads, cadbase, botspot] = ["releases", "starters", "threads", "cadbase-listing", "botspot-listing"].map((f) => read(`docs/research/robots/${f}.json`));
+const [releases, starters, threads, later, cadbase, botspot] = ["releases", "starters", "threads", "later", "cadbase-listing", "botspot-listing"].map((f) => read(`docs/research/robots/${f}.json`));
 const manifest = read("CAD_SOURCE_MANIFEST.json");
 const { NOTES: notes } = await import("@/content/fieldnotes");
+const { ROBOTS } = await import("@/content/robots");
+const { REFERENCES, WHY } = await import("@/content/robots/references");
+const onShelf = (id) => ROBOTS.filter((r) => r.shelf === id).map((r) => r.name).join(", ");
 
-const records = [...releases, ...starters, ...threads].filter((r) => !r.sameAs);
+const records = [...releases, ...starters, ...threads, ...later].filter((r) => !r.sameAs);
 const teams = new Set(records.filter((r) => r.team).map((r) => r.team));
 const makers = new Set(records.filter((r) => !r.team && r.teamName).map((r) => r.teamName));
 const countries = new Set(records.filter((r) => r.country).map((r) => r.country));
@@ -64,14 +67,17 @@ const results = records.flatMap((r) => {
 
 const out = `# Research report: real FTC robots and their CAD
 
-ThunderBolts 32717, MORPH. Research done on 25 and 26 December 2026. Written by \`scripts/research.mjs\` from the records in \`docs/research/robots\`.
+ThunderBolts 32717, MORPH. Research done from 25 to 27 December 2026. Written by \`scripts/research.mjs\` from the records in \`docs/research/robots\`.
 
 ## In short
 
 - We read what **${teams.size} FTC teams** from ${countries.size} countries publish about **${records.length} robots and mechanisms**, plus ${makers.size} kit makers and projects without a team number.
 - We found **${cadLinks.size} different CAD links**. ${manifest.robots.length} robots were downloaded, and **${live.length} are on the site**: our own ENEL and ${outside.length} from other teams.
-- Only **3 of the outside robots come with a real licence** (Cicada × Matrix, Crabby, Sideswipe). The rest rest on a sentence by the team, such as "open source". That allows looking and learning. Whether it covers a converted copy on our site is not written anywhere. **Ask those teams before the site goes public.**
-- **No dual-turret robot has public CAD.** The best documented one, Hornet by Cartesian Robotics 25153, is not published and all rights are reserved. MORPH shows the dual turret only as a labelled demonstration model.
+- They stand on three shelves. This season: ${onShelf("current")}. Starter and concept: ${onShelf("starter")}. Archive: ${onShelf("archive")}.
+- **${REFERENCES.length} more robots are described and linked without a model**, because their CAD may not be shown or cannot be had.
+- **The target of 12 to 20 BIOBUZZ models was not reached.** There are ${ROBOTS.filter((r) => r.season === "biobuzz").length}. Teams keep their CAD closed during the season, and public files mostly come without terms. We did not fill the gap with anything else.
+- Only **4 of the outside robots come with a real licence** (Cicada × Matrix, Crabby, DINO-BUZZ, Sideswipe). The others rest on a sentence by the team, such as "open source". That allows looking and learning. Whether it covers a converted copy on our site is not written anywhere. **Ask those teams before the site goes public.**
+- **No dual-turret robot has CAD we can use.** Hornet by Cartesian Robotics 25153 is the best documented one, but it is not published. SWB 21094 from Astana shares Silver Bullet Blaster on BotSpot as a Fusion file without terms. MORPH shows the dual turret only as a labelled demonstration model.
 
 ## From link to model
 
@@ -100,6 +106,15 @@ ${table(
 |---|---|---|
 | Prototype 12527, BIOBUZZ | The owner has switched off export in Onshape. The team invites people to look and take ideas, not to copy | Link and lessons only. The sister team Fat Dragon 16095 allows more, so its robot is on the site |
 | TALOS 25070, BIOBUZZ | Export is switched off, and no terms are given. The link came from CADBase, not from the team | Link only |
+| Bitflip V1 30380 and Crêpe, BIOBUZZ | Export is switched off by the owners | Link only |
+| Drizzy and RoboNoodles 18365, BIOBUZZ | Both Onshape links asked for a sign-in on 26 December, so they are no longer public | RoboNoodles described from its code. Drizzy left out |
+| Polaris, BIOBUZZ | Export works, but no author and no terms are given | Link only |
+| The Pinions 23414, BIOBUZZ | The document holds single parts and an empty assembly | Described and linked |
+| Seattle Solvers 23511, BIOBUZZ | The thread of 23 December introduces the team. No robot in it yet | Worth checking again |
+| Ghosttt! 17134, BIOBUZZ | Only the swerve module is public, not the robot | Described and linked |
+| Silver Bullet Blaster, SWB 21094, BIOBUZZ | Fusion file only, no STEP and no terms | Described and linked. **Ask first: it would be our first real dual turret, and it is from Kazakhstan** |
+| VESPA 2 TORNADO, WXYZ 19705, BIOBUZZ | Public only as a thinned mesh with holes | Described and linked. Ask for the STEP file |
+| Infrared 19429 and Ultraviolet 20245, BIOBUZZ | Simplified models without terms | Recorded only |
 | Hornet 25153, BIOBUZZ | The page shows a CAD picture, but the file is not published. All rights reserved | Described and linked. No geometry copied |
 | Sublight 39635, BIOBUZZ | Two turrets. The team announced its CAD in October, but it is not out | Worth checking again |
 | Escape Velocity 14343, BIOBUZZ | The team writes that it cannot post CAD at this time | Lessons from its thread only |
@@ -112,6 +127,10 @@ ${table(
 
 We did not use accounts, did not get around blocked exports and did not rebuild anyone's robot by eye.
 
+### Shown without a model
+
+${table(["Robot", "Team", "Shelf", "Why there is no model", "Links"], REFERENCES.map((r) => [r.name, [r.team, r.number].filter(Boolean).join(" ") || "Author unknown", r.shelf === "current" ? "This season" : "Starter and concept", WHY[r.why].en, r.links.map((x) => link(x.label, x.url)).join(", ")]))}
+
 ## Permissions still open
 
 | Robot | What the team wrote | What is still open |
@@ -120,6 +139,7 @@ We did not use accounts, did not get around blocked exports and did not rebuild 
 | Overturn, Fat Dragon 16095 | The poster says the CAD is open source | The same |
 | Cypher, Seattle Solvers 23511 | Free for any team to study, copy and build on | The same. Closest to a yes |
 | FTC Everybot, Robonauts 118 | Teams are invited to open, change and improve the CAD | The same |
+| Kaboom, Cartesian Robotics 25153 and NFR Products | Open source, teams may build, change and improve it. But the footer of the same site reserves all rights | Whether a converted model may be shown. **The least clear of all, so ask first** |
 | Sideswipe, EXOROS 24310 | Own licence: non-commercial, with credit, changes marked | Nothing, as long as MORPH stays non-commercial |
 
 This is our reading, not legal advice. One short message to each team settles it. If a team says no, the README explains how to take a robot off the site in a few minutes.
@@ -172,8 +192,9 @@ ${table(
 1. **Leads.** The addresses in the project brief, then CADBase, BotSpot, OpenVault, the Chief Delphi FTC section and GitHub.
 2. **First-party sources first.** Team sites, build threads, portfolios and code. Results come from FIRST's event pages and FTCScout.
 3. **One record per robot.** Every mechanism line says whether it is verified, inferred or unknown, and has a link.
-4. **CAD.** Plain files with a script, Onshape documents by hand in the browser with the normal export button.
-5. **Again from the geometry.** Sizes, tooth counts and ranges on the site are measured in the CAD, not copied from a page.
+4. **A second pass on 26 and 27 December.** Every CAD link from the new brief was opened by hand, and GitHub, team sites and libraries were searched again worldwide, including China and Kazakhstan. GrabCAD, Printables, Instagram and Discord were not searched.
+5. **CAD.** Plain files with a script, Onshape documents by hand in the browser with the normal export button.
+6. **Again from the geometry.** Sizes, tooth counts and ranges on the site are measured in the CAD, not copied from a page.
 
 ### Mistakes we made
 
@@ -187,6 +208,7 @@ ${table(
 | \`docs/research/robots/releases.json\` | ${releases.length} records of published robots |
 | \`docs/research/robots/starters.json\` | ${starters.length} records of starter bots, portfolios and repositories |
 | \`docs/research/robots/threads.json\` | ${threads.length} records from build threads |
+| \`docs/research/robots/later.json\` | ${later.length} records from the second search, 26 and 27 December |
 | \`docs/research/robots/cadbase-listing.json\` | ${Object.keys(cadbase).length} CAD links listed on CADBase |
 | \`docs/research/robots/botspot-listing.json\` | ${botspot.models.length} models listed on BotSpot |
 | \`cad/sources.json\` | Origin, terms and hash of every original file |

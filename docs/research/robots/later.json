@@ -1,0 +1,373 @@
+[
+ {
+  "team": 27572,
+  "teamName": "Dinonaut",
+  "school": "Khon Kaen University Demonstration School",
+  "country": "Thailand",
+  "city": "Khon Kaen",
+  "season": "BIOBUZZ 2026-27",
+  "robot": "DINO-BUZZ",
+  "revision": null,
+  "cad": [
+   {
+    "url": "https://github.com/Siwachanat/DINO_BUZZ",
+    "platform": "GitHub",
+    "published": null,
+    "formats": [
+     "STEP"
+    ],
+    "sizeMB": null,
+    "access": "public download",
+    "reuse": {
+     "status": "licence",
+     "wording": "CC BY 4.0, credit Team Dinonaut (FTC 27572)",
+     "url": "https://github.com/Siwachanat/DINO_BUZZ"
+    }
+   }
+  ],
+  "docs": [
+   {
+    "kind": "repository",
+    "url": "https://github.com/Siwachanat/DINO_BUZZ",
+    "published": null
+   }
+  ],
+  "architecture": {},
+  "advantages": [],
+  "disadvantages": [],
+  "lessons": [],
+  "performance": [],
+  "notes": "Concept: the README says it has not been built or tested. Full STEP inside DINO-BUZZ_CAD.7z.",
+  "short": {
+   "drive": "mecanum",
+   "shooter": "flywheel",
+   "aim": "whole robot"
+  },
+  "model": "dino-buzz-27572"
+ },
+ {
+  "team": 21094,
+  "teamName": "SWB",
+  "school": "Riviera International School",
+  "country": "Kazakhstan",
+  "city": "Astana",
+  "season": "BIOBUZZ 2026-27",
+  "robot": "Bumble V and Silver Bullet Blaster",
+  "revision": null,
+  "cad": [
+   {
+    "url": "https://www.botspot.kz/en/cad/biobuzz/biobuzz-swb",
+    "platform": "BotSpot",
+    "published": null,
+    "formats": [
+     "F3Z"
+    ],
+    "sizeMB": null,
+    "access": "public download",
+    "reuse": {
+     "status": "shared, no terms",
+     "wording": null,
+     "url": "https://www.botspot.kz/en/cad/biobuzz/biobuzz-swb"
+    }
+   }
+  ],
+  "docs": [
+   {
+    "kind": "website",
+    "url": "https://www.botspot.kz/en/cad/biobuzz/biobuzz-swb",
+    "published": null
+   }
+  ],
+  "architecture": {},
+  "advantages": [],
+  "disadvantages": [],
+  "lessons": [],
+  "performance": [
+   {
+    "what": "Astana FIRST Regional",
+    "date": "2026-11-22",
+    "value": "Rank 4, record 5-1-0, npOPR 75.02",
+    "source": "https://ftcscout.org/teams/21094?season=2026"
+   }
+  ],
+  "notes": "Two native Fusion assemblies, 124 and 151 MiB. No STEP. BotSpot says that designs belong to their teams.",
+  "short": {
+   "drive": "not stated",
+   "shooter": "flywheel*",
+   "aim": "two turrets*"
+  }
+ },
+ {
+  "team": 25300,
+  "teamName": "URAN 92",
+  "school": "Lyceum 92",
+  "country": "Kazakhstan",
+  "city": "Almaty",
+  "season": "BIOBUZZ 2026-27",
+  "robot": "URAN V2",
+  "revision": null,
+  "cad": [],
+  "docs": [
+   {
+    "kind": "repository",
+    "url": "https://github.com/AendeGitHub/UrSimulator",
+    "published": null
+   }
+  ],
+  "architecture": {},
+  "advantages": [],
+  "disadvantages": [],
+  "lessons": [],
+  "performance": [
+   {
+    "what": "Almaty Palantyr FIRST Regional",
+    "date": "2026-11-29",
+    "value": "Rank 20, record 3-3-0, npOPR 39.26",
+    "source": "https://ftcscout.org/teams/25300?season=2026"
+   }
+  ],
+  "notes": "Seen only as a simplified model in a simulator. Its notice says that the models belong to the teams.",
+  "short": {
+   "drive": "not stated",
+   "shooter": "not stated",
+   "aim": "not stated"
+  }
+ },
+ {
+  "team": 19705,
+  "teamName": "WXYZ",
+  "school": null,
+  "country": "China",
+  "city": "Beijing",
+  "season": "BIOBUZZ 2026-27",
+  "robot": "VESPA 2 TORNADO",
+  "revision": null,
+  "cad": [
+   {
+    "url": "https://github.com/ErmesLee/BioBuzzSim",
+    "platform": "GitHub",
+    "published": null,
+    "formats": [
+     "GLB"
+    ],
+    "sizeMB": null,
+    "access": "public download",
+    "reuse": {
+     "status": "licence",
+     "wording": "CC BY-NC-SA 4.0",
+     "url": "https://github.com/ErmesLee/BioBuzzSim"
+    }
+   }
+  ],
+  "docs": [
+   {
+    "kind": "repository",
+    "url": "https://github.com/ErmesLee/BioBuzzSim",
+    "published": null
+   }
+  ],
+  "architecture": {},
+  "advantages": [],
+  "disadvantages": [],
+  "lessons": [],
+  "performance": [
+   {
+    "what": "China Changsha #2 Qualifier",
+    "date": "2026-12-20",
+    "value": "Rank 11, record 3-3-0, npOPR 71.76",
+    "source": "https://ftcscout.org/teams/19705?season=2026"
+   }
+  ],
+  "notes": "The public file is a thinned mesh with holes in it, made for a simulator. Read from it: flywheels 104.6 mm, hood 48 to 78 degrees, turret 260 degrees each way. Not good enough to show as the team's CAD. Ask for a STEP file.",
+  "short": {
+   "drive": "mecanum*",
+   "shooter": "three flywheels, moving hood*",
+   "aim": "turret*"
+  }
+ },
+ {
+  "team": 19429,
+  "teamName": "Mona Shores Robotics",
+  "school": null,
+  "country": "USA",
+  "city": null,
+  "season": "BIOBUZZ 2026-27",
+  "robot": "Infrared",
+  "revision": null,
+  "cad": [
+   {
+    "url": "https://github.com/Mona-Shores-FTC-Robotics/biobuzz",
+    "platform": "GitHub",
+    "published": null,
+    "formats": [
+     "GLB"
+    ],
+    "sizeMB": null,
+    "access": "public download",
+    "reuse": {
+     "status": "shared, no terms",
+     "wording": null,
+     "url": "https://github.com/Mona-Shores-FTC-Robotics/biobuzz"
+    }
+   }
+  ],
+  "docs": [
+   {
+    "kind": "repository",
+    "url": "https://github.com/Mona-Shores-FTC-Robotics/biobuzz",
+    "published": null
+   }
+  ],
+  "architecture": {},
+  "advantages": [],
+  "disadvantages": [],
+  "lessons": [],
+  "performance": [
+   {
+    "what": "Michigan - FiM Championship NW - Woodie Flowers Division",
+    "date": "2026-12-12",
+    "value": "Rank 8, record 6-2-0, npOPR 66.39",
+    "source": "https://ftcscout.org/teams/19429?season=2026"
+   }
+  ],
+  "notes": "Simplified model for the team's own dashboard. The repository names no terms for the CAD.",
+  "short": {
+   "drive": "not stated",
+   "shooter": "not stated",
+   "aim": "not stated"
+  }
+ },
+ {
+  "team": 20245,
+  "teamName": "Mona Shores Robotics",
+  "school": null,
+  "country": "USA",
+  "city": null,
+  "season": "BIOBUZZ 2026-27",
+  "robot": "Ultraviolet",
+  "revision": null,
+  "cad": [
+   {
+    "url": "https://github.com/Mona-Shores-FTC-Robotics/biobuzz",
+    "platform": "GitHub",
+    "published": null,
+    "formats": [
+     "GLB"
+    ],
+    "sizeMB": null,
+    "access": "public download",
+    "reuse": {
+     "status": "shared, no terms",
+     "wording": null,
+     "url": "https://github.com/Mona-Shores-FTC-Robotics/biobuzz"
+    }
+   }
+  ],
+  "docs": [
+   {
+    "kind": "repository",
+    "url": "https://github.com/Mona-Shores-FTC-Robotics/biobuzz",
+    "published": null
+   }
+  ],
+  "architecture": {},
+  "advantages": [],
+  "disadvantages": [],
+  "lessons": [],
+  "performance": [
+   {
+    "what": "Michigan - FiM Championship NW - Marie Curie Division",
+    "date": "2026-12-12",
+    "value": "Rank 3, record 6-2-0, npOPR 102.94",
+    "source": "https://ftcscout.org/teams/20245?season=2026"
+   }
+  ],
+  "notes": "As Infrared.",
+  "short": {
+   "drive": "not stated",
+   "shooter": "not stated",
+   "aim": "not stated"
+  }
+ },
+ {
+  "team": null,
+  "teamName": "RobotGoat",
+  "school": null,
+  "country": null,
+  "city": null,
+  "season": "BIOBUZZ 2026-27",
+  "robot": "RobotGoat",
+  "revision": null,
+  "cad": [
+   {
+    "url": "https://github.com/Na-Li-CDS/robogoats-ftc",
+    "platform": "GitHub",
+    "published": null,
+    "formats": [
+     "STEP"
+    ],
+    "sizeMB": null,
+    "access": "public download",
+    "reuse": {
+     "status": "shared, no terms",
+     "wording": null,
+     "url": "https://github.com/Na-Li-CDS/robogoats-ftc"
+    }
+   }
+  ],
+  "docs": [
+   {
+    "kind": "repository",
+    "url": "https://github.com/Na-Li-CDS/robogoats-ftc",
+    "published": null
+   }
+  ],
+  "architecture": {},
+  "advantages": [],
+  "disadvantages": [],
+  "lessons": [],
+  "performance": [],
+  "notes": "STEP in a zip, no licence, team number not given. Ask first.",
+  "short": {
+   "drive": "not stated",
+   "shooter": "not stated",
+   "aim": "not stated"
+  }
+ },
+ {
+  "team": 24620,
+  "teamName": "Jett",
+  "school": null,
+  "country": "USA",
+  "city": null,
+  "season": "BIOBUZZ 2026-27",
+  "robot": "Deep Charge",
+  "revision": null,
+  "cad": [],
+  "docs": [
+   {
+    "kind": "results",
+    "url": "https://ftcscout.org/teams/24620",
+    "published": null
+   }
+  ],
+  "architecture": {},
+  "advantages": [],
+  "disadvantages": [],
+  "lessons": [],
+  "performance": [
+   {
+    "what": "Wu League Tournament",
+    "date": "2026-12-12",
+    "value": "Rank 10, record 4-1-0, npOPR 58.39",
+    "source": "https://ftcscout.org/teams/24620?season=2026"
+   }
+  ],
+  "notes": "The public CAD has no turret and no shooter in it, and its licence note is unresolved.",
+  "short": {
+   "drive": "not stated",
+   "shooter": "not stated",
+   "aim": "not stated"
+  }
+ }
+]

@@ -8,6 +8,7 @@ const base = process.argv[2] ?? "http://localhost:3000";
 const PAGES = {
   home: "/en", robots: "/en/robots", robot: "/en/robots/enel-32717", explore: "/en/explore", arch: "/en/explore/single-turret",
   compare: "/en/compare", "compare-aim": "/en/compare?a=fixed-shooter&b=single-turret", build: "/en/build", lab: "/en/lab", sources: "/en/sources",
+  starter: "/en/robots?shelf=starter", archive: "/en/robots?shelf=archive", evolution: "/en/robots/evolution", submit: "/en/submit",
 };
 const SIZES = [
   [1366, 768, { home: [0, 2300, 3600], arch: [0, 2300, 3600], compare: [0, 2300], robot: [0, 2300], default: [0] }],

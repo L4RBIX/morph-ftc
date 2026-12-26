@@ -1,14 +1,22 @@
 {
- "date": "2026-12-26T13:58:47.398Z",
- "checked": 142,
+ "date": "2026-12-26T19:27:02.619Z",
+ "checked": 181,
  "links": {
   "http://hyperphysics.phy-astr.gsu.edu/hbase/traj.html": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://a360.co/4xZz0o4": {
    "state": "ok",
    "pages": 3
   },
   "https://adriancontras.dev/": {
    "state": "ok",
    "pages": 18
+  },
+  "https://andymark.com/pages/2026-2027-robits-starterbot-base": {
+   "state": "ok",
+   "pages": 3
   },
   "https://andymark.com/products/biobuzz-scoring-elements": {
    "state": "ok",
@@ -22,7 +30,51 @@
    "state": "ok",
    "pages": 6
   },
+  "https://cad.onshape.com/documents/143cb861045cbdddd8c0feba/w/6d66aab782fd75f5b6057b17/e/0a7d39cc104c5c9f0680d6e8": {
+   "state": "closed to scripts",
+   "pages": 3
+  },
+  "https://cad.onshape.com/documents/17509b83e990e2a10bd6c702/w/4ac065ba4f054a424f70f2f5/e/bac0efc49da2f2d61088f516": {
+   "state": "closed to scripts",
+   "pages": 3
+  },
+  "https://cad.onshape.com/documents/1d9cf2fa888717abafae0592/w/a869243fac2e7fede12e0998/e/a38f176789c1105a5e9fff49": {
+   "state": "closed to scripts",
+   "pages": 3
+  },
+  "https://cad.onshape.com/documents/2133dd596725f9288a16be01/w/034c13750029583ecd359033/e/b1e08542315841107b60a53f": {
+   "state": "closed to scripts",
+   "pages": 3
+  },
+  "https://cad.onshape.com/documents/22be76a700fda42adfaa2341/w/cdcc4e13183d93d7ff58a572/e/6e8aa394e3e928b991eb558a": {
+   "state": "closed to scripts",
+   "pages": 3
+  },
+  "https://cad.onshape.com/documents/311e7074d942f0567dca8747/w/0ca9b9601718a20f3ceddd6b/e/9e32ef4765607d91f417e043": {
+   "state": "closed to scripts",
+   "pages": 3
+  },
   "https://cad.onshape.com/documents/40637a2b9fc2c8edd36e3ea8/w/b5d09ae35a489304447fe2a9/e/4484509e8693031c2f17779a": {
+   "state": "closed to scripts",
+   "pages": 3
+  },
+  "https://cad.onshape.com/documents/46d62bb56122ce5bc5e441cb/w/e87792f018e93ca3ca5eb7a7": {
+   "state": "closed to scripts",
+   "pages": 3
+  },
+  "https://cad.onshape.com/documents/5946d503ee37a0ac02193290/w/4f80ba17502276eff41696b0/e/f2125581bf6db6ea9e1f4e03": {
+   "state": "closed to scripts",
+   "pages": 3
+  },
+  "https://cad.onshape.com/documents/6cfb9b102665af9a32750773/w/587f90795fdc29b9fec01353/e/f2553662791f9a645101eeae": {
+   "state": "closed to scripts",
+   "pages": 3
+  },
+  "https://cad.onshape.com/documents/9cb9eb90e973fd37d10ee178/w/b9c02b0f4e09998f08becbd2/e/a55c018c62564f3ea8812a47": {
+   "state": "closed to scripts",
+   "pages": 3
+  },
+  "https://cad.onshape.com/documents/b5a139068ac8353239181286/w/dbe9e4718d26dd67d91d1af5/e/2e6d0962debec50d03a9560e": {
    "state": "closed to scripts",
    "pages": 3
   },
@@ -34,9 +86,13 @@
    "state": "closed to scripts",
    "pages": 3
   },
+  "https://cad.onshape.com/documents/e7e7665d44ea06dec7272c2c/w/c0a9d4ca8aed0e86f2df057e/e/102406d20c6494e8694d3807": {
+   "state": "closed to scripts",
+   "pages": 3
+  },
   "https://creativecommons.org/licenses/by/4.0/": {
    "state": "ok",
-   "pages": 3
+   "pages": 6
   },
   "https://docs.google.com/document/d/15aQHJDQvTuAgnHOmESaiiWHTNtZgq50UwnIzDrLxdW4/edit": {
    "state": "ok",
@@ -94,7 +150,27 @@
    "state": "ok",
    "pages": 3
   },
+  "https://ftcscout.org/teams/12527?season=2026": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://ftcscout.org/teams/12737?season=2026": {
+   "state": "ok",
+   "pages": 3
+  },
   "https://ftcscout.org/teams/16095?season=2026": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://ftcscout.org/teams/16409?season=2026": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://ftcscout.org/teams/17134?season=2026": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://ftcscout.org/teams/18365?season=2026": {
    "state": "ok",
    "pages": 3
   },
@@ -108,13 +184,29 @@
   },
   "https://ftcscout.org/teams/19705?season=2026": {
    "state": "ok",
+   "pages": 6
+  },
+  "https://ftcscout.org/teams/21094?season=2026": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://ftcscout.org/teams/23414?season=2026": {
+   "state": "ok",
    "pages": 3
   },
   "https://ftcscout.org/teams/23511?season=2025": {
    "state": "ok",
    "pages": 3
   },
+  "https://ftcscout.org/teams/23619?season=2026": {
+   "state": "ok",
+   "pages": 3
+  },
   "https://ftcscout.org/teams/24310?season=2025": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://ftcscout.org/teams/25153?season=2026": {
    "state": "ok",
    "pages": 3
   },
@@ -123,6 +215,14 @@
    "pages": 3
   },
   "https://ftcscout.org/teams/32717?season=2026": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://ftcscout.org/teams/37081?season=2026": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://ftcscout.org/teams/37245?season=2026": {
    "state": "ok",
    "pages": 3
   },
@@ -141,6 +241,18 @@
   "https://github.com/Andover-Robotics/4410-Decode/blob/v3-pre-worlds/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/teleop/subsystems/Indexer.java": {
    "state": "ok",
    "pages": 9
+  },
+  "https://github.com/Beargineers/Biobuzz": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://github.com/BitflipFTC/BioBuzz": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://github.com/ErmesLee/BioBuzzSim": {
+   "state": "ok",
+   "pages": 6
   },
   "https://github.com/FTC-23511/Decode-2026": {
    "state": "ok",
@@ -174,9 +286,17 @@
    "state": "ok",
    "pages": 3
   },
+  "https://github.com/Siwachanat/DINO_BUZZ": {
+   "state": "ok",
+   "pages": 3
+  },
   "https://github.com/TRXAlpha/helix-17860-biobuzz/blob/master/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/Flywheel.java": {
    "state": "ok",
    "pages": 9
+  },
+  "https://github.com/Talos-Edurobots/BIOBUZZ": {
+   "state": "ok",
+   "pages": 3
   },
   "https://github.com/Talos-Edurobots/BIOBUZZ/commits/bccdbefd4f7a571142a9229aa99f4794b8cf3098/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Turret.java": {
    "state": "closed to scripts",
@@ -199,6 +319,10 @@
    "pages": 3
   },
   "https://github.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-/blob/main/LICENSE": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://github.com/dapperrobonoodles18365/RoboNoodles26-27": {
    "state": "ok",
    "pages": 3
   },
@@ -227,7 +351,7 @@
    "pages": 6
   },
   "https://gobilda.com/5203-series-yellow-jacket-motor-1-1-ratio-24mm-length-8mm-rex-shaft-6000-rpm-3-3-5v-encoder": {
-   "state": "ok",
+   "state": "no answer (UND_ERR_CONNECT_TIMEOUT)",
    "pages": 3
   },
   "https://herorobotics.netlify.app/robots": {
@@ -242,13 +366,17 @@
    "state": "ok",
    "pages": 3
   },
+  "https://offsetrobotics.com/biobuzz-robot-cad": {
+   "state": "ok",
+   "pages": 3
+  },
   "https://pixelraptors.pages.dev/robot": {
    "state": "ok",
    "pages": 9
   },
   "https://roboftc.github.io/robots/2astrari3d.html": {
    "state": "ok",
-   "pages": 6
+   "pages": 9
   },
   "https://roboftc.github.io/robots/astrari3d.html": {
    "state": "ok",
@@ -272,17 +400,29 @@
   },
   "https://team25153.com/portfolios/canopy.pdf": {
    "state": "ok",
-   "pages": 15
+   "pages": 18
+  },
+  "https://team25153.com/robots/hornet": {
+   "state": "ok",
+   "pages": 3
   },
   "https://team25153.com/starterbot": {
    "state": "ok",
-   "pages": 6
+   "pages": 9
   },
   "https://wccarobotics.github.io/ftc/ftc-decode-portfolio-32314-v1.0.pdf": {
    "state": "ok",
    "pages": 9
   },
+  "https://www.botspot.kz/en/cad/biobuzz/biobuzz-swb": {
+   "state": "ok",
+   "pages": 3
+  },
   "https://www.chiefdelphi.com/t/12736-electric-mayhem-green-2026-27-build-thread/524051/3": {
+   "state": "ok",
+   "pages": 3
+  },
+  "https://www.chiefdelphi.com/t/12737-2026-2027-season-build-thread-biobuzz/524059/1": {
    "state": "ok",
    "pages": 3
   },
@@ -382,6 +522,10 @@
    "state": "ok",
    "pages": 21
   },
+  "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966": {
+   "state": "ok",
+   "pages": 3
+  },
   "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/15": {
    "state": "ok",
    "pages": 9
@@ -397,6 +541,10 @@
   "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966/8": {
    "state": "ok",
    "pages": 9
+  },
+  "https://www.chiefdelphi.com/t/ftc-23414-the-pinions-2026-2027-build-thread/523925/1": {
+   "state": "ok",
+   "pages": 3
   },
   "https://www.chiefdelphi.com/t/ftc-23414-the-pinions-2026-2027-build-thread/523925/3": {
    "state": "ok",
@@ -425,6 +573,10 @@
   "https://www.chiefdelphi.com/t/fun-ftc-biobuzz-content-thread/524050/22": {
    "state": "ok",
    "pages": 9
+  },
+  "https://www.chiefdelphi.com/t/overture-23619-ftc-build-blog-2026-2027-open-alliance/524046/1": {
+   "state": "ok",
+   "pages": 3
   },
   "https://www.chiefdelphi.com/t/overture-23619-ftc-build-blog-2026-2027-open-alliance/524046/7": {
    "state": "ok",
@@ -511,7 +663,7 @@
    "pages": 3
   },
   "https://www.firstinspires.org/hubfs/web/about/policy/ip-policy-trademarks-copyrighted-materials-first-lego.pdf": {
-   "state": "ok",
+   "state": "no answer (UND_ERR_CONNECT_TIMEOUT)",
    "pages": 3
   },
   "https://www.ftcteamorange.com/ri1w-biobuzz-2026-2027-robot": {
@@ -519,11 +671,11 @@
    "pages": 3
   },
   "https://www.gobilda.com/ftc-starter-bot-resource-guide-2026-2027-season/": {
-   "state": "ok",
-   "pages": 6
+   "state": "no answer (UND_ERR_CONNECT_TIMEOUT)",
+   "pages": 9
   },
   "https://www.gobilda.com/strafer-chassis-kit-v5/": {
-   "state": "ok",
+   "state": "no answer (UND_ERR_CONNECT_TIMEOUT)",
    "pages": 6
   },
   "https://www.infinitytechrobotics.com/wp-content/uploads/2025-26-Decode-Team-Portfolio-Worlds-1.pdf": {
@@ -531,12 +683,16 @@
    "pages": 15
   },
   "https://www.instagram.com/thunderbolts.ftc/": {
-   "state": "closed to scripts",
-   "pages": 90
+   "state": "no answer (ECONNRESET)",
+   "pages": 102
   },
   "https://www.revrobotics.com/content/technical-resources/DUO/FTC-Kickoff-Concepts/2025-26/2025-26_REV_DUO_FTC_Starter_Bot_Build_Guide.pdf": {
    "state": "ok",
    "pages": 6
+  },
+  "https://www.revrobotics.com/content/technical-resources/DUO/FTC-Kickoff-Concepts/2026-27/2026-27_REV_DUO_FTC_Starter_Bot-Build_Guide_1567.pdf": {
+   "state": "ok",
+   "pages": 3
   },
   "https://www.seattlesolvers.com/resources/designs": {
    "state": "ok",
@@ -568,7 +724,7 @@
   },
   "https://wxyz19705.xyz/seasons/2027-en.html": {
    "state": "ok",
-   "pages": 12
+   "pages": 15
   }
  }
 }

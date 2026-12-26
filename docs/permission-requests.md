@@ -9,6 +9,7 @@ Why they are needed: these teams publish their CAD and invite others to use it, 
 | VESPA, Ri3D, ARTEMIS | WXYZ 19705 | [wxyz19705.xyz](https://wxyz19705.xyz/) | Not sent |
 | Overturn | Fat Dragon 16095 | [Build thread](https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608) | Not sent |
 | Cypher | Seattle Solvers 23511 | [seattlesolvers.com](https://www.seattlesolvers.com/resources/cad-designs) | Not sent |
+| **Kaboom** (first, its terms contradict each other) | Cartesian Robotics 25153 and NFR Products | [team25153.com](https://team25153.com/starterbot) | Not sent |
 | Everybot | Robonauts, FRC 118 | [Build thread](https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058) | Not sent |
 
 ## The message
@@ -38,17 +39,22 @@ Fill in the parts in brackets. Add two screenshots: the robot's page, and its ro
 
 ## No permission needed, but worth telling
 
-These three come with a licence that already covers the page. A short hello is good manners, and they may share the link.
+These four come with a licence that already covers the page. A short hello is good manners, and they may share the link.
 
 | Robot | Team | Licence |
 |---|---|---|
 | Cicada × Matrix | Cicada 31678 and LYBOTICS Matrix 19348 | Unlicense, public domain |
 | Crabby | Hydraulic Hydras 9384 | CC BY 4.0, the credit line is on the page |
+| DINO-BUZZ | Dinonaut 27572 | CC BY 4.0, the credit line is on the page |
 | Sideswipe | EXOROS 24310 | The archive's own licence: non-commercial, with credit |
 
 > Hi [TEAM], we are ThunderBolts, FTC 32717. Your open CAD of [ROBOT] is now part of MORPH, a free 3D atlas of FTC robots: [LINK]. Your credit and licence are on the page. If anything is wrong, tell us and we will fix it. Thank you for publishing it.
 
 ## Robots worth asking for
+
+- **Silver Bullet Blaster, SWB 21094, Astana. Ask this one first.** Two turrets, and the team already shares the design on [BotSpot](https://www.botspot.kz/en/cad/biobuzz/biobuzz-swb), but only as a Fusion file. Ask for a STEP export and a yes. It would replace our drawn dual turret with a real robot from Kazakhstan.
+- **VESPA 2 TORNADO, WXYZ 19705.** Ask together with the request for VESPA: a STEP file of the new robot.
+- **Bitflip 30380, Infrared 19429 and Ultraviolet 20245, Universal Genesis 37152, StuyPoofs 37245, Cameron 37081, Overture 23619.** Each has something public, none names terms. A yes and a STEP file is all that is missing.
 
 - **Hornet, Cartesian Robotics 25153.** The best documented dual turret we found. The CAD is not published and all rights are reserved, so it needs an explicit yes and a file from the team. It would replace our drawn demonstration of the dual turret with a real one.
 - **12527 Prototype and 25070 TALOS.** Both show their CAD on Onshape with export switched off. They would have to send a file or switch it on.

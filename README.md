@@ -9,8 +9,9 @@ MORPH takes real competition robots apart, using CAD their own teams published. 
 | Page | What it does |
 |---|---|
 | Home | A studio photograph of ENEL turns into the live 3D model and comes apart as you scroll |
-| Robots | Real robots at one scale. Each has a 3D model to run, open and take apart, the decisions behind it, what the team learned, results and terms. Below them, short lessons from other teams |
+| Robots | Real robots at one scale on three shelves: this season, starter and concept, archive. Each has a 3D model to run, open and take apart, the decisions behind it, what the team learned, results and terms. Then robots we may only link to, one team across two seasons (`/robots/evolution`), and short lessons from other teams |
 | Mechanisms | Fifteen mechanisms: how they work, gains, costs, failure modes, and which real robot shows them |
+| Submit | Other teams send in a robot, its CAD link and their permission |
 | Compare | Two robots or two mechanisms on one timeline, with linked cameras and an address you can share |
 | Build | Eight questions, a suggested robot, real examples of it, conflicts, version B, a summary to download or print |
 | Lab | Shot, gearing, mecanum, balance and roller gap calculators with open formulas |
@@ -52,6 +53,10 @@ npm run dev        # http://localhost:3000
 2. Register both in the `index.ts` files next to them.
 3. Add origin, terms and hash to `cad/sources.json`.
 4. Run `node scripts/cad/manifest.mjs && node scripts/research.mjs && node scripts/notices.mjs && npm test`.
+
+**Shelves.** `shelf` in a robot's file is `current`, `starter` or `archive`. When a season ends, move its robots to `archive`. Robots without permission to show the CAD go into `src/content/robots/references.ts`: words and links, no geometry.
+
+**When a team submits one.** It arrives at `MORPH_WEBHOOK_URL` or in `robots.jsonl` inside `MORPH_DATA_DIR`. Reply to the team, check that the CAD opens, keep their exact words of permission in `rights`, and show them the page before it goes public.
 
 **Take one down**, for example when its team asks:
 
