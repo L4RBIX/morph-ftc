@@ -100,9 +100,11 @@ A 1366 × 768 screen never gives a page all 768 rows. Tabs and address bar take 
 |---|---|
 | Unit tests | 131 of 131 |
 | Browser tests | 53 of 53 |
+| The same without a graphics chip | 53 of 53. Nine robot tests first ran out of time, because drawing is slow there. They passed with a longer limit and the same checks |
+| Fresh copy from git | installs and builds. All 96 pages, 56 pictures and films open |
 | Types and lint | no complaints |
 | Outside links | 142 on 32 sites. 137 open, 5 are closed to scripts by the site's own rules and were not tried: our Instagram, three Onshape documents, one GitHub history page |
-| Words against robots in Compare | every drawn pair and all ten robots, three languages, low windows, through the cycle: nothing behind words |
+| Words against robots in Compare | all fifteen drawn models and all ten robots, three languages, low windows, through the cycle: nothing behind words |
 
 ## Not checked
 
