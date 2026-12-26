@@ -2,6 +2,8 @@
 
     Blender -b cad/work/<slug>/model.blend -P scripts/studio/shoot.py -- <slug> <draft|final> [shot ...]
     Blender -b cad/work/<slug>/model.blend -P scripts/studio/shoot.py -- <slug> <assembly|turntable> <frames> <width> <height> <samples>
+    Blender -b cad/work/<slug>/model.blend -P scripts/studio/shoot.py -- <slug> scene [shot]
+    scene renders nothing. It saves the robot in its lit studio, ready for that shot, as cad/work/<slug>/studio.blend.
     FRAMES=24-47 in front of a film renders only that part, and frames that exist are never rendered again.
 
 Shots come from cad/robots/<slug>.json ("shots") on top of the defaults below. Everything is rendered on a transparent
@@ -78,7 +80,7 @@ def main():
     base_lo, base_hi = studio.bounds()
     tone = None
     cams = json.loads((out / "cameras.json").read_text()) if (out / "cameras.json").exists() else {}
-    for name in wanted or shots:
+    for name in wanted or (["front"] if quality == "scene" else shots):
         s = shots[name]
         if s.get("tone", "dark") != tone:
             for o in [o for o in bpy.data.objects if o.type == "LIGHT"]:
@@ -111,9 +113,13 @@ def main():
         if s.get("blur"):
             cam = bpy.context.scene.camera.data
             cam.dof.use_dof, cam.dof.focus_distance, cam.dof.aperture_fstop = True, dist, s["blur"]
-        q = 1 if quality == "final" else 0.36
-        studio.engine(round(w * q), round(h * q), s.get("samples", int(os.environ.get("SAMPLES", 320))) if quality == "final" else 32, 0.015 if quality == "final" else 0.06)
+        full = quality != "draft"
+        q = 1 if full else 0.36
+        studio.engine(round(w * q), round(h * q), s.get("samples", int(os.environ.get("SAMPLES", 320))) if full else 32, 0.015 if full else 0.06)
         bpy.context.scene.view_settings.exposure = s.get("exposure", 0)
+        if quality == "scene":
+            bpy.ops.wm.save_as_mainfile(filepath=str(out.parent / "studio.blend"), compress=True, copy=True)
+            return
         studio.shoot(out / f"{name}.png")
         # Enough to put a WebGL camera exactly where this one stood.
         cams[name] = {"eye": [round(x, 5) for x in studio.orbit(s["az"], s["el"], dist, mid)], "at": [round(x, 5) for x in mid], "hfov": round(math.degrees(fov), 4), "size": [w, h]}

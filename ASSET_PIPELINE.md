@@ -20,6 +20,16 @@ STEP file ─ read.py ─ (split.py) ─ lighten.mjs ─ assemble.py ─┬─ p
 python3.12 -m venv cad/venv && cad/venv/bin/pip install -r cad/requirements.txt
 ```
 
+## Where everything is
+
+| What | Where | In git |
+|---|---|---|
+| CAD files as the teams published them | `cad/originals/<slug>/` | No: large, and most licences do not cover reposting. `CAD_SOURCE_MANIFEST.json` has the link and SHA-256 of each |
+| Robot in Blender, one object per CAD part | `cad/work/<slug>/model.blend` | No, steps 1 to 6 make it again |
+| ENEL in its lit studio, ready to render | `cad/work/enel-32717/studio.blend` | No, see [Studio](#studio) |
+| Decisions about a robot | `cad/robots/<slug>.json` | Yes |
+| Photographs, film and web model | `public/robots/<slug>/` | Yes |
+
 ## Convert a robot
 
 `<slug>` is `name-teamnumber`, for example `vespa-19705`.
@@ -58,6 +68,8 @@ If mechanism groups change in step 5, repeat steps 6, 7 and 10. An old model wit
 
 Pivots and axes are read from shafts, bearings and gears in the CAD. The movement itself is in `src/three/robot/moves/<name>.ts`. Its timing is illustrative.
 
+Shadow is baked for the assembled robot. Once an arm swings out, a lift rises, a side is opened or the robot comes apart, that shadow fades and the light of the live studio takes over.
+
 ## What the web model leaves out
 
 - Parts smaller than 5.5 mm, such as most screws.
@@ -76,6 +88,14 @@ They also share light and colour:
 - Blender saves the renders with its AgX curve, which washes out strong colours. `scripts/studio/grade.py` undoes that and goes 60 % of the way to the curve of the live model. Blender bakes the table once into `cad/work/grade.cube`; `publish.py` and `film.py` apply it, so changing it needs no new renders.
 - Floor strength and exposure of the live studio were chosen by measuring still against live model, pixel by pixel, on ENEL, Cypher and VESPA.
 
+To open the studio in Blender, save it as a file first. This renders nothing and takes a few seconds:
+
+```bash
+Blender -b cad/work/enel-32717/model.blend -P scripts/studio/shoot.py -- enel-32717 scene front
+```
+
+The Robots page and Compare draw every robot at one scale. The scale comes from the studio camera and from where the robot ends in its photograph, `outline` in `src/content/robots/facts.json`. The line-up shot has extra rows above and below (`room` in `shoot.py`) for tall robots and arms that reach forward, and a test fails if a robot touches the edge of its picture.
+
 Films are rendered frame by frame and can be stopped and resumed:
 
 ```bash
@@ -91,4 +111,4 @@ A large still needs about 6.5 GB of memory. On a 16 GB Mac run one render at a t
 3. Do steps 1 to 10.
 4. Write `src/content/robots/<name>.ts` in English, Russian and Kazakh, and add it to `ROBOTS` in `src/content/robots/index.ts`.
 5. `npm test` checks files, rights, claims, languages and 20,000 positions of the movement.
-6. `node scripts/posters.mjs index:<mechanism>` if the robot should lead a mechanism page.
+6. `node scripts/posters.mjs index:<mechanism>` if the robot should lead a mechanism page. It draws the small picture on the Mechanisms page from the live model.
