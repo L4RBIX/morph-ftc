@@ -5,8 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale } from "@/components/kit/Locale";
-import { SceneBoundary, useWebgl } from "@/components/kit/Stage";
+import { SceneBoundary } from "@/components/kit/Stage";
 import { useScrollProgress } from "@/components/kit/useScrollProgress";
+import { useWebgl } from "@/lib/gl";
 import { hang } from "@/lib/optical";
 import { requestDraw } from "@/three/playhead";
 import s from "./home.module.css";
@@ -25,7 +26,7 @@ export function Story({ slug }: { slug: string }) {
   const pin = useRef<HTMLDivElement>(null);
   const photo = useRef<HTMLDivElement>(null);
   const goal = useRef(0);
-  const webgl = useWebgl();
+  const webgl = useWebgl() === "on";
   // The scene reports the chapter it is showing. Without a scene, scroll position decides.
   const [shown, setShown] = useState(0);
   const [scrolled, setScrolled] = useState(0);

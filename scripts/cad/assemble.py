@@ -219,6 +219,8 @@ def main():
         def tints(c, kind=kind, tint=p["tint"]):
             rgb = palette[tint] if tint >= 0 and c < 0 else palette[c] if c >= 0 else (0.35, 0.35, 0.35)
             named = spec.get("surfaces", {}).get(kind)
+            if named and named.get("bare") and c >= 0:  # only what the CAD leaves uncoloured: lettering keeps its own colour
+                return surface(named["kind"], rgb, named.get("rough"))
             return surface(named["kind"], named["rgb"], named.get("rough")) if named else surface(kind, rgb)
 
         used = np.unique(part(p["key"])["c"]).tolist() if p["key"] not in seen else seen[p["key"]]

@@ -2,8 +2,9 @@
 
 import { ContactShadows, Environment, Lightformer, OrbitControls, PerformanceMonitor } from "@react-three/drei";
 import { Canvas, invalidate, useThree } from "@react-three/fiber";
-import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import * as THREE from "three";
+import { maxPixelRatio } from "@/lib/gl";
 import { onRequestDraw } from "./playhead";
 
 onRequestDraw(() => invalidate());
@@ -41,14 +42,42 @@ const SOFTBOXES: { at: [number, number, number]; size: [number, number]; watts: 
   { at: [-1.25, -0.75, 0.46], size: [0.16, 1.3], watts: 13, color: "#f3f9ff" },
   { at: [-0.9, 1.25, 0.64], size: [1.4, 0.14], watts: 16, color: "#fffaf0" },
 ];
+/**
+ * The studio floor. Seen from above, an upright metal plate mirrors the floor, so without one it would look black.
+ * Brightness by distance from the middle (metres), worked out from the five sources above for a floor that returns 80 %.
+ */
+const FLOOR: [metres: number, radiance: number][] = [[0, 1.65], [0.4, 1.59], [0.8, 1.45], [1.3, 1.19], [1.7, 0.56], [2.2, 0.22], [3, 0.13]];
+const FLOOR_BELOW = 2;
+/**
+ * The robot shades part of its floor, which one light for the whole scene cannot know. Both numbers were chosen by
+ * measuring: photograph against live model, pixel by pixel, on three robots.
+ */
+const LOOK = { dark: { floor: 0.6, exposure: 1 }, light: { floor: 0.6, exposure: 0.75 } };
+function floorGeometry() {
+  const g = new THREE.RingGeometry(0, FLOOR[FLOOR.length - 1][0] * 10, 48, 30);
+  const at = g.attributes.position;
+  const colour = new Float32Array(at.count * 3);
+  for (let i = 0; i < at.count; i++) {
+    const r = Math.hypot(at.getX(i), at.getY(i)) / 10;
+    const k = Math.max(1, FLOOR.findIndex(([m]) => m >= r - 1e-6));
+    const [[m0, v0], [m1, v1]] = [FLOOR[k - 1], FLOOR[k]];
+    colour.fill(THREE.MathUtils.mapLinear(r, m0, m1, v0, v1), i * 3, i * 3 + 3);
+  }
+  return g.setAttribute("color", new THREE.BufferAttribute(colour, 3));
+}
 const AMBIENT = { dark: new THREE.Color().setScalar(0.1), light: new THREE.Color().setScalar(0.55) };
 
 function Softboxes({ tone }: { tone: StudioTone }) {
+  const floor = useMemo(() => floorGeometry(), []);
+  const power = tone === "dark" ? 1 : 1.25;
   return (
     <Environment resolution={256} frames={1}>
       <primitive object={AMBIENT[tone]} attach="background" />
+      <mesh geometry={floor} position={[0, -FLOOR_BELOW, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <meshBasicMaterial vertexColors color={new THREE.Color().setScalar(LOOK[tone].floor)} toneMapped={false} />
+      </mesh>
       {SOFTBOXES.map(({ at: [x, y, z], size: [w, h], watts, color }) => (
-        <Lightformer key={watts} form="rect" position={[x * 10, z * 10, -y * 10]} target={[0, 0, 0]} scale={[w * 10, h * 10, 1]} intensity={(watts * (tone === "dark" ? 1 : 1.25)) / (Math.PI * w * h)} color={color} />
+        <Lightformer key={watts} form="rect" position={[x * 10, z * 10, -y * 10]} target={[0, 0, 0]} scale={[w * 10, h * 10, 1]} intensity={(watts * power) / (Math.PI * w * h)} color={color} />
       ))}
     </Environment>
   );
@@ -129,9 +158,9 @@ export function Studio({
         frameloop={visible ? "demand" : "never"}
         dpr={dpr}
         camera={{ position: camera, fov, near: 0.1, far: 80 }}
-        gl={{ antialias: true, alpha: true, powerPreference: "high-performance", toneMapping: THREE.CustomToneMapping, toneMappingExposure: tone === "dark" ? 1.15 : 1.0 }}
+        gl={{ antialias: true, alpha: true, powerPreference: "high-performance", toneMapping: THREE.CustomToneMapping, toneMappingExposure: LOOK[tone].exposure }}
         onCreated={({ gl, camera: cam, invalidate }) => {
-          cap.current = Math.min(window.devicePixelRatio, matchMedia("(pointer: coarse)").matches ? 1.5 : 1.75);
+          cap.current = maxPixelRatio();
           setDpr(cap.current);
           cam.lookAt(...target);
           gl.domElement.setAttribute("aria-hidden", "true");
@@ -140,7 +169,7 @@ export function Studio({
         }}
       >
         <PauseOffscreen onChange={setVisible} />
-        <PerformanceMonitor onDecline={() => setDpr((d) => Math.max(1, d - 0.25))} />
+        <PerformanceMonitor onDecline={() => setDpr((d) => Math.max(Math.min(1, cap.current), d - 0.25))} />
         {fit > 0 && <Fit aspect={fit} scale={scale} />}
         <Softboxes tone={tone} />
         <directionalLight position={[4, 8, 5]} intensity={tone === "dark" ? 1.1 : 1.6} />

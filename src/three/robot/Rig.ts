@@ -7,7 +7,7 @@ export type Tone = "dark" | "light";
 export type Axis = "side" | "up" | "front";
 
 type Extras = { group?: string; spin?: Axis; hinge?: Axis; explode?: [number, number, number]; slide?: number };
-type Node = { name: string; o: THREE.Object3D; group: string; axis: Axis; home: THREE.Vector3; explode: THREE.Vector3; top: boolean; mat: RobotMaterial | null; box: THREE.Box3 };
+type Node = { name: string; o: THREE.Object3D; group: string; axis: Axis; home: THREE.Vector3; explode: THREE.Vector3; top: boolean; mat: RobotMaterial | null; box: THREE.Box3; whole: boolean };
 
 /** Robot frame: x to the front, y up, z to the right. A positive turn about "side" rolls forward. */
 const TURN: Record<Axis, (o: THREE.Object3D, a: number) => void> = {
@@ -17,6 +17,9 @@ const TURN: Record<Axis, (o: THREE.Object3D, a: number) => void> = {
 };
 
 const ZERO = new THREE.Vector3();
+const rest = new THREE.Box3();
+const toBody = new THREE.Matrix4();
+const spot = new THREE.Vector3();
 
 /** What a motion may do to the robot. Everything it does not mention stays as drawn in the CAD. */
 export type Hands = {
@@ -74,9 +77,10 @@ export class RobotRig {
         top: !(o.parent?.userData as Extras)?.group,
         mat: null,
         box: new THREE.Box3(),
+        whole: whole.includes(o.name),
       };
       if (mesh) {
-        node.mat = robotMaterial(whole.includes(o.name) ? { ...this.shared, uCut: { value: NO_CUT } } : this.shared);
+        node.mat = robotMaterial(node.whole ? { ...this.shared, uCut: { value: NO_CUT } } : this.shared);
         mesh.material = node.mat;
         // Bounds in the node's own frame, so they stay valid while it moves.
         node.box.copy(box.setFromObject(mesh)).translate(o.getWorldPosition(new THREE.Vector3()).negate());
@@ -187,14 +191,40 @@ export class RobotRig {
     return out;
   }
 
-  /** Middle of a node's own bounds, in world space. */
+  /** Where a number is pinned: the middle of a node, in world space. If the section plane has taken that node away, the biggest part of the same mechanism still standing takes the pin. */
   anchor(name: string, out: THREE.Vector3) {
     const n = this.nodes.get(name);
     if (!n || !n.o.visible) return false;
-    if (n.box.isEmpty()) out.set(0, 0, 0);
-    else n.box.getCenter(out);
-    n.o.localToWorld(out);
-    return true;
+    if (n.whole || this.shared.uCut.value === NO_CUT || n.box.isEmpty()) {
+      if (n.box.isEmpty()) out.set(0, 0, 0);
+      else n.box.getCenter(out);
+      n.o.localToWorld(out);
+      return true;
+    }
+    this.body.updateWorldMatrix(true, false);
+    if (this.remains(n, out)) return true;
+    let best = 0;
+    for (const m of this.nodes.values()) {
+      if (m === n || m.group !== n.group || !m.o.visible || m.box.isEmpty()) continue;
+      const size = this.remains(m, spot);
+      if (size > best) {
+        best = size;
+        out.copy(spot);
+      }
+    }
+    return best > 0;
+  }
+
+  /** Middle of the piece of a node the section plane leaves, in world space, and how large that piece is. 0: nothing left. */
+  private remains(n: Node, out: THREE.Vector3) {
+    n.o.updateWorldMatrix(true, false);
+    rest.copy(n.box).applyMatrix4(toBody.copy(this.body.matrixWorld).invert().multiply(n.o.matrixWorld));
+    // Left of the robot is negative z here.
+    if (!n.whole) rest.min.z = Math.max(rest.min.z, -this.shared.uCut.value);
+    if (rest.min.z >= rest.max.z) return 0;
+    const size = rest.getSize(out).length();
+    this.body.localToWorld(rest.getCenter(out));
+    return size;
   }
 
   /** Where a mechanism sits in the resting robot, metres. */

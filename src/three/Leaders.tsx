@@ -101,6 +101,7 @@ export function Leaders({ container, anchor }: { container: RefObject<HTMLElemen
       const ok = anchor(e.id, v.current);
       e.line?.setAttribute("opacity", ok && e.shown ? "1" : "0");
       e.dot?.setAttribute("opacity", ok ? "1" : "0");
+      e.el.style.setProperty("visibility", ok ? "" : "hidden");
       if (!ok) continue;
       v.current.project(camera);
       const px = (v.current.x * 0.5 + 0.5) * size.width;

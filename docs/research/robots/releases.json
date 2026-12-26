@@ -104,7 +104,7 @@
     "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
    },
    "aiming": {
-    "text": "Turret turned by two Axon MINI+ servos, up to 300 degrees (270 in v1). v1 used a Limelight camera and Pinpoint odometry; the final code uses a USB camera and an OctoQuad.",
+    "text": "Turret turned by two Axon MINI+ servos, up to 300 degrees (270 in v1). v1 used a Limelight camera and Pinpoint odometry. The published code navigates with an OctoQuad and has a class for a USB camera, but creates it switched off.",
     "basis": "verified",
     "source": "https://www.seattlesolvers.com/robots/decode-2025-26"
    },

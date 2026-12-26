@@ -1,6 +1,7 @@
 import { defineConfig } from "@playwright/test";
 
 const PORT = 3111;
+// SOFT=1 draws without the graphics chip, the way a build server does.
 // Runs against the production build in the installed Chrome. Three workers keep the GPU usable.
 export default defineConfig({
   testDir: "tests/e2e",
@@ -17,7 +18,7 @@ export default defineConfig({
     viewport: { width: 1440, height: 900 },
     locale: "en-US",
     screenshot: "only-on-failure",
-    launchOptions: { args: process.platform === "darwin" ? ["--use-angle=metal"] : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] },
+    launchOptions: { args: process.platform === "darwin" && !process.env.SOFT ? ["--use-angle=metal"] : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] },
   },
   webServer: process.env.BASE ? undefined : { command: "node scripts/serve.mjs", url: `http://localhost:${PORT}/en`, env: { PORT: String(PORT), HOSTNAME: "localhost" }, reuseExistingServer: true },
 });

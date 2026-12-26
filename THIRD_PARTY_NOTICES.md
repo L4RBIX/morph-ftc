@@ -13,6 +13,7 @@ The MIT licence in [LICENSE](LICENSE) covers the program code: it began as [ai-w
 | Overturn, BIOBUZZ | Fat Dragon 16095 | Called open source by the team | [CAD](https://cad.onshape.com/documents/40637a2b9fc2c8edd36e3ea8/w/b5d09ae35a489304447fe2a9/e/4484509e8693031c2f17779a), [terms](https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/5) |
 | ARTEMIS, DECODE | WXYZ 19705 | Opened by the team | [CAD](https://wxyz19705.xyz/downloads/2026-cad.zip), [terms](https://wxyz19705.xyz/seasons/2026-en.html) |
 | Sideswipe, DECODE | EXOROS 24310 | FTC Robot CAD Archive License | [CAD](https://github.com/adisimaimulte1/ftc-cad-archive/releases/tag/sideswipe-v3), [terms](https://github.com/adisimaimulte1/ftc-cad-archive/blob/main/LICENSE.md) |
+| Cypher, DECODE | Seattle Solvers 23511 | Free to study and build on | [CAD](https://cad.onshape.com/documents/c021b03986672773c2100272/w/e693f3949bf6e50777651f00/e/b8bffd930c2a2d8248794936), [terms](https://www.seattlesolvers.com/resources/designs) |
 | Cicada × Matrix, DECODE | Cicada 31678, LYBOTICS Matrix 19348 | Unlicense, public domain | [CAD](https://github.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-), [terms](https://github.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-/blob/main/LICENSE) |
 | Crabby, POWERPLAY | Hydraulic Hydras 9384 | CC BY 4.0 | [CAD](https://github.com/AloeVeraZ/FTC9384-2023-Robot-Crabby), [terms](https://creativecommons.org/licenses/by/4.0/) |
 
@@ -27,6 +28,8 @@ The MIT licence in [LICENSE](LICENSE) covers the program code: it began as [ai-w
 **ARTEMIS.** The team's page says it has open-sourced this season's design files and welcomes exchange. No licence is named. Take the files from the team, and ask before you publish them again.
 
 **Sideswipe.** © 2026 Adrian Contraș. You may use, change and show the design for learning, research and other non-commercial purposes. If you pass on a changed version, credit the designer, mark your changes, include the licence or a link to it, and do not suggest that the designer endorses you. Selling is not allowed. MORPH simplified the shapes for the web and left out the anti-slip sheet under the lift plate and the balls drawn for scale.
+
+**Cypher.** The team writes that any team may study its designs, copy them and build on them. No licence is named, and it does not say whether the files may be published again. Take them from the team, and ask before you publish them. The code is a separate matter: it has a BSD licence.
 
 **Cicada × Matrix.** Anyone may copy, change and publish it. We thinned the mesh for the web and named the finishes.
 

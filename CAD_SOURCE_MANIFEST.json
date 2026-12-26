@@ -482,7 +482,7 @@
     },
     {
       "slug": "cypher-23511",
-      "onSite": false,
+      "onSite": true,
       "by": "Seattle Solvers 23511",
       "source": {
         "page": "https://cad.onshape.com/documents/c021b03986672773c2100272/w/e693f3949bf6e50777651f00/e/b8bffd930c2a2d8248794936",
@@ -498,7 +498,73 @@
             "checked": "2026-12-26"
           }
         ]
-      }
+      },
+      "robot": "Cypher",
+      "revision": "Version 2, CAD exported 25 December 2026",
+      "teams": "Seattle Solvers 23511",
+      "season": "DECODE 2025–26",
+      "published": "2025-09-10",
+      "retrieved": "2026-12-25",
+      "conversion": {
+        "spec": "cad/robots/cypher-23511.json",
+        "partsInCad": 1505,
+        "uniqueParts": 216,
+        "sizeMm": [
+          454,
+          371,
+          411
+        ],
+        "tessellation": {
+          "linearMm": 0.12,
+          "angularRad": 0.35,
+          "triangles": 7843843
+        },
+        "studio": {
+          "errorLimitMm": 0.05,
+          "uniqueTriangles": 1148991
+        },
+        "web": {
+          "std": {
+            "triangles": 236231,
+            "sourceTriangles": 2222332,
+            "partsInCad": 1662,
+            "tooSmall": 195,
+            "simplified": 322718,
+            "errorLimitMm": 0.6,
+            "largestErrorMm": 0.6,
+            "draws": 89,
+            "finishes": 70,
+            "bytes": 2915076
+          }
+        }
+      },
+      "assets": [
+        {
+          "file": "public/robots/cypher-23511/exploded.webp",
+          "bytes": 564682,
+          "sha256": "eb4804eec57ca8332410509c8e3510ebc46a256b72fb3feb2bc2eb211ad94540"
+        },
+        {
+          "file": "public/robots/cypher-23511/front.webp",
+          "bytes": 359402,
+          "sha256": "3a63706149c0cb62eda659a5c1b1d2d8f47e77ed6e5edd9d453faa6d6e50e928"
+        },
+        {
+          "file": "public/robots/cypher-23511/lineup.webp",
+          "bytes": 211856,
+          "sha256": "c77d4f3ffe15b5e5b60c199b9b20e40fe17b026246d722c2968715f844cf2806"
+        },
+        {
+          "file": "public/robots/cypher-23511/rear.webp",
+          "bytes": 274182,
+          "sha256": "e1d4bdc7435af233f4f51d049c55e9a166007dd4259446c2a6218005fcf0742a"
+        },
+        {
+          "file": "public/robots/cypher-23511/robot-std.glb",
+          "bytes": 2915076,
+          "sha256": "7519e8cd4e5f86329178fde59ba32486e13b6953d849cae055bc9296e6778572"
+        }
+      ]
     },
     {
       "slug": "sideswipe-24310",

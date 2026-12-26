@@ -53,7 +53,7 @@ If mechanism groups change in step 5, repeat steps 6, 7 and 10. An old model wit
 | `pose` | Arms and lifts turned or moved to a driving position, with the reason |
 | `nodes` | Moving pieces: mechanism group, pivot in CAD millimetres, axis, parent, direction in the exploded view |
 | `rules` | Which CAD parts go to which piece, by part number, name or position. `skip` needs a reason |
-| `surfaces`, `finish` | How a material looks. The colour comes from the CAD unless a reason is given |
+| `surfaces`, `finish` | How a material looks. The colour comes from the CAD unless a reason is given. `bare` colours only what the CAD leaves uncoloured, so raised lettering keeps its own colour |
 | `shots` | Cameras for the renders |
 
 Pivots and axes are read from shafts, bearings and gears in the CAD. The movement itself is in `src/three/robot/moves/<name>.ts`. Its timing is illustrative.
@@ -64,11 +64,17 @@ Pivots and axes are read from shafts, bearings and gears in the CAD. The movemen
 - Parts that no ray can reach, even with the robot taken apart.
 - Textures. Colour, roughness, metalness and shadow are stored per corner of the mesh, so there is nothing for KTX2 to compress.
 
-Every moving piece is one mesh for its painted parts and one for its metal ones, so a robot takes 23 to 68 draw calls instead of about a thousand.
+Every moving piece is one mesh for its painted parts and one for its metal ones, so a robot takes 23 to 89 draw calls instead of about a thousand.
 
 ## Studio
 
 `scripts/studio/studio.py` holds the light: large soft sources, a rim light and a shadow catcher on a transparent background, so the page colour shows through. `surfaces.py` decides how rubber, steel, anodised aluminium and printed plastic respond. The still and the live model share one camera, which is why the home page can fade from one to the other.
+
+They also share light and colour:
+
+- `src/three/Studio.tsx` holds the same five softboxes at the same places and strengths, plus the lit studio floor that metal plates mirror. Reflections allow for the softboxes standing 1.35 m away (`nearby` in `src/three/robot/material.ts`), so a flat plate shows a gradient.
+- Blender saves the renders with its AgX curve, which washes out strong colours. `scripts/studio/grade.py` undoes that and goes 60 % of the way to the curve of the live model. Blender bakes the table once into `cad/work/grade.cube`; `publish.py` and `film.py` apply it, so changing it needs no new renders.
+- Floor strength and exposure of the live studio were chosen by measuring still against live model, pixel by pixel, on ENEL, Cypher and VESPA.
 
 Films are rendered frame by frame and can be stopped and resumed:
 

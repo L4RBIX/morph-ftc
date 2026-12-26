@@ -5,7 +5,7 @@ ThunderBolts 32717, MORPH. Research done on 25 and 26 December 2026. Written by 
 ## In short
 
 - We read what **47 FTC teams** from 11 countries publish about **71 robots and mechanisms**, plus 7 kit makers and projects without a team number.
-- We found **189 different CAD links**. 10 robots were downloaded, and **8 are on the site**: our own ENEL and 7 from other teams.
+- We found **189 different CAD links**. 10 robots were downloaded, and **9 are on the site**: our own ENEL and 8 from other teams.
 - Only **3 of the outside robots come with a real licence** (Cicada × Matrix, Crabby, Sideswipe). The rest rest on a sentence by the team, such as "open source". That allows looking and learning. Whether it covers a converted copy on our site is not written anywhere. **Ask those teams before the site goes public.**
 - **No dual-turret robot has public CAD.** The best documented one, Hornet by Cartesian Robotics 25153, is not published and all rights are reserved. MORPH shows the dual turret only as a labelled demonstration model.
 
@@ -16,7 +16,7 @@ ThunderBolts 32717, MORPH. Research done on 25 and 26 December 2026. Written by 
 | Found | A CAD address in our records, the CADBase listing or BotSpot | 189 |
 | Read | A robot or mechanism whose published material we read and recorded | 71 |
 | Downloaded | The original file is stored and has a SHA-256 hash | 10 |
-| On the site | Converted, photographed, animated and checked | 8 |
+| On the site | Converted, photographed, animated and checked | 9 |
 
 A link is not a download, and a download is not permission. Hashes, file names, sizes and conversion settings are in [CAD_SOURCE_MANIFEST.json](CAD_SOURCE_MANIFEST.json).
 
@@ -29,7 +29,7 @@ A link is not a download, and a download is not permission. Hashes, file names, 
 | [Ri3D](https://wxyz19705.xyz/seasons/2027-en.html) | WXYZ 19705 | 19705 2026-27 Ri3D.step, 87 MB | Team statement: the complete Ri3D design files are open-sourced to help more teams. No licence named, reposting not mentioned. | On the site |
 | [ARTEMIS](https://wxyz19705.xyz/seasons/2026-en.html) | WXYZ 19705 | 19705 2025-26 ARTEMIS.step (two more characters in the archive are unreadable), 79 MB | Team statement: this season's design files are open-sourced. No licence named, reposting not mentioned. | On the site |
 | [Overturn](https://cad.onshape.com/documents/40637a2b9fc2c8edd36e3ea8/w/b5d09ae35a489304447fe2a9/e/4484509e8693031c2f17779a) | Fat Dragon 16095 | Full.step, 127 MB | Team statement: the release poster calls the CAD open source. No licence named, reposting not mentioned. | On the site |
-| [cypher-23511](https://cad.onshape.com/documents/c021b03986672773c2100272/w/e693f3949bf6e50777651f00/e/b8bffd930c2a2d8248794936) | Seattle Solvers 23511 | Full.step, 123 MB | Team statement: the designs are free for any team to study, copy and build on. No licence named, reposting not mentioned. | Downloaded, not on the site |
+| [Cypher](https://cad.onshape.com/documents/c021b03986672773c2100272/w/e693f3949bf6e50777651f00/e/b8bffd930c2a2d8248794936) | Seattle Solvers 23511 | Full.step, 123 MB | Team statement: the designs are free for any team to study, copy and build on. No licence named, reposting not mentioned. | On the site |
 | [Sideswipe](https://github.com/adisimaimulte1/ftc-cad-archive/releases/tag/sideswipe-v3) | EXOROS 24310 | Sideswipe_V3_STEP.stp, 406 MB | Licence file of the archive: own text, non-commercial use with credit. | On the site |
 | [Cicada × Matrix](https://github.com/cicadaroboticsteam-art/FTC-Decode-30-hours-Robot-matrix-cicada-) | Cicada 31678 and LYBOTICS Matrix 19348 | cicada and matrix robot.step, 138 MB | Unlicense (public domain). | On the site |
 | [Crabby](https://github.com/AloeVeraZ/FTC9384-2023-Robot-Crabby) | Hydraulic Hydras 9384 | final bot.step, 125 MB | CC BY 4.0. | On the site |
@@ -76,7 +76,7 @@ The sample is teams that publish, so it leans towards strong and open teams. It 
 
 What stood out while reading:
 
-- **Most trouble is in the shooter.** 12 of the 52 lessons on the site are about it. Backspin comes first: balls hit the goal and bounce back out. Escape Velocity counted 19 of 43.
+- **Most trouble is in the shooter.** 12 of the 54 lessons on the site are about it. Backspin comes first: balls hit the goal and bounce back out. Escape Velocity counted 19 of 43.
 - **Swerve is not automatically better.** Ghosttt! (17134) went back to mecanum after its own swerve broke twice in one practice day. Cameron Robotics (37081) replaced its swerve robot with a mecanum one that has a turret. EXOROS (24310) went from mecanum to swerve and stayed there.
 - **A turret is not required.** Fat Dragon's Overturn turns the whole robot. It ranked 2nd with 5 wins and 1 loss in Shanghai on 14 November 2026.
 - **Leaving something out is a decision too.** Seattle Solvers built Cypher without sorting to get more driving time. StuyTown Robotics (37244) dropped NECTAR about five weeks after kickoff.
@@ -144,7 +144,7 @@ Results belong to the team. Often nobody says which version of the robot played.
 
 | Team | Country | Season | Robot | Drivetrain | Launcher | Aiming | Terms for the CAD | State |
 |---|---|---|---|---|---|---|---|---|
-| [23511 Seattle Solvers](https://www.seattlesolvers.com/robots/decode-2025-26) | USA | DECODE | Cypher | swerve | flywheel, servo hood | turret | Team statement | Downloaded |
+| [23511 Seattle Solvers](https://www.seattlesolvers.com/robots/decode-2025-26) | USA | DECODE | Cypher | swerve | flywheel, servo hood | turret | Team statement | **On the site** |
 | [19705 WXYZ](https://wxyz19705.xyz/seasons/2027-en.html) | China | BIOBUZZ | VESPA | mecanum† | two flywheels | turning deflector over fixed flywheels | Team statement | **On the site** |
 | [19705 WXYZ](https://wxyz19705.xyz/seasons/2027-en.html) | China | BIOBUZZ | WXYZ Ri3D 2026-27 | mecanum† | flywheel† | turret† | Team statement | **On the site** |
 | [19705 WXYZ](https://wxyz19705.xyz/seasons/2026-en.html) | China | DECODE | ARTEMIS | mecanum† | flywheel, servo hood† | turret | Team statement | **On the site** |

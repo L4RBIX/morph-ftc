@@ -5,10 +5,11 @@
 Writes public/robots/<slug>/<shot>.webp (transparent), and collects camera positions and conversion facts into
 src/three/robot/cameras.json and src/content/robots/facts.json. Numbers on the site come from here, not from typing.
 """
-import fcntl, json, pathlib, sys
+import fcntl, json, os, pathlib, subprocess, sys
 
 import numpy as np
 from PIL import Image
+from scipy.ndimage import map_coordinates
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 slug, sources = sys.argv[1], ["drafts", "renders"] if "drafts" in sys.argv else ["renders"]
@@ -40,6 +41,26 @@ def soften(im, reach=0.14):
     return Image.fromarray(a.round().astype(np.uint8), "RGBA")
 
 
+def curve():
+    """The colour curve of the live models, see scripts/studio/grade.py. Baked once by Blender."""
+    cube = ROOT / "cad/work/grade.cube"
+    source = ROOT / "scripts/studio/grade.py"
+    if not cube.exists() or cube.stat().st_mtime < source.stat().st_mtime:
+        blender = os.environ.get("BLENDER", "/Applications/Blender.app/Contents/MacOS/Blender")
+        subprocess.run([blender, "-b", "--factory-startup", "-P", source, "--", cube], check=True, stdout=subprocess.DEVNULL)
+    n = int(cube.open().readline().split()[1])
+    return np.loadtxt(cube, skiprows=1, dtype=np.float32).reshape(n, n, n, 3)
+
+
+def grade(im, table):
+    a = np.asarray(im).astype(np.float32) / 255
+    r, g, b = np.moveaxis(a[..., :3], -1, 0) * (len(table) - 1)
+    for k in range(3):
+        a[..., k] = map_coordinates(table[..., k], (b, g, r), order=1)
+    return Image.fromarray((a * 255).round().astype(np.uint8), "RGBA")
+
+
+table = curve()
 shots, outline = {}, {}
 found = {png.stem: png for folder in sources for png in sorted((work / folder).glob("*.png"))}
 for name, png in sorted(found.items()):
@@ -50,7 +71,7 @@ for name, png in sorted(found.items()):
     if name in ("side", "top"):  # where the robot itself ends, for the dimension lines on the page
         solid = im.getchannel("A").point(lambda a: 255 if a > 250 else 0).getbbox()
         outline[name] = [round(v / (im.height if i % 2 else im.width), 4) for i, v in enumerate(solid)]
-    im = soften(im)
+    im = grade(soften(im), table)
     im.save(out / f"{name}.webp", quality=84, alpha_quality=90, method=6)
     shots[name] = [im.width, im.height, (out / f"{name}.webp").stat().st_size]
     if name == "front":

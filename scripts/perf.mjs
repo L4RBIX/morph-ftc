@@ -1,6 +1,7 @@
-// Measures the production build: node scripts/perf.mjs [base] [fast|slow]   Adds to docs/performance.json
+// Measures the production build: node scripts/perf.mjs [base] [fast|slow|soft]   Adds to docs/performance.json
 //   fast  this computer as it is
 //   slow  a stand-in for a school laptop: processor slowed 4 times, 10 Mbit/s, 40 ms. The graphics chip is not slowed.
+//   soft  the worst case: no graphics chip, the processor draws every pixel (SwiftShader), 1366 x 768
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { loadavg } from "node:os";
@@ -15,9 +16,10 @@ const PAGES = [
 const STAGE = ["home", "robot", "mechanism", "compare robots", "compare principles"];
 const kb = (n) => Math.round(n / 1024);
 const out = {}, before = loadavg()[0];
-const browser = await chromium.launch({ channel: "chrome", args: ["--use-angle=metal"] });
-for (const [name, path] of PAGES) {
-  const slow = mode === "slow", ctx = await browser.newContext({ viewport: slow ? { width: 1366, height: 768 } : { width: 1440, height: 900 }, deviceScaleFactor: slow ? 1 : 2 });
+const soft = mode === "soft", slow = mode === "slow";
+const browser = await chromium.launch({ channel: "chrome", args: soft ? ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] : ["--use-angle=metal"] });
+for (const [name, path] of soft ? PAGES.filter(([n]) => ["home", "robot", "compare robots"].includes(n)) : PAGES) {
+  const ctx = await browser.newContext({ viewport: slow || soft ? { width: 1366, height: 768 } : { width: 1440, height: 900 }, deviceScaleFactor: slow || soft ? 1 : 2 });
   const page = await ctx.newPage(), cdp = await ctx.newCDPSession(page);
   await cdp.send("Network.enable");
   if (slow) {
@@ -39,18 +41,20 @@ for (const [name, path] of PAGES) {
   });
   const t0 = Date.now(), has3d = STAGE.includes(name);
   await page.goto(base + path, { waitUntil: "load" });
-  // The home page starts as a photograph; its model is live when the stage says so.
-  if (has3d) await page.waitForSelector(name === "home" ? '[data-live="true"]' : '[data-state="ready"]', { state: "attached" });
+  const first = bytes.script;
+  // On the home page a photograph stands in front until the first scroll; "ready" means the model behind it can take over.
+  if (has3d) await page.waitForSelector('[data-state="ready"]', { state: "attached" });
   const readyMs = has3d ? Date.now() - t0 : null;
   if (name.startsWith("compare")) await page.waitForFunction(() => document.querySelectorAll('[data-state="ready"]').length > 1);
   await page.waitForTimeout(1500);
   const idle0 = await page.evaluate(() => window.__m.draws);
   await page.waitForTimeout(1500);
   const m = await page.evaluate(() => window.__m);
-  const row = { readyMs, lcpMs: Math.round(m.lcp), cls: +m.cls.toFixed(3), blockingMs: Math.round(m.long), kb: Object.fromEntries(Object.entries(bytes).map(([k, v]) => [k, kb(v)])), idleDrawCalls: m.draws - idle0 };
+  // scriptFirst: before the page has loaded. The rest is the 3D code and pages behind the menu, fetched in the background.
+  const row = { readyMs, lcpMs: Math.round(m.lcp), cls: +m.cls.toFixed(3), blockingMs: Math.round(m.long), kb: { scriptFirst: kb(first), ...Object.fromEntries(Object.entries(bytes).map(([k, v]) => [k, kb(v)])) }, idleDrawCalls: m.draws - idle0 };
   // Frame pacing while something moves.
   if (has3d) {
-    if (name !== "home") await page.getByRole("button", { name: "Play", exact: true }).click();
+    if (name !== "home") await page.getByRole("button", { name: "Play", exact: true }).first().click();
     row.motion = await page.evaluate((home) => new Promise((done) => {
       const d = [], d0 = window.__m.draws; let last = performance.now(); const start = last;
       const step = (t) => { d.push(t - last); last = t;
@@ -66,5 +70,5 @@ for (const [name, path] of PAGES) {
 await browser.close();
 const all = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
 const power = execFileSync("pmset", ["-g", "batt"]).toString().includes("AC Power") ? "mains" : "battery";
-writeFileSync(file, JSON.stringify({ fast: all.fast, slow: all.slow, [mode]: { date: new Date().toISOString(), power, loadBefore: +before.toFixed(1), pages: out } }, null, 1) + "\n");
-console.table(Object.fromEntries(Object.entries(out).map(([k, r]) => [k, { ready: r.readyMs, lcp: r.lcpMs, cls: r.cls, script: r.kb.script, model: r.kb.model, image: r.kb.image, idle: r.idleDrawCalls, fps: r.motion?.medianFps, p95: r.motion?.p95FrameMs, draws: r.motion?.drawCallsPerFrame }])));
+writeFileSync(file, JSON.stringify({ ...all, [mode]: { date: new Date().toISOString(), power, loadBefore: +before.toFixed(1), pages: out } }, null, 1) + "\n");
+console.table(Object.fromEntries(Object.entries(out).map(([k, r]) => [k, { ready: r.readyMs, lcp: r.lcpMs, cls: r.cls, first: r.kb.scriptFirst, script: r.kb.script, model: r.kb.model, image: r.kb.image, idle: r.idleDrawCalls, fps: r.motion?.medianFps, p95: r.motion?.p95FrameMs, draws: r.motion?.drawCallsPerFrame }])));

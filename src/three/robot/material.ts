@@ -26,16 +26,31 @@ export const CUT = { light: "#b98f45", dark: "#c8a45c" } as const;
 /** Far outside any robot: nothing is cut. */
 export const NO_CUT = 9;
 
+/**
+ * The softboxes stand about 1.35 m from the robot, not infinitely far away. A reflection therefore depends on where on the
+ * robot it starts, and a flat plate shows a gradient instead of one flat tone.
+ */
+const NEARBY = `
+vec3 nearby( vec3 dir ) {
+  vec3 p = ( vAt - vec3( 0., 2., 0. ) ) / 13.5;
+  p *= min( 1., .6 / max( length( p ), .001 ) );
+  float b = dot( p, dir );
+  return normalize( p + dir * ( sqrt( b * b - dot( p, p ) + 1. ) - b ) );
+}
+`;
+const LOOKUP = "vec4 envMapColor = textureLod( envMap, envMapRotation * reflectVec, roughnessToMip( roughness ) );";
+
 export function robotMaterial(shared: SharedUniforms): RobotMaterial {
   const m = new THREE.MeshStandardMaterial() as RobotMaterial;
   m.uniforms = { uClay: { value: 0 } };
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, m.uniforms, shared);
     s.vertexShader = s.vertexShader
-      .replace("#include <common>", "#include <common>\nattribute vec4 _tint;\nattribute vec4 _form;\nvarying vec4 vTint;\nvarying vec4 vForm;\nvarying float vLeft;\nuniform mat4 uBody;")
-      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvTint = _tint;\nvForm = _form;\nvLeft = -( uBody * modelMatrix * vec4( transformed, 1. ) ).z;");
+      .replace("#include <common>", "#include <common>\nattribute vec4 _tint;\nattribute vec4 _form;\nvarying vec4 vTint;\nvarying vec4 vForm;\nvarying float vLeft;\nvarying vec3 vAt;\nuniform mat4 uBody;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvTint = _tint;\nvForm = _form;\nvAt = ( modelMatrix * vec4( transformed, 1. ) ).xyz;\nvLeft = -( uBody * vec4( vAt, 1. ) ).z;");
     s.fragmentShader = s.fragmentShader
-      .replace("#include <common>", "#include <common>\nvarying vec4 vTint;\nvarying vec4 vForm;\nvarying float vLeft;\nuniform float uClay, uApart, uCut, uHatch, uFill;\nuniform vec3 uClayColor, uCutColor;")
+      .replace("#include <common>", "#include <common>\nvarying vec4 vTint;\nvarying vec4 vForm;\nvarying float vLeft;\nuniform float uClay, uApart, uCut, uHatch, uFill;\nuniform vec3 uClayColor, uCutColor;\nvarying vec3 vAt;")
+      .replace("#include <envmap_physical_pars_fragment>", NEARBY + THREE.ShaderChunk.envmap_physical_pars_fragment.replace(LOOKUP, `reflectVec = nearby( reflectVec );\n${LOOKUP}`))
       .replace(
         "#include <color_fragment>",
         `if ( vLeft > uCut ) discard;

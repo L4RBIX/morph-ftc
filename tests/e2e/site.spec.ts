@@ -1,10 +1,27 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test as base, type Page } from "@playwright/test";
+import { expect, test as base, type Browser, type Page } from "@playwright/test";
 import { readdirSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 
+/** Machines without a graphics chip start with still images. There the tests ask for 3D the way a visitor would. */
+const CHIP = process.platform === "darwin" && !process.env.SOFT;
+
 /** Every test also fails on an uncaught error or a console error. */
-const test = base.extend<{ quiet: string[] }>({
+const test = base.extend<{ quiet: string[] }, { browser: Browser }>({
+  browser: [
+    async ({ browser }, use) => {
+      if (!CHIP) {
+        const make = browser.newContext.bind(browser);
+        browser.newContext = async (options) => {
+          const context = await make(options);
+          await context.addInitScript(() => sessionStorage.setItem("morph-3d", "on"));
+          return context;
+        };
+      }
+      await use(browser);
+    },
+    { scope: "worker" },
+  ],
   quiet: [
     async ({ page }, use) => {
       const seen: string[] = [];
@@ -329,6 +346,20 @@ test.describe("conditions", () => {
     await page.goto("/en");
     await page.evaluate(() => scrollTo({ top: innerHeight * 2, behavior: "instant" }));
     await expect(page.locator('article[data-on="true"]')).toContainText("Four mecanum");
+  });
+  test("without a graphics chip the photograph comes first and 3D is a choice", async ({ page }) => {
+    await page.addInitScript(() => {
+      sessionStorage.removeItem("morph-3d");
+      const get = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, options?: WebGLContextAttributes) {
+        return options?.failIfMajorPerformanceCaveat ? null : (get as (...a: unknown[]) => unknown).call(this, type, options);
+      } as typeof get;
+    });
+    await page.goto("/en/robots/enel-32717");
+    await expect(page.getByRole("alert").filter({ hasText: "without a graphics chip" })).toBeVisible();
+    await expect(page.locator("canvas")).toHaveCount(0);
+    await page.getByRole("button", { name: "Show 3D anyway" }).click();
+    await ready(page);
   });
   test("a model that fails to load offers a retry", async ({ page, quiet }) => {
     await page.route("**/*.glb*", (r) => r.abort());

@@ -2,8 +2,9 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { Component, useCallback, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from "react";
+import { Component, useCallback, useRef, useState, type ReactNode, type RefObject } from "react";
 import type { ArchitectureId, Family } from "@/content/types";
+import { allowSlow, useWebgl } from "@/lib/gl";
 import type { CameraLink, View } from "@/three/Director";
 import type { StudioTone } from "@/three/Studio";
 import { useLocale } from "./Locale";
@@ -12,19 +13,6 @@ import type { Player } from "./usePlayer";
 
 const MechanismScene = dynamic(() => import("@/three/MechanismScene"), { ssr: false });
 const RobotScene = dynamic(() => import("@/three/robot/RobotScene"), { ssr: false });
-
-let webgl: boolean | undefined;
-/** Checked once per page load. The test context is released straight away. */
-function hasWebgl() {
-  if (webgl === undefined) {
-    const gl = document.createElement("canvas").getContext("webgl2");
-    webgl = !!gl;
-    gl?.getExtension("WEBGL_lose_context")?.loseContext();
-  }
-  return webgl;
-}
-const never = () => () => {};
-export const useWebgl = () => useSyncExternalStore(never, hasWebgl, () => true);
 
 /** Keeps a WebGL failure inside its frame. */
 export class SceneBoundary extends Component<{ children: ReactNode; onError: () => void }, { failed: boolean }> {
@@ -78,7 +66,8 @@ type Props = {
 export function Stage({ subject, id, name, kind, parts, player, tone = "light", labels = true, drag = true, zoom = true, compact = false, priority = false, view, viewKey, link, size = 1, fine, children }: Props) {
   const { ui } = useLocale();
   const box = useRef<HTMLDivElement>(null);
-  const supported = useWebgl();
+  const gl = useWebgl();
+  const supported = gl === "on";
   const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
   const [tries, setTries] = useState(0);
   const ready = useCallback(() => setState("ready"), []);
@@ -127,7 +116,12 @@ export function Stage({ subject, id, name, kind, parts, player, tone = "light", 
       </p>
       {(!supported || state === "failed") && (
         <div className={s.trouble} role="alert">
-          <p>{supported ? ui.viewer.failed : ui.viewer.noWebgl}</p>
+          <p>{supported ? ui.viewer.failed : gl === "slow" ? ui.viewer.slow : ui.viewer.noWebgl}</p>
+          {gl === "slow" && (
+            <button type="button" className="btn" data-quiet onClick={allowSlow}>
+              {ui.viewer.anyway}
+            </button>
+          )}
           {supported && (
             <button
               type="button"

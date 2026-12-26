@@ -129,6 +129,8 @@ export const UI = {
     noWebgl: l("3D is not available in this browser. The still image shows the same mechanism.", "3D недоступно в этом браузере. На изображении тот же механизм.", "Бұл браузерде 3D жоқ. Суретте сол механизм көрсетілген."),
     failed: l("The 3D model did not load. Check the connection and try again.", "3D-модель не загрузилась. Проверьте соединение и повторите.", "3D модель жүктелмеді. Байланысты тексеріп, қайталаңыз."),
     retry: l("Try again", "Повторить", "Қайталау"),
+    slow: l("This computer would draw 3D without a graphics chip, and that is slow. The still image shows the same thing.", "Этот компьютер рисовал бы 3D без видеокарты, а это медленно. На изображении показано то же самое.", "Бұл компьютер 3D-ні видеокартасыз салар еді, ал бұл баяу. Суретте дәл сол көрсетілген."),
+    anyway: l("Show 3D anyway", "Всё равно показать 3D", "Бәрібір 3D көрсету"),
   },
   arch: {
     shownOn: l("Shown on", "Показано на", "Көрсетілген"),

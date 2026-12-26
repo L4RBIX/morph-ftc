@@ -1,6 +1,7 @@
 import { artemis } from "./artemis";
 import { cicada } from "./cicada";
 import { crabby } from "./crabby";
+import { cypher } from "./cypher";
 import { enel } from "./enel";
 import { overturn } from "./overturn";
 import { ri3d } from "./ri3d";
@@ -18,7 +19,7 @@ export * from "./names";
 export type * from "./types";
 
 /** Robots with a model on the site. ENEL first, then by season, newest first. */
-export const ROBOTS: Robot[] = [enel, vespa, ri3d, overturn, artemis, sideswipe, cicada, crabby];
+export const ROBOTS: Robot[] = [enel, vespa, ri3d, overturn, artemis, sideswipe, cypher, cicada, crabby];
 /** Team names with their numbers. */
 export const teamsOf = (r: Robot) => r.teams.map((t) => `${t.name}${t.number ? ` ${t.number}` : ""}`).join(", ");
 /** Whose work this is, wherever a robot is shown. */
