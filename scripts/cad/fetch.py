@@ -4,7 +4,7 @@
 
 Files come down in 1 MB ranges on a few connections, so a lossy line can resume instead of starting again.
 Onshape documents are not fetched here: Onshape's terms rule out scripted access, so those are exported by hand
-in the web viewer (see docs/ASSET_PIPELINE.md).
+in the web viewer (see ASSET_PIPELINE.md).
 """
 import concurrent.futures as cf, hashlib, json, pathlib, sys, threading, time, urllib.request
 

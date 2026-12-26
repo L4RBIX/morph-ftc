@@ -62,5 +62,10 @@
       { "name": "final bot.step", "url": "https://media.githubusercontent.com/media/AloeVeraZ/FTC9384-2023-Robot-Crabby/HEAD/cad/final%20bot.step", "bytes": 125262750, "sha256": "607cb1101af9b9e85e9158b45a229c0b8836ae94d7d46ccade148c6a369780b0", "step": true },
       { "name": "LICENSE", "url": "https://raw.githubusercontent.com/AloeVeraZ/FTC9384-2023-Robot-Crabby/HEAD/LICENSE", "bytes": 18657, "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411" }
     ]
+  },
+  {
+    "slug": "everybot-118", "robot": "everybot-118", "by": "Robonauts FTC Everybot (project of FRC 118)", "page": "https://cad.onshape.com/documents/c40bc43ecc02e7dfec90dc2c/w/9992f4c6dc5bd529d4dfe21f/e/055657638df373143b51c6b2", "how": "onshape",
+    "rights": "Team statement: teams are invited to open, study, modify and improve the CAD. No licence named, reposting not mentioned.",
+    "files": [{ "name": "everybot.step", "url": null, "original": "FTC Everybot.step", "bytes": 82958606, "sha256": "63c9f7777e9542dc1b475ace108b7ba5a4947c6f70b4b26ecb993bebf5ea2eeb", "step": true }]
   }
 ]

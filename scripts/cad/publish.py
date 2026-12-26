@@ -40,13 +40,16 @@ def soften(im, reach=0.14):
     return Image.fromarray(a.round().astype(np.uint8), "RGBA")
 
 
-shots = {}
+shots, outline = {}, {}
 found = {png.stem: png for folder in sources for png in sorted((work / folder).glob("*.png"))}
 for name, png in sorted(found.items()):
     im = Image.open(png).convert("RGBA")
     width = {"front": 2000, "exploded": 1800}.get(name, 1600)
     if im.width > width:
         im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+    if name in ("side", "top"):  # where the robot itself ends, for the dimension lines on the page
+        solid = im.getchannel("A").point(lambda a: 255 if a > 250 else 0).getbbox()
+        outline[name] = [round(v / (im.height if i % 2 else im.width), 4) for i, v in enumerate(solid)]
     im = soften(im)
     im.save(out / f"{name}.webp", quality=84, alpha_quality=90, method=6)
     shots[name] = [im.width, im.height, (out / f"{name}.webp").stat().st_size]
@@ -71,6 +74,7 @@ facts = {
     "tessellation": {"linearMm": parts.get("linear"), "angularRad": parts.get("angular")},
     "web": {k: {"bytes": v["bytes"], "triangles": v["triangles"], "largestErrorMm": v["largestErrorMm"], "draws": v["draws"]} for k, v in pack.items()} or old.get("web", {}),
     "shots": shots or old.get("shots", {}),
+    "outline": outline or old.get("outline", {}),
 }
 merge(ROOT / "src/content/robots/facts.json", slug, facts)
 print(slug, facts["mm"], facts["parts"], "parts", list(facts["shots"]), {k: v["bytes"] for k, v in facts["web"].items()})

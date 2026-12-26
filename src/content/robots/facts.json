@@ -1,4 +1,43 @@
 {
+ "artemis-19705": {
+  "mm": [
+   449,
+   366,
+   408
+  ],
+  "parts": 1260,
+  "unique": 340,
+  "triangles": 3778259,
+  "tessellation": {
+   "linearMm": 0.12,
+   "angularRad": 0.35
+  },
+  "web": {
+   "std": {
+    "bytes": 1906000,
+    "triangles": 154609,
+    "largestErrorMm": 0.6,
+    "draws": 72
+   }
+  },
+  "shots": {
+   "exploded": [
+    864,
+    792,
+    143460
+   ],
+   "front": [
+    864,
+    648,
+    74318
+   ],
+   "rear": [
+    864,
+    576,
+    69372
+   ]
+  }
+ },
  "cicada-matrix-31678": {
   "mm": [
    568,
@@ -96,12 +135,6 @@
     "triangles": 177343,
     "largestErrorMm": 0.6,
     "draws": 37
-   },
-   "fine": {
-    "bytes": 5313612,
-    "triangles": 415291,
-    "largestErrorMm": 0.25,
-    "draws": 37
    }
   },
   "shots": {
@@ -155,6 +188,20 @@
     1200,
     120870
    ]
+  },
+  "outline": {
+   "side": [
+    0.0831,
+    0.0472,
+    0.9137,
+    0.9078
+   ],
+   "top": [
+    0.1869,
+    0.07,
+    0.8131,
+    0.9369
+   ]
   }
  },
  "overturn-16095": {
@@ -195,6 +242,85 @@
     147836
    ]
   }
+ },
+ "ri3d-19705": {
+  "mm": [
+   476,
+   332,
+   443
+  ],
+  "parts": 895,
+  "unique": 170,
+  "triangles": 10515883,
+  "tessellation": {
+   "linearMm": 0.12,
+   "angularRad": 0.35
+  },
+  "web": {
+   "std": {
+    "bytes": 1979504,
+    "triangles": 167216,
+    "largestErrorMm": 0.6,
+    "draws": 52
+   }
+  },
+  "shots": {
+   "exploded": [
+    864,
+    792,
+    108800
+   ],
+   "front": [
+    864,
+    648,
+    71634
+   ],
+   "rear": [
+    864,
+    576,
+    58992
+   ]
+  }
+ },
+ "sideswipe-24310": {
+  "mm": [
+   452,
+   358,
+   447
+  ],
+  "parts": 1977,
+  "unique": 591,
+  "triangles": 14648089,
+  "tessellation": {
+   "linearMm": 0.12,
+   "angularRad": 0.35
+  },
+  "web": {
+   "std": {
+    "bytes": 3252232,
+    "triangles": 236261,
+    "largestErrorMm": 0.6,
+    "draws": 79
+   }
+  },
+  "shots": {
+   "exploded": [
+    864,
+    900,
+    165316
+   ],
+   "front": [
+    864,
+    720,
+    78402
+   ],
+   "rear": [
+    864,
+    576,
+    63200
+   ]
+  },
+  "outline": {}
  },
  "vespa-19705": {
   "mm": [

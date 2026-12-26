@@ -1,0 +1,88 @@
+# Asset pipeline
+
+How a team's STEP file becomes the photographs and the 3D model on the site. Geometry is copied at every step. Nothing is redrawn.
+
+```
+STEP file ─ read.py ─ (split.py) ─ lighten.mjs ─ assemble.py ─┬─ pack.mjs ──── public/robots/<slug>/robot-std.glb
+                                       cad/robots/<slug>.json ─┘└─ shoot.py ─── publish.py ─ public/robots/<slug>/*.webp
+```
+
+## Set up
+
+| Need | Version used | Why |
+|---|---|---|
+| Node | 24 | `lighten.mjs`, `pack.mjs`, `manifest.mjs` |
+| Python | 3.12 with `cad/requirements.txt` | OpenCascade reads the STEP file |
+| Blender | 5.3 | Studio renders with Cycles |
+| Disk | about 1 GB per robot while it is being converted | `cad/originals`, `cad/work` (not in git) |
+
+```bash
+python3.12 -m venv cad/venv && cad/venv/bin/pip install -r cad/requirements.txt
+```
+
+## Convert a robot
+
+`<slug>` is `name-teamnumber`, for example `vespa-19705`.
+
+| # | Command | What it does | Limit |
+|---|---|---|---|
+| 1 | `python3 -I scripts/cad/fetch.py <slug>` | Downloads CAD that teams publish as plain files and checks the SHA-256 | Onshape files are exported by hand, see below |
+| 2 | `cad/venv/bin/python -I scripts/cad/read.py <slug> <file.step>` | Tessellates every unique part. Keeps names, assembly path, exact placement, colours and surface normals | 0.12 mm, 0.35 rad (ENEL 0.09 mm, 0.3 rad) |
+| 3 | `cad/venv/bin/python -I scripts/cad/split.py <slug>` | Only when one CAD part holds pieces of two mechanisms. Separates loose pieces, moves nothing | |
+| 4 | `node scripts/cad/lighten.mjs <slug>` | Removes triangles that carry no shape. Photographs and web model both start here | 0.05 mm |
+| 5 | Write `cad/robots/<slug>.json` | Which part belongs to which mechanism, the axes it turns about, which way it comes apart | |
+| 6 | `Blender -b --factory-startup -P scripts/cad/assemble.py -- <slug> preview` | Builds the scene, one object per CAD part, and four quick views | |
+| 7 | `node scripts/cad/pack.mjs <slug> std` | Web model: simplified, hidden and tiny parts left out, soft shadows baked in, Meshopt-compressed | 0.6 mm. Parts under 5.5 mm are left out |
+| 8 | `Blender -b cad/work/<slug>/model.blend -P scripts/studio/shoot.py -- <slug> draft` | Quick renders to check framing and colours | |
+| 9 | The same with `final` | Finished renders. Close anything heavy first | |
+| 10 | `cad/venv/bin/python -I scripts/cad/publish.py <slug>` | Writes the `.webp` files, camera positions and measured facts | |
+| 11 | `node scripts/cad/manifest.mjs` | Rewrites `CAD_SOURCE_MANIFEST.json` and checks the originals against their hashes | |
+
+If mechanism groups change in step 5, repeat steps 6, 7 and 10. An old model with new groups highlights nothing.
+
+**Onshape.** Its terms rule out scripted access, so open the team's public link, choose Export, STEP, and save the file to `cad/originals/<slug>/`. Keep the Onshape tab in front until the download starts. In a background tab the export stops.
+
+## The robot file
+
+`cad/robots/<slug>.json` holds every decision a person made about a robot. The geometry stays in the CAD.
+
+| Field | Meaning |
+|---|---|
+| `frame` | Which CAD axis is the front and which is up, and the outline that sets the origin, with the reason |
+| `size` | Parts left out of the measured size, such as a game piece in the CAD |
+| `pose` | Arms and lifts turned or moved to a driving position, with the reason |
+| `nodes` | Moving pieces: mechanism group, pivot in CAD millimetres, axis, parent, direction in the exploded view |
+| `rules` | Which CAD parts go to which piece, by part number, name or position. `skip` needs a reason |
+| `surfaces`, `finish` | How a material looks. The colour comes from the CAD unless a reason is given |
+| `shots` | Cameras for the renders |
+
+Pivots and axes are read from shafts, bearings and gears in the CAD. The movement itself is in `src/three/robot/moves/<name>.ts`. Its timing is illustrative.
+
+## What the web model leaves out
+
+- Parts smaller than 5.5 mm, such as most screws.
+- Parts that no ray can reach, even with the robot taken apart.
+- Textures. Colour, roughness, metalness and shadow are stored per corner of the mesh, so there is nothing for KTX2 to compress.
+
+Every moving piece is one mesh for its painted parts and one for its metal ones, so a robot takes 23 to 68 draw calls instead of about a thousand.
+
+## Studio
+
+`scripts/studio/studio.py` holds the light: large soft sources, a rim light and a shadow catcher on a transparent background, so the page colour shows through. `surfaces.py` decides how rubber, steel, anodised aluminium and printed plastic respond. The still and the live model share one camera, which is why the home page can fade from one to the other.
+
+Films are rendered frame by frame and can be stopped and resumed:
+
+```bash
+FRAMES=1-24 Blender -b cad/work/enel-32717/model.blend -P scripts/studio/shoot.py -- enel-32717 assembly 97 1280 800 40
+```
+
+A large still needs about 6.5 GB of memory. On a 16 GB Mac run one render at a time.
+
+## Add a robot
+
+1. Check the terms first. No permission to show the CAD means a link and no model.
+2. Add the source to `cad/sources.json`: page, terms, file name, size, SHA-256.
+3. Do steps 1 to 10.
+4. Write `src/content/robots/<name>.ts` in English, Russian and Kazakh, and add it to `ROBOTS` in `src/content/robots/index.ts`.
+5. `npm test` checks files, rights, claims, languages and 20,000 positions of the movement.
+6. `node scripts/posters.mjs index:<mechanism>` if the robot should lead a mechanism page.

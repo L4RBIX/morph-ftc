@@ -112,11 +112,13 @@ export const enel: Robot = {
     text: l("ThunderBolts 32717 drew this robot and publishes it here.", "Робота нарисовала и публикует здесь команда ThunderBolts 32717.", "Роботты ThunderBolts 32717 сызған және осында жариялайды."),
   },
   shows: { "single-turret": ["turret", "shooter"], "deployable-intake": ["intake"], "roller-intake": ["intake", "feed"], "flower-intake": ["intake"], "serial-feed": ["feed"], mecanum: ["drivetrain"] },
+  film: { file: "assembly-97", width: 1280, height: 1066, seconds: 97 / 24 },
   gallery: [
     { shot: "turret", caption: l("Two servos, a 100-tooth ring, one flywheel", "Два серво, венец на 100 зубьев, один маховик", "Екі серво, 100 тісті сақина, бір маховик") },
     { shot: "shooter", caption: l("A motor on each end of the flywheel", "По мотору с каждой стороны маховика", "Маховиктің әр ұшында бір мотор") },
     { shot: "intake", caption: l("The crossbar and the roller behind it", "Перекладина и ролик за ней", "Арқалық және артындағы ролик") },
     { shot: "drivetrain", caption: l("Side plate removed: wheels, motors, odometry", "Без боковой пластины: колёса, моторы, одометрия", "Бүйір тақтасыз: дөңгелек, мотор, одометрия") },
+    { shot: "rear", caption: l("From behind: two servo gears turn one pinion, and the pinion turns the ring", "Сзади: две шестерни на серво вращают одну малую, а она — венец", "Артынан: екі серво тегершігі бір кіші тегершікті, ол сақинаны бұрады") },
   ],
   sources: { cad: { title: "ENEL v1 v11, team CAD assembly", by: "ThunderBolts 32717", url: "" } },
 };

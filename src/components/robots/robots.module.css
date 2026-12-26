@@ -187,14 +187,89 @@
   height: auto;
   margin-inline: auto;
 }
+/* The film is rendered on this wall, so the wall is even where it hangs. The edges fade out in case a screen shows the colour a shade off. */
+.gallery:has(.film) {
+  background: linear-gradient(#201f1c 72%, #0e0e0d);
+}
+.film {
+  display: grid;
+  gap: 4px;
+  width: min(100%, 100svh, 1280px);
+  margin-inline: auto;
+}
+.film video {
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent), linear-gradient(transparent, #000 3%, #000 97%, transparent);
+  mask-composite: intersect;
+}
+.reel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 24px;
+}
 .duo {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(48px, 6vw, 96px) clamp(24px, 4vw, 64px);
 }
+/* Side and top view with dimension lines */
+.drawn {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(24px, 4vw, 64px);
+}
+.drawn figure {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.drawn figure:last-child {
+  flex-grow: var(--share);
+}
+.drawn figure > div {
+  position: relative;
+  margin-bottom: 28px;
+}
+.drawn img {
+  width: 100%;
+  height: auto;
+}
+.across,
+.up {
+  position: absolute;
+  color: var(--fg-2);
+  background: linear-gradient(var(--line-2), var(--line-2)) center / 100% 1px no-repeat;
+  border-inline: 1px solid var(--line-2);
+}
+.across {
+  height: 17px;
+}
+.up {
+  width: 17px;
+  background-size: 1px 100%;
+  border-inline: 0;
+  border-block: 1px solid var(--line-2);
+}
+.across b,
+.up b {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  padding: 2px 8px;
+  font-weight: 400;
+  font-size: var(--t-note);
+  white-space: nowrap;
+  background: #201f1c;
+}
+.up b {
+  rotate: -90deg;
+}
+/* Close-ups run past the edge of the picture, so each one hangs as a print with its own wall behind it. */
 .duo img {
   width: 100%;
   height: auto;
+  background: radial-gradient(90% 100% at 50% 40%, #55514a, #35332e 62%, #282622);
 }
 .duo figure:nth-child(even) {
   margin-top: clamp(40px, 9vw, 144px);
@@ -241,6 +316,14 @@
   .facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
+  }
+  .drawn {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 40px;
+  }
+  .drawn figure:last-child {
+    width: calc(var(--share) * 100%);
   }
   .duo {
     grid-template-columns: minmax(0, 1fr);

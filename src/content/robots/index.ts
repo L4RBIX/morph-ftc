@@ -31,6 +31,8 @@ export type Facts = {
   tessellation: { linearMm: number; angularRad: number };
   web: Partial<Record<"std" | "fine", { bytes: number; triangles: number; largestErrorMm: number; draws: number }>>;
   shots: Record<string, [number, number, number]>;
+  /** Edges of the robot in the side and top pictures, as shares: left, top, right, bottom. */
+  outline?: Partial<Record<"side" | "top", [number, number, number, number]>>;
 };
 export const factsOf = (slug: string) => (facts as unknown as Record<string, Facts>)[slug];
 

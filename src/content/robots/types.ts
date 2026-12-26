@@ -52,5 +52,7 @@ export type Robot = {
   shows: Partial<Record<ArchitectureId, GroupId[]>>;
   /** Extra photographs, in order. */
   gallery?: { shot: string; caption: L }[];
+  /** A studio film of the robot going together, made by scripts/studio/film.py. */
+  film?: { file: string; width: number; height: number; seconds: number };
   sources: Record<string, RobotSource>;
 };

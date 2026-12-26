@@ -34,6 +34,13 @@ describe.each(ROBOTS.map((r) => [r.slug, r] as const))("robot %s", (slug, r) => 
     // Simplified, but no surface moved by more than the limit set in pack.mjs.
     for (const w of Object.values(facts.web)) expect(w.largestErrorMm).toBeLessThanOrEqual(0.6);
     for (const g of r.gallery ?? []) expect(existsSync(join(PUBLIC, "robots", slug, `${g.shot}.webp`)), g.shot).toBe(true);
+    for (const end of r.film ? ["mp4", "webp"] : []) expect(existsSync(join(PUBLIC, "robots", slug, `${r.film!.file}.${end}`)), end).toBe(true);
+    // The dimension lines on the photographs: length and width in the top view must fit the measured size.
+    const { top } = facts.outline ?? {};
+    if (top) {
+      const perMm = ((top[3] - top[1]) * facts.shots.top[1]) / facts.mm[0];
+      expect(Math.abs(((top[2] - top[0]) * facts.shots.top[0]) / perMm - facts.mm[1])).toBeLessThan(8);
+    }
   });
   it("names the team, the source and the terms", () => {
     expect(r.teams.length).toBeGreaterThan(0);

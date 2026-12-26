@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { Claims, plain } from "@/components/arch/Claims";
 import { Gauge } from "@/components/arch/Gauge";
 import arch from "@/components/arch/arch.module.css";
+import { Drawn } from "@/components/robots/Drawn";
+import { Film } from "@/components/robots/Film";
 import { Results } from "@/components/robots/Results";
 import { RobotViewer } from "@/components/robots/RobotViewer";
 import s from "@/components/robots/robots.module.css";
@@ -44,6 +46,9 @@ export default async function Page({ params }: Props) {
     [ui.robot.published, formatDate(r.published, lang)],
   ];
   const shot = (name: string) => facts.shots[name];
+  // Close-ups hang in pairs. The view from behind shows the whole robot and closes the section.
+  const photos = (r.gallery ?? []).filter((g) => shot(g.shot));
+  const prints = photos.filter((g) => g.shot !== "rear"), rear = photos.find((g) => g.shot === "rear");
   return (
     <>
       <RobotViewer
@@ -83,22 +88,34 @@ export default async function Page({ params }: Props) {
 
       {(r.gallery || shot("exploded")) && (
         <section data-theme="dark" className={`${s.gallery} wrap`}>
-          {shot("exploded") && (
+          {r.film ? (
+            <figure>
+              <Film {...r.film} file={`/robots/${slug}/${r.film.file}`} ends={[ui.robot.whole, ui.robot.together]} />
+              <figcaption style={{ marginInline: "auto", textAlign: "center" }}>{ui.robot.filmNote}</figcaption>
+            </figure>
+          ) : shot("exploded") && (
             <figure className={s.wide}>
               <Image src={`/robots/${slug}/exploded.webp`} alt="" width={shot("exploded")[0]} height={shot("exploded")[1]} sizes="94vw" />
               <figcaption>{ui.robot.whole}</figcaption>
             </figure>
           )}
-          <div className={s.duo}>
-            {(r.gallery ?? [])
-              .filter((g) => shot(g.shot))
-              .map((g) => (
+          <Drawn slug={slug} facts={facts} names={ui.viewer.views} unit={ui.robot.mm} />
+          {prints.length > 0 && (
+            <div className={s.duo}>
+              {prints.map((g) => (
                 <figure key={g.shot}>
                   <Image src={`/robots/${slug}/${g.shot}.webp`} alt="" width={shot(g.shot)[0]} height={shot(g.shot)[1]} sizes="(max-width: 860px) 94vw, 46vw" />
                   <figcaption>{g.caption[lang]}</figcaption>
                 </figure>
               ))}
-          </div>
+            </div>
+          )}
+          {rear && (
+            <figure className={s.wide}>
+              <Image src={`/robots/${slug}/rear.webp`} alt="" width={shot("rear")[0]} height={shot("rear")[1]} sizes="94vw" />
+              <figcaption>{rear.caption[lang]}</figcaption>
+            </figure>
+          )}
         </section>
       )}
 

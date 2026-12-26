@@ -9,7 +9,7 @@ import { SPEEDS, STAGES, stageOf, type Player } from "./usePlayer";
  * The datum line. One control that runs through the whole product:
  * it scrubs a mechanism, and in Compare it moves both sides together.
  */
-export function Scrub({ player, stages, ends }: { player: Player; stages: string[]; /** Two end labels instead of stages. */ ends?: [string, string] }) {
+export function Scrub({ player, stages, ends, label }: { player: Pick<Player, "listen" | "seek" | "stage">; stages: string[]; /** Two end labels instead of stages. */ ends?: [string, string]; label?: string }) {
   const { ui } = useLocale();
   const root = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -34,7 +34,7 @@ export function Scrub({ player, stages, ends }: { player: Player; stages: string
           <i key={i} className={s.tick} style={{ left: `${(i / (ends ? 1 : STAGES)) * 100}%` }} />
         ))}
         <span className={s.car} />
-        <input ref={input} className={s.input} type="range" min={0} max={1000} step={5} defaultValue={0} aria-label={ui.viewer.cycle} onChange={(e) => player.seek(Number(e.target.value) / 1000)} />
+        <input ref={input} className={s.input} type="range" min={0} max={1000} step={5} defaultValue={0} aria-label={label ?? ui.viewer.cycle} onChange={(e) => player.seek(Number(e.target.value) / 1000)} />
       </div>
       {ends ? (
         <p className={s.ends}>
