@@ -55,7 +55,7 @@ export const DRIVES: Architecture[] = [
   {
     id: "tank",
     family: "drivetrain",
-    name: l("Tank drive", "Танковое", "Танктік"),
+    name: l("Tank drive", "Танковое шасси", "Танк жүрісі"),
     thesis: l("Grip first", "Сначала сцепление", "Алдымен ілініс"),
     how: l(
       "Left and right sides are driven separately. To turn without scrubbing, six-wheel robots set the middle pair slightly lower, and four-wheel robots put omni wheels at one end.",

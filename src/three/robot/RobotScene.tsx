@@ -22,7 +22,7 @@ const at = new THREE.Vector3();
 const nothing = () => {};
 /** Share of the surrounding robot that stays in the frame when one mechanism is looked at. */
 const KEEP_WHOLE = 0.72;
-const ROOM = new THREE.Vector3(1, 0, 0.8);
+const ROOM = new THREE.Vector3(1.3, 0, 1.15);
 
 function Actor({ slug, cast, head, focus, family }: { slug: string; cast: Cast; head: RefObject<Playhead>; focus: readonly string[] | null; family?: Family }) {
   const { rig, balls, drive } = cast;

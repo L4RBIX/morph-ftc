@@ -75,6 +75,8 @@ One tab walked through the home page, all ten robots and Compare, twice (`docs/m
 
 | Robot | File | Triangles | Draw calls | On the graphics chip |
 |---|---|---|---|---|
+| DINO-BUZZ | 1.1 MB | 95,000 | 31 | not measured |
+| Kaboom | 1.2 MB | 121,000 | 27 | not measured |
 | Cicada × Matrix | 1.0 MB | 98,000 | 23 | 2.2 MB |
 | ARTEMIS | 1.8 MB | 155,000 | 72 | 3.9 MB |
 | Ri3D | 1.9 MB | 167,000 | 52 | 4.0 MB |
@@ -87,6 +89,18 @@ One tab walked through the home page, all ten robots and Compare, twice (`docs/m
 | Sideswipe | 3.1 MB | 236,000 | 79 | 6.5 MB |
 
 File sizes are on disk. The server compresses them again, so ENEL arrives as 1.6 MB. No page loads a robot it does not show.
+
+**The library with twelve robots,** 27 December 2026, production build, 1440 × 900, everything loaded in the first 1.5 seconds:
+
+| Page | In total | Robot pictures | 3D models |
+|---|---|---|---|
+| Robots, this season | 649 KB | 119 KB | none |
+| Robots, archive | 853 KB | 318 KB | none |
+| Robots, all twelve | 875 KB | 345 KB | none |
+| Submit | 453 KB | none | none |
+| ARTEMIS and VESPA | 3,692 KB | none | 2,833 KB, both robots |
+
+Pictures further down load when they come near, so more robots do not make the first page heavier. Frame rates were not measured again, because the laptop was on battery and macOS slows it down there.
 
 ## What keeps it light
 

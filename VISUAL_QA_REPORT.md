@@ -46,6 +46,24 @@ A 1366 × 768 screen never gives a page all 768 rows. Tabs and address bar take 
 | Captions are too faint | Secondary text is at least 4.5 : 1 against its background. The accessibility tests check it on every main page |
 | Quality differs from section to section | One studio for everything: same lamps, same materials, same colour curve in photographs, films and live models |
 
+## The larger library, 27 December 2026
+
+| This season | Starter and concept | One team, two seasons | Submit your robot |
+|---|---|---|---|
+| ![](docs/screenshots/1366/robots.jpg) | ![](docs/screenshots/1366/starter.jpg) | ![](docs/screenshots/1366/evolution.jpg) | ![](docs/screenshots/1366/submit.jpg) |
+
+**One scale in the hall.** Checked, not assumed. All twelve pictures come from the same camera: same direction, same 23.9° lens, 2,200 pixels to a metre, 1600 × 1418 on the page. A unit test measures each silhouette against the size of the CAD in millimetres. Perspective makes near parts a little larger, so the ratio may only move between 1.65 and 2.05 px per mm. Robots stand as their CAD has them: Everybot with its tower up, Overturn with its arm out.
+
+**Found and fixed in this round**
+
+- Lab: the top of a high throw went under the menu. The drawing now fits the whole path, or stops at the edge and writes the height next to an arrow.
+- Kaboom, cut open: the cut ran through the wall of the ball channel and hid the balls. It now runs between the wall and the balls.
+- Kaboom's side plates came out too light. They were darkened by eye against the picture in Onshape, and all pictures were made again.
+- Kaboom drives on two rubber wheels and two omni wheels, but the tank page spoke only of six wheels. The text now covers both, and the robot turns about the axle that grips. A test checks that those wheels never slide sideways.
+- On phones a driving robot left the picture on one side during its demonstration. The camera now stands further back.
+- Low robots had their name across the picture on their own page.
+- The descriptions of robots without a model were missing from the page until their shelf was opened, so search engines and the link check could not see them.
+
 ## How it was checked
 
 - In the installed Chrome, on the running site, by looking at screenshots of every page. Main sizes: 390 × 844, 820 × 1180, 1280 × 720, 1366 × 768, 1440 × 900, 1920 × 1080. Browser windows on laptops: 1366 × 625, 1280 × 600. The home page and Compare also at 1180 × 820, 1024 × 768, 1000 × 900, 1024 × 1366, 768 × 1024, 600 × 960, and on sideways phones.
@@ -95,17 +113,17 @@ A 1366 × 768 screen never gives a page all 768 rows. Tabs and address bar take 
 
 ## Automated
 
-`npx vitest run` checks the numbers, the wording in three languages, file hashes, rights, and 20,000 positions of each robot's movement. `npx playwright test` drives the production build: menus, languages, scroll, every robot, playing, pausing, dragging, comparing, Build, downloads, the lab, feedback, broken models, phone and tablet sizes, and accessibility. `node scripts/links.mjs` opens every outside link. Last full run, 26 December 2026, on the finished build:
+`npx vitest run` checks the numbers, the wording in three languages, file hashes, rights, and 20,000 positions of each robot's movement. `npx playwright test` drives the production build: menus, languages, scroll, every robot, playing, pausing, dragging, comparing, Build, downloads, the lab, feedback, broken models, phone and tablet sizes, and accessibility. `node scripts/links.mjs` opens every outside link. Last full run, 27 December 2026, on the build with twelve robots:
 
 | Check | Result |
 |---|---|
-| Unit tests | 131 of 131 |
-| Browser tests | 53 of 53 |
-| The same without a graphics chip | 53 of 53. Nine robot tests first ran out of time, because drawing is slow there. They passed with a longer limit and the same checks |
-| Fresh copy from git | installs and builds. All 96 pages, 56 pictures and films open |
+| Unit tests | 157 of 157 |
+| Browser tests | 63 of 63 |
+| The same without a graphics chip | 63 of 63. Run just before the last two changes, which moved the camera on phones and shortened the tank's path |
+| Fresh copy from git, 26 December, not repeated since | installs and builds. All 96 pages, 56 pictures and films open |
 | Types and lint | no complaints |
-| Outside links | 142 on 32 sites. 137 open, 5 are closed to scripts by the site's own rules and were not tried: our Instagram, three Onshape documents, one GitHub history page |
-| Words against robots in Compare | all fifteen drawn models and all ten robots, three languages, low windows, through the cycle: nothing behind words |
+| Outside links | 181 on 35 sites. 160 open. 16 are closed to scripts by the site's own rules and were not tried: 15 Onshape documents and one GitHub history page. Five did not answer on 27 December: three goBILDA pages, one FIRST document and our Instagram. The goBILDA and FIRST ones were tried twice, and neither site could be reached from this network at all. Check them again before going public |
+| Words against robots in Compare | 26 December: all fifteen drawn models and the first ten robots, three languages, low windows, through the cycle: nothing behind words. 27 December: DINO-BUZZ and Kaboom by eye at 1366 × 625 and 390 × 844, one moment in each language |
 
 ## Not checked
 

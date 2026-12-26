@@ -22,7 +22,7 @@ const MECANUM: Path = { x: X, y: Y, yaw: YAW };
  */
 export const TANK: Path = {
   x: (p) => -160 + 320 * ease(p, 0, 0.2) - 130 * (1 - Math.cos((ease(p, 0.6, 0.8) * Math.PI) / 2)),
-  y: (p) => 180 - 260 * ease(p, 0.26, 0.34) + 130 * Math.sin((ease(p, 0.6, 0.8) * Math.PI) / 2),
+  y: (p) => 130 - 200 * ease(p, 0.26, 0.34) + 130 * Math.sin((ease(p, 0.6, 0.8) * Math.PI) / 2),
   yaw: (p) => (-Math.PI / 2) * (ease(p, 0.2, 0.26) - ease(p, 0.34, 0.4) + ease(p, 0.4, 0.6) - ease(p, 0.6, 0.8)),
 };
 /** How far the push swings a robot with omni wheels in front round its rear wheels, which hold. */
