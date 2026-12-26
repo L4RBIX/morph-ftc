@@ -8,8 +8,10 @@ import { creditOf, factsOf, framed, resultsOf, ROBOTS, showing, type Robot } fro
 import { ARCHITECTURE_IDS, FAMILIES } from "@/content/types";
 import { DEFAULT_ANSWERS, recommend } from "@/lib/builder";
 import { LOCALES } from "@/lib/i18n";
-import { choices, pairHref, readLook, readPair } from "@/lib/pair";
-import { nearest, proof, readyMade } from "@/lib/proof";
+import { pairHref } from "@/lib/address";
+import { nearest, readyMade } from "@/lib/match";
+import { choices, readLook, readPair } from "@/lib/pair";
+import { proof } from "@/lib/proof";
 import { summaryMarkdown } from "@/lib/summary";
 import { FAMILY_SPAN, MOTIONS, SETUP, spanned } from "@/three/robot/moves";
 import cameras from "@/three/robot/cameras.json";

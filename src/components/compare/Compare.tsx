@@ -8,7 +8,7 @@ import { Stage, type StagePart, type Subject } from "@/components/kit/Stage";
 import { useFullscreen } from "@/components/kit/useFullscreen";
 import { usePlayer } from "@/components/kit/usePlayer";
 import { Views } from "@/components/kit/Views";
-import { pairHref, type Look, type Question } from "@/lib/pair";
+import { pairHref, type Look, type Question } from "@/lib/address";
 import { count } from "@/lib/usage";
 import { cameraLink } from "@/three/Director";
 import type { Fit } from "@/three/robot/still";

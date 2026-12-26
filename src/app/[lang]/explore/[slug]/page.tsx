@@ -15,7 +15,7 @@ import { creditOf, GROUP, showing } from "@/content/robots";
 import type { Claim } from "@/content/types";
 import { UI } from "@/content/ui";
 import { isLocale, resolve } from "@/lib/i18n";
-import { pairHref } from "@/lib/pair";
+import { pairHref } from "@/lib/address";
 import { pageMeta } from "@/lib/site";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };

@@ -13,7 +13,7 @@ import s from "@/components/robots/robots.module.css";
 import { CYCLE, factsOf, GROUP, robotBySlug, ROBOTS, SEASON, teamsOf } from "@/content/robots";
 import { UI } from "@/content/ui";
 import { formatDate, formatNumber, isLocale, resolve } from "@/lib/i18n";
-import { pairHref } from "@/lib/pair";
+import { pairHref } from "@/lib/address";
 import { pageMeta } from "@/lib/site";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };

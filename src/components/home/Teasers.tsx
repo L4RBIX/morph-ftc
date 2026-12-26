@@ -15,7 +15,7 @@ import { SLOT_NAMES } from "@/content/build";
 import { LAB } from "@/content/lab";
 import type { Config } from "@/lib/builder";
 import { deg, exitSpeed } from "@/lib/physics";
-import { pairHref } from "@/lib/pair";
+import { pairHref } from "@/lib/address";
 import { choiceName } from "@/lib/summary";
 import s from "./home.module.css";
 

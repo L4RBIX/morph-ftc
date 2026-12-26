@@ -1,9 +1,8 @@
 import { byId, inFamily } from "@/content/architectures";
 import { ROBOTS, type GroupId, type Robot } from "@/content/robots";
-import { FAMILIES, type Architecture, type Family } from "@/content/types";
+import { FAMILIES, type Architecture } from "@/content/types";
+import { VIEW_IDS, type Look, type Question } from "./address";
 
-/** What is being compared: whole robots, or the mechanisms that answer one question. */
-export type Question = "robots" | Family;
 /** One side. A robot asked about a mechanism brings the architecture it uses and the groups to look at. */
 export type Pick = { id: string; robot?: Robot; arch?: Architecture; groups?: GroupId[] };
 
@@ -33,8 +32,6 @@ export function readPair(q: Query): { question: Question; a: Pick; b: Pick } {
   return { question, a, b: wanted ?? all.find((x) => x.id !== a.id && (question === "robots" || x.arch?.id !== a.arch?.id))! };
 }
 
-export const VIEW_IDS = ["hero", "front", "side", "rear", "top"] as const;
-export type Look = { t: number; view: (typeof VIEW_IDS)[number]; apart: boolean; open: boolean; show: string };
 /** How the two sides were being looked at when the link was copied. */
 export function readLook(q: Query): Look {
   const t = Number(one(q, "t"));
@@ -48,15 +45,3 @@ export function readLook(q: Query): Look {
 }
 const GROUPS = new Set(ROBOTS.flatMap((r) => r.groups.map((g) => g.id as string)));
 const robotGroup = (v: string | undefined) => (v && GROUPS.has(v) ? v : "");
-
-export function pairHref(locale: string, question: Question, a: string, b: string, look?: Look) {
-  const q = new URLSearchParams({ q: question, a, b });
-  if (look) {
-    if (look.t > 0) q.set("t", String(Math.round(look.t * 100)));
-    if (look.view !== "hero") q.set("view", look.view);
-    if (look.apart) q.set("apart", "1");
-    if (look.open) q.set("open", "1");
-    if (look.show) q.set("show", look.show);
-  }
-  return `/${locale}/compare?${q}`;
-}

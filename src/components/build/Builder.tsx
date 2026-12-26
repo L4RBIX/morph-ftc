@@ -9,7 +9,7 @@ import { byId } from "@/content/architectures";
 import { NEXT_STEPS, QUESTIONS, SLOT_NAMES, SUMMARY } from "@/content/build";
 import { actuatorTotal, check, decodeConfig, DEFAULT_ANSWERS, encodeConfig, LIMITS, OPTIONS, recommend, SLOTS, type Answers, type Choice, type Config, type Slot } from "@/lib/builder";
 import { hang } from "@/lib/optical";
-import { nearest, readyMade, type Proof } from "@/lib/proof";
+import { nearest, readyMade, type Proof } from "@/lib/match";
 import { choiceName, decodeAnswers, encodeAnswers, summaryMarkdown } from "@/lib/summary";
 import { count } from "@/lib/usage";
 import { RobotSketch } from "./RobotSketch";

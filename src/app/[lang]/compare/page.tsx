@@ -12,7 +12,8 @@ import { creditOf, CYCLE, DRIVE, factsOf, framed, GROUP, HOOD, INTAKE, LAUNCHER,
 import { FAMILIES, type Architecture, type Claim } from "@/content/types";
 import { UI } from "@/content/ui";
 import { formatNumber, isLocale, resolve } from "@/lib/i18n";
-import { choices, readLook, readPair, type Pick, type Question } from "@/lib/pair";
+import type { Question } from "@/lib/address";
+import { choices, readLook, readPair, type Pick } from "@/lib/pair";
 import { pageMeta } from "@/lib/site";
 import { sideBySide } from "@/three/robot/still";
 

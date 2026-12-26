@@ -4,7 +4,7 @@ import { MANUAL_VERSION, SOURCES, type SourceId } from "@/content/sources";
 import { UI } from "@/content/ui";
 import { actuatorTotal, check, LIMITS, recommend, SLOTS, type Answers, type Choice, type Config } from "./builder";
 import type { Locale } from "./i18n";
-import { readyMade, type Proof } from "./proof";
+import { readyMade, type Proof } from "./match";
 
 export const choiceName = (c: Choice, lang: Locale) => (c === "no-sorting" ? UI.build.noSorting[lang] : byId(c)!.name[lang]);
 
