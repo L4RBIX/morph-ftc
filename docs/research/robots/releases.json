@@ -225,7 +225,13 @@
     "source": "https://ftcscout.org/teams/23511?season=2025"
    }
   ],
-  "notes": "Strongest written permission from a team page in this set. It covers FTC teams studying, copying and building on the CAD. It does not mention re-hosting the files, so link to the original. The Onshape document is live and still changes (last change in metadata already saved in this project: 2026-12-24), so write down which version you model. The team says Cypher, not Enigma, is the robot it played in Houston. Commits show the Limelight removed on 2026-04-11 and the OctoQuad set up on 2026-04-22, one week before Worlds. The code repository's BSD licence covers code, not CAD."
+  "notes": "Strongest written permission from a team page in this set. It covers FTC teams studying, copying and building on the CAD. It does not mention re-hosting the files, so link to the original. The Onshape document is live and still changes (last change in metadata already saved in this project: 2026-12-24), so write down which version you model. The team says Cypher, not Enigma, is the robot it played in Houston. Commits show the Limelight removed on 2026-04-11 and the OctoQuad set up on 2026-04-22, one week before Worlds. The code repository's BSD licence covers code, not CAD.",
+  "short": {
+   "drive": "swerve",
+   "shooter": "flywheel, servo hood",
+   "aim": "turret"
+  },
+  "model": "cypher-23511"
  },
  {
   "team": 19705,
@@ -356,7 +362,13 @@
     "source": "https://ftcscout.org/teams/19705?season=2026"
    }
   ],
-  "notes": "Not on the original list; found on 2026-12-25 through the team's own site. The site also says robot CAD files are \"available for download and learning\" (https://wxyz19705.xyz/resources-en.html). \"Open-sourced\" is the team's word and no licence is named, so credit the team, link to its page, and ask before re-hosting files or building something you sell: the contact address is on the site. The server dates the file 2026-11-26, which may only be the last site update. The team lists no problems for this robot. Its results fell from 134.97 npOPR in November to 71.76 in December; no reason is given."
+  "notes": "Not on the original list; found on 2026-12-25 through the team's own site. The site also says robot CAD files are \"available for download and learning\" (https://wxyz19705.xyz/resources-en.html). \"Open-sourced\" is the team's word and no licence is named, so credit the team, link to its page, and ask before re-hosting files or building something you sell: the contact address is on the site. The server dates the file 2026-11-26, which may only be the last site update. The team lists no problems for this robot. Its results fell from 134.97 npOPR in November to 71.76 in December; no reason is given.",
+  "short": {
+   "drive": "mecanum†",
+   "shooter": "two flywheels",
+   "aim": "turning deflector over fixed flywheels"
+  },
+  "model": "vespa-19705"
  },
  {
   "team": 19705,
@@ -467,7 +479,13 @@
   "disadvantages": [],
   "lessons": [],
   "performance": [],
-  "notes": "Not on the original list; found on 2026-12-25 through the team's own site. The site also says robot CAD files are \"available for download and learning\" (https://wxyz19705.xyz/resources-en.html). \"Open-sourced\" is the team's word and no licence is named, so credit the team, link to its page, and ask before re-hosting files or building something you sell: the contact address is on the site. The server dates the file 2026-11-26, which may only be the last site update. The page says the files are meant as \"a reference starting point\" for other teams. The Onshape link is labelled editable by the team. No event result belongs to this robot."
+  "notes": "Not on the original list; found on 2026-12-25 through the team's own site. The site also says robot CAD files are \"available for download and learning\" (https://wxyz19705.xyz/resources-en.html). \"Open-sourced\" is the team's word and no licence is named, so credit the team, link to its page, and ask before re-hosting files or building something you sell: the contact address is on the site. The server dates the file 2026-11-26, which may only be the last site update. The page says the files are meant as \"a reference starting point\" for other teams. The Onshape link is labelled editable by the team. No event result belongs to this robot.",
+  "short": {
+   "drive": "mecanum†",
+   "shooter": "flywheel†",
+   "aim": "turret†"
+  },
+  "model": "ri3d-19705"
  },
  {
   "team": 19705,
@@ -618,7 +636,13 @@
     "source": "https://ftcscout.org/teams/19705?season=2025"
    }
   ],
-  "notes": "Not on the original list; found on 2026-12-25 through the team's own site. The site also says robot CAD files are \"available for download and learning\" (https://wxyz19705.xyz/resources-en.html). \"Open-sourced\" is the team's word and no licence is named, so credit the team, link to its page, and ask before re-hosting files or building something you sell: the contact address is on the site. The server dates the file 2026-11-26, which may only be the last site update. First-ranked robot of the Jackson Division at the 2026 World Championship. Which iteration is in the ZIP is not stated."
+  "notes": "Not on the original list; found on 2026-12-25 through the team's own site. The site also says robot CAD files are \"available for download and learning\" (https://wxyz19705.xyz/resources-en.html). \"Open-sourced\" is the team's word and no licence is named, so credit the team, link to its page, and ask before re-hosting files or building something you sell: the contact address is on the site. The server dates the file 2026-11-26, which may only be the last site update. First-ranked robot of the Jackson Division at the 2026 World Championship. Which iteration is in the ZIP is not stated.",
+  "short": {
+   "drive": "mecanum†",
+   "shooter": "flywheel, servo hood†",
+   "aim": "turret"
+  },
+  "model": "artemis-19705"
  },
  {
   "team": 24310,
@@ -758,7 +782,12 @@
    }
   ],
   "performance": [],
-  "notes": "Custom licence by Adrian Contraș. You may modify, build and show modified versions for non-commercial use, with credit. Passing on a modified version also needs the changes marked, the licence referenced and no implied endorsement. No selling, and no passing off the originals as your own. The licence names the GitHub repository and its Releases; the Fusion web viewer on his site is not named, so take files from GitHub. File sizes: STEP 592.6 MB, Fusion archive 395.54 MB. The archive lists V1 as a prototype, so it has no competition results."
+  "notes": "Custom licence by Adrian Contraș. You may modify, build and show modified versions for non-commercial use, with credit. Passing on a modified version also needs the changes marked, the licence referenced and no implied endorsement. No selling, and no passing off the originals as your own. The licence names the GitHub repository and its Releases; the Fusion web viewer on his site is not named, so take files from GitHub. File sizes: STEP 592.6 MB, Fusion archive 395.54 MB. The archive lists V1 as a prototype, so it has no competition results.",
+  "short": {
+   "drive": "swerve",
+   "shooter": "flywheel, servo hood",
+   "aim": "turret"
+  }
  },
  {
   "team": 24310,
@@ -883,7 +912,12 @@
    }
   ],
   "performance": [],
-  "notes": "Custom licence by Adrian Contraș. You may modify, build and show modified versions for non-commercial use, with credit. Passing on a modified version also needs the changes marked, the licence referenced and no implied endorsement. No selling, and no passing off the originals as your own. The licence names the GitHub repository and its Releases; the Fusion web viewer on his site is not named, so take files from GitHub. File sizes: STEP 1224.25 MB, Fusion archive 419.01 MB. The archive calls V2 competition-tested, but no source ties a dated result to V2, so none is listed."
+  "notes": "Custom licence by Adrian Contraș. You may modify, build and show modified versions for non-commercial use, with credit. Passing on a modified version also needs the changes marked, the licence referenced and no implied endorsement. No selling, and no passing off the originals as your own. The licence names the GitHub repository and its Releases; the Fusion web viewer on his site is not named, so take files from GitHub. File sizes: STEP 1224.25 MB, Fusion archive 419.01 MB. The archive calls V2 competition-tested, but no source ties a dated result to V2, so none is listed.",
+  "short": {
+   "drive": "swerve",
+   "shooter": "flywheel, fixed",
+   "aim": "whole robot"
+  }
  },
  {
   "team": 24310,
@@ -1054,7 +1088,13 @@
     "source": "https://ftcscout.org/teams/24310?season=2025"
    }
   ],
-  "notes": "Custom licence by Adrian Contraș. You may modify, build and show modified versions for non-commercial use, with credit. Passing on a modified version also needs the changes marked, the licence referenced and no implied endorsement. No selling, and no passing off the originals as your own. The licence names the GitHub repository and its Releases; the Fusion web viewer on his site is not named, so take files from GitHub. File sizes: STEP 406.03 MB, Fusion archive 183.1 MB. The page ties V3 to \"Regionals\" and \"Nationals\", taken here as the league tournament and the national championship (inferred); it links the league meets as early robot matches, so the revision used there is not certain. Same licence, extra mechanism: a post-season differential turret for EXOROS, where two bare motors drive both turret and flywheel and the hood is string-actuated, https://github.com/adisimaimulte1/ftc-cad-archive/releases/tag/diffy-turret (STEP 197.37 MB)."
+  "notes": "Custom licence by Adrian Contraș. You may modify, build and show modified versions for non-commercial use, with credit. Passing on a modified version also needs the changes marked, the licence referenced and no implied endorsement. No selling, and no passing off the originals as your own. The licence names the GitHub repository and its Releases; the Fusion web viewer on his site is not named, so take files from GitHub. File sizes: STEP 406.03 MB, Fusion archive 183.1 MB. The page ties V3 to \"Regionals\" and \"Nationals\", taken here as the league tournament and the national championship (inferred); it links the league meets as early robot matches, so the revision used there is not certain. Same licence, extra mechanism: a post-season differential turret for EXOROS, where two bare motors drive both turret and flywheel and the hood is string-actuated, https://github.com/adisimaimulte1/ftc-cad-archive/releases/tag/diffy-turret (STEP 197.37 MB).",
+  "short": {
+   "drive": "swerve",
+   "shooter": "flywheel, servo hood",
+   "aim": "whole robot"
+  },
+  "model": "sideswipe-24310"
  },
  {
   "team": 31678,
@@ -1154,7 +1194,13 @@
     "source": "https://ftcscout.org/teams/19348?season=2025"
    }
   ],
-  "notes": "Freest terms in the set: the Unlicense, plus the repository description \"ri30h cad challenge open source feel free to download\". The Unlicense text speaks of software; the only other file in the repository is \"cicada and matrix robot.zip\", so the intent to cover the CAD is clear, but have a professional check it before relying on it commercially. It was a 30-hour CAD challenge at the start of the season, so this robot may never have been built. The listed results belong to the two teams, not proven to belong to this design."
+  "notes": "Freest terms in the set: the Unlicense, plus the repository description \"ri30h cad challenge open source feel free to download\". The Unlicense text speaks of software; the only other file in the repository is \"cicada and matrix robot.zip\", so the intent to cover the CAD is clear, but have a professional check it before relying on it commercially. It was a 30-hour CAD challenge at the start of the season, so this robot may never have been built. The listed results belong to the two teams, not proven to belong to this design.",
+  "short": {
+   "drive": "mecanum†",
+   "shooter": "flywheel, fixed†",
+   "aim": "whole robot†"
+  },
+  "model": "cicada-matrix-31678"
  },
  {
   "team": 16010,
@@ -1267,7 +1313,12 @@
   ],
   "lessons": [],
   "performance": [],
-  "notes": "The RoboFTC page is credited in its title to a member of 16010, so it is treated as the team speaking. The statement tells teams they can replicate ideas from it; it is not a licence for the file. The page gives a Fusion link only; whether it allows download was not tested. No result can be tied to this robot. The team's later BIOBUZZ competition robot is a different subject: FUN Robotics Network describes it as a top-spin shooter with a bare-motor drivetrain (2026-11-11), and FTCScout shows the team's best BIOBUZZ npOPR as 168.89 at a non-advancing event on 2026-12-12."
+  "notes": "The RoboFTC page is credited in its title to a member of 16010, so it is treated as the team speaking. The statement tells teams they can replicate ideas from it; it is not a licence for the file. The page gives a Fusion link only; whether it allows download was not tested. No result can be tied to this robot. The team's later BIOBUZZ competition robot is a different subject: FUN Robotics Network describes it as a top-spin shooter with a bare-motor drivetrain (2026-11-11), and FTCScout shows the team's best BIOBUZZ npOPR as 168.89 at a non-advancing event on 2026-12-12.",
+  "short": {
+   "drive": "mecanum",
+   "shooter": "flywheel, fixed",
+   "aim": "whole robot*"
+  }
  },
  {
   "team": 16010,
@@ -1371,7 +1422,12 @@
    }
   ],
   "performance": [],
-  "notes": "The RoboFTC page is credited in its title to a member of 16010, so it is treated as the team speaking. The statement tells teams they can replicate ideas from it; it is not a licence for the file. No result can be tied to this robot."
+  "notes": "The RoboFTC page is credited in its title to a member of 16010, so it is treated as the team speaking. The statement tells teams they can replicate ideas from it; it is not a licence for the file. No result can be tied to this robot.",
+  "short": {
+   "drive": "not stated",
+   "shooter": "flywheel, fixed",
+   "aim": "whole robot*"
+  }
  },
  {
   "team": 16010,
@@ -1498,7 +1554,12 @@
     "source": "https://ftcscout.org/teams/16010?season=2025"
    }
   ],
-  "notes": "The RoboFTC page is credited in its title to a member of 16010, so it is treated as the team speaking. The page says the robot is viewable and downloadable but states no reuse terms. Results are per team; these three fall between the Explorer page (2025-12-29) and the later robot's page (2026-06-26), so the match to Explorer is likely, not proven."
+  "notes": "The RoboFTC page is credited in its title to a member of 16010, so it is treated as the team speaking. The page says the robot is viewable and downloadable but states no reuse terms. Results are per team; these three fall between the Explorer page (2025-12-29) and the later robot's page (2026-06-26), so the match to Explorer is likely, not proven.",
+  "short": {
+   "drive": "not stated",
+   "shooter": "flywheel, counter-roller",
+   "aim": "turret"
+  }
  },
  {
   "team": 16010,
@@ -1621,7 +1682,12 @@
     "source": "https://ftcscout.org/teams/16010?season=2025"
    }
   ],
-  "notes": "The RoboFTC page is credited in its title to a member of 16010, so it is treated as the team speaking. Found while checking the brief's 16010 pages; it was not on the original list. The page prints an access word for the file; it was not used. Results are per team; the page went up five days after Michiana, so the match to this robot is likely, not proven."
+  "notes": "The RoboFTC page is credited in its title to a member of 16010, so it is treated as the team speaking. Found while checking the brief's 16010 pages; it was not on the original list. The page prints an access word for the file; it was not used. Results are per team; the page went up five days after Michiana, so the match to this robot is likely, not proven.",
+  "short": {
+   "drive": "not stated",
+   "shooter": "flywheel, counter-rollers",
+   "aim": "turret"
+  }
  },
  {
   "team": 18221,
@@ -1768,7 +1834,12 @@
     "source": "https://ftcscout.org/teams/18221?season=2025"
    }
   ],
-  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. The title is the only statement found; it announces a release but grants nothing explicit, so ask the team before copying geometry. Ownership: the number plate on the CADBase picture reads 18221 (inferred), and the team's own GitHub repository \"DecodePublicRelease\" was created on 2026-10-06, the day the CAD was listed. The repository's BSD licence is for code only. The robots page on the team's site is still an unfilled template, so there is no design text and no published list of problems."
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. The title is the only statement found; it announces a release but grants nothing explicit, so ask the team before copying geometry. Ownership: the number plate on the CADBase picture reads 18221 (inferred), and the team's own GitHub repository \"DecodePublicRelease\" was created on 2026-10-06, the day the CAD was listed. The repository's BSD licence is for code only. The robots page on the team's site is still an unfilled template, so there is no design text and no published list of problems.",
+  "short": {
+   "drive": "mecanum",
+   "shooter": "flywheel, servo hood",
+   "aim": "turret"
+  }
  },
  {
   "team": 30030,
@@ -1925,7 +1996,12 @@
     "source": "https://ftcscout.org/teams/30030?season=2025"
    }
   ],
-  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. The title is the only statement found; it announces a release but grants nothing explicit, so ask the team before copying geometry. The strongest result in the set and the least documented: no team text, code or portfolio was found. FIRST confirms the title: https://www.firstinspires.org/community-blog/congratulations-to-our-decode-first-championship-teams . The RoboFTC page called \"Exodus\" is a different robot."
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. The title is the only statement found; it announces a release but grants nothing explicit, so ask the team before copying geometry. The strongest result in the set and the least documented: no team text, code or portfolio was found. FIRST confirms the title: https://www.firstinspires.org/community-blog/congratulations-to-our-decode-first-championship-teams . The RoboFTC page called \"Exodus\" is a different robot.",
+  "short": {
+   "drive": "not stated",
+   "shooter": "not stated",
+   "aim": "not stated"
+  }
  },
  {
   "team": 12682,
@@ -2042,7 +2118,12 @@
     "source": "https://goldenratiorobotics.com/2025-2026-competition-decode/"
    }
   ],
-  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. The title is the only statement found; it announces a release but grants nothing explicit, so ask the team before copying geometry. Robot name inferred: the CAD pictures match the frame and skirts of Blitz in the team's gallery; the team's other DECODE robot, Pacman, looks different. The team publishes photos and results only, with no design text, and its public code covers only driving. FTCScout calls the same two numbers npOPR."
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. The title is the only statement found; it announces a release but grants nothing explicit, so ask the team before copying geometry. Robot name inferred: the CAD pictures match the frame and skirts of Blitz in the team's gallery; the team's other DECODE robot, Pacman, looks different. The team publishes photos and results only, with no design text, and its public code covers only driving. FTCScout calls the same two numbers npOPR.",
+  "short": {
+   "drive": "not stated",
+   "shooter": "flywheel*",
+   "aim": "turret*"
+  }
  },
  {
   "team": 12682,
@@ -2164,7 +2245,12 @@
     "source": "https://ftcscout.org/teams/12682?season=2025"
    }
   ],
-  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. The title is the only statement found; it announces a release but grants nothing explicit, so ask the team before copying geometry. Robot name inferred: the CAD pictures match the frame and skirts of Blitz in the team's gallery; the team's other DECODE robot, Pacman, looks different. The team publishes photos and results only, with no design text, and its public code covers only driving. Do not mix the two Worlds numbers: the team prints OPR 228.4, FTCScout prints npOPR 213.83 for the same event."
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. The title is the only statement found; it announces a release but grants nothing explicit, so ask the team before copying geometry. Robot name inferred: the CAD pictures match the frame and skirts of Blitz in the team's gallery; the team's other DECODE robot, Pacman, looks different. The team publishes photos and results only, with no design text, and its public code covers only driving. Do not mix the two Worlds numbers: the team prints OPR 228.4, FTCScout prints npOPR 213.83 for the same event.",
+  "short": {
+   "drive": "not stated",
+   "shooter": "flywheel*",
+   "aim": "turret*"
+  }
  },
  {
   "team": 4410,
@@ -2331,7 +2417,12 @@
     "source": "https://ftcscout.org/teams/4410?season=2025"
    }
   ],
-  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. The title is the only statement found; it announces a release but grants nothing explicit, so ask the team before copying geometry. V3 is the Worlds robot, inferred from the branch name v3-pre-worlds; the branches v1-competition (2025-12-23) and V2 (2026-01-16) are older. The broken sensor and the far-zone speed problem were logged before V3. The repository's licence covers code only."
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. The title is the only statement found; it announces a release but grants nothing explicit, so ask the team before copying geometry. V3 is the Worlds robot, inferred from the branch name v3-pre-worlds; the branches v1-competition (2025-12-23) and V2 (2026-01-16) are older. The broken sensor and the far-zone speed problem were logged before V3. The repository's licence covers code only.",
+  "short": {
+   "drive": "mecanum",
+   "shooter": "flywheel, servo hood",
+   "aim": "turret"
+  }
  },
  {
   "team": 18603,
@@ -2487,7 +2578,12 @@
     "source": "https://ftcscout.org/teams/18603?season=2025"
    }
   ],
-  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. No reuse terms found anywhere, so ask the team before copying geometry. The listing title is only \"ORACLE 18603 V3\". Code facts come from the competition branch VF3LIX and its robot configuration oraclev3git.xml; the master branch is half finished. A commit of 2026-03-06 already says v3.1, so V3 ran from about the state championship on (inferred); the December to February results are earlier versions of ORACLE."
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. No reuse terms found anywhere, so ask the team before copying geometry. The listing title is only \"ORACLE 18603 V3\". Code facts come from the competition branch VF3LIX and its robot configuration oraclev3git.xml; the master branch is half finished. A commit of 2026-03-06 already says v3.1, so V3 ran from about the state championship on (inferred); the December to February results are earlier versions of ORACLE.",
+  "short": {
+   "drive": "mecanum",
+   "shooter": "flywheel, servo hood",
+   "aim": "turret"
+  }
  },
  {
   "team": 11444,
@@ -2599,7 +2695,12 @@
     "source": "https://ftcscout.org/teams/11444?season=2025"
    }
   ],
-  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. The title says \"Open Source\", the clearest title wording in the set, but no licence or conditions are named, so ask the team before copying geometry. No first-party design text, code or list of problems was found. In the 17-minute video the team explains each mechanism itself; a person should watch it, because only its description was read here. FUN calls the team the South Carolina winning alliance captain; FTCScout lists no award for that event."
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. The title says \"Open Source\", the clearest title wording in the set, but no licence or conditions are named, so ask the team before copying geometry. No first-party design text, code or list of problems was found. In the 17-minute video the team explains each mechanism itself; a person should watch it, because only its description was read here. FUN calls the team the South Carolina winning alliance captain; FTCScout lists no award for that event.",
+  "short": {
+   "drive": "not stated",
+   "shooter": "flywheel*",
+   "aim": "turret*"
+  }
  },
  {
   "team": 31663,
@@ -2726,7 +2827,12 @@
     "source": "https://ftcscout.org/teams/31663?season=2025"
    }
   ],
-  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. No reuse terms found anywhere, so ask the team before copying geometry. Two CAD documents: the first link is listed on CADBase both as \"League Tournament Robot ('25-26)\" and as \"Full Robot CAD ('25-26)\"; the second is the earlier \"Flint Meets\" version. No website, code, video or release post by the team was found, so the mechanism notes come only from a picture."
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. No reuse terms found anywhere, so ask the team before copying geometry. Two CAD documents: the first link is listed on CADBase both as \"League Tournament Robot ('25-26)\" and as \"Full Robot CAD ('25-26)\"; the second is the earlier \"Flint Meets\" version. No website, code, video or release post by the team was found, so the mechanism notes come only from a picture.",
+  "short": {
+   "drive": "not stated",
+   "shooter": "flywheel, hood*",
+   "aim": "turret*"
+  }
  },
  {
   "team": 23849,
@@ -2903,7 +3009,12 @@
     "source": "https://ftcscout.org/teams/23849?season=2025"
    }
   ],
-  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. No reuse terms found anywhere, so ask the team before copying geometry. The first link is V2, the second is the team's V1. Ownership: the plate on the CADBase picture reads 23849 (inferred), and CADBase tags the V1 listing with 23849. V1 ended about 2025-11-12, when its separate code repository stopped (inferred). Parts of the repository are leftovers from INTO THE DEEP; the facts here come from the live match program only."
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. No reuse terms found anywhere, so ask the team before copying geometry. The first link is V2, the second is the team's V1. Ownership: the plate on the CADBase picture reads 23849 (inferred), and CADBase tags the V1 listing with 23849. V1 ended about 2025-11-12, when its separate code repository stopped (inferred). Parts of the repository are leftovers from INTO THE DEEP; the facts here come from the live match program only.",
+  "short": {
+   "drive": "mecanum*",
+   "shooter": "flywheel, servo hood",
+   "aim": "turret"
+  }
  },
  {
   "team": 22105,
@@ -3009,7 +3120,12 @@
     "source": "https://ftcscout.org/teams/22105?season=2025"
    }
   ],
-  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. The title is the only statement found; it announces a release but grants nothing explicit, so ask the team before copying geometry. Ownership: the plate on the CADBase picture reads 22105 (inferred); two other teams share the name. The team wrote on 2024-09-12, about an earlier robot, that it would \"probably publicly release our CAD at some point\": https://www.chiefdelphi.com/t/470618/15 . No design text, code or video for this robot was found."
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. The title is the only statement found; it announces a release but grants nothing explicit, so ask the team before copying geometry. Ownership: the plate on the CADBase picture reads 22105 (inferred); two other teams share the name. The team wrote on 2024-09-12, about an earlier robot, that it would \"probably publicly release our CAD at some point\": https://www.chiefdelphi.com/t/470618/15 . No design text, code or video for this robot was found.",
+  "short": {
+   "drive": "not stated",
+   "shooter": "flywheel, hood*",
+   "aim": "turret*"
+  }
  },
  {
   "team": 30380,
@@ -3101,7 +3217,12 @@
   "disadvantages": [],
   "lessons": [],
   "performance": [],
-  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. The title is the only statement found; it announces a release but grants nothing explicit, so ask the team before copying geometry. Listed on CADBase on 2026-11-03 (calculated from the listing ID). The team's commit \"final v1!\" is dated 2026-12-23, and on 2026-12-25 it began a \"new robot\", so the V1 facts come from that one commit. FTCScout shows no scored BIOBUZZ event yet. The code licence does not cover the CAD."
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. The title is the only statement found; it announces a release but grants nothing explicit, so ask the team before copying geometry. Listed on CADBase on 2026-11-03 (calculated from the listing ID). The team's commit \"final v1!\" is dated 2026-12-23, and on 2026-12-25 it began a \"new robot\", so the V1 facts come from that one commit. FTCScout shows no scored BIOBUZZ event yet. The code licence does not cover the CAD.",
+  "short": {
+   "drive": "mecanum*",
+   "shooter": "flywheel, fixed hood",
+   "aim": "turret"
+  }
  },
  {
   "team": 18365,
@@ -3201,7 +3322,12 @@
     "source": "https://ftcscout.org/teams/18365?season=2026"
    }
   ],
-  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. No reuse terms found anywhere, so ask the team before copying geometry. The listing title is only \"18365 Biobuzz V1 Robot\". Listed on CADBase on 2026-10-06 (calculated from the listing ID). The only code is one test program from 2026-11-15, so it may describe a later state than the CAD. Which version played the two meets is not stated."
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. No reuse terms found anywhere, so ask the team before copying geometry. The listing title is only \"18365 Biobuzz V1 Robot\". Listed on CADBase on 2026-10-06 (calculated from the listing ID). The only code is one test program from 2026-11-15, so it may describe a later state than the CAD. Which version played the two meets is not stated.",
+  "short": {
+   "drive": "mecanum*",
+   "shooter": "flywheel",
+   "aim": "turret"
+  }
  },
  {
   "team": null,
@@ -3276,7 +3402,12 @@
   "disadvantages": [],
   "lessons": [],
   "performance": [],
-  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. No reuse terms found anywhere, so ask the team before copying geometry. This is one shooter mechanism, not a full robot. Owner not proven: CADBase's page data tags the listing with team 25070 (TALOS EduRobots, Ierapetra, Greece), but nothing by that team confirms it. \"Undershooter\" is also a general BIOBUZZ word for a shooter where the ball goes under the wheel."
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. No reuse terms found anywhere, so ask the team before copying geometry. This is one shooter mechanism, not a full robot. Owner not proven: CADBase's page data tags the listing with team 25070 (TALOS EduRobots, Ierapetra, Greece), but nothing by that team confirms it. \"Undershooter\" is also a general BIOBUZZ word for a shooter where the ball goes under the wheel.",
+  "short": {
+   "drive": "one mechanism only",
+   "shooter": "flywheel*",
+   "aim": "turret*"
+  }
  },
  {
   "team": null,
@@ -3351,7 +3482,12 @@
   "disadvantages": [],
   "lessons": [],
   "performance": [],
-  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. No reuse terms found anywhere, so ask the team before copying geometry. Owner unknown: the listing has no team number, the picture has no number plate, and about a dozen teams use the name Polaris. No first-party post was found. Listed on CADBase on 2026-11-03 (calculated from the listing ID)."
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. No reuse terms found anywhere, so ask the team before copying geometry. Owner unknown: the listing has no team number, the picture has no number plate, and about a dozen teams use the name Polaris. No first-party post was found. Listed on CADBase on 2026-11-03 (calculated from the listing ID).",
+  "short": {
+   "drive": "mecanum*",
+   "shooter": "flywheel*",
+   "aim": "turret*"
+  }
  },
  {
   "team": null,
@@ -3426,7 +3562,12 @@
   "disadvantages": [],
   "lessons": [],
   "performance": [],
-  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. Weakest form of statement: the title says \"Release\" and nothing more, and there is no known owner to ask. The name plate reads Crêpe and shows no team number. FTC 18711 is called O Crepe, but nothing links it to this CAD. Listed on CADBase on 2026-11-03 (calculated from the listing ID)."
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. Weakest form of statement: the title says \"Release\" and nothing more, and there is no known owner to ask. The name plate reads Crêpe and shows no team number. FTC 18711 is called O Crepe, but nothing links it to this CAD. Listed on CADBase on 2026-11-03 (calculated from the listing ID).",
+  "short": {
+   "drive": "mecanum*",
+   "shooter": "flywheel*",
+   "aim": "turret*"
+  }
  },
  {
   "team": null,
@@ -3501,6 +3642,11 @@
   "disadvantages": [],
   "lessons": [],
   "performance": [],
-  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. No reuse terms found anywhere, so ask the team before copying geometry. Owner unknown: \"Drizzy\" is a nickname, and the listing and picture show no team number. No first-party post was found. Listed on CADBase on 2026-10-07 (calculated from the listing ID)."
+  "notes": "CAD link copied from its CADBase listing and not opened here, because Onshape's terms bar automated access. No reuse terms found anywhere, so ask the team before copying geometry. Owner unknown: \"Drizzy\" is a nickname, and the listing and picture show no team number. No first-party post was found. Listed on CADBase on 2026-10-07 (calculated from the listing ID).",
+  "short": {
+   "drive": "mecanum*",
+   "shooter": "flywheel*",
+   "aim": "turret*"
+  }
  }
 ]

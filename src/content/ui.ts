@@ -201,6 +201,7 @@ export const UI = {
     compare: l("Put it next to", "Поставить рядом с", "Қатар қою"),
     whole: l("Taken apart", "В разобранном виде", "Бөлшектелген күйі"),
     together: l("Assembled", "В сборе", "Жинақталған күйі"),
+    sameTeam: l("Same team", "Та же команда", "Сол команда"),
     film: l("Position in the film", "Положение в ролике", "Роликтегі орын"),
     filmNote: l("Every part comes from the CAD. We chose the order so it is easy to follow.", "Все детали из CAD. Порядок мы выбрали так, чтобы за ним было легко следить.", "Барлық бөлшек CAD-тан алынған. Ретін бақылауға оңай етіп өзіміз таңдадық."),
   },

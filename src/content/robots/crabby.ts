@@ -82,7 +82,8 @@ export const crabby: Robot = {
   rights: {
     kind: "licence",
     name: l("CC BY 4.0", "CC BY 4.0", "CC BY 4.0"),
-    text: l("Free to use and change with credit to FTC 9384. We thinned the mesh for the web, named the finishes and coloured the cone.", "Можно использовать и менять с указанием FTC 9384. Мы облегчили сетку для веба, задали материалы и покрасили конус.", "FTC 9384 көрсетілсе, қолдануға және өзгертуге болады. Біз торды вебке жеңілдетіп, материалдарын беріп, конусты бояды."),
+    text: l("Free to use and change if the designer is named. We thinned the mesh for the web, sorted the parts into mechanisms, set them moving, chose the finishes and coloured the cone.", "Можно использовать и менять, если указан автор. Мы облегчили сетку для веба, разобрали детали по механизмам, добавили движение, задали материалы и покрасили конус.", "Авторы көрсетілсе, қолдануға және өзгертуге болады. Біз торды вебке жеңілдеттік, бөлшектерді механизмдерге бөлдік, қозғалыс қостық, материалдарын беріп, конусты боядық."),
+    credit: "Based on Crabby by Angelo Demetroulakos, licensed under CC BY 4.0. Source: https://github.com/AloeVeraZ/FTC9384-2023-Robot-Crabby. Changes: mesh simplified for the web, parts grouped and animated, finishes chosen, cone coloured.",
     url: "https://creativecommons.org/licenses/by/4.0/",
   },
   shows: { mecanum: ["drivetrain"] },

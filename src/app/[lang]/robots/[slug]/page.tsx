@@ -48,6 +48,11 @@ export default async function Page({ params }: Props) {
   const shot = (name: string) => facts.shots[name];
   // Close-ups hang in pairs. The view from behind shows the whole robot and closes the section.
   const photos = (r.gallery ?? []).filter((g) => shot(g.shot));
+  // First the other robots of the same team, where one design turns into the next, then robots built for the same game.
+  const sameTeam = (x: typeof r) => x.teams.some((t) => t.number !== null && r.teams.some((o) => o.number === t.number));
+  const near = ROBOTS.filter((x) => x.slug !== slug)
+    .sort((a, b) => Number(sameTeam(b)) - Number(sameTeam(a)) || Number(b.season === r.season) - Number(a.season === r.season))
+    .slice(0, 5);
   const prints = photos.filter((g) => g.shot !== "rear"), rear = photos.find((g) => g.shot === "rear");
   return (
     <>
@@ -157,6 +162,11 @@ export default async function Page({ params }: Props) {
             <p>
               <b style={{ fontWeight: 500 }}>{r.rights.name[lang]}.</b> {r.rights.text[lang]}
             </p>
+            {r.rights.credit && (
+              <p className="t-sm fg-2" lang="en" style={{ overflowWrap: "anywhere" }}>
+                {r.rights.credit}
+              </p>
+            )}
             <p className={arch.meta} style={{ fontSize: "var(--t-sm)" }}>
               {r.sources.cad.url && (
                 <a className="lk" href={r.sources.cad.url} target="_blank" rel="noreferrer">
@@ -177,10 +187,10 @@ export default async function Page({ params }: Props) {
         <div className={arch.row}>
           <h2 className="t-md">{ui.robot.compare}</h2>
           <div className={arch.next}>
-            {ROBOTS.filter((x) => x.slug !== slug).map((x) => (
+            {near.map((x) => (
               <Link key={x.slug} href={pairHref(lang, "robots", slug, x.slug)}>
                 <span className="t-md">{x.name}</span>
-                <span className="t-sm fg-3">{x.thesis[lang]}</span>
+                <span className="t-sm fg-3">{sameTeam(x) ? `${ui.robot.sameTeam}, ${SEASON[x.season].name}` : x.thesis[lang]}</span>
               </Link>
             ))}
           </div>

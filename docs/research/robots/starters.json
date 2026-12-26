@@ -141,7 +141,12 @@
       }
     ],
     "performance": [],
-    "notes": "CAN SCORE: POLLEN into the HIVE, and it can empty a FLOWER. NOT CLAIMED: NECTAR, or placing anything through the top of a FLOWER. REUSE: the resource page, the store policies page (https://www.gobilda.com/policies), the 37-page build guide and the footer state no terms for the CAD; the footer reads \"© 2026 Base 10 Assets, LLC\". Ask goBILDA before republishing a converted model. PRICE seen 2026-12-25: FTC Starter Kit 3200-4008-2627 $899.99, shown at $674.99 for FTC teams; upgrade pack 3200-0101-2627 $249.99; REV Control Hub sold separately; the mecanum version also needs the $699.99 Strafer kit and two $6.99 mounts. The server did not report a size for the 3200-2627-0004 ZIP. Publication dates are the file dates sent by the server. A Sketchfab viewer copy (https://sketchfab.com/3d-models/3200-2627-0003-starter-bot-9882bdfea2874ff0b726a54a335e9858, 2026-09-14) is view-only and has no licence set."
+    "notes": "CAN SCORE: POLLEN into the HIVE, and it can empty a FLOWER. NOT CLAIMED: NECTAR, or placing anything through the top of a FLOWER. REUSE: the resource page, the store policies page (https://www.gobilda.com/policies), the 37-page build guide and the footer state no terms for the CAD; the footer reads \"© 2026 Base 10 Assets, LLC\". Ask goBILDA before republishing a converted model. PRICE seen 2026-12-25: FTC Starter Kit 3200-4008-2627 $899.99, shown at $674.99 for FTC teams; upgrade pack 3200-0101-2627 $249.99; REV Control Hub sold separately; the mecanum version also needs the $699.99 Strafer kit and two $6.99 mounts. The server did not report a size for the 3200-2627-0004 ZIP. Publication dates are the file dates sent by the server. A Sketchfab viewer copy (https://sketchfab.com/3d-models/3200-2627-0003-starter-bot-9882bdfea2874ff0b726a54a335e9858, 2026-09-14) is view-only and has no licence set.",
+    "short": {
+      "drive": "tank",
+      "shooter": "flywheel, fixed hood",
+      "aim": "not stated"
+    }
   },
   {
     "team": null,
@@ -288,7 +293,12 @@
       }
     ],
     "performance": [],
-    "notes": "CAN SCORE: POLLEN into the HIVE, and it can comb POLLEN out of a FLOWER. NOT CLAIMED: NECTAR, or scoring through the top of the FLOWER. REUSE: no terms were found in the 126-page build guide or on the docs, kit and store pages; ask REV before republishing a converted model. The CAD of the full robot is an Onshape link only (recorded, not opened). The live docs page returned 404 to automated reading on 2026-12-25, so the docs text comes from the Wayback copy of 2026-09-25. PRICE seen 2026-12-25: FTC Starter Kit V3.1 REV-45-3529 $695.00; DUO Control Bundle REV-35-2709 $650.00; the 2 mm polycarbonate sheet REV-41-7537 is extra."
+    "notes": "CAN SCORE: POLLEN into the HIVE, and it can comb POLLEN out of a FLOWER. NOT CLAIMED: NECTAR, or scoring through the top of the FLOWER. REUSE: no terms were found in the 126-page build guide or on the docs, kit and store pages; ask REV before republishing a converted model. The CAD of the full robot is an Onshape link only (recorded, not opened). The live docs page returned 404 to automated reading on 2026-12-25, so the docs text comes from the Wayback copy of 2026-09-25. PRICE seen 2026-12-25: FTC Starter Kit V3.1 REV-45-3529 $695.00; DUO Control Bundle REV-35-2709 $650.00; the 2 mm polycarbonate sheet REV-41-7537 is extra.",
+    "short": {
+      "drive": "tank",
+      "shooter": "flywheel",
+      "aim": "not stated"
+    }
   },
   {
     "team": null,
@@ -467,7 +477,12 @@
       }
     ],
     "performance": [],
-    "notes": "Terms are site-wide, not specific to the CAD: other copying, distribution or display is \"strictly prohibited, unless authorized by AndyMark Inc\". Showing a converted model on a public site therefore needs AndyMark's permission; linking is fine. Price seen 2026-12-25: am-5832 $569.00 with battery, $525.00 without; control system extra; the matching Core Kit am-5000a is $599.00. The manual cover wrongly names the 2025-2026 DECODE season."
+    "notes": "Terms are site-wide, not specific to the CAD: other copying, distribution or display is \"strictly prohibited, unless authorized by AndyMark Inc\". Showing a converted model on a public site therefore needs AndyMark's permission; linking is fine. Price seen 2026-12-25: am-5832 $569.00 with battery, $525.00 without; control system extra; the matching Core Kit am-5000a is $599.00. The manual cover wrongly names the 2025-2026 DECODE season.",
+    "short": {
+      "drive": "tank",
+      "shooter": "catapult",
+      "aim": "whole robot"
+    }
   },
   {
     "team": null,
@@ -570,7 +585,12 @@
     ],
     "lessons": [],
     "performance": [],
-    "notes": "BLOCKER: every Studica page answered 403 to automated reading and has no Wayback copy, so nothing here was read first-hand. All facts are marked inferred because they come from search-engine extracts. A person should open the page and record the ZIP link, its size and any terms. The company country is left empty because no page could be read to confirm it. Price in the extract, 2026-12-25: kit $899.00, upgrade $249.00, REV Control Hub not included."
+    "notes": "BLOCKER: every Studica page answered 403 to automated reading and has no Wayback copy, so nothing here was read first-hand. All facts are marked inferred because they come from search-engine extracts. A person should open the page and record the ZIP link, its size and any terms. The company country is left empty because no page could be read to confirm it. Price in the extract, 2026-12-25: kit $899.00, upgrade $249.00, REV Control Hub not included.",
+    "short": {
+      "drive": "not stated",
+      "shooter": "flywheel, hood*",
+      "aim": "not stated"
+    }
   },
   {
     "team": null,
@@ -681,7 +701,8 @@
       }
     ],
     "performance": [],
-    "notes": "MERGE with the Everybot record in threads.json; this one only answers the licence question. RESULT: no named licence and no terms for the CAD anywhere official. The hub (118everybot.org) and its FAQ carry only a copyright line. The docs repository has no licence file, holds no STEP, STP or ZIP files, was last pushed 2025-10-24 and covers DECODE and INTO THE DEEP only. The public Drive folder holds 14 documents and sheets, no STEP and no licence wording. The nearest thing to permission is post 21 of the official thread, which invites teams to modify and improve the design; it says nothing about republishing the files. The BSD-3-Clause-Clear licence sits on the code repository only and does not cover the CAD. The DECODE 2025-26 Everybot is at https://cad.onshape.com/documents/6b009ac2fe8cd5493a91dc53/w/6d6954e67072f79309813086/e/4c713f6d2f44a330e30b2a79 . Onshape links recorded, not opened."
+    "notes": "MERGE with the Everybot record in threads.json; this one only answers the licence question. RESULT: no named licence and no terms for the CAD anywhere official. The hub (118everybot.org) and its FAQ carry only a copyright line. The docs repository has no licence file, holds no STEP, STP or ZIP files, was last pushed 2025-10-24 and covers DECODE and INTO THE DEEP only. The public Drive folder holds 14 documents and sheets, no STEP and no licence wording. The nearest thing to permission is post 21 of the official thread, which invites teams to modify and improve the design; it says nothing about republishing the files. The BSD-3-Clause-Clear licence sits on the code repository only and does not cover the CAD. The DECODE 2025-26 Everybot is at https://cad.onshape.com/documents/6b009ac2fe8cd5493a91dc53/w/6d6954e67072f79309813086/e/4c713f6d2f44a330e30b2a79 . Onshape links recorded, not opened.",
+    "sameAs": "2026-2027 FTC Everybot"
   },
   {
     "team": 25153,
@@ -803,7 +824,8 @@
       }
     ],
     "performance": [],
-    "notes": "MERGE with the Kaboom record in threads.json. WHERE IS THE FILE: only an Onshape document (recorded, not opened); there is no STEP download on the site. TERMS: contradictory. The menu says \"STARTERBOT · OPEN SOURCE\", the resources page calls it an \"open-source robot project with full CAD and Java code\", and the portfolio says teams may manufacture, modify and improve the design. But no licence is named anywhere and every page footer says \"All rights reserved.\" Building and changing it is clearly invited; republishing the model is not covered, so ask first. The portfolio says it was developed with a company, NFR Products, so ask both. The code repository is BSD-3-Clause-Clear, which covers the code only; it sits under a personal-name account, so its address is left out. The portfolio also says an AI tool supported its writing and visuals."
+    "notes": "MERGE with the Kaboom record in threads.json. WHERE IS THE FILE: only an Onshape document (recorded, not opened); there is no STEP download on the site. TERMS: contradictory. The menu says \"STARTERBOT · OPEN SOURCE\", the resources page calls it an \"open-source robot project with full CAD and Java code\", and the portfolio says teams may manufacture, modify and improve the design. But no licence is named anywhere and every page footer says \"All rights reserved.\" Building and changing it is clearly invited; republishing the model is not covered, so ask first. The portfolio says it was developed with a company, NFR Products, so ask both. The code repository is BSD-3-Clause-Clear, which covers the code only; it sits under a personal-name account, so its address is left out. The portfolio also says an AI tool supported its writing and visuals.",
+    "sameAs": "Kaboom (BIOBUZZ starter bot)"
   },
   {
     "team": 9384,
@@ -1040,7 +1062,13 @@
         "source": "https://ftcscout.org/teams/9384?season=2022"
       }
     ],
-    "notes": "The cleanest licence of all robots in this file: CC BY 4.0 allows showing, converting and changing the model, also commercially, if credit is given. CONDITION from ATTRIBUTION.md: use its recommended credit line, link the repository and say what you changed. The line names a person, so it is not repeated here; copy it from the repository. The model also contains vendor parts; the sister repository for EggWUUUHH says such parts are not covered by the licence, and this one is silent about it. The files use Git LFS; sizes are from the LFS pointers. First published on GrabCAD in 2024 (needs an account there; its terms were not checked); the GitHub copy dates from 2026-08-02. Small contradiction: the README speaks of custom CNC plates, the design history of C-channels."
+    "notes": "The cleanest licence of all robots in this file: CC BY 4.0 allows showing, converting and changing the model, also commercially, if credit is given. CONDITION from ATTRIBUTION.md: use its recommended credit line, link the repository and say what you changed. The line names a person, so it is not repeated here; copy it from the repository. The model also contains vendor parts; the sister repository for EggWUUUHH says such parts are not covered by the licence, and this one is silent about it. The files use Git LFS; sizes are from the LFS pointers. First published on GrabCAD in 2024 (needs an account there; its terms were not checked); the GitHub copy dates from 2026-08-02. Small contradiction: the README speaks of custom CNC plates, the design history of C-channels.",
+    "short": {
+      "drive": "mecanum",
+      "shooter": "none: lifts and places",
+      "aim": "turret"
+    },
+    "model": "crabby-9384"
   },
   {
     "team": 9384,
@@ -1249,7 +1277,12 @@
         "source": "https://ftcscout.org/teams/9384?season=2023"
       }
     ],
-    "notes": "Extra record, not on the request list: same team and licence as Crabby. The file the README calls the complete robot (Main v18) is only 6.9 MB while the chassis alone is 201.9 MB, so check whether it really holds everything. Sizes are from the Git LFS pointers; nothing was downloaded. CC BY 4.0 allows reuse and changes if credit is given; the exact credit line is in ATTRIBUTION.md and names a person, so copy it from there. The same file says that vendor parts and trademarks inside the models are not covered."
+    "notes": "Extra record, not on the request list: same team and licence as Crabby. The file the README calls the complete robot (Main v18) is only 6.9 MB while the chassis alone is 201.9 MB, so check whether it really holds everything. Sizes are from the Git LFS pointers; nothing was downloaded. CC BY 4.0 allows reuse and changes if credit is given; the exact credit line is in ATTRIBUTION.md and names a person, so copy it from there. The same file says that vendor parts and trademarks inside the models are not covered.",
+    "short": {
+      "drive": "mecanum",
+      "shooter": "none: lifts and places",
+      "aim": "not needed"
+    }
   },
   {
     "team": null,
@@ -1368,7 +1401,12 @@
       }
     ],
     "performance": [],
-    "notes": "Extra record, not on the request list. It is the only complete BIOBUZZ robot found in this search with a named open licence. BLOCKER: the STEP (about 307 MB) needs a free account and accepting the licence, so a person has to download it. CONDITIONS: credit Offset Robotics with a link, no commercial use, and a changed version must keep the same licence. The company says school programmes and teams with sponsors count as non-commercial. Its name and logo are trademarks and are not covered. Never driven in a match."
+    "notes": "Extra record, not on the request list. It is the only complete BIOBUZZ robot found in this search with a named open licence. BLOCKER: the STEP (about 307 MB) needs a free account and accepting the licence, so a person has to download it. CONDITIONS: credit Offset Robotics with a link, no commercial use, and a changed version must keep the same licence. The company says school programmes and teams with sponsors count as non-commercial. Its name and logo are trademarks and are not covered. Never driven in a match.",
+    "short": {
+      "drive": "mecanum",
+      "shooter": "flywheel, servo hood",
+      "aim": "turret"
+    }
   },
   {
     "team": null,
@@ -1466,7 +1504,12 @@
     ],
     "lessons": [],
     "performance": [],
-    "notes": "Extra record, not on the request list. The page also announces a BIOBUZZ early starter bot, but on 2026-12-25 its button led to the DECODE model. The maker does not say which FTC team, if any, is behind it. BLOCKER: MakerWorld refuses automated reading (403), so the licence shown there is unknown; a person should open the page and copy it."
+    "notes": "Extra record, not on the request list. The page also announces a BIOBUZZ early starter bot, but on 2026-12-25 its button led to the DECODE model. The maker does not say which FTC team, if any, is behind it. BLOCKER: MakerWorld refuses automated reading (403), so the licence shown there is unknown; a person should open the page and copy it.",
+    "short": {
+      "drive": "not stated",
+      "shooter": "not stated",
+      "aim": "not stated"
+    }
   },
   {
     "team": 27628,
@@ -1645,7 +1688,12 @@
         "source": "https://ftcscout.org/teams/27628?season=2025"
       }
     ],
-    "notes": "ALPHA was taken from the public design of team 23070 (see the BaseBot record), a good example of open CAD being reused. No CAD of their own was found. REUSE: the site footer is only a copyright line (© 2026 Beargineers) and no terms are given for the portfolio, so link to it instead of copying pictures. BearPlatform, their Kotlin robot library, is MIT licensed; that covers code only. The portfolio names students, left out here."
+    "notes": "ALPHA was taken from the public design of team 23070 (see the BaseBot record), a good example of open CAD being reused. No CAD of their own was found. REUSE: the site footer is only a copyright line (© 2026 Beargineers) and no terms are given for the portfolio, so link to it instead of copying pictures. BearPlatform, their Kotlin robot library, is MIT licensed; that covers code only. The portfolio names students, left out here.",
+    "short": {
+      "drive": "not stated",
+      "shooter": "flywheel",
+      "aim": "turret on the third version"
+    }
   },
   {
     "team": 27628,
@@ -1772,7 +1820,12 @@
       }
     ],
     "performance": [],
-    "notes": "Design-stage robot: the settings file says pod positions and flywheel gains are not known until Winnie is built. First official event planned: Qualifier Zeist, 2027-01-16. The most useful idea here is two shooters, one per ball type, instead of a turret. The CAD and the write-up it cites (How Robot A2 Works) were not found in public. REUSE: the README says the team's code is MIT licensed and FIRST's SDK code is under FIRST's licence; that says nothing about the CAD."
+    "notes": "Design-stage robot: the settings file says pod positions and flywheel gains are not known until Winnie is built. First official event planned: Qualifier Zeist, 2027-01-16. The most useful idea here is two shooters, one per ball type, instead of a turret. The CAD and the write-up it cites (How Robot A2 Works) were not found in public. REUSE: the README says the team's code is MIT licensed and FIRST's SDK code is under FIRST's licence; that says nothing about the CAD.",
+    "short": {
+      "drive": "mecanum",
+      "shooter": "two flywheels, one per ball type",
+      "aim": "whole robot"
+    }
   },
   {
     "team": 13684,
@@ -1967,7 +2020,12 @@
         "source": "https://www.infinitytechrobotics.com/wp-content/uploads/2025-26-Decode-Team-Portfolio-Worlds-1.pdf"
       }
     ],
-    "notes": "Middle school team. The best numbers-based portfolio in this file. No CAD was found and the site gives no reuse terms, so link to the PDF instead of copying it. The accuracy figures are the team's own counts from match video, not official data; the portfolio text also speaks of 46% better accuracy, which matches the step from 45% to 91% in percentage points. The formula gives 2653 RPM at 72 in, while another page of the same portfolio says 2625, so treat the values as approximate. In BIOBUZZ 2026-27 the same team won three early events (https://ftcscout.org/teams/13684?season=2026), but no description of that robot was found. The PDF names students, left out here."
+    "notes": "Middle school team. The best numbers-based portfolio in this file. No CAD was found and the site gives no reuse terms, so link to the PDF instead of copying it. The accuracy figures are the team's own counts from match video, not official data; the portfolio text also speaks of 46% better accuracy, which matches the step from 45% to 91% in percentage points. The formula gives 2653 RPM at 72 in, while another page of the same portfolio says 2625, so treat the values as approximate. In BIOBUZZ 2026-27 the same team won three early events (https://ftcscout.org/teams/13684?season=2026), but no description of that robot was found. The PDF names students, left out here.",
+    "short": {
+      "drive": "not stated",
+      "shooter": "flywheel, adjustable hood",
+      "aim": "turret"
+    }
   },
   {
     "team": 18535,
@@ -2144,7 +2202,12 @@
         "source": "https://ftcscout.org/teams/18535?season=2025"
       }
     ],
-    "notes": "The braking method, called Black Ice, was added to the Pedro Pathing library and is used by other teams. The team reports about $2,000 from five sponsors. Shared as a public Google Slides link with no reuse terms; no CAD was found. The slide text was read through the text export, so pictures were not checked. The portfolio names students, left out here. No BIOBUZZ results were found by 2026-12-25."
+    "notes": "The braking method, called Black Ice, was added to the Pedro Pathing library and is used by other teams. The team reports about $2,000 from five sponsors. Shared as a public Google Slides link with no reuse terms; no CAD was found. The slide text was read through the text export, so pictures were not checked. The portfolio names students, left out here. No BIOBUZZ results were found by 2026-12-25.",
+    "short": {
+      "drive": "not stated",
+      "shooter": "flywheel",
+      "aim": "whole robot"
+    }
   },
   {
     "team": 16409,
@@ -2254,7 +2317,12 @@
         "source": "https://ftcscout.org/teams/16409?season=2025"
       }
     ],
-    "notes": "Short first-party description only: no failures, numbers or CAD are published. The page footer reads Copyright © FTC Team Orange and gives no reuse terms."
+    "notes": "Short first-party description only: no failures, numbers or CAD are published. The page footer reads Copyright © FTC Team Orange and gives no reuse terms.",
+    "short": {
+      "drive": "not stated",
+      "shooter": "flywheel, fixed hood",
+      "aim": "not stated"
+    }
   },
   {
     "team": 16409,
@@ -2358,7 +2426,12 @@
         "source": "https://ftcscout.org/teams/16409?season=2026"
       }
     ],
-    "notes": "The results are for the team; the page does not say whether Aperoei or a later robot played in November. No CAD published. The page footer reads Copyright © FTC Team Orange and gives no reuse terms. The page has a reveal video, which was not watched."
+    "notes": "The results are for the team; the page does not say whether Aperoei or a later robot played in November. No CAD published. The page footer reads Copyright © FTC Team Orange and gives no reuse terms. The page has a reveal video, which was not watched.",
+    "short": {
+      "drive": "not stated",
+      "shooter": "flywheel",
+      "aim": "not stated"
+    }
   },
   {
     "team": 37152,
@@ -2470,7 +2543,12 @@
       }
     ],
     "performance": [],
-    "notes": "Rookie team; no official event results by 2026-12-25. ODD: the CAD holds two Control Hubs, but the rules allow one plus an Expansion Hub. ODD: the parts list shows bare 6000 RPM motors and 20-tooth pulleys on the drive. Without a further reduction a 96 mm wheel would run at about 30 m/s (calculated), so the real gear ratio must be somewhere else; do not copy this drive without asking. REUSE: the repository licence is BSD-3-Clause-Clear from the FIRST SDK and covers code; nothing is said about the CAD. Onshape link recorded, not opened."
+    "notes": "Rookie team; no official event results by 2026-12-25. ODD: the CAD holds two Control Hubs, but the rules allow one plus an Expansion Hub. ODD: the parts list shows bare 6000 RPM motors and 20-tooth pulleys on the drive. Without a further reduction a 96 mm wheel would run at about 30 m/s (calculated), so the real gear ratio must be somewhere else; do not copy this drive without asking. REUSE: the repository licence is BSD-3-Clause-Clear from the FIRST SDK and covers code; nothing is said about the CAD. Onshape link recorded, not opened.",
+    "short": {
+      "drive": "mecanum",
+      "shooter": "flywheel, adjustable hood",
+      "aim": "turret"
+    }
   },
   {
     "team": 17860,
@@ -2619,7 +2697,12 @@
         "source": "https://ftcscout.org/teams/17860?season=2026"
       }
     ],
-    "notes": "Best real-world record here of turret trouble and how it was tracked down. All facts come from comments in the team's code; there is no written robot description and no CAD in public. Branch names show that an AI assistant helped write the code; the measured values are from the team's own robot logs. Several constants are still marked as to be measured. REUSE: BSD-3-Clause-Clear from the FIRST SDK covers the code. In DECODE 2025-26 the team won the Design Award at the South-East League Tournament (https://ftcscout.org/teams/17860?season=2025)."
+    "notes": "Best real-world record here of turret trouble and how it was tracked down. All facts come from comments in the team's code; there is no written robot description and no CAD in public. Branch names show that an AI assistant helped write the code; the measured values are from the team's own robot logs. Several constants are still marked as to be measured. REUSE: BSD-3-Clause-Clear from the FIRST SDK covers the code. In DECODE 2025-26 the team won the Design Award at the South-East League Tournament (https://ftcscout.org/teams/17860?season=2025).",
+    "short": {
+      "drive": "tank",
+      "shooter": "flywheel",
+      "aim": "turret"
+    }
   },
   {
     "team": 32314,
@@ -2764,7 +2847,12 @@
         "source": "https://ftcscout.org/teams/32314?season=2025"
       }
     ],
-    "notes": "Two-flywheel robot, not a dual turret. The base design is goBILDA's Robot in 3 Days; the team notes that it was not built in three days for them. Money: about $5,000 to start (field, two kits, hardware) and about $1,000 a year after that. No CAD of their own and no reuse terms. The portfolio says AI tools helped with writing and layout. It names students, left out here."
+    "notes": "Two-flywheel robot, not a dual turret. The base design is goBILDA's Robot in 3 Days; the team notes that it was not built in three days for them. Money: about $5,000 to start (field, two kits, hardware) and about $1,000 a year after that. No CAD of their own and no reuse terms. The portfolio says AI tools helped with writing and layout. It names students, left out here.",
+    "short": {
+      "drive": "mecanum",
+      "shooter": "two flywheels, one per lane",
+      "aim": "whole robot"
+    }
   },
   {
     "team": 23070,
@@ -2941,7 +3029,12 @@
         "source": "https://ftcscout.org/teams/23070?season=2025"
       }
     ],
-    "notes": "The third CAD link is the older INTO THE DEEP BaseBot 2025, the only one offered as a STEP file. REUSE: the site says \"open-sourcing\", but names no licence for the CAD, the parts list or the code, so ask before republishing a model. Joint project with FRC team 10131. The event result is for the team; which robot it used is not stated. Onshape links recorded, not opened; the STEP was not downloaded."
+    "notes": "The third CAD link is the older INTO THE DEEP BaseBot 2025, the only one offered as a STEP file. REUSE: the site says \"open-sourcing\", but names no licence for the CAD, the parts list or the code, so ask before republishing a model. Joint project with FRC team 10131. The event result is for the team; which robot it used is not stated. Onshape links recorded, not opened; the STEP was not downloaded.",
+    "short": {
+      "drive": "mecanum",
+      "shooter": "flywheel",
+      "aim": "not stated"
+    }
   },
   {
     "team": 3216,
@@ -3074,7 +3167,12 @@
         "source": "https://ftcscout.org/teams/3216?season=2025"
       }
     ],
-    "notes": "Strong results, short text: the post is a feature list and offers to answer questions, so mechanism details must be read from the CAD by a person. The team calls it \"the official CAD release\" but gives no reuse terms. Onshape link recorded, not opened."
+    "notes": "Strong results, short text: the post is a feature list and offers to answer questions, so mechanism details must be read from the CAD by a person. The team calls it \"the official CAD release\" but gives no reuse terms. Onshape link recorded, not opened.",
+    "short": {
+      "drive": "not stated",
+      "shooter": "not stated",
+      "aim": "turret"
+    }
   },
   {
     "team": 30501,
@@ -3205,7 +3303,12 @@
         "source": "https://ftcscout.org/teams/30501?season=2025"
       }
     ],
-    "notes": "Rookie team with an advanced spindexer and turret but few wins, a useful reminder that a complex robot does not win by itself. The thread has one post with two links and no description, so all facts come from comments and constants in the code. The code address is a personal account, so the thread is cited instead. REUSE: no terms for the CAD; the BSD-3-Clause-Clear licence in the repository comes with the FIRST SDK. Onshape link recorded, not opened."
+    "notes": "Rookie team with an advanced spindexer and turret but few wins, a useful reminder that a complex robot does not win by itself. The thread has one post with two links and no description, so all facts come from comments and constants in the code. The code address is a personal account, so the thread is cited instead. REUSE: no terms for the CAD; the BSD-3-Clause-Clear licence in the repository comes with the FIRST SDK. Onshape link recorded, not opened.",
+    "short": {
+      "drive": "mecanum",
+      "shooter": "flywheel, servo hood",
+      "aim": "turret"
+    }
   },
   {
     "team": 5214,
@@ -3353,7 +3456,12 @@
         "source": "https://ftcscout.org/teams/5214?season=2025"
       }
     ],
-    "notes": "The best public example here of a DECODE catapult. REUSE: the README says \"a credit back to this repo is appreciated\"; the licence file is BSD-3-Clause-Clear from the FIRST SDK. Both are about code. No CAD or drawings were found. The README names its author, left out here."
+    "notes": "The best public example here of a DECODE catapult. REUSE: the README says \"a credit back to this repo is appreciated\"; the licence file is BSD-3-Clause-Clear from the FIRST SDK. Both are about code. No CAD or drawings were found. The README names its author, left out here.",
+    "short": {
+      "drive": "mecanum",
+      "shooter": "catapult",
+      "aim": "whole robot"
+    }
   },
   {
     "team": 17870,
@@ -3490,7 +3598,12 @@
         "source": "https://ftcscout.org/teams/17870?season=2025"
       }
     ],
-    "notes": "Treat this as an idea source, not as a proven robot: the README describes a draft with placeholder numbers, and nothing shows that air-sorting worked in a match. The robot page on the team site said that photos are coming soon. REUSE: the site footer says All Rights Reserved; the BSD-3-Clause-Clear licence in the repository comes with the FIRST SDK and covers code. No CAD found."
+    "notes": "Treat this as an idea source, not as a proven robot: the README describes a draft with placeholder numbers, and nothing shows that air-sorting worked in a match. The robot page on the team site said that photos are coming soon. REUSE: the site footer says All Rights Reserved; the BSD-3-Clause-Clear licence in the repository comes with the FIRST SDK and covers code. No CAD found.",
+    "short": {
+      "drive": "swerve",
+      "shooter": "two flywheels, servo hood",
+      "aim": "whole robot"
+    }
   },
   {
     "team": 28659,
@@ -3637,7 +3750,12 @@
         "source": "https://ftcscout.org/teams/28659?season=2025"
       }
     ],
-    "notes": "Girls' team and a good low-budget example from Central Asia. Money in the portfolio: 500,000 tenge from the school and 1,100,000 tenge private; 369,898 tenge for a 3D printer and 495,500 tenge for materials and parts. The portfolio shows CAD pictures, but no CAD file was found and no reuse terms are given, so link to it only. The date is taken from the file name. Names are left out here."
+    "notes": "Girls' team and a good low-budget example from Central Asia. Money in the portfolio: 500,000 tenge from the school and 1,100,000 tenge private; 369,898 tenge for a 3D printer and 495,500 tenge for materials and parts. The portfolio shows CAD pictures, but no CAD file was found and no reuse terms are given, so link to it only. The date is taken from the file name. Names are left out here.",
+    "short": {
+      "drive": "mecanum",
+      "shooter": "flywheel",
+      "aim": "not stated"
+    }
   },
   {
     "team": 24935,
@@ -3764,6 +3882,11 @@
         "source": "https://ftcscout.org/teams/24935?season=2025"
       }
     ],
-    "notes": "Team from Almaty. Mostly an outreach portfolio; the robot part is short and lists no failures. No CAD file and no reuse terms, so link to it only. The PDF was created on 2025-12-12. Names are left out here."
+    "notes": "Team from Almaty. Mostly an outreach portfolio; the robot part is short and lists no failures. No CAD file and no reuse terms, so link to it only. The PDF was created on 2025-12-12. Names are left out here.",
+    "short": {
+      "drive": "mecanum",
+      "shooter": "two-motor shooter",
+      "aim": "not stated"
+    }
   }
 ]

@@ -130,15 +130,23 @@ def film(kind, count, w, h, samples):
     s = shots["front"]
     ease = lambda f: f * f * (3 - 2 * f)
     if kind == "assembly":
-        # Fit every frame, then smooth, so the camera closes in only as fast as the robot does.
-        far, plan = shots["exploded"], []
-        for i in range(count):
-            f = i / (count - 1)
+        # Fit the robot at 97 moments, then smooth, so the camera closes in only as fast as the robot does.
+        # Every frame lies on that one path, however many there are: a film can get frames in between later.
+        far, keys, plan = shots["exploded"], 97, []
+        for i in range(keys):
+            f = i / (keys - 1)
             pose({}, along=f)
             view = {"az": far["az"] + (s["az"] - far["az"]) * ease(f), "el": far["el"] + (s["el"] - far["el"]) * ease(f)}
             plan.append((view, *fit(view, corners(), fov, w / h)))
         near = lambda i, n: plan[max(0, i - n):i + n + 1]
         plan = [(v, sum((p[1] for p in near(i, 8)), Vector()) / len(near(i, 8)), sum(p[2] for p in near(i, 8)) / len(near(i, 8)) * 1.1) for i, (v, *_) in enumerate(plan)]
+
+        def between(i):
+            x = i / (count - 1) * (keys - 1)
+            a = min(int(x), keys - 2)
+            (v0, m0, d0), (v1, m1, d1), t = plan[a], plan[a + 1], x - a
+            return {k: v0[k] + (v1[k] - v0[k]) * t for k in v0}, m0.lerp(m1, t), d0 + (d1 - d0) * t
+        plan = [between(i) for i in range(count)]
     else:
         pose({"explode": 0})
         r = max(math.hypot(p.x, p.y) for p in corners())

@@ -11,7 +11,7 @@ export const GROUP: Record<GroupId, L> = {
   drivetrain: l("Drivetrain", "Шасси", "Жүріс бөлігі"),
   intake: l("Intake", "Захват", "Жинағыш"),
   arm: l("FLOWER arm", "Рычаг для FLOWER", "FLOWER иінтірегі"),
-  flap: l("Front flap", "Передняя заслонка", "Алдыңғы қақпақ"),
+  flap: l("Front bar", "Передняя планка", "Алдыңғы тақта"),
   sorting: l("Sorting", "Сортировка", "Сұрыптау"),
   feed: l("Storage and feed", "Хранение и подача", "Сақтау және беру"),
   turret: l("Turret", "Турель", "Турель"),

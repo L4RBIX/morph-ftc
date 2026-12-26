@@ -174,7 +174,13 @@
         "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/7"
       }
     ],
-    "notes": "Two separate CAD documents. The 2026-11-06 test robot is shared with sister team 12527 and carries the clearest permission found in this whole batch (take a mechanism and adapt it). The full robot is called open source only inside the poster image of post 5; the post text calls it a reference or inspiration, and no named licence is given, so reposting the files is not explicitly covered. The public code repository only has the default FIRST SDK licence, which does not cover CAD. The code is newer than the CAD release, so details may differ. Label contradiction: the team writes 'event OPR 126.02', while its own FTCScout screenshot shows the column as npOPR 126.03. The repository address contains what looks like a personal name, so this record cites the announcement post instead. The team writes its name as FatDragon."
+    "notes": "Two separate CAD documents. The 2026-11-06 test robot is shared with sister team 12527 and carries the clearest permission found in this whole batch (take a mechanism and adapt it). The full robot is called open source only inside the poster image of post 5; the post text calls it a reference or inspiration, and no named licence is given, so reposting the files is not explicitly covered. The public code repository only has the default FIRST SDK licence, which does not cover CAD. The code is newer than the CAD release, so details may differ. Label contradiction: the team writes 'event OPR 126.02', while its own FTCScout screenshot shows the column as npOPR 126.03. The repository address contains what looks like a personal name, so this record cites the announcement post instead. The team writes its name as FatDragon.",
+    "short": {
+      "drive": "mecanum",
+      "shooter": "flywheel, servo hood",
+      "aim": "whole robot"
+    },
+    "model": "overturn-16095"
   },
   {
     "team": 12527,
@@ -325,7 +331,12 @@
         "source": "https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608/9"
       }
     ],
-    "notes": "Reuse wording for the robot CAD covers looking and taking inspiration. It does not say others may copy, modify or repost it. Only the shared test robot (second CAD entry) explicitly invites adapting parts. Post 6, which describes the four upgrades, does not name the team; it is matched to 12527 because its photos match the 12527 CAD cover pictures in post 9 (inferred). npOPR rose from 38.0 to 119.03 in 13 days around the new robot; that is a correlation, not proof of cause. Contradiction inside the thread: post 7 says 4th Place Alliance member, post 9 says 4th Place Alliance Captain. The team writes 'Event OPR 119.03'; on FTCScout that number is npOPR."
+    "notes": "Reuse wording for the robot CAD covers looking and taking inspiration. It does not say others may copy, modify or repost it. Only the shared test robot (second CAD entry) explicitly invites adapting parts. Post 6, which describes the four upgrades, does not name the team; it is matched to 12527 because its photos match the 12527 CAD cover pictures in post 9 (inferred). npOPR rose from 38.0 to 119.03 in 13 days around the new robot; that is a correlation, not proof of cause. Contradiction inside the thread: post 7 says 4th Place Alliance member, post 9 says 4th Place Alliance Captain. The team writes 'Event OPR 119.03'; on FTCScout that number is npOPR.",
+    "short": {
+      "drive": "mecanum*",
+      "shooter": "flywheel",
+      "aim": "turret"
+    }
   },
   {
     "team": null,
@@ -541,7 +552,13 @@
       }
     ],
     "performance": [],
-    "notes": "Reuse: the team tells people to open, study and modify the CAD (post 21) and explains step by step how to copy the workspace and edit parts (post 67). There is no named licence, and nothing about reposting or redistributing the files, so ask before hosting copies. The code repository only carries the default FIRST SDK licence. The docs site footer still says 'Copyright 2025 THE ROBONAUTS' and some instruction documents contain leftover text from an earlier season. The Everybot has no FTC team number of its own, so it has no event results; see the FTC 18858 record for a real build. A builder in post 86 (third party) added rubber bands and then the 223 rpm motors could no longer cock the catapult."
+    "notes": "Reuse: the team tells people to open, study and modify the CAD (post 21) and explains step by step how to copy the workspace and edit parts (post 67). There is no named licence, and nothing about reposting or redistributing the files, so ask before hosting copies. The code repository only carries the default FIRST SDK licence. The docs site footer still says 'Copyright 2025 THE ROBONAUTS' and some instruction documents contain leftover text from an earlier season. The Everybot has no FTC team number of its own, so it has no event results; see the FTC 18858 record for a real build. A builder in post 86 (third party) added rubber bands and then the 223 rpm motors could no longer cock the catapult.",
+    "short": {
+      "drive": "mecanum",
+      "shooter": "catapult",
+      "aim": "whole robot*"
+    },
+    "model": "everybot-118"
   },
   {
     "team": 18858,
@@ -720,7 +737,12 @@
         "source": "https://www.chiefdelphi.com/t/the-2026-2027-robonauts-ftc-everybot-low-resource-build/524058/69"
       }
     ],
-    "notes": "This is a real-world stress test of the Robonauts Everybot, posted inside the Everybot thread rather than in an own build thread. The base CAD is the Everybot document (see that record); the team's own changes are shown in photos only. The team planned a parallel-plate version with a full-width intake next; by the December meets the robot may already be that newer version, the thread does not say."
+    "notes": "This is a real-world stress test of the Robonauts Everybot, posted inside the Everybot thread rather than in an own build thread. The base CAD is the Everybot document (see that record); the team's own changes are shown in photos only. The team planned a parallel-plate version with a full-width intake next; by the December meets the robot may already be that newer version, the thread does not say.",
+    "short": {
+      "drive": "mecanum*",
+      "shooter": "catapult",
+      "aim": "not stated"
+    }
   },
   {
     "team": 17134,
@@ -927,7 +949,12 @@
         "source": "https://ftc-events.firstinspires.org/2026/NLVEQ/awards"
       }
     ],
-    "notes": "Only the swerve module CAD is linked. The headings 'CAD (Robot)' and 'Code' exist in post 1 but have no link behind them. There is no sentence about reuse, so the swerve CAD is shared with no terms. FTCScout lists the team in Beek en Donk under Tech Playgrounds - Dynamo Youthworks; the team describes itself as a community organisation from Eindhoven. Shooter history for a timeline: 2.25 in wheel and 60 degrees, then 3 in wheel and 74 degrees."
+    "notes": "Only the swerve module CAD is linked. The headings 'CAD (Robot)' and 'Code' exist in post 1 but have no link behind them. There is no sentence about reuse, so the swerve CAD is shared with no terms. FTCScout lists the team in Beek en Donk under Tech Playgrounds - Dynamo Youthworks; the team describes itself as a community organisation from Eindhoven. Shooter history for a timeline: 2.25 in wheel and 60 degrees, then 3 in wheel and 74 degrees.",
+    "short": {
+      "drive": "mecanum, after a swerve that kept breaking",
+      "shooter": "flywheel, fixed",
+      "aim": "whole robot"
+    }
   },
   {
     "team": 14343,
@@ -1136,7 +1163,12 @@
         "source": "https://ftc-events.firstinspires.org/2026/USWAPALT1/awards"
       }
     ],
-    "notes": "The team says it is explicitly not an Open Alliance team and decides itself what to publish. On CAD: 'we aren't able to post CAD at this time' (post 30, 2026-11-08). Only the code is called open source (post 34), which does not cover CAD. The thread stops on 2026-11-09, before their unbeaten second meet and the league tournament win, so the final robot (new hood, pivoting transfer, aluminium) is not documented. The team writes '44.18 OPR' for League Meet 1; on FTCScout that value is npOPR. By coincidence 44.18 is also their measured bounce-out percentage; the two are unrelated."
+    "notes": "The team says it is explicitly not an Open Alliance team and decides itself what to publish. On CAD: 'we aren't able to post CAD at this time' (post 30, 2026-11-08). Only the code is called open source (post 34), which does not cover CAD. The thread stops on 2026-11-09, before their unbeaten second meet and the league tournament win, so the final robot (new hood, pivoting transfer, aluminium) is not documented. The team writes '44.18 OPR' for League Meet 1; on FTCScout that value is npOPR. By coincidence 44.18 is also their measured bounce-out percentage; the two are unrelated.",
+    "short": {
+      "drive": "mecanum",
+      "shooter": "flywheel, counter-rollers",
+      "aim": "turret"
+    }
   },
   {
     "team": 23414,
@@ -1330,7 +1362,12 @@
         "source": "https://ftcscout.org/teams/23414?season=2026"
       }
     ],
-    "notes": "The Onshape document is linked openly, but the team never says what others may do with it: shared, no terms. It holds their own parts (ramp, wheel moulds, FLOWER wedge, shortened channel) next to goBILDA kit parts, which belong to goBILDA. The npOPR rose from 27.05 to 45.24 over five weeks of small upgrades; other factors such as driver practice are not separated out."
+    "notes": "The Onshape document is linked openly, but the team never says what others may do with it: shared, no terms. It holds their own parts (ramp, wheel moulds, FLOWER wedge, shortened channel) next to goBILDA kit parts, which belong to goBILDA. The npOPR rose from 27.05 to 45.24 over five weeks of small upgrades; other factors such as driver practice are not separated out.",
+    "short": {
+      "drive": "not stated",
+      "shooter": "flywheel, fixed hood",
+      "aim": "whole robot"
+    }
   },
   {
     "team": 23619,
@@ -1467,7 +1504,12 @@
         "source": "https://www.chiefdelphi.com/t/overture-23619-ftc-build-blog-2026-2027-open-alliance/524046/7"
       }
     ],
-    "notes": "The Onshape link is public and the team says it is updated live through the season, but there is no sentence about reuse: shared, no terms. Because the workspace is live, the model may change after 2026-12-25. The mechanism post promised on 2026-11-20 has not been published yet, so most of the architecture here is read from the CAD picture and marked as inferred. Robot code was announced as coming soon; only the organisation page is linked. The date is the first day of the event."
+    "notes": "The Onshape link is public and the team says it is updated live through the season, but there is no sentence about reuse: shared, no terms. Because the workspace is live, the model may change after 2026-12-25. The mechanism post promised on 2026-11-20 has not been published yet, so most of the architecture here is read from the CAD picture and marked as inferred. Robot code was announced as coming soon; only the organisation page is linked. The date is the first day of the event.",
+    "short": {
+      "drive": "mecanum*",
+      "shooter": "flywheel*",
+      "aim": "turret"
+    }
   },
   {
     "team": 37081,
@@ -1598,7 +1640,12 @@
         "source": "https://ftc-events.firstinspires.org/2026/CAONWAQ/awards"
       }
     ],
-    "notes": "Rookie team. Very little is documented about robot one beyond the drivetrain. The CAD file linked on 2026-12-25 is listed under the robot two record; whether it also contains robot one is unknown because the file was not opened."
+    "notes": "Rookie team. Very little is documented about robot one beyond the drivetrain. The CAD file linked on 2026-12-25 is listed under the robot two record; whether it also contains robot one is unknown because the file was not opened.",
+    "short": {
+      "drive": "swerve",
+      "shooter": "not stated",
+      "aim": "not stated"
+    }
   },
   {
     "team": 37081,
@@ -1705,7 +1752,12 @@
       }
     ],
     "performance": [],
-    "notes": "The CAD is a Google Drive file with no reuse sentence: shared, no terms. It was not downloaded, so its format is unknown. The website also has a driving simulator with this robot. Next event: Central Toronto Qualifier, 2027-02-06. The render film on the site shows company logos that the team itself labels as placeholders, not sponsors."
+    "notes": "The CAD is a Google Drive file with no reuse sentence: shared, no terms. It was not downloaded, so its format is unknown. The website also has a driving simulator with this robot. Next event: Central Toronto Qualifier, 2027-02-06. The render film on the site shows company logos that the team itself labels as placeholders, not sponsors.",
+    "short": {
+      "drive": "mecanum",
+      "shooter": "flywheel, adjustable hood",
+      "aim": "turret"
+    }
   },
   {
     "team": 12737,
@@ -1836,7 +1888,12 @@
         "source": "https://ftc-events.firstinspires.org/2026/USNYEXSYQ/awards"
       }
     ],
-    "notes": "No CAD link and no code link in the thread. The post promising details of each sub-assembly (2026-12-04) has not been followed up yet. The thread does not explain the poor match result, so do not blame the two-lane design for it."
+    "notes": "No CAD link and no code link in the thread. The post promising details of each sub-assembly (2026-12-04) has not been followed up yet. The thread does not explain the poor match result, so do not blame the two-lane design for it.",
+    "short": {
+      "drive": "mecanum",
+      "shooter": "two shooters, one per ball type",
+      "aim": "not stated"
+    }
   },
   {
     "team": 39635,
@@ -1967,7 +2024,12 @@
         "source": "https://ftc-events.firstinspires.org/2026/USNYEXSYQ/awards"
       }
     ],
-    "notes": "On 2026-10-05 the old team wrote 'Our public cad will be out very soon'; nothing was released before that thread closed on 2026-11-21, and the new thread has no CAD link. Dual turret and passive sorting come from a third-party description of the team's own show appearance, so they are marked as inferred. The video itself could not be opened by our script on 2026-12-25 (YouTube refused automated requests). Whether the raced robot still has two turrets is unknown."
+    "notes": "On 2026-10-05 the old team wrote 'Our public cad will be out very soon'; nothing was released before that thread closed on 2026-11-21, and the new thread has no CAD link. Dual turret and passive sorting come from a third-party description of the team's own show appearance, so they are marked as inferred. The video itself could not be opened by our script on 2026-12-25 (YouTube refused automated requests). Whether the raced robot still has two turrets is unknown.",
+    "short": {
+      "drive": "mecanum*",
+      "shooter": "two shooters*",
+      "aim": "two turrets*"
+    }
   },
   {
     "team": 25153,
@@ -2173,7 +2235,12 @@
         "source": "https://ftc-events.firstinspires.org/2026/TRTUQ2/awards"
       }
     ],
-    "notes": "Hornet's CAD is NOT published. The page shows a CAD render and has no CAD button (last season's robot page has one), and the resources page lists CAD only for older robots and for the Kaboom starter bot. The whole website, including the Hornet page and its images, carries an all-rights-reserved footer, so link to it and describe it, do not copy the pictures. Version difference: the portfolio (PDF created 2026-12-03) has two motors for intake and feeding, while the website has one infeeder motor and a second motor on the POLLEN flywheel; both add up to 8. The team states that ChatGPT helped write the portfolio text. This is the best documented dual-turret robot we found that has competed this season."
+    "notes": "Hornet's CAD is NOT published. The page shows a CAD render and has no CAD button (last season's robot page has one), and the resources page lists CAD only for older robots and for the Kaboom starter bot. The whole website, including the Hornet page and its images, carries an all-rights-reserved footer, so link to it and describe it, do not copy the pictures. Version difference: the portfolio (PDF created 2026-12-03) has two motors for intake and feeding, while the website has one infeeder motor and a second motor on the POLLEN flywheel; both add up to 8. The team states that ChatGPT helped write the portfolio text. This is the best documented dual-turret robot we found that has competed this season.",
+    "short": {
+      "drive": "mecanum",
+      "shooter": "two flywheels, servo hoods",
+      "aim": "two turrets"
+    }
   },
   {
     "team": 25153,
@@ -2295,7 +2362,12 @@
       }
     ],
     "performance": [],
-    "notes": "This is the only BIOBUZZ CAD the team publishes. The site calls it open source and the portfolio says teams can manufacture, modify and improve it, but there is no named licence: the code repository only has the default FIRST SDK licence, and the site footer says all rights reserved. Ownership needs care: the team page says 'our team's Starterbot', the portfolio says it was developed together with NFR Products, a company whose founder mentors the team, and the code repository is named after NFR Products. Ask both before reposting files. The portfolio promises a parts list and assembly documents on the website, but on 2026-12-25 the starter bot page linked only CAD and code. The repository address looks like a personal name, so this record cites the team page. A tuning note in the repository warns that its latest gain change was not tested on hardware."
+    "notes": "This is the only BIOBUZZ CAD the team publishes. The site calls it open source and the portfolio says teams can manufacture, modify and improve it, but there is no named licence: the code repository only has the default FIRST SDK licence, and the site footer says all rights reserved. Ownership needs care: the team page says 'our team's Starterbot', the portfolio says it was developed together with NFR Products, a company whose founder mentors the team, and the code repository is named after NFR Products. Ask both before reposting files. The portfolio promises a parts list and assembly documents on the website, but on 2026-12-25 the starter bot page linked only CAD and code. The repository address looks like a personal name, so this record cites the team page. A tuning note in the repository warns that its latest gain change was not tested on hardware.",
+    "short": {
+      "drive": "tank",
+      "shooter": "flywheel",
+      "aim": "whole robot"
+    }
   },
   {
     "team": 25070,
@@ -2470,7 +2542,12 @@
         "source": "https://ftc-events.firstinspires.org/2026/team/25070"
       }
     ],
-    "notes": "No build thread on Chief Delphi; everything here comes from the team's public code repository. The team's website does not mention the BIOBUZZ robot or link its CAD. The CAD link was found on CADbaseFTC, a library run by team 31071 where anyone can submit a link, so we cannot tell who posted it; the preview picture shows a robot with a 25070 plate. The library entry seems to date from about 2026-10-25 (inferred from its ID), but the link opens a live document that may have changed since. The library's page says its files are there 'to study and reuse', but that is the library's sentence, not the team's, and its submission form contains no licence or permission question. Treat as no permission and ask the team. The 'OPR 91.3' label on that page is the team's number from last season (FTCScout, 2025: 91.35), not a BIOBUZZ result. The repository's licence file is only the default FIRST SDK licence. Seen in the preview picture (inferred): mecanum wheels on the intake roller and a wide angled plate in front of it. From the comments the turret servo seems to have changed from an Axon to a goBILDA servo in December (inferred). The CAD release on the team's website belongs to last season's robot."
+    "notes": "No build thread on Chief Delphi; everything here comes from the team's public code repository. The team's website does not mention the BIOBUZZ robot or link its CAD. The CAD link was found on CADbaseFTC, a library run by team 31071 where anyone can submit a link, so we cannot tell who posted it; the preview picture shows a robot with a 25070 plate. The library entry seems to date from about 2026-10-25 (inferred from its ID), but the link opens a live document that may have changed since. The library's page says its files are there 'to study and reuse', but that is the library's sentence, not the team's, and its submission form contains no licence or permission question. Treat as no permission and ask the team. The 'OPR 91.3' label on that page is the team's number from last season (FTCScout, 2025: 91.35), not a BIOBUZZ result. The repository's licence file is only the default FIRST SDK licence. Seen in the preview picture (inferred): mecanum wheels on the intake roller and a wide angled plate in front of it. From the comments the turret servo seems to have changed from an Axon to a goBILDA servo in December (inferred). The CAD release on the team's website belongs to last season's robot.",
+    "short": {
+      "drive": "mecanum",
+      "shooter": "flywheel, servo hood",
+      "aim": "turret"
+    }
   },
   {
     "team": 37244,
@@ -2610,7 +2687,12 @@
         "source": "https://ftcscout.org/teams/37244?season=2026"
       }
     ],
-    "notes": "One of four rookie teams from the same robotics class (34 students, 40 minutes a day), so this is a good example of what a low-time, kit-based team can do. Each team got a goBILDA starter kit, a goBILDA strafer kit, a spare battery and some shafts and collars. The CAD link is posted with no word about reuse. The link sits on the school's own Onshape address, so it may ask visitors to sign in; we did not open it. The thread's code link uses what looks like a student's personal handle, so this record points to the post instead."
+    "notes": "One of four rookie teams from the same robotics class (34 students, 40 minutes a day), so this is a good example of what a low-time, kit-based team can do. Each team got a goBILDA starter kit, a goBILDA strafer kit, a spare battery and some shafts and collars. The CAD link is posted with no word about reuse. The link sits on the school's own Onshape address, so it may ask visitors to sign in; we did not open it. The thread's code link uses what looks like a student's personal handle, so this record points to the post instead.",
+    "short": {
+      "drive": "mecanum*",
+      "shooter": "two sets of wheels",
+      "aim": "not stated"
+    }
   },
   {
     "team": 37245,
@@ -2765,7 +2847,12 @@
         "source": "https://ftcscout.org/teams/37245?season=2026"
       }
     ],
-    "notes": "One of four rookie teams from the same robotics class (34 students, 40 minutes a day), so this is a good example of what a low-time, kit-based team can do. Each team got a goBILDA starter kit, a goBILDA strafer kit, a spare battery and some shafts and collars. The CAD link is posted with no word about reuse. Their HIVE TIP table in post 1 was measured before the practice HIVE was calibrated, so do not reuse those numbers. The gear direction is unclear in post 30: it gives 18:24 from motor to flywheel but also says the shooter was geared up for more rpm, so ask before copying the ratio. The thread's code link uses what looks like a student's personal handle, so this record points to the post instead."
+    "notes": "One of four rookie teams from the same robotics class (34 students, 40 minutes a day), so this is a good example of what a low-time, kit-based team can do. Each team got a goBILDA starter kit, a goBILDA strafer kit, a spare battery and some shafts and collars. The CAD link is posted with no word about reuse. Their HIVE TIP table in post 1 was measured before the practice HIVE was calibrated, so do not reuse those numbers. The gear direction is unclear in post 30: it gives 18:24 from motor to flywheel but also says the shooter was geared up for more rpm, so ask before copying the ratio. The thread's code link uses what looks like a student's personal handle, so this record points to the post instead.",
+    "short": {
+      "drive": "mecanum*",
+      "shooter": "flywheel and hood wheels",
+      "aim": "whole robot*"
+    }
   },
   {
     "team": 37246,
@@ -2942,7 +3029,12 @@
         "source": "https://ftc-events.firstinspires.org/2026/USNYNYBRQ6/awards"
       }
     ],
-    "notes": "One of four rookie teams from the same robotics class (34 students, 40 minutes a day), so this is a good example of what a low-time, kit-based team can do. Each team got a goBILDA starter kit, a goBILDA strafer kit, a spare battery and some shafts and collars. The CAD link is posted with no word about reuse. The link sits on the school's own Onshape address, so it may ask visitors to sign in; we did not open it. They won their first event (as first pick of the winning alliance) with a driver-aimed, POLLEN-only robot. The thread's code link uses what looks like a student's personal handle, so this record points to the post instead."
+    "notes": "One of four rookie teams from the same robotics class (34 students, 40 minutes a day), so this is a good example of what a low-time, kit-based team can do. Each team got a goBILDA starter kit, a goBILDA strafer kit, a spare battery and some shafts and collars. The CAD link is posted with no word about reuse. The link sits on the school's own Onshape address, so it may ask visitors to sign in; we did not open it. They won their first event (as first pick of the winning alliance) with a driver-aimed, POLLEN-only robot. The thread's code link uses what looks like a student's personal handle, so this record points to the post instead.",
+    "short": {
+      "drive": "mecanum",
+      "shooter": "two sets of rollers",
+      "aim": "whole robot"
+    }
   },
   {
     "team": 37247,
@@ -3083,6 +3175,11 @@
         "source": "https://ftc-events.firstinspires.org/2026/USNYNYBRQ6/awards"
       }
     ],
-    "notes": "One of four rookie teams from the same robotics class (34 students, 40 minutes a day), so this is a good example of what a low-time, kit-based team can do. Each team got a goBILDA starter kit, a goBILDA strafer kit, a spare battery and some shafts and collars. The CAD link is posted with no word about reuse. The link sits on the school's own Onshape address, so it may ask visitors to sign in; we did not open it. The team's section of post 1 is headed 37427, a typing mistake for 37247. The thread's code link uses what looks like a student's personal handle, so this record points to the post instead."
+    "notes": "One of four rookie teams from the same robotics class (34 students, 40 minutes a day), so this is a good example of what a low-time, kit-based team can do. Each team got a goBILDA starter kit, a goBILDA strafer kit, a spare battery and some shafts and collars. The CAD link is posted with no word about reuse. The link sits on the school's own Onshape address, so it may ask visitors to sign in; we did not open it. The team's section of post 1 is headed 37427, a typing mistake for 37247. The thread's code link uses what looks like a student's personal handle, so this record points to the post instead.",
+    "short": {
+      "drive": "mecanum*",
+      "shooter": "two wheels at one speed",
+      "aim": "not stated"
+    }
   }
 ]

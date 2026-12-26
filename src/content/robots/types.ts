@@ -47,7 +47,8 @@ export type Robot = {
   /** Keys into results.json, `team/season`. */
   results: string[];
   resultsNote?: L;
-  rights: { kind: "own" | "licence" | "statement"; name: L; text: L; url?: string };
+  /** `credit` is the line the author asks for, word for word, so it is not translated. */
+  rights: { kind: "own" | "licence" | "statement"; name: L; text: L; url?: string; credit?: string };
   /** Which MORPH architectures this robot really has, and the groups that show them. */
   shows: Partial<Record<ArchitectureId, GroupId[]>>;
   /** Extra photographs, in order. */
