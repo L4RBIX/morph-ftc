@@ -1,0 +1,238 @@
+[
+ {
+  "width": 1366,
+  "lang": "en",
+  "key": "fixed",
+  "status": 200,
+  "overflow": 0,
+  "states": [
+   "ready"
+  ],
+  "ranges": 1,
+  "errors": []
+ },
+ {
+  "width": 1366,
+  "lang": "en",
+  "key": "turret",
+  "status": 200,
+  "overflow": 0,
+  "states": [
+   "ready"
+  ],
+  "ranges": 1,
+  "errors": []
+ },
+ {
+  "width": 1366,
+  "lang": "en",
+  "key": "lab",
+  "status": 200,
+  "overflow": 0,
+  "states": [],
+  "ranges": 30,
+  "errors": []
+ },
+ {
+  "width": 1366,
+  "lang": "en",
+  "key": "soft",
+  "status": 200,
+  "overflow": 0,
+  "states": [
+   "ready"
+  ],
+  "ranges": 3,
+  "nectar": "true",
+  "errors": []
+ },
+ {
+  "width": 1366,
+  "lang": "en",
+  "key": "endless",
+  "status": 200,
+  "overflow": 0,
+  "states": [
+   "ready"
+  ],
+  "ranges": 3,
+  "errors": []
+ },
+ {
+  "width": 390,
+  "lang": "en",
+  "key": "fixed",
+  "status": 200,
+  "overflow": 0,
+  "states": [
+   "ready"
+  ],
+  "ranges": 1,
+  "errors": []
+ },
+ {
+  "width": 390,
+  "lang": "en",
+  "key": "turret",
+  "status": 200,
+  "overflow": 0,
+  "states": [
+   "ready"
+  ],
+  "ranges": 1,
+  "errors": []
+ },
+ {
+  "width": 390,
+  "lang": "en",
+  "key": "lab",
+  "status": 200,
+  "overflow": 0,
+  "states": [],
+  "ranges": 30,
+  "errors": []
+ },
+ {
+  "width": 390,
+  "lang": "en",
+  "key": "soft",
+  "status": 200,
+  "overflow": 0,
+  "states": [
+   "ready"
+  ],
+  "ranges": 3,
+  "nectar": "true",
+  "errors": []
+ },
+ {
+  "width": 390,
+  "lang": "en",
+  "key": "endless",
+  "status": 200,
+  "overflow": 0,
+  "states": [
+   "ready"
+  ],
+  "ranges": 3,
+  "errors": []
+ },
+ {
+  "width": 820,
+  "lang": "kk",
+  "key": "fixed",
+  "status": 200,
+  "overflow": 0,
+  "states": [
+   "ready"
+  ],
+  "ranges": 1,
+  "errors": []
+ },
+ {
+  "width": 820,
+  "lang": "kk",
+  "key": "turret",
+  "status": 200,
+  "overflow": 0,
+  "states": [
+   "ready"
+  ],
+  "ranges": 1,
+  "errors": []
+ },
+ {
+  "width": 820,
+  "lang": "kk",
+  "key": "lab",
+  "status": 200,
+  "overflow": 0,
+  "states": [],
+  "ranges": 30,
+  "errors": []
+ },
+ {
+  "width": 820,
+  "lang": "kk",
+  "key": "soft",
+  "status": 200,
+  "overflow": 0,
+  "states": [
+   "ready"
+  ],
+  "ranges": 3,
+  "nectar": "true",
+  "errors": []
+ },
+ {
+  "width": 820,
+  "lang": "kk",
+  "key": "endless",
+  "status": 200,
+  "overflow": 0,
+  "states": [
+   "ready"
+  ],
+  "ranges": 3,
+  "errors": []
+ },
+ {
+  "width": 375,
+  "lang": "ru",
+  "key": "fixed",
+  "status": 200,
+  "overflow": 0,
+  "states": [
+   "ready"
+  ],
+  "ranges": 1,
+  "errors": []
+ },
+ {
+  "width": 375,
+  "lang": "ru",
+  "key": "turret",
+  "status": 200,
+  "overflow": 0,
+  "states": [
+   "ready"
+  ],
+  "ranges": 1,
+  "errors": []
+ },
+ {
+  "width": 375,
+  "lang": "ru",
+  "key": "lab",
+  "status": 200,
+  "overflow": 0,
+  "states": [],
+  "ranges": 30,
+  "errors": []
+ },
+ {
+  "width": 375,
+  "lang": "ru",
+  "key": "soft",
+  "status": 200,
+  "overflow": 0,
+  "states": [
+   "ready"
+  ],
+  "ranges": 3,
+  "nectar": "true",
+  "errors": []
+ },
+ {
+  "width": 375,
+  "lang": "ru",
+  "key": "endless",
+  "status": 200,
+  "overflow": 0,
+  "states": [
+   "ready"
+  ],
+  "ranges": 3,
+  "errors": []
+ }
+]

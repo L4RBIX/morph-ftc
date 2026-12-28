@@ -1,0 +1,54 @@
+{
+ "base": "http://127.0.0.1:3683",
+ "date": "2026-12-28T17:53:17.580Z",
+ "rows": [
+  {
+   "loop": 0,
+   "route": "/en/robots/enel-32717",
+   "heapMb": 9.8,
+   "rendererMb": 367,
+   "gpuMb": 127,
+   "canvases": 1
+  },
+  {
+   "loop": 0,
+   "route": "/en/compare?q=robots&a=enel-32717&b=vespa-19705",
+   "heapMb": 13.9,
+   "rendererMb": 392,
+   "gpuMb": 144,
+   "canvases": 2
+  },
+  {
+   "loop": 0,
+   "route": "/en/build",
+   "heapMb": 12.5,
+   "rendererMb": 390,
+   "gpuMb": 131,
+   "canvases": 0
+  },
+  {
+   "loop": 1,
+   "route": "/en/robots/enel-32717",
+   "heapMb": 13,
+   "rendererMb": 393,
+   "gpuMb": 138,
+   "canvases": 1
+  },
+  {
+   "loop": 1,
+   "route": "/en/compare?q=robots&a=enel-32717&b=vespa-19705",
+   "heapMb": 15,
+   "rendererMb": 396,
+   "gpuMb": 143,
+   "canvases": 2
+  },
+  {
+   "loop": 1,
+   "route": "/en/build",
+   "heapMb": 13.1,
+   "rendererMb": 394,
+   "gpuMb": 130,
+   "canvases": 0
+  }
+ ]
+}

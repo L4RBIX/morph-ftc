@@ -1,0 +1,102 @@
+
+> morph@1.0.0 check
+> npm run lint && npm run typecheck && npm run test && npm run build
+
+
+> morph@1.0.0 lint
+> eslint
+
+
+> morph@1.0.0 typecheck
+> tsc --noEmit
+
+
+> morph@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /Users/kydyrbekbekarys/MORPH FTC
+
+
+ Test Files  5 passed (5)
+      Tests  217 passed (217)
+   Start at  22:56:05
+   Duration  9.96s (tests 85%, import 8%, transform 7%)
+
+
+> morph@1.0.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 17ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1334ms
+  Running TypeScript ...
+  Finished TypeScript in 3.1s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/139) ...
+  Generating static pages using 7 workers (34/139)
+  Generating static pages using 7 workers (69/139)
+  Generating static pages using 7 workers (104/139)
+✓ Generating static pages using 7 workers (139/139) in 1184ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /_not-found
+├   /[lang]
+│ ├ ● /en
+│ ├ ● /ru
+│ └ ● /kk
+├ ƒ /[lang]/[...rest]
+├ ƒ /[lang]/build
+├ ƒ /[lang]/compare
+├   /[lang]/explore
+│ ├ ● /en/explore
+│ ├ ● /ru/explore
+│ └ ● /kk/explore
+├   /[lang]/explore/[slug]
+│ ├ ● /en/explore/fixed-shooter
+│ ├ ● /en/explore/single-turret
+│ ├ ● /en/explore/dual-turret
+│ └ ● [+63 more paths]
+├   /[lang]/lab
+│ ├ ● /en/lab
+│ ├ ● /ru/lab
+│ └ ● /kk/lab
+├   /[lang]/robots
+│ ├ ● /en/robots
+│ ├ ● /ru/robots
+│ └ ● /kk/robots
+├   /[lang]/robots/[slug]
+│ ├ ● /en/robots/enel-32717
+│ ├ ● /en/robots/vespa-19705
+│ ├ ● /en/robots/overturn-16095
+│ └ ● [+33 more paths]
+├   /[lang]/robots/evolution
+│ ├ ● /en/robots/evolution
+│ ├ ● /ru/robots/evolution
+│ └ ● /kk/robots/evolution
+├   /[lang]/sources
+│ ├ ● /en/sources
+│ ├ ● /ru/sources
+│ └ ● /kk/sources
+├   /[lang]/submit
+│ ├ ● /en/submit
+│ ├ ● /ru/submit
+│ └ ● /kk/submit
+├ ƒ /api/events
+├ ƒ /api/feedback
+├ ƒ /api/submit
+├ ○ /icon.svg
+├ ○ /reference
+├ ○ /reference/viewer
+├ ○ /robots.txt
+└ ○ /sitemap.xml
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand

@@ -1,0 +1,237 @@
+{
+ "fast": {
+  "date": "2026-12-28T17:53:06.544Z",
+  "power": "battery",
+  "loadBefore": 4.2,
+  "pages": {
+   "home": {
+    "readyMs": 839,
+    "lcpMs": 868,
+    "cls": 0,
+    "blockingMs": 8,
+    "kb": {
+     "scriptFirst": 594,
+     "script": 594,
+     "model": 1624,
+     "font": 99,
+     "image": 196,
+     "other": 134
+    },
+    "idleDrawCalls": 0,
+    "motion": {
+     "medianFps": 60,
+     "p95FrameMs": 16.8,
+     "frames": 241,
+     "drawCallsPerFrame": 85
+    }
+   },
+   "robots": {
+    "readyMs": null,
+    "lcpMs": 332,
+    "cls": 0,
+    "blockingMs": 0,
+    "kb": {
+     "scriptFirst": 272,
+     "script": 272,
+     "model": 0,
+     "font": 99,
+     "image": 252,
+     "other": 170
+    },
+    "idleDrawCalls": 0
+   },
+   "robot": {
+    "readyMs": 883,
+    "lcpMs": 88,
+    "cls": 0.001,
+    "blockingMs": 0,
+    "kb": {
+     "scriptFirst": 224,
+     "script": 588,
+     "model": 1624,
+     "font": 99,
+     "image": 248,
+     "other": 107
+    },
+    "idleDrawCalls": 0,
+    "motion": {
+     "medianFps": 60,
+     "p95FrameMs": 16.7,
+     "frames": 241,
+     "drawCallsPerFrame": 92
+    }
+   },
+   "mechanism": {
+    "readyMs": 640,
+    "lcpMs": 676,
+    "cls": 0,
+    "blockingMs": 0,
+    "kb": {
+     "scriptFirst": 596,
+     "script": 596,
+     "model": 1624,
+     "font": 61,
+     "image": 204,
+     "other": 113
+    },
+    "idleDrawCalls": 0,
+    "motion": {
+     "medianFps": 60,
+     "p95FrameMs": 16.8,
+     "frames": 241,
+     "drawCallsPerFrame": 95
+    }
+   },
+   "compare robots": {
+    "readyMs": 697,
+    "lcpMs": 732,
+    "cls": 0,
+    "blockingMs": 20,
+    "kb": {
+     "scriptFirst": 591,
+     "script": 591,
+     "model": 3185,
+     "font": 61,
+     "image": 431,
+     "other": 84
+    },
+    "idleDrawCalls": 0,
+    "motion": {
+     "medianFps": 60,
+     "p95FrameMs": 16.7,
+     "frames": 240,
+     "drawCallsPerFrame": 245
+    }
+   },
+   "compare principles": {
+    "readyMs": 551,
+    "lcpMs": 276,
+    "cls": 0,
+    "blockingMs": 46,
+    "kb": {
+     "scriptFirst": 557,
+     "script": 563,
+     "model": 0,
+     "font": 61,
+     "image": 77,
+     "other": 83
+    },
+    "idleDrawCalls": 0,
+    "motion": {
+     "medianFps": 60,
+     "p95FrameMs": 16.8,
+     "frames": 241,
+     "drawCallsPerFrame": 80
+    }
+   },
+   "build": {
+    "readyMs": null,
+    "lcpMs": 68,
+    "cls": 0,
+    "blockingMs": 0,
+    "kb": {
+     "scriptFirst": 281,
+     "script": 339,
+     "model": 0,
+     "font": 99,
+     "image": 212,
+     "other": 85
+    },
+    "idleDrawCalls": 0
+   },
+   "lab": {
+    "readyMs": null,
+    "lcpMs": 1180,
+    "cls": 0,
+    "blockingMs": 0,
+    "kb": {
+     "scriptFirst": 223,
+     "script": 266,
+     "model": 0,
+     "font": 124,
+     "image": 0,
+     "other": 88
+    },
+    "idleDrawCalls": 0
+   },
+   "sources": {
+    "readyMs": null,
+    "lcpMs": 52,
+    "cls": 0,
+    "blockingMs": 0,
+    "kb": {
+     "scriptFirst": 209,
+     "script": 266,
+     "model": 0,
+     "font": 61,
+     "image": 0,
+     "other": 101
+    },
+    "idleDrawCalls": 0
+   },
+   "compliant": {
+    "readyMs": 603,
+    "lcpMs": 248,
+    "cls": 0,
+    "blockingMs": 6,
+    "kb": {
+     "scriptFirst": 556,
+     "script": 564,
+     "model": 0,
+     "font": 99,
+     "image": 22,
+     "other": 93
+    },
+    "idleDrawCalls": 0,
+    "motion": {
+     "medianFps": 60,
+     "p95FrameMs": 16.8,
+     "frames": 241,
+     "drawCallsPerFrame": 46
+    }
+   },
+   "continuous": {
+    "readyMs": 532,
+    "lcpMs": 252,
+    "cls": 0,
+    "blockingMs": 15,
+    "kb": {
+     "scriptFirst": 556,
+     "script": 562,
+     "model": 0,
+     "font": 99,
+     "image": 22,
+     "other": 94
+    },
+    "idleDrawCalls": 0,
+    "motion": {
+     "medianFps": 60,
+     "p95FrameMs": 16.8,
+     "frames": 241,
+     "drawCallsPerFrame": 115
+    }
+   },
+   "compare gaps": {
+    "readyMs": 685,
+    "lcpMs": 268,
+    "cls": 0,
+    "blockingMs": 54,
+    "kb": {
+     "scriptFirst": 557,
+     "script": 565,
+     "model": 0,
+     "font": 99,
+     "image": 47,
+     "other": 81
+    },
+    "idleDrawCalls": 0,
+    "motion": {
+     "medianFps": 60,
+     "p95FrameMs": 16.8,
+     "frames": 241,
+     "drawCallsPerFrame": 117
+    }
+   }
+  }
+ }
+}

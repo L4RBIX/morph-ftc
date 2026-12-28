@@ -1,0 +1,24 @@
+{
+ "fast": {
+  "date": "2026-12-28T17:55:14.315Z",
+  "power": "battery",
+  "loadBefore": 10.1,
+  "pages": {
+   "lab": {
+    "readyMs": null,
+    "lcpMs": 132,
+    "cls": 0,
+    "blockingMs": 0,
+    "kb": {
+     "scriptFirst": 223,
+     "script": 266,
+     "model": 0,
+     "font": 124,
+     "image": 0,
+     "other": 88
+    },
+    "idleDrawCalls": 0
+   }
+  }
+ }
+}
