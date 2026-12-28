@@ -335,3 +335,26 @@
 .change th:first-child {
   width: 24%;
 }
+
+.toggle {
+  display: none;
+}
+@media (max-width: 640px) {
+  .toggle:not([hidden]) {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+  }
+  .toggle span {
+    font-size: 1.25em;
+  }
+  .filters[data-expanded="false"] label {
+    display: none;
+  }
+  .filters[data-expanded="false"] .count {
+    grid-column: 2;
+    justify-content: end;
+  }
+}

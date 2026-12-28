@@ -22,6 +22,10 @@ export const cypher: Robot = {
     "Cypher играл в DECODE, сезоне перед BIOBUZZ, мячами диаметром 127 мм. Три мяча ждут на рампе под роликом, который не останавливается. Когда рампа поднимается, ролик захватывает их, и все три улетают. Снизу четыре поворотных колеса, сверху шутер, который сам поворачивается к цели.",
     "Cypher BIOBUZZ алдындағы DECODE маусымында диаметрі 127 мм доптармен ойнаған. Үш доп тоқтамайтын роликтің астындағы еңісте күтіп тұрады. Еңіс көтерілгенде ролик оларды іліп алады да, үшеуі де ұшады. Төменде төрт бұрылмалы дөңгелек, жоғарыда нысанаға өзі бұрылатын атқыш.",
   ),
+  profile: {
+    aim: "limited", travel: { degrees: 300, source: "page" }, launch: "artifact", hardware: ["single", "roller", "servo"],
+    sorting: "unknown", storage: "queue", feed: "ramp", status: "competition", evidence: "team-and-cad",
+  },
   tags: { drive: "swerve", launcher: "turret", hood: "servo", intake: "roller", strategy: "one" },
   motors: 8,
   servos: 9,

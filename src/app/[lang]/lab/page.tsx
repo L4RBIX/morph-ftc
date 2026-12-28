@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Balance, Drive, Gap, Motor, Shot } from "@/components/lab/Lab";
+import { Balance, Drive, Gap, Motor, Shot, Spin, Turn, Budget } from "@/components/lab/Lab";
 import s from "@/components/lab/lab.module.css";
 import { Title } from "@/components/kit/Title";
 import { LAB } from "@/content/lab";
@@ -24,6 +24,9 @@ export default async function Page({ params }: Props) {
     ["mecanum", LAB.drive.name],
     ["balance", LAB.mass.name],
     ["gap", LAB.gap.name],
+    ["spin", LAB.spin.name],
+    ["turn", LAB.turn.name],
+    ["budget", LAB.budget.name],
   ] as const;
   return (
     <div data-theme="light">
@@ -42,6 +45,9 @@ export default async function Page({ params }: Props) {
       <Drive />
       <Balance />
       <Gap />
+      <Spin />
+      <Turn />
+      <Budget />
     </div>
   );
 }

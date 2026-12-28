@@ -2,7 +2,7 @@
   position: relative;
   min-height: 100svh;
   display: grid;
-  grid-template-rows: 1fr auto;
+  grid-template-rows: 1fr auto auto;
   padding-top: var(--nav);
 }
 .title {
@@ -303,5 +303,26 @@
   }
   .view {
     margin: 0 -6vw 0 14vw;
+  }
+}
+
+@media (min-width: 861px) {
+  .hero:has([data-tuner]) .view {
+    min-height: 550px;
+  }
+}
+
+/* The numbered parts list already takes over at this breakpoint. Keep the
+   labels clear of the geometry on portrait tablets as well as phones. */
+@media (max-width: 860px) {
+  .view [data-leader-area],
+  .view [data-line] {
+    display: none;
+  }
+  .view [data-dot] circle {
+    r: 9px;
+  }
+  .view [data-dot] text {
+    display: block;
   }
 }

@@ -22,7 +22,9 @@ export function loadRobot(url: string, onProgress?: (share: number) => void): Pr
   }
   loader ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const job = loader.loadAsync(url, (e) => e.total && onProgress?.(e.loaded / e.total)).then((g) => g.scene as THREE.Group);
-  job.catch(() => cache.delete(url));
+  job.catch(() => {
+    if (cache.get(url) === job) cache.delete(url);
+  });
   cache.set(url, job);
   for (const [old, scene] of cache) {
     if (cache.size <= KEEP) break;

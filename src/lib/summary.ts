@@ -2,7 +2,7 @@ import { byId } from "@/content/architectures";
 import { NEXT_STEPS, QUESTIONS, SLOT_NAMES, SUMMARY } from "@/content/build";
 import { MANUAL_VERSION, SOURCES, type SourceId } from "@/content/sources";
 import { UI } from "@/content/ui";
-import { actuatorTotal, check, LIMITS, recommend, SLOTS, type Answers, type Choice, type Config } from "./builder";
+import { actuatorTotal, check, DEFAULT_ANSWERS, LIMITS, recommend, SLOTS, type Answers, type Choice, type Config } from "./builder";
 import type { Locale } from "./i18n";
 import { readyMade, type Proof } from "./match";
 
@@ -25,7 +25,7 @@ export function summaryMarkdown(config: Config, answers: Answers, lang: Locale, 
   h(SUMMARY.chosen[lang]);
   for (const s of SLOTS) out.push(`- **${SLOT_NAMES[s][lang]}:** ${choiceName(config[s], lang)}`);
   const total = actuatorTotal(config);
-  out.push("", `${UI.build.motors[lang]}: ${total.motors} / ${LIMITS.motors}. ${UI.build.servos[lang]}: ${total.servos} / ${LIMITS.servos}. ${UI.build.budgetNote[lang]}`);
+  out.push("", `${UI.build.motors[lang]}: ${total.motors} / ${answers.motors}. ${UI.build.servos[lang]}: ${total.servos} / ${LIMITS.servos}. ${UI.build.budgetNote[lang]}`);
 
   h(SUMMARY.why[lang]);
   for (const s of SLOTS) {
@@ -89,15 +89,19 @@ export function summaryMarkdown(config: Config, answers: Answers, lang: Locale, 
 }
 
 const ONE = ["experience", "tools", "code", "budget", "service", "priority"] as const;
+/** Asked since December 2026, so they stand at the end and older links go without. */
+const LATER = ["balls", "time", "motors"] as const;
 
 /** Answers as one short URL value, so a configuration can be shared without an account. */
-export const encodeAnswers = (a: Answers) => [...ONE.map((k) => a[k]), a.goals.join("-"), a.parts.join("-")].join(".");
+export const encodeAnswers = (a: Answers) => [...ONE.map((k) => a[k]), a.goals.join("-"), a.parts.join("-"), ...LATER.map((k) => a[k])].join(".");
 
 export function decodeAnswers(v: string | null | undefined): Answers | null {
   const bits = v?.split(".") ?? [];
-  if (bits.length !== 8) return null;
-  const allowed = (key: keyof Answers, value: string) => value in QUESTIONS.find((q) => q.key === key)!.options;
+  if (bits.length !== 8 && bits.length !== 10 && bits.length !== 11) return null;
+  const allowed = (key: keyof Answers, value: string) => Object.hasOwn(QUESTIONS.find((q) => q.key === key)!.options, value);
   if (!ONE.every((k, i) => allowed(k, bits[i]))) return null;
+  const later = LATER.map((k, i) => bits[8 + i] ?? DEFAULT_ANSWERS[k]);
+  if (!LATER.every((k, i) => allowed(k, later[i]))) return null;
   const many = (key: "goals" | "parts", s: string) => [...new Set(s.split("-"))].filter((x) => x && allowed(key, x));
-  return { ...Object.fromEntries(ONE.map((k, i) => [k, bits[i]])), goals: many("goals", bits[6]), parts: many("parts", bits[7]) } as Answers;
+  return { ...Object.fromEntries(ONE.map((k, i) => [k, bits[i]])), ...Object.fromEntries(LATER.map((k, i) => [k, later[i]])), goals: many("goals", bits[6]), parts: many("parts", bits[7]) } as Answers;
 }

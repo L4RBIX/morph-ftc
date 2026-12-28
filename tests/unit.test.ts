@@ -108,13 +108,14 @@ describe("builder", () => {
   const base = B.DEFAULT_ANSWERS;
   it("suggests something simple to a first-year team", () => {
     const { config } = B.recommend({ ...base, experience: "first", code: "basic", tools: "hand", budget: "low", goals: ["tips"], parts: [] });
-    expect(config.shooter).toBe("fixed-shooter");
+    expect(config.aiming).toBe("fixed-shooter");
+    expect(["fixed-hood", "catapult"]).toContain(config.shooter);
     expect(config.sorting).toBe("no-sorting");
     expect(config.intake).toBe("roller-intake");
   });
   it("suggests a turret to a team that shoots on the move and can localise", () => {
     const { config } = B.recommend({ ...base, experience: "veteran", code: "localisation", goals: ["tips", "moving"], parts: ["mecanum", "camera", "odometry"] });
-    expect(config.shooter).toBe("single-turret");
+    expect(config.aiming).toBe("single-turret");
   });
   it("never suggests a configuration its own rules block", () => {
     const pick = <T,>(xs: readonly T[], n: number) => xs[n % xs.length];
@@ -127,14 +128,33 @@ describe("builder", () => {
         code: pick(["basic", "pid", "localisation"], r(3)), budget: pick(["low", "mid", "high"], r(4)),
         parts: parts.filter((_, k) => r(10 + k) % 2), goals: goals.filter((_, k) => r(20 + k) % 2),
         service: pick(["short", "normal"], r(5)), priority: pick(["reliability", "ceiling", "learning"], r(6)),
+        balls: pick(["pollen", "both", "nectar"], r(7)), time: pick(["weeks", "months"], r(8)), motors: pick(["4", "5", "6", "7", "8"], r(9)),
       };
       const { config } = B.recommend(a);
       expect(B.check(config, a).filter((x) => x.level === "blocked"), JSON.stringify({ a, config })).toEqual([]);
     }
   });
   it("blocks two turrets without sorting", () => {
-    const c: B.Config = { drivetrain: "mecanum", intake: "roller-intake", sorting: "no-sorting", feeding: "serial-feed", shooter: "dual-turret" };
+    const c: B.Config = { drivetrain: "mecanum", intake: "roller-intake", sorting: "no-sorting", feeding: "serial-feed", aiming: "dual-turret", shooter: "fixed-hood" };
     expect(B.check(c, base).some((x) => x.level === "blocked")).toBe(true);
+  });
+  it("gives a team that wants both balls a shooter that can take both", () => {
+    const both = ["soft-wheels", "floating-wheel", "adjustable-gap", "catapult"];
+    for (const experience of ["first", "some", "veteran"] as const)
+      for (const code of ["basic", "pid", "localisation"] as const)
+        for (const tools of ["hand", "printer", "cnc"] as const)
+          for (const time of ["weeks", "months"] as const) {
+            const { config } = B.recommend({ ...base, experience, code, tools, time, balls: "both" });
+            if (config.aiming !== "dual-turret") expect(both, JSON.stringify(config)).toContain(config.shooter);
+          }
+  });
+  it("does not push a first-year team, or one with weeks left, into a complex turret", () => {
+    for (const a of [{ experience: "first" }, { time: "weeks" }] as const)
+      for (const code of ["pid", "localisation"] as const) expect(["endless-turret", "dual-turret"]).not.toContain(B.recommend({ ...base, ...a, code, goals: ["moving"], balls: "both", priority: "ceiling" }).config.aiming);
+  });
+  it("opens links made before aiming and shooter were two choices", () => {
+    expect(B.decodeConfig("mecanum.roller-intake.no-sorting.serial-feed.single-turret")).toMatchObject({ aiming: "single-turret", shooter: "fixed-hood" });
+    expect(B.decodeConfig("tank.roller-intake.no-sorting.direct-feed.adjustable-hood")).toMatchObject({ aiming: "fixed-shooter", shooter: "adjustable-hood" });
   });
   it("round-trips a shared link and rejects junk", () => {
     const { config } = B.recommend(base);
@@ -171,6 +191,7 @@ describe("summary and links", () => {
   it("round-trips answers and rejects nonsense", () => {
     const a = { ...DEFAULT_ANSWERS, goals: ["tips", "flower"], parts: ["camera"] } as Answers;
     expect(decodeAnswers(encodeAnswers(a))).toEqual(a);
+    expect(decodeAnswers("some.printer.pid.mid.normal.reliability.tips.camera")).toMatchObject({ balls: "pollen", time: "months" });
     expect(decodeAnswers("a.b.c")).toBeNull();
     expect(decodeAnswers("first.hand.basic.low.short.hacked..")).toBeNull();
   });

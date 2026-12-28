@@ -20,6 +20,10 @@ export const crabby: Robot = {
     "Crabby — робот из прошлой игры. Он ставит конусы на стойки и ничего не бросает. Мы показываем его ради турели, лифта и честной записи о том, что дважды не получилось.",
     "Crabby — ескі ойынның роботы. Ол конустарды бағанға қояды, ештеңе лақтырмайды. Біз оны турелі, көтергіші және екі рет не дұрыс болмағаны туралы ашық жазбасы үшін көрсетеміз.",
   ),
+  profile: {
+    aim: "none", travel: null, launch: "none", hardware: [],
+    sorting: "unknown", storage: "claw", feed: "none", status: "unknown", evidence: "cad",
+  },
   tags: { drive: "mecanum", launcher: "none", hood: "none", intake: "claw", strategy: "place" },
   motors: 7,
   servos: null,

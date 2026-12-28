@@ -10,7 +10,7 @@ export function proof(lang: Locale): Proof {
   const robots = ROBOTS.map((r) => {
     const has = Object.keys(r.shows) as Choice[];
     // A robot that throws and has no sorter answers the sorting question too: with "none".
-    if (r.tags.launcher !== "none" && !r.groups.some((g) => g.id === "sorting")) has.push("no-sorting");
+    if (r.tags.launcher !== "none" && r.profile.sorting === "none") has.push("no-sorting");
     return {
       slug: r.slug,
       name: r.name,
@@ -30,5 +30,5 @@ export function proof(lang: Locale): Proof {
     });
     notes[id] = NOTES.filter((n) => n.about.includes(id)).map((n) => ({ text: n.text[lang], team: `${n.team}${n.number ? ` ${n.number}` : ""}`, url: n.url }));
   }
-  return { robots, on, notes, toBuild: ROBOTS.flatMap((r) => (r.toBuild ? [{ slug: r.slug, text: r.toBuild[lang] }] : [])) };
+  return { robots, on, notes, toBuild: ROBOTS.flatMap((r) => (r.toBuild ? [{ slug: r.slug, text: r.toBuild[lang], launch: r.profile.launch, motors: r.motors }] : [])) };
 }

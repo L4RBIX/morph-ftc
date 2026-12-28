@@ -9,7 +9,7 @@ const goal = { id: "target", name: l("CELL opening", "Проём CELL", "CELL с
 export const SHOOTERS: Architecture[] = [
   {
     id: "fixed-shooter",
-    family: "shooter",
+    family: "aiming",
     name: l("Fixed shooter", "Неподвижный шутер", "Бекітілген атқыш"),
     thesis: l("The whole robot is the aiming device", "Весь робот — это прицел", "Бүкіл робот — көздеуіш"),
     how: l(
@@ -57,7 +57,7 @@ export const SHOOTERS: Architecture[] = [
   },
   {
     id: "single-turret",
-    family: "shooter",
+    family: "aiming",
     name: l("Single turret", "Одна турель", "Бір турель"),
     thesis: l("Drive one way, shoot another", "Ехать в одну сторону, стрелять в другую", "Бір жаққа жүріп, екінші жаққа ату"),
     how: l(
@@ -66,15 +66,16 @@ export const SHOOTERS: Architecture[] = [
       "Атқыш подшипникте тұрып, шассиден тәуелсіз бұрылады. Доптар ортасынан кіреді, сондықтан беру кез келген бұрышта жұмыс істейді.",
     ),
     stages: [
-      l("The camera or odometry finds the target while driving.", "Камера или одометрия находит цель на ходу.", "Камера немесе одометрия жүріс кезінде нысананы табады."),
-      l("Only the turret turns. The chassis keeps moving.", "Поворачивается только турель. Шасси продолжает ехать.", "Тек турель бұрылады. Шасси қозғала береді."),
-      l("Flywheel speed follows the changing distance.", "Скорость маховика следует за меняющейся дистанцией.", "Маховик жылдамдығы өзгеріп тұрған қашықтыққа ілеседі."),
-      l("A ball rises through the centre of the ring.", "Мяч поднимается через центр кольца.", "Доп сақинаның ортасы арқылы көтеріледі."),
-      l("The shot leaves on the move, led by the robot's velocity.", "Бросок на ходу с упреждением на скорость робота.", "Робот жылдамдығын ескеріп, жүріс үстінде лақтырылады."),
+      l("Find the target bearing.", "Найдите азимут цели.", "Нысана азимутын табыңыз."),
+      l("The turret counters chassis rotation.", "Турель компенсирует разворот шасси.", "Мұнара шассидің бұрылуын өтейді."),
+      l("At a stop, take the long way around.", "У упора приходится идти в обход.", "Тірекке жеткенде ұзақ жолмен бұрылыңыз."),
+      l("Feed only with aim locked.", "Подавайте мяч только после наведения.", "Допты тек көздегеннен кейін беріңіз."),
+      l("If aim was lost, the shot waits.", "Если прицел сбился, бросок отложен.", "Көздеу бұзылса, ату кейінге қалады."),
     ],
     parts: [
       { id: "ring", name: l("Ring gear and bearing", "Зубчатый венец и подшипник", "Тісті сақина мен подшипник"), note: l("Takes thrust, radial and tipping loads", "Держит осевую, радиальную и опрокидывающую нагрузку", "Осьтік, радиалды және аударушы күшті көтереді") },
       { id: "pinion", name: l("Pinion drive", "Приводная шестерня", "Жетек тегершігі"), note: l("Small gear on a large ring: slow and strong", "Малая шестерня на большом венце: медленно и сильно", "Үлкен сақинадағы кіші тегершік: баяу, бірақ күшті") },
+      { id: "cable", name: l("Cable tray", "Кабельный лоток", "Кабель науасы"), note: l("Slack outside the tray is omitted", "Запас кабеля вне лотка не показан", "Науадан тыс кабель қоры көрсетілмеген") },
       flywheel, camera, chassis, goal,
     ],
     pros: [
@@ -110,7 +111,7 @@ export const SHOOTERS: Architecture[] = [
   },
   {
     id: "dual-turret",
-    family: "shooter",
+    family: "aiming",
     name: l("Dual turret", "Две турели", "Екі турель"),
     thesis: l("One shooter per ball size", "По шутеру на каждый размер мяча", "Әр доп өлшеміне бөлек атқыш"),
     how: l(

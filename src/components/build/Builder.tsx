@@ -102,7 +102,7 @@ export function Builder({ proof, initialAnswers, initialConfig }: { proof: Proof
               ))}
             </ul>
             <p className={s.status} data-bad={issues.some((i) => i.level === "blocked")}>
-              <span>{`${ui.build.motors} ${total.motors} ${ui.build.of} ${LIMITS.motors}`}</span>
+              <span>{`${ui.build.motors} ${total.motors} ${ui.build.of} ${answers.motors}`}</span>
               <span>{`${ui.build.servos} ${total.servos} ${ui.build.of} ${LIMITS.servos}`}</span>
               <a className="lk" href="#conflicts">
                 {issues.length ? `${ui.build.conflicts}: ${issues.length}` : ui.build.none}
@@ -275,7 +275,7 @@ export function Builder({ proof, initialAnswers, initialConfig }: { proof: Proof
                 </li>
               ))}
               <li>
-                <b>{`${ui.build.motors} ${total.motors}/${LIMITS.motors}`}</b>
+                <b>{`${ui.build.motors} ${total.motors}/${answers.motors}`}</b>
                 <span>{ui.build.budgetNote}</span>
               </li>
             </ul>

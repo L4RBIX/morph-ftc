@@ -5,14 +5,25 @@ type FamilyInfo = { name: L; question: L; stages: [L, L, L, L, L] };
 
 /** The five stages are shared inside a family. They are what Compare synchronises on. */
 export const FAMILY: Record<Family, FamilyInfo> = {
-  shooter: {
-    name: l("Shooter", "Шутер", "Атқыш"),
+  aiming: {
+    name: l("Aiming", "Наведение", "Көздеу"),
     question: l("How does the robot aim?", "Как робот наводится?", "Робот қалай көздейді?"),
     stages: [
       l("Locate", "Поиск цели", "Нысананы табу"),
       l("Aim", "Наведение", "Көздеу"),
       l("Spin up", "Разгон", "Үдету"),
       l("Feed", "Подача", "Беру"),
+      l("Launch", "Бросок", "Лақтыру"),
+    ],
+  },
+  shooter: {
+    name: l("Shooter", "Шутер", "Атқыш"),
+    question: l("What grips the ball, and which balls fit?", "Что держит мяч и какие мячи проходят?", "Допты не ұстайды және қай доп сияды?"),
+    stages: [
+      l("Wait", "Ожидание", "Күту"),
+      l("Set", "Настройка", "Баптау"),
+      l("Spin up", "Разгон", "Үдету"),
+      l("Grip", "Зацеп", "Ілу"),
       l("Launch", "Бросок", "Лақтыру"),
     ],
   },

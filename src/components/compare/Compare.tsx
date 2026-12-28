@@ -5,6 +5,7 @@ import { useCallback, useRef, useState, useSyncExternalStore } from "react";
 import { useLocale } from "@/components/kit/Locale";
 import { Scrub, Transport } from "@/components/kit/Scrub";
 import { Stage, type StagePart, type Subject } from "@/components/kit/Stage";
+import { Tuner, TuneReadout } from "@/components/kit/Tuner";
 import { useFullscreen } from "@/components/kit/useFullscreen";
 import { usePlayer } from "@/components/kit/usePlayer";
 import { Views } from "@/components/kit/Views";
@@ -40,7 +41,7 @@ export function Compare({ a, b, question, questions, look }: Props) {
   const { locale, ui } = useLocale();
   const router = useRouter();
   const root = useRef<HTMLElement>(null);
-  const player = usePlayer(() => count("comparison_complete", `${a.id}:${b.id}`), { p: look.t, explode: look.apart ? 1 : 0, cutaway: look.open || question.id !== "robots" ? 1 : 0 });
+  const player = usePlayer(() => count("comparison_complete", `${a.id}:${b.id}`), { p: look.t, explode: look.apart ? 1 : 0, cutaway: look.open || question.id !== "robots" ? 1 : 0, tune: look.tune });
   const full = useFullscreen(root);
   // Seven numbers cover a robot the size of a phone's half screen. There they wait for the Labels button.
   const phone = useSyncExternalStore(onPhone, () => matchMedia(PHONE).matches, () => false);
@@ -71,7 +72,7 @@ export function Compare({ a, b, question, questions, look }: Props) {
     go(next.id, x, y);
   };
   const share = async () => {
-    const at: Look = { t: player.head.current.p, view: view.name, apart: player.explode, open: player.cutaway && whole, show: only };
+    const at: Look = { t: player.head.current.p, view: view.name, apart: player.explode, open: player.cutaway && whole, show: only, tune: player.tune };
     try {
       await navigator.clipboard.writeText(location.origin + pairHref(locale, question.id, a.id, b.id, at));
       setCopied(true);
@@ -171,6 +172,7 @@ export function Compare({ a, b, question, questions, look }: Props) {
             </div>
             <div className={s.now}>
               <p aria-live="polite">{x.stages[player.stage]}</p>
+              {"concept" in x.subject && <TuneReadout id={x.subject.concept} tune={player.tune} />}
               <ol className={s.legend} data-on={labels}>
                 {[...x.parts].sort((p, q) => (p.n ?? 0) - (q.n ?? 0)).map((p, i) => (
                   <li key={p.id} title={p.note} data-off={!!only && p.id !== only}>
@@ -205,6 +207,7 @@ export function Compare({ a, b, question, questions, look }: Props) {
           </div>
         </div>
       </div>
+      <Tuner ids={[a, b].flatMap((x) => ("concept" in x.subject ? [x.subject.concept] : []))} player={player} />
     </section>
   );
 }

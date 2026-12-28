@@ -1,3 +1,4 @@
+import type { Robot } from "@/content/robots/types";
 import { SLOTS, type Answers, type Choice, type Config } from "./builder";
 
 // Used in the browser: nothing here may import the robot library. proof.ts cuts it down on the server.
@@ -10,11 +11,19 @@ export type Proof = {
   on: Partial<Record<Choice, { slug: string; note: string }[]>>;
   notes: Partial<Record<Choice, { text: string; team: string; url: string }[]>>;
   /** Designs published for other teams to build. */
-  toBuild: { slug: string; text: string }[];
+  toBuild: { slug: string; text: string; launch: Robot["profile"]["launch"]; motors: number | null }[];
 };
 
 /** A first robot, or one built from what is at hand, does not have to be designed from zero. */
-export const readyMade = (a: Answers, p: Proof) => (a.experience === "first" || a.budget === "low" ? p.toBuild[0] : undefined);
+export function readyMade(a: Answers, p: Proof) {
+  if (a.experience !== "first" && a.budget !== "low") return;
+  return p.toBuild.find(({ launch, motors }) => {
+    if (motors === null || motors > Number(a.motors)) return false;
+    if (launch === "shared" || launch === "separate") return true;
+    if (a.balls === "pollen") return launch === "pollen" || launch === "documented";
+    return a.balls === "nectar" && launch === "nectar";
+  });
+}
 
 /** The robot that shares most mechanisms with a plan. One in common is chance, so at least two are needed. */
 export function nearest(config: Config, robots: readonly ProofRobot[]) {

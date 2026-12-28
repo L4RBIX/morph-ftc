@@ -1,0 +1,69 @@
+.tuner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  align-items: end;
+  gap: 12px 32px;
+  padding: 16px var(--edge) clamp(16px, 2.4vw, 32px);
+  border-top: 1px solid var(--line);
+}
+.balls {
+  display: flex;
+  gap: 20px;
+  align-self: center;
+}
+.balls button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: var(--t-body);
+  color: var(--fg-3);
+  transition: color var(--fast) var(--ease);
+}
+.balls button:hover,
+.balls button[aria-pressed="true"] {
+  color: var(--fg);
+}
+.balls button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+}
+/* The two balls at one scale: 71 and 91 mm. */
+.balls i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #e3ab12;
+}
+.balls i[data-ball="1"] {
+  width: 18px;
+  height: 18px;
+  background: #b3271e;
+}
+.reads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  font-size: var(--t-sm);
+}
+.reads > div {
+  display: flex;
+  gap: 8px;
+}
+.reads dt {
+  color: var(--fg-3);
+}
+.reads dd {
+  font-variant-numeric: tabular-nums;
+}
+.word {
+  font-weight: 500;
+}
+.note {
+  grid-column: 1 / -1;
+  max-width: 90ch;
+  font-size: var(--t-note);
+  color: var(--fg-3);
+}

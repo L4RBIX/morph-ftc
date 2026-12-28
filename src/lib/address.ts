@@ -7,7 +7,7 @@ export type Question = "robots" | Family;
 
 export const VIEW_IDS = ["hero", "front", "side", "rear", "top"] as const;
 /** How two sides are being looked at. */
-export type Look = { t: number; view: (typeof VIEW_IDS)[number]; apart: boolean; open: boolean; show: string };
+export type Look = { t: number; view: (typeof VIEW_IDS)[number]; apart: boolean; open: boolean; show: string; tune?: Readonly<Record<string, number>> };
 
 /** Address of a comparison, with the moment and the view if they are given. */
 export function pairHref(locale: string, question: Question, a: string, b: string, look?: Look) {
@@ -18,6 +18,7 @@ export function pairHref(locale: string, question: Question, a: string, b: strin
     if (look.apart) q.set("apart", "1");
     if (look.open) q.set("open", "1");
     if (look.show) q.set("show", look.show);
+    for (const [k, v] of Object.entries(look.tune ?? {})) q.set(`set.${k}`, String(v));
   }
   return `/${locale}/compare?${q}`;
 }

@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { createFinishes, type Finish } from "./materials";
+import type { Tune } from "./playhead";
 
 /** Scoring element radii in scene units (1 unit = 100 mm). Manual section 9.8: 2.8 in. and 3.6 in. */
 export const POLLEN_R = 0.3556;
@@ -25,10 +26,15 @@ for (let x = -1; x <= 1; x++)
 /** Builds machine parts and owns everything it allocates. Rotating parts spin about z. */
 export class Kit {
   readonly m: Finish = createFinishes();
-  private geos: THREE.BufferGeometry[] = [];
+  private geos = new Set<THREE.BufferGeometry>();
+
+  release(geo: THREE.BufferGeometry) {
+    this.geos.delete(geo);
+    geo.dispose();
+  }
 
   private g<T extends THREE.BufferGeometry>(geo: T) {
-    this.geos.push(geo);
+    this.geos.add(geo);
     return geo;
   }
 
@@ -114,6 +120,42 @@ export class Kit {
     geo.translate(0, 0, -w / 2);
     group.add(this.mesh(geo, this.m.rubber), this.disc(r * 0.27, w + 0.05, this.m.brushed));
     return group;
+  }
+
+  /**
+   * A compliant wheel whose tread really gives way. `press(angle, depth, half)` pushes the rim in by `depth` around a
+   * direction; the fins between rim and hub share the movement, the hub stays round.
+   */
+  soft(r: number, w = 0.2) {
+    const group = this.compliant(r, w);
+    const pos = (group.children[0] as THREE.Mesh).geometry.getAttribute("position") as THREE.BufferAttribute;
+    const rest = Float32Array.from(pos.array);
+    const hub = r * 0.3;
+    let dented = false;
+    /** `ball` is the centre and radius of what presses on the wheel, in the wheel's own turned axes. */
+    const press = (ball: { x: number; y: number; r: number } | null) => {
+      if (!ball && !dented) return;
+      dented = !!ball;
+      const far = ball ? Math.hypot(ball.x, ball.y) : 0, dir = ball ? Math.atan2(ball.y, ball.x) : 0;
+      for (let i = 0; i < pos.count; i++) {
+        const x = rest[i * 3], y = rest[i * 3 + 1];
+        let k = 1;
+        const q = Math.hypot(x, y);
+        if (ball && q > hub) {
+          const off = Math.atan2(y, x) - dir, side = far * Math.sin(off);
+          // Where a ray from the hub first meets the ball.
+          if (Math.cos(off) > 0 && Math.abs(side) < ball.r) {
+            const meet = far * Math.cos(off) - Math.sqrt(ball.r * ball.r - side * side);
+            const share = (q - hub) / (r - hub);
+            if (meet < r) k = 1 - ((r - Math.max(meet, hub * 1.15)) * share) / q;
+          }
+        }
+        pos.setXY(i, x * k, y * k);
+      }
+      pos.needsUpdate = true;
+      (group.children[0] as THREE.Mesh).geometry.computeVertexNormals();
+    };
+    return { group, press };
   }
 
   /** Shaft along z carrying compliant wheels. */
@@ -281,7 +323,11 @@ export abstract class Mechanism {
   /** Pose for cycle progress p in [0, 1]. */
   protected abstract animate(p: number): void;
 
-  update(p: number, explode: number, cutaway: number) {
+  /** What the visitor has set. A mechanism reads the names it knows and keeps its own starting values for the rest. */
+  protected tune: Tune = {};
+
+  update(p: number, explode: number, cutaway: number, tune: Tune = {}) {
+    this.tune = tune;
     for (const a of this.parts) a.node.position.copy(a.home);
     this.animate(clamp01(p));
     for (const a of this.parts) a.node.position.addScaledVector(a.explode, explode);

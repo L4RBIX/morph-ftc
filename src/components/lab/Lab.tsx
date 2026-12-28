@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { useLocale } from "@/components/kit/Locale";
 import { LAB } from "@/content/lab";
 import { formatNumber, resolve } from "@/lib/i18n";
-import { CELL, centreOfMass, compression, deg, desaturate, exitSpeed, gearedMotor, mecanumWheels, MOTOR_5203, radToRpm, rpmToRad, slopeAt, speedFor, tipping } from "@/lib/physics";
+import { shaftSpacing, BALL_MM, pinch, rimSpeed, turretMove, CELL, centreOfMass, compression, deg, desaturate, exitSpeed, gearedMotor, mecanumWheels, MOTOR_5203, radToRpm, rpmToRad, slopeAt, speedFor, tipping } from "@/lib/physics";
 import { Dial, Module, Readout } from "./Module";
 import { crossing, RELEASE, ShotFigure } from "./ShotFigure";
 import s from "./lab.module.css";
@@ -307,8 +307,8 @@ export function Gap() {
   const n = useNum();
   const [q, set] = useState(GAP);
   const balls = [
-    { name: "POLLEN", d: 71.1, x: 250, cls: s.pollen },
-    { name: "NECTAR", d: 91.4, x: 650, cls: s.nectar },
+    { name: "POLLEN", d: BALL_MM.pollen, x: 250, cls: s.pollen },
+    { name: "NECTAR", d: BALL_MM.nectar, x: 650, cls: s.nectar },
   ];
   const K = 2;
   const Y = 450;
@@ -342,23 +342,147 @@ export function Gap() {
                 <circle cx={b.x} cy={cy} r="7" className={s.hub} />
                 <path d={`M${b.x + 130} ${Y}V${Y - q.gap * K}M${b.x + 122} ${Y}h16M${b.x + 122} ${Y - q.gap * K}h16`} className={s.thin} />
                 <text x={b.x + 144} y={Y - (q.gap * K) / 2 + 4} className={s.txt}>{`${q.gap} ${t.units.mm}`}</text>
-                <text x={b.x} y={Y + 32} textAnchor="middle" className={s.txt}>{`${b.name} ${n(b.d)} ${t.units.mm}`}</text>
+                <text x={b.x} y={Y + 32} textAnchor="middle" className={s.txt}>{`${b.name} ${n(b.d, 2)} ${t.units.mm}`}</text>
               </g>
             );
           })}
         </svg>
       }
-      readouts={balls.map((b, i) => (
-        <Readout key={b.name} label={`${t.gap.squeeze}, ${b.name}`}>
-          {c[i] > 0 ? `${n(b.d - q.gap)} ${t.units.mm}, ${n(c[i] * 100)}%` : t.gap.none}
-        </Readout>
-      ))}
+      readouts={<>
+        {balls.map((b, i) => (
+          <Readout key={b.name} label={`${t.gap.squeeze}, ${b.name}`}>
+            {c[i] > 0 ? `${n(b.d - q.gap, 2)} ${t.units.mm}, ${n(c[i] * 100)}%` : t.gap.none}
+          </Readout>
+        ))}
+        <Readout label={t.gap.centre}>{n(shaftSpacing(q.gap, q.roller))} {t.units.mm}</Readout>
+      </>}
       controls={
         <>
           <Dial label={t.gap.gap} value={q.gap} min={40} max={100} step={1} unit={t.units.mm} onChange={(gap) => set((o) => ({ ...o, gap }))} />
           <Dial label={t.gap.roller} value={q.roller} min={40} max={100} step={2} unit={t.units.mm} onChange={(roller) => set((o) => ({ ...o, roller }))} />
         </>
       }
+    />
+  );
+}
+
+const SPIN = { a: 1800, b: 3100, diameter: 96 };
+
+export function Spin() {
+  const { spin: t, units, shot } = useLab();
+  const n = useNum();
+  const [q, set] = useState(SPIN);
+  const v1 = rimSpeed(q.a, q.diameter);
+  const v2 = rimSpeed(q.b, q.diameter);
+  const word = v1 > v2 ? t.forward : v1 < v2 ? t.back : t.same;
+  return (
+    <Module id="spin" title={t.title} formula={t.formula} assumes={t.assumes} verdict={word} onReset={() => set(SPIN)}
+      figure={
+        <svg className={s.svg} viewBox="0 0 900 520" role="img" aria-label={word}>
+          {Object.entries(BALL_MM).map(([ball, d], i) => (
+            <g transform={`translate(${150 + 430 * i} 240)`} key={ball}>
+              {[v1, v2].map((u, j) => {
+                const y = (j ? 1 : -1) * (q.diameter + d) * 0.7;
+                const w = u * 5;
+                return (
+                  <g key={j} transform={`translate(0 ${y})`}>
+                    <circle r={q.diameter * 0.7} className={s.roller} />
+                    <circle r="7" className={s.hub} />
+                    <path d={`M90 0h${w}`} className={s.vecMain} />
+                    {w > 0 && <path d={`M${90 + w} 0l-10 -6v12z`} className={s.vecHead} />}
+                    <text x="90" y="30" className={s.txt}>{n(u, 1)} {units.ms}</text>
+                  </g>
+                );
+              })}
+              <circle r={d * 0.7} className={i ? s.nectar : s.pollen} />
+              {v1 !== v2 && <g transform={v1 > v2 ? undefined : "scale(-1 1)"}>
+                <path d="M-25 0a25 25 0 1 1 25 25" fill="none" stroke="white" strokeWidth="3" />
+                <path d="M-9 25l12 -7v14z" fill="white" />
+              </g>}
+              <text y="250" textAnchor="middle" className={s.txt}>{ball.toUpperCase()}</text>
+            </g>
+          ))}
+        </svg>
+      }
+      readouts={<>
+        <Readout label={t.delta}>{n(v1 - v2, 2)} {units.ms}</Readout>
+        <Readout label={shot.exit}>{n((v1 + v2) / 2, 2)} {units.ms}</Readout>
+        {Object.entries(BALL_MM).map(([ball, d]) => <Readout key={ball} label={ball.toUpperCase()}>{n(pinch(v1, v2, d).spinRpm)} {units.rpm}</Readout>)}
+      </>}
+      controls={<>
+        {(["a", "b"] as const).map((k) => <Dial key={k} label={t[k]} min={0} max={6000} step={50} value={q[k]} unit={units.rpm} onChange={(value) => set({ ...q, [k]: value })} />)}
+        <Dial label={t.diameter} value={q.diameter} min={48} max={120} step={4} unit={units.mm} onChange={(diameter) => set({ ...q, diameter })} />
+      </>}
+    />
+  );
+}
+
+const TURN = { input: 300, pinion: 20, ring: 120, from: 710, to: 35 };
+
+export function Turn() {
+  const { turn: t, units } = useLab();
+  const n = useNum();
+  const [q, set] = useState(TURN);
+  const m = turretMove(q.input, q.pinion, q.ring, q.from, q.to, 720);
+  const word = `${t.path} · ${n(m.delta)}°`;
+  return (
+    <Module id="turn" title={t.title} formula={t.formula} assumes={t.assumes} verdict={word} onReset={() => set(TURN)}
+      figure={
+        <svg className={s.svg} viewBox="0 0 640 500" role="img" aria-label={word}>
+          <g transform="translate(320 250)">
+            <circle r="190" className={s.ink} />
+            {Array.from({ length: 72 }, (_, i) => <path key={i} transform={`rotate(${i * 5})`} d={`M0 -190v${i % 6 ? 8 : 20}`} className={s.ink} />)}
+            {[0, 90, 180, 270].map((a) => <text key={a} x={220 * Math.sin(deg(a))} y={6 - 220 * Math.cos(deg(a))} className={s.txt} textAnchor="middle">{a}°</text>)}
+            <path d="M0 0V-165" transform={`rotate(${q.from})`} className={s.ink2} />
+            <path d="M0 0V-165" transform={`rotate(${q.to})`} className={s.vecMain} />
+            <path d="M0 -165l-8 18h16z" transform={`rotate(${q.to})`} className={s.vecHead} />
+            <path transform={`rotate(${q.from})`} d={`M0 -135A135 135 0 0 ${m.delta > 0 ? 1 : 0} ${135 * Math.sin(deg(m.delta))} ${-135 * Math.cos(deg(m.delta))}`} className={s.vecMain} fill="none" />
+            <circle r="10" className={s.point} />
+          </g>
+        </svg>
+      }
+      readouts={<>
+        <Readout label={t.ratio}>{n(m.ratio, 2)} ∶ 1</Readout>
+        <Readout label={t.speed}>{n(m.speed, 1)}°/{t.sec}</Readout>
+        <Readout label={t.end}>{n(m.end)}°</Readout>
+        <Readout label={t.time}>{n(m.seconds, 3)} {t.sec}</Readout>
+      </>}
+      controls={([["from", -1080, 1080, 1, "°"], ["to", 0, 359, 1, "°"], ["input", 10, 600, 10, units.rpm], ["pinion", 12, 48, 1], ["ring", 60, 240, 1]] as const).map(([k, min, max, step, unit]) =>
+        <Dial key={k} label={t[k]} min={min} max={max} step={step} value={q[k]} unit={unit} onChange={(value) => set({ ...q, [k]: value })} />)}
+    />
+  );
+}
+
+const BUDGET = { available: 8, drive: 4, path: 2, aim: 2, other: 0 };
+
+export function Budget() {
+  const { budget: t } = useLab();
+  const [q, set] = useState(BUDGET);
+  const used = q.drive + q.path + q.aim + q.other;
+  const left = q.available - used;
+  const word = left < 0 ? t.over : t.ok;
+  const cells = Math.max(used, q.available);
+  const top = 170 - 38 * (Math.ceil(cells / 8) - 1);
+  return (
+    <Module id="budget" title={t.title} formula={t.formula} assumes={t.assumes} verdict={word} onReset={() => set(BUDGET)}
+      figure={
+        <svg className={s.svg} viewBox="0 0 640 340" role="img" aria-label={word}>
+          {Array.from({ length: cells }, (_, i) => (
+            <g key={i} transform={`translate(${54 + (i % 8) * 76} ${top + Math.floor(i / 8) * 76})`}>
+              <circle r="30" className={i >= q.available ? s.nectar : i >= used ? s.thin : s.roller} />
+              <circle r="8" className={i < used ? s.hub : s.thin} />
+            </g>
+          ))}
+        </svg>
+      }
+      readouts={<>
+        <Readout label={t.used}>{used}</Readout>
+        <Readout label={t.left}>{left}</Readout>
+      </>}
+      controls={Object.keys(BUDGET).map((key) => {
+        const k = key as keyof typeof BUDGET;
+        return <Dial key={k} label={t[k]} min={0} max={8} step={1} value={q[k]} onChange={(value) => set({ ...q, [k]: value })} />;
+      })}
     />
   );
 }

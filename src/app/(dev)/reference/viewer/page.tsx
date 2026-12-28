@@ -8,11 +8,11 @@ import type { ArchitectureId } from "@/content/types";
 const MechanismScene = dynamic(() => import("@/three/MechanismScene"), { ssr: false });
 const RobotScene = dynamic(() => import("@/three/robot/RobotScene"), { ssr: false });
 
-/** One concept model exactly as the site draws it: ?m=<id>&p=&e=&c=&tone=&bg=none&scale=. scripts/posters.mjs photographs it. */
+/** One concept model exactly as the site draws it: ?m=<id>&p=&e=&c=&tone=&bg=none&scale=&t.ball=1&t.gap=. scripts/posters.mjs photographs it. */
 function Concept({ q }: { q: URLSearchParams }) {
   const box = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
-  const head = useRef({ p: Number(q.get("p") ?? 0), explode: Number(q.get("e") ?? 0), cutaway: Number(q.get("c") ?? 0) });
+  const head = useRef({ p: Number(q.get("p") ?? 0), explode: Number(q.get("e") ?? 0), cutaway: Number(q.get("c") ?? 0), tune: Object.fromEntries([...q].filter(([k]) => k.startsWith("t.")).map(([k, v]) => [k.slice(2), Number(v)])) });
   const id = (q.get("m") ?? "single-turret") as ArchitectureId;
   return (
     <div ref={box} data-state={ready ? "ready" : "loading"} style={{ height: "100%" }}>

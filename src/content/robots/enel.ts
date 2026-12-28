@@ -18,6 +18,10 @@ export const enel: Robot = {
     "ENEL — наш собственный робот для BIOBUZZ. Он втягивает POLLEN спереди, поднимает по склону из роликов и бросает с турели наверху.",
     "ENEL — BIOBUZZ-қа арналған өз роботымыз. Ол POLLEN-ді алдынан тартып, роликті еңіспен көтеріп, үстіндегі турельден лақтырады.",
   ),
+  profile: {
+    aim: "turret", travel: null, launch: "documented", hardware: ["single"],
+    sorting: "none", storage: "queue", feed: "rollers", status: "unknown", evidence: "cad",
+  },
   tags: { drive: "mecanum", launcher: "turret", hood: "none", intake: "roller-arm", strategy: "one" },
   motors: 8,
   servos: 5,
@@ -35,6 +39,7 @@ export const enel: Robot = {
       id: "intake",
       note: l("Full-width roller, arms that swing", "Ролик во всю ширину, поворотные рычаги", "Толық енді ролик, бұрылатын иінтіректер"),
       what: [
+        { evidence: "verified", source: "cad", text: l("The front shaft combines five 48 mm goBILDA Gecko wheels (3613-4008-0048) with mirrored Vector Wheel Gen2 modules. These are intake parts. The drawing shows a separate 72 mm flywheel.", "На переднем валу пять колёс goBILDA Gecko 48 мм (3613-4008-0048) и зеркальные модули Vector Wheel Gen2. Это детали захвата. Для запуска предусмотрен отдельный маховик 72 мм.", "Алдыңғы білікте бес 48 мм goBILDA Gecko дөңгелегі (3613-4008-0048) мен симметриялы Vector Wheel Gen2 модульдері бар. Бұлар доп қабылдауға арналған. Допты бөлек 72 мм маховик атады.") },
         { evidence: "verified", source: "cad", text: l("A roller spans the front. Two arms with a crossbar swing about the second shaft, moved by two servos.", "Ролик занимает всю переднюю часть. Два рычага с перекладиной поворачиваются вокруг второго вала от двух серво.", "Ролик бүкіл алдыңғы жақты алады. Арқалығы бар екі иінтірек екінші білік айналасында екі сервомен бұрылады.") },
         { evidence: "calculated", source: "cad", text: l("The arms can swing 74° up before anything in the CAD touches.", "Рычаги можно поднять на 74°, прежде чем что-то в CAD соприкоснётся.", "CAD-та бірдеңе жанасқанша, иінтіректерді 74°-қа көтеруге болады.") },
       ],

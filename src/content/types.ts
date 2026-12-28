@@ -1,10 +1,11 @@
 import type { L } from "@/lib/i18n";
 
-export const FAMILIES = ["shooter", "intake", "sorting", "feeding", "drivetrain"] as const;
+export const FAMILIES = ["aiming", "shooter", "intake", "sorting", "feeding", "drivetrain"] as const;
 export type Family = (typeof FAMILIES)[number];
 
 export const ARCHITECTURE_IDS = [
-  "fixed-shooter", "single-turret", "dual-turret", "adjustable-hood",
+  "fixed-shooter", "single-turret", "endless-turret", "dual-turret",
+  "fixed-hood", "adjustable-hood", "adjustable-gap", "floating-wheel", "soft-wheels", "twin-wheels", "catapult",
   "roller-intake", "deployable-intake", "flower-intake",
   "passive-sorting", "active-sorting",
   "serial-feed", "indexed-feed", "direct-feed",

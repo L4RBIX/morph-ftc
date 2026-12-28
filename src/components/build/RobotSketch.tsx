@@ -23,8 +23,10 @@ function Flywheel({ x, y, hood, small = false }: { x: number; y: number; hood: b
 
 /** Side elevation of the chosen architecture inside the 18 in starting cube. Schematic. */
 export function RobotSketch({ config: c, label }: { config: Config; label: string }) {
-  const turret = c.shooter === "single-turret";
-  const dual = c.shooter === "dual-turret";
+  const turret = c.aiming === "single-turret" || c.aiming === "endless-turret";
+  const dual = c.aiming === "dual-turret";
+  // The upper wheel or roller of shooters that grip the ball from both sides.
+  const pair = c.shooter === "twin-wheels" || c.shooter === "floating-wheel" || c.shooter === "adjustable-gap";
   return (
     <svg viewBox="0 0 640 430" role="img" aria-label={label} className={s.sketch}>
       <line x1="0" x2="640" y1={G} y2={G} className={s.line} />
@@ -130,7 +132,28 @@ export function RobotSketch({ config: c, label }: { config: Config; label: strin
       ) : (
         <>
           <path d={`M204 ${turret ? 190 : 310}V150h70V${turret ? 190 : 226}`} className={s.frame} />
-          <Flywheel x={238} y={148} hood={c.shooter === "adjustable-hood"} />
+          {c.shooter === "catapult" ? (
+            <g>
+              <path d="M286 178 176 150" className={s.arm} />
+              <path d="M286 178 252 78" className={s.dash} />
+              <circle cx="286" cy="178" r="8" className={s.metal} />
+              {ball(190, 131)}
+            </g>
+          ) : pair ? (
+            <g>
+              <circle cx="238" cy="160" r="29" className={s.dark} />
+              <circle cx="238" cy="160" r="8" className={s.metal} />
+              <circle cx="222" cy="68" r="22" className={s.dark} />
+              <circle cx="222" cy="68" r="6" className={s.metal} />
+              {c.shooter !== "twin-wheels" && <path d="M222 68 292 88" className={s.accent} />}
+              {c.shooter === "floating-wheel" && <path d="M262 80l4-9 6 5 4-9 6 5 4-9" className={s.line} />}
+              {c.shooter === "adjustable-gap" && <rect x="282" y="78" width="24" height="16" className={s.dark} />}
+            </g>
+          ) : (
+            <Flywheel x={238} y={148} hood={c.shooter === "adjustable-hood"} />
+          )}
+          {c.shooter === "soft-wheels" && <circle cx="238" cy="148" r="22" className={s.dash} />}
+          {c.aiming === "endless-turret" && <path d="M239 202v58M229 260h20" className={s.accent} />}
         </>
       )}
     </svg>

@@ -427,3 +427,14 @@
     padding: 24px var(--edge) 32px;
   }
 }
+
+.facts > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 960px) {
+  .facts {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: clamp(12px, 2vw, 40px);
+  }
+}

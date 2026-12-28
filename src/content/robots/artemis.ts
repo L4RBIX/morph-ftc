@@ -19,6 +19,10 @@ export const artemis: Robot = {
     "ARTEMIS — робот, который WXYZ построила за сезон до VESPA. Маховик, оба его мотора, направляющая и камера поворачиваются вместе. Для подъёма в конце матча он берёт взаймы моторы шасси.",
     "ARTEMIS — WXYZ командасының VESPA-дан бір маусым бұрын жасаған роботы. Маховик, оның екі моторы, бағыттауыш пен камера бірге бұрылады. Матч соңында көтерілу үшін ол жүріс моторларын пайдаланады.",
   ),
+  profile: {
+    aim: "full", travel: { degrees: 370, source: "page" }, launch: "artifact", hardware: ["single", "roller", "servo"],
+    sorting: "unknown", storage: "queue", feed: "gate", status: "unknown", evidence: "team-and-cad",
+  },
   tags: { drive: "mecanum", launcher: "turret", hood: "servo", intake: "roller", strategy: "one" },
   motors: 8,
   servos: 4,

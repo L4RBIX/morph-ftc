@@ -20,6 +20,10 @@ export const overturn: Robot = {
     "Fat Dragon построила робота только для POLLEN. Он собирает спереди, бросает через спину и целится всем корпусом.",
     "Fat Dragon бұл роботты тек POLLEN үшін жасады. Ол алдынан жинап, арқасынан асыра лақтырады, көздеу үшін тұтас бұрылады.",
   ),
+  profile: {
+    aim: "chassis", travel: null, launch: "pollen", hardware: ["single", "servo"],
+    sorting: "none", storage: "queue", feed: "gate", status: "unknown", evidence: "team-and-cad",
+  },
   tags: { drive: "mecanum", launcher: "fixed", hood: "servo", intake: "roller-arm", strategy: "one" },
   motors: 8,
   servos: 5,

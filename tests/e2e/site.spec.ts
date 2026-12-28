@@ -373,11 +373,11 @@ test.describe("builder and lab", () => {
   test("answers change the suggestion, conflicts show, and the summary downloads", async ({ page }) => {
     await page.goto("/en/build");
     await page.getByRole("radio", { name: "This is the first" }).check({ force: true });
-    await page.getByRole("combobox", { name: "Shooter" }).selectOption("dual-turret");
+    await page.getByRole("combobox", { name: "Aiming" }).selectOption("dual-turret");
     await page.getByRole("combobox", { name: "Intake" }).selectOption("deployable-intake");
     await expect(page.locator("#conflicts li b").first()).toHaveText(/Breaks a limit|Think about/);
     await page.getByRole("button", { name: "Keep as version B" }).click();
-    await page.getByRole("combobox", { name: "Shooter" }).selectOption("fixed-shooter");
+    await page.getByRole("combobox", { name: "Aiming" }).selectOption("fixed-shooter");
     await expect(page.getByRole("heading", { name: "Version B" })).toBeVisible();
     await expect(page.locator('[data-diff="true"]').first()).toBeVisible();
     const [file] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Download summary" }).click()]);
@@ -385,7 +385,7 @@ test.describe("builder and lab", () => {
     for (const part of ["Selected mechanisms", "Fixed shooter", "Rationale", "Limitations", "Real robots", "Questions to answer", "Suggested experiments", "Sources", "https://"]) expect(text).toContain(part);
     // The address carries the whole state.
     await page.reload();
-    await expect(page.getByRole("combobox", { name: "Shooter" })).toHaveValue("fixed-shooter");
+    await expect(page.getByRole("combobox", { name: "Aiming" })).toHaveValue("fixed-shooter");
     await expect(page.getByRole("radio", { name: "This is the first" })).toBeChecked();
   });
   test("the ball's path stays inside its drawing, below both bars, at any setting", async ({ page }) => {
@@ -413,7 +413,7 @@ test.describe("builder and lab", () => {
     await expect(shot.locator("dd").first()).toHaveText("4,0 м/с");
     await shot.getByRole("button", { name: /Сбросить|Вернуть/ }).click();
     await expect(shot.locator("dd").first()).toHaveText(before!);
-    await expect(page.locator("main section[id]")).toHaveCount(5);
+    await expect(page.locator("main section[id]")).toHaveCount(8);
   });
 });
 

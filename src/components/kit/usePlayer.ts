@@ -2,7 +2,7 @@
 
 import gsap from "gsap";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { requestDraw, type Playhead } from "@/three/playhead";
+import { requestDraw, type Playhead, type Tune } from "@/three/playhead";
 
 export const STAGES = 5;
 export const SPEEDS = [0.25, 0.5, 1, 2] as const;
@@ -93,6 +93,14 @@ export function usePlayer(onComplete?: () => void, start: Partial<Playhead> = {}
     ease("cutaway", on);
   };
 
-  return { head, playing, speed, setSpeed, stage, seek, toggle, replay, listen, explode, setExplode, cutaway, setCutaway };
+  const [tune, setTuneState] = useState<Tune>(start.tune ?? {});
+  /** Changes one setting on every mechanism that listens to this player. */
+  const setTune = useCallback((id: string, value: number) => {
+    head.current.tune = { ...head.current.tune, [id]: value };
+    setTuneState(head.current.tune);
+    requestDraw();
+  }, []);
+
+  return { head, tune, setTune, playing, speed, setSpeed, stage, seek, toggle, replay, listen, explode, setExplode, cutaway, setCutaway };
 }
 export type Player = ReturnType<typeof usePlayer>;

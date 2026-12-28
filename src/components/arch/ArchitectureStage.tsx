@@ -6,6 +6,7 @@ import { useLocale } from "@/components/kit/Locale";
 import { Scrub, Transport } from "@/components/kit/Scrub";
 import { Stage, type StagePart } from "@/components/kit/Stage";
 import { usePlayer } from "@/components/kit/usePlayer";
+import { Tuner, TuneReadout } from "@/components/kit/Tuner";
 import { Views } from "@/components/kit/Views";
 import { hang } from "@/lib/optical";
 import type { ArchitectureId, Family } from "@/content/types";
@@ -100,6 +101,11 @@ export function ArchitectureStage({ id, family, name, thesis, parts, stageNames,
           <Scrub player={player} stages={stageNames} />
         </div>
       </div>
+      {!real && (
+        <Tuner ids={[id]} player={player}>
+          <TuneReadout id={id} tune={player.tune} />
+        </Tuner>
+      )}
       <ol className={s.partList}>
         {list.map((p, i) => (
           <li key={p.id}>

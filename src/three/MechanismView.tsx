@@ -13,7 +13,7 @@ export function MechanismModel({ mech, head }: { mech: Mechanism; head: RefObjec
   useEffect(() => invalidate(), [mech, invalidate]);
   useFrame(() => {
     const h = head.current;
-    mech.update(h.p, h.explode, h.cutaway);
+    mech.update(h.p, h.explode, h.cutaway, h.tune);
   });
   return <primitive object={mech.root} />;
 }

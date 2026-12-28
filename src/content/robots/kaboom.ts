@@ -26,6 +26,10 @@ export const kaboom: Robot = {
     "Нужны один Control Hub, четыре мотора и одно серво. Команда выложила CAD в двух вариантах, под моторы REV и goBILDA, и код. Список деталей и инструкция обещаны, но на странице мы их не нашли.",
     "Бір Control Hub, төрт мотор және бір серво керек. Команда CAD-ты REV және goBILDA моторларына арналған екі нұсқада және кодты жариялаған. Бөлшектер тізімі мен нұсқаулық уәде етілген, бірақ біз қарағанда бетте болмады.",
   ),
+  profile: {
+    aim: "chassis", travel: null, launch: "pollen", hardware: ["single", "fixed"],
+    sorting: "unknown", storage: "queue", feed: "rollers", status: "starter", evidence: "team-and-cad",
+  },
   tags: { drive: "tank", launcher: "fixed", hood: "fixed", intake: "roller", strategy: "one" },
   motors: 4,
   servos: 1,
@@ -121,7 +125,7 @@ export const kaboom: Robot = {
     text: l("The team calls Kaboom an open-source project and invites others to build and improve it. No licence is named, and its pages also say that all rights are reserved. Use the team's own link and ask before you republish the model.", "Команда называет Kaboom открытым проектом и приглашает собирать и улучшать его. Лицензия не указана, а внизу страниц стоит «все права защищены». Пользуйтесь ссылкой команды и спросите её, прежде чем публиковать модель.", "Команда Kaboom-ды ашық жоба деп атап, оны жинауға және жетілдіруге шақырады. Лицензия көрсетілмеген, ал беттерінің төменінде барлық құқық қорғалған делінген. Команданың сілтемесін қолданып, модельді жарияламас бұрын рұқсат сұраңыз."),
     url: PAGE,
   },
-  shows: { "fixed-shooter": ["shooter"], "roller-intake": ["intake"], "serial-feed": ["feed"], tank: ["drivetrain"] },
+  shows: { "fixed-hood": ["shooter"], "fixed-shooter": ["shooter"], "roller-intake": ["intake"], "serial-feed": ["feed"], tank: ["drivetrain"] },
   sources: {
     cad: { title: "Kaboom, Onshape document", by: "FTC 25153 Cartesian Robotics and NFR Products", url: "https://cad.onshape.com/documents/17509b83e990e2a10bd6c702/w/4ac065ba4f054a424f70f2f5/e/bac0efc49da2f2d61088f516" },
     code: { title: "Starter bot page with the code and its README", by: "FTC 25153 Cartesian Robotics", url: PAGE },

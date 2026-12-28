@@ -1,3 +1,4 @@
+import { profileRows } from "@/content/robots/profile";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -44,6 +45,7 @@ export default async function Page({ params }: Props) {
     [ui.robot.servos, r.servos ?? ui.robot.unknown],
     [ui.robot.holds, r.holds[lang]],
     [ui.robot.published, formatDate(r.published, lang)],
+    ...profileRows(r, lang),
   ];
   const shot = (name: string) => facts.shots[name];
   // Close-ups hang in pairs. The view from behind shows the whole robot and closes the section.

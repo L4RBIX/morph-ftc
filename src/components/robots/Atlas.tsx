@@ -6,7 +6,7 @@ import { useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useLocale } from "@/components/kit/Locale";
 import s from "./atlas.module.css";
 
-export type FilterId = "season" | "drive" | "launcher" | "intake" | "strategy" | "effort";
+export type FilterId = "season" | "drive" | "launcher" | "intake" | "strategy" | "effort" | "aim" | "launch";
 export type AtlasRobot = { slug: string; name: string; team: string; season: string; thesis: string; tall: boolean; shelf: string; tags: Record<FilterId, string> };
 export type ShelfTab = { id: string; name: string; about: string; below?: ReactNode };
 export type Filter = { id: FilterId; label: string; options: { value: string; label: string }[] };
@@ -26,6 +26,7 @@ const listen = (f: () => void) => {
 export function Atlas({ robots, filters: every, shelves }: { robots: AtlasRobot[]; filters: Filter[]; shelves: ShelfTab[] }) {
   const { locale, ui } = useLocale();
   const query = useSyncExternalStore(listen, read, () => "");
+  const [expanded, setExpanded] = useState(false);
   const [touched, setTouched] = useState(false);
   const q = useMemo(() => new URLSearchParams(query), [query]);
   // The first shelf is the current season. A link that asks for a season looks through all of them.
@@ -64,7 +65,11 @@ export function Atlas({ robots, filters: every, shelves }: { robots: AtlasRobot[
         </div>
         <p className="fg-2">{shelf.about}</p>
       </div>
-      <div className={s.filters}>
+      <div className={s.filters} data-expanded={expanded || filtered}>
+        <button type="button" className={s.toggle} aria-expanded={expanded || filtered}
+          onClick={() => setExpanded(!expanded)} hidden={filtered}>
+          {ui.robots.filters} <span aria-hidden="true">{expanded ? "−" : "+"}</span>
+        </button>
         {filters.map((f) => (
           <label key={f.id} data-on={!!wanted[f.id]}>
             <span>{f.label}</span>

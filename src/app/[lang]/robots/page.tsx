@@ -1,3 +1,4 @@
+import { axes, aiming, launches, profileRows } from "@/content/robots/profile";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -32,6 +33,8 @@ export default async function Page({ params }: Props) {
     launcher: (r) => r.tags.launcher,
     intake: (r) => r.tags.intake,
     strategy: (r) => r.tags.strategy,
+    aim: (r) => r.profile.aim,
+    launch: (r) => r.profile.launch,
     effort: (r) => String(r.mechanical.level),
   };
   const word: Record<FilterId, (v: string) => string> = {
@@ -40,13 +43,15 @@ export default async function Page({ params }: Props) {
     launcher: (v) => LAUNCHER[v as keyof typeof LAUNCHER][lang],
     intake: (v) => INTAKE[v as keyof typeof INTAKE][lang],
     strategy: (v) => STRATEGY[v as keyof typeof STRATEGY][lang],
+    aim: (v) => aiming[v as keyof typeof aiming][lang],
+    launch: (v) => launches[v as keyof typeof launches][lang],
     effort: (v) => ui.arch.levels[Number(v) - 1],
   };
   const ids = Object.keys(tag) as FilterId[];
   // Only values some robot really has are offered, so no filter can lead to an empty hall on its own.
   const filters: Filter[] = ids.map((id) => ({
     id,
-    label: ui.robots[id],
+    label: id === "aim" || id === "launch" ? axes[id][lang] : ui.robots[id],
     options: [...new Set(ROBOTS.map(tag[id]))].sort().map((value) => ({ value, label: word[id](value) })),
   }));
   const rows: [string, (r: Robot) => React.ReactNode][] = [
@@ -56,7 +61,8 @@ export default async function Page({ params }: Props) {
     [ui.robots.intake, (r) => INTAKE[r.tags.intake][lang]],
     [ui.robot.holds, (r) => r.holds[lang]],
     [ui.robots.launcher, (r) => LAUNCHER[r.tags.launcher][lang]],
-    [ui.robots.aims, (r) => ui.robots.aim[r.tags.launcher]],
+    [axes.aim[lang], (r) => profileRows(r, lang)[0][1]],
+    [axes.launch[lang], (r) => launches[r.profile.launch][lang]],
     [ui.robot.motors, (r) => r.motors ?? ui.robot.unknown],
     [ui.robot.parts, (r) => formatNumber(factsOf(r.slug).parts, lang)],
     [ui.robots.rights, (r) => r.rights.name[lang]],

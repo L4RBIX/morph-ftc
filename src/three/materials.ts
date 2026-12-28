@@ -23,6 +23,10 @@ export function createFinishes() {
     hole: make("#17130a", 0.9, 0),
     clear: make("#dfe6e6", 0.12, 0, { transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide }),
     lens: make("#0c1020", 0.08, 0.3, { clearcoat: 1 }),
+    /** Where a ball is being held. Shines through, so it can be seen inside a wheel. */
+    touch: new THREE.MeshBasicMaterial({ color: "#e0a63a", depthTest: false }),
+    signalSolid: make("#c8963c", 0.4, 0.3),
+    cable: make("#8f2a22", 0.6, 0),
     boundary: new THREE.MeshBasicMaterial({ color: "#c8963c", transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide }),
     signal: new THREE.MeshBasicMaterial({ color: "#c8963c", transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide }),
   };

@@ -16,9 +16,9 @@ import { choiceName } from "@/lib/summary";
 import { sideBySide } from "@/three/robot/still";
 
 const SETS: Config[] = [
-  { drivetrain: "mecanum", intake: "roller-intake", sorting: "no-sorting", feeding: "serial-feed", shooter: "fixed-shooter" },
-  { drivetrain: "mecanum", intake: "deployable-intake", sorting: "no-sorting", feeding: "serial-feed", shooter: "single-turret" },
-  { drivetrain: "tank", intake: "flower-intake", sorting: "passive-sorting", feeding: "direct-feed", shooter: "adjustable-hood" },
+  { drivetrain: "mecanum", intake: "roller-intake", sorting: "no-sorting", feeding: "serial-feed", aiming: "fixed-shooter", shooter: "fixed-hood" },
+  { drivetrain: "mecanum", intake: "deployable-intake", sorting: "no-sorting", feeding: "serial-feed", aiming: "single-turret", shooter: "adjustable-hood" },
+  { drivetrain: "tank", intake: "flower-intake", sorting: "passive-sorting", feeding: "direct-feed", aiming: "fixed-shooter", shooter: "catapult" },
 ];
 
 type Props = { params: Promise<{ lang: string }> };

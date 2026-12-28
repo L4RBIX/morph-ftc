@@ -206,7 +206,7 @@ describe("evidence for the builder", () => {
   });
   it("names a robot only when it shares at least two mechanisms", () => {
     const { robots } = proof("en");
-    expect(nearest({ drivetrain: "tank", intake: "deployable-intake", sorting: "active-sorting", feeding: "indexed-feed", shooter: "dual-turret" }, [{ ...robots[0], has: ["tank"] }])).toBeNull();
+    expect(nearest({ drivetrain: "tank", intake: "deployable-intake", sorting: "active-sorting", feeding: "indexed-feed", aiming: "dual-turret", shooter: "twin-wheels" }, [{ ...robots[0], has: ["tank"] }])).toBeNull();
     const plan = recommend(DEFAULT_ANSWERS).config;
     const best = nearest(plan, robots);
     if (best) for (const s of best.same) expect(best.robot.has).toContain(plan[s]);

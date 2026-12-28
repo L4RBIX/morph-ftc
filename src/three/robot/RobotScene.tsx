@@ -119,7 +119,7 @@ export default function RobotScene({ slug, id, head, container, tone, label, cla
         show(scene);
         const better = fine && strong() && modelUrl(slug, "fine");
         if (!better) return;
-        const later = () => loadRobot(better).then((s) => live && show(s)).catch(nothing);
+        const later = () => live && loadRobot(better).then((s) => live && show(s)).catch(nothing);
         if ("requestIdleCallback" in window) requestIdleCallback(later, { timeout: 1500 });
         else setTimeout(later, 600);
       })

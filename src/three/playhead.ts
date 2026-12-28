@@ -1,5 +1,8 @@
 /** Shared, mutable playback state. The scrub line writes it, every scene reads it. */
-export type Playhead = { p: number; explode: number; cutaway: number };
+export type Playhead = { p: number; explode: number; cutaway: number; tune?: Tune };
+
+/** Settings a visitor can change on a mechanism, by name. Both sides of a comparison read the same ones. */
+export type Tune = Readonly<Record<string, number>>;
 
 /**
  * Asks every mounted scene for one frame. The 3D module plugs itself in when it

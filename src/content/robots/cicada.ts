@@ -22,6 +22,10 @@ export const cicada: Robot = {
     "Две ливийские команды нарисовали этого робота для 30-часового челленджа в начале сезона DECODE. CAD опубликован без описания, поэтому всё здесь прочитано по чертежу.",
     "Екі ливиялық команда бұл роботты DECODE маусымының басында 30 сағаттық челлендж үшін сызды. CAD сипаттамасыз жарияланған, сондықтан мұндағының бәрі сызбадан оқылған.",
   ),
+  profile: {
+    aim: "chassis", travel: null, launch: "artifact", hardware: ["single", "fixed"],
+    sorting: "unknown", storage: "unknown", feed: "ramp", status: "unknown", evidence: "cad",
+  },
   tags: { drive: "mecanum", launcher: "fixed", hood: "fixed", intake: "roller", strategy: "one" },
   motors: 7,
   servos: 0,
@@ -44,7 +48,7 @@ export const cicada: Robot = {
     },
     {
       id: "shooter",
-      note: l("Four gecko wheels, fixed hood", "Четыре колеса Gecko, неподвижная направляющая", "Төрт Gecko дөңгелегі, бекітілген бағыттауыш"),
+      note: l("Four Gecko wheels, fixed hood", "Четыре колеса Gecko, неподвижная направляющая", "Төрт Gecko дөңгелегі, бекітілген бағыттауыш"),
       what: [{ evidence: "verified", source: "cad", text: l("Four 96 mm gecko wheels sit side by side on one shaft and work as a flywheel. The hood behind them does not move.", "Четыре колеса Gecko 96 мм стоят рядом на одном валу и работают как маховик. Направляющая за ними неподвижна.", "Төрт 96 мм Gecko дөңгелегі бір білікте қатар тұрып, маховик қызметін атқарады. Артындағы бағыттауыш қозғалмайды.") }],
     },
   ],
@@ -87,6 +91,6 @@ export const cicada: Robot = {
     text: l("Anyone may copy, change and publish it. We thinned the mesh for the web and named the finishes.", "Копировать, менять и публиковать может кто угодно. Мы облегчили сетку для веба и задали материалы.", "Кез келген адам көшіріп, өзгертіп, жариялай алады. Біз торды вебке жеңілдетіп, материалдарын бердік."),
     url: `${REPO}/blob/main/LICENSE`,
   },
-  shows: { "fixed-shooter": ["shooter"], "roller-intake": ["intake"], "direct-feed": ["feed"], mecanum: ["drivetrain"] },
+  shows: { "fixed-hood": ["shooter"], "fixed-shooter": ["shooter"], "roller-intake": ["intake"], "direct-feed": ["feed"], mecanum: ["drivetrain"] },
   sources: { cad: { title: "30-hour robot, STEP file", by: "FTC 31678 and 19348", url: REPO, date: "2025-09-10" } },
 };

@@ -25,6 +25,10 @@ export const dinobuzz: Robot = {
     "Полный CAD можно скачать бесплатно. Лицензия разрешает собирать, менять и публиковать его, если указать команду. Списка деталей и кода пока нет, и робота ещё никто не строил. Начните с прототипа шутера: в нём нет ни направляющей, ни ремня.",
     "Толық CAD-ты тегін жүктеуге болады. Лицензия команданы атап, оны жасауға, өзгертуге және жариялауға рұқсат береді. Бөлшектер тізімі мен код әлі жоқ, оны ешкім жинап көрмеген. Атқыштың прототипінен бастаңыз: онда бағыттауыш та, белдік те жоқ.",
   ),
+  profile: {
+    aim: "chassis", travel: null, launch: "documented", hardware: ["single"],
+    sorting: "unknown", storage: "unknown", feed: "rollers", status: "concept", evidence: "cad",
+  },
   tags: { drive: "mecanum", launcher: "fixed", hood: "none", intake: "roller", strategy: "one" },
   motors: 8,
   servos: 0,

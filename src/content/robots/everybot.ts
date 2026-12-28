@@ -26,6 +26,10 @@ export const everybot: Robot = {
     "Авторы выложили CAD, пошаговые инструкции, код и список деталей, чтобы робота могли собрать другие команды. Детали по списку стоят $1254,88, без хабов и крепежа. Их совет: сначала соберите стартового робота от производителя, потом этого.",
     "Авторлары басқа командалар да жинай алсын деп CAD-ты, қадамдық нұсқаулықты, кодты және бөлшектер тізімін жариялаған. Тізімдегі бөлшектер $1254,88 тұрады, хабтар мен бұрандаларсыз. Кеңестері: алдымен өндірушінің бастапқы роботын, содан кейін осыны жинаңыз.",
   ),
+  profile: {
+    aim: "chassis", travel: null, launch: "pollen", hardware: ["catapult", "volley"],
+    sorting: "passive", storage: "hopper", feed: "gravity", status: "starter", evidence: "team-and-cad",
+  },
   tags: { drive: "mecanum", launcher: "catapult", hood: "none", intake: "roller", strategy: "both" },
   motors: 7,
   servos: 2,
@@ -184,7 +188,7 @@ export const everybot: Robot = {
     ),
     url: `${THREAD}/21`,
   },
-  shows: { "roller-intake": ["intake"], "flower-intake": ["arm"], "passive-sorting": ["sorting"], mecanum: ["drivetrain"] },
+  shows: { "catapult": ["shooter"], "roller-intake": ["intake"], "flower-intake": ["arm"], "passive-sorting": ["sorting"], mecanum: ["drivetrain"] },
   sources: {
     cad: { title: "2026-2027 FTC Everybot, Onshape document", by: CREW, url: "https://cad.onshape.com/documents/c40bc43ecc02e7dfec90dc2c/w/9992f4c6dc5bd529d4dfe21f/e/055657638df373143b51c6b2", date: "2026-10-21" },
     start: { title: "Before You Get Started", by: CREW, url: doc("15aQHJDQvTuAgnHOmESaiiWHTNtZgq50UwnIzDrLxdW4"), date: "2026-10-22" },

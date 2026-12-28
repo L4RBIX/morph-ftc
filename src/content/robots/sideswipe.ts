@@ -21,6 +21,10 @@ export const sideswipe: Robot = {
     "Sideswipe держит три мяча во вращающемся барабане. Датчики читают цвета, барабан ставит зелёный на нужное место в очереди, рампа поднимает мячи к маховику. Турели нет: к цели поворачивается весь робот на четырёх поворотных колёсах.",
     "Sideswipe үш допты айналмалы барабанда ұстайды. Датчиктер түсін анықтайды, барабан жасыл допты кезектегі өз орнына қояды, ал еңіс доптарды маховикке көтереді. Турель жоқ: төрт бұрылмалы дөңгелек бүкіл роботты нысанаға бұрады.",
   ),
+  profile: {
+    aim: "chassis", travel: null, launch: "artifact", hardware: ["single", "servo"],
+    sorting: "active", storage: "drum", feed: "ramp", status: "competition", evidence: "team-and-cad",
+  },
   tags: { drive: "swerve", launcher: "fixed", hood: "servo", intake: "roller", strategy: "one" },
   motors: 8,
   servos: 10,

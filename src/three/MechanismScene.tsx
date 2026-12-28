@@ -68,10 +68,10 @@ export default function MechanismScene({ mechanism, id, head, container, tone, l
       const box = new THREE.Box3();
       if (!mech) return box;
       const h = head.current;
-      mech.update(h.p, apart ? 1 : 0, h.cutaway);
+      mech.update(h.p, apart ? 1 : 0, h.cutaway, h.tune);
       mech.root.updateWorldMatrix(true, true);
       box.setFromObject(mech.root);
-      mech.update(h.p, h.explode, h.cutaway);
+      mech.update(h.p, h.explode, h.cutaway, h.tune);
       return box;
     },
     [mech, head],

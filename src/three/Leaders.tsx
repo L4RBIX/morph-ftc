@@ -48,16 +48,18 @@ export function Leaders({ container, anchor }: { container: RefObject<HTMLElemen
       list.sort((a, b) => a.px - b.px);
       // Follow the model's own left and right, but keep the columns within one label of even.
       const mid = list.length / 2;
-      const half = Math.min(Math.ceil(mid) + 1, Math.max(Math.floor(mid) - 1, list.filter((r) => r.px < -0.02).length));
+      const half = list.length > 5 ? Math.round(mid) : Math.min(Math.ceil(mid) + 1, Math.max(Math.floor(mid) - 1, list.filter((r) => r.px < -0.02).length));
       const place = (side: "left" | "right", rows: typeof list) => {
         rows.sort((a, b) => a.py - b.py);
         const h = rows.map((r) => r.entry.el.offsetHeight);
+        const free = inner.height - h.reduce((a, b) => a + b, 0);
+        const gap = Math.max(2, Math.min(GAP, free / Math.max(1, h.length - 1)));
         const tops: number[] = [];
-        rows.forEach((r, i) => tops.push(Math.max(i ? tops[i - 1] + h[i - 1] + GAP : 0, r.py - h[i] / 2)));
+        rows.forEach((r, i) => tops.push(Math.max(i ? tops[i - 1] + h[i - 1] + gap : 0, r.py - h[i] / 2)));
         // Push back up from the bottom edge when the column runs out of room.
         for (let i = rows.length - 1, limit = inner.height; i >= 0; i--) {
           tops[i] = Math.max(0, Math.min(tops[i], limit - h[i]));
-          limit = tops[i] - GAP;
+          limit = tops[i] - gap;
         }
         rows.forEach((r, i) => {
           const { el } = r.entry;

@@ -19,6 +19,10 @@ export const vespa: Robot = {
     "VESPA берёт мячи обоих размеров. POLLEN проваливается между двумя рельсами и идёт к маховикам. NECTAR остаётся на рельсах и едет наверх другим путём. Для наводки поворачивается только лёгкий отражатель сверху.",
     "VESPA доптың екі өлшемін де алады. POLLEN екі рельстің арасынан түсіп, маховиктерге барады. NECTAR рельс үстінде қалып, басқа жолмен жоғары көтеріледі. Көздеу үшін үстіндегі жеңіл шағылдырғыш қана бұрылады.",
   ),
+  profile: {
+    aim: "deflector", travel: { degrees: 360, source: "page" }, launch: "pollen", hardware: ["multiple"],
+    sorting: "passive", storage: "unknown", feed: "rollers", status: "unknown", evidence: "team-and-cad",
+  },
   tags: { drive: "mecanum", launcher: "turret", hood: "fixed", intake: "roller", strategy: "both" },
   motors: 8,
   servos: 3,
@@ -144,7 +148,7 @@ export const vespa: Robot = {
     text: l("The team's page says it has open-sourced this season's design files and welcomes exchange. No licence is named. Take the files from the team, and ask before you publish them again.", "На странице команды сказано, что файлы этого сезона открыты и что она рада обмену. Лицензия не указана. Берите файлы у команды и спрашивайте, прежде чем публиковать их снова.", "Команда бетінде осы маусым файлдары ашық екені және тәжірибе алмасуға қуанышты екені жазылған. Лицензия аталмаған. Файлдарды командадан алыңыз, қайта жарияламас бұрын сұраңыз."),
     url: PAGE,
   },
-  shows: { "passive-sorting": ["sorting"], "single-turret": ["turret", "shooter"], "roller-intake": ["intake"], "serial-feed": ["feed"], mecanum: ["drivetrain"] },
+  shows: { "twin-wheels": ["shooter"], "passive-sorting": ["sorting"], "single-turret": ["turret", "shooter"], "roller-intake": ["intake"], "serial-feed": ["feed"], mecanum: ["drivetrain"] },
   sources: {
     page: { title: "VESPA, season page", by: "FTC 19705 WXYZ", url: PAGE, date: "2026-11-26" },
     cad: { title: "VESPA, STEP file", by: "FTC 19705 WXYZ", url: "https://wxyz19705.xyz/downloads/2027-cad.zip", date: "2026-11-26" },

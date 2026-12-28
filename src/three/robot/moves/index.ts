@@ -36,6 +36,7 @@ export const MOTIONS = pick("motion");
  * concept model. Drivetrains run their own manoeuvre instead, see drive.ts.
  */
 export const FAMILY_SPAN: Record<Exclude<Family, "drivetrain">, readonly number[]> = {
+  aiming: [0.4, 0.42, 0.55, 0.64, 0.7, 1],
   shooter: [0.4, 0.42, 0.55, 0.64, 0.7, 1],
   intake: [0, 0.03, 0.06, 0.1, 0.24, 0.38],
   sorting: [0, 0.06, 0.12, 0.18, 0.28, 0.38],

@@ -40,11 +40,33 @@ const NOBODY = l("Author not named", "Автор не указан", "Автор
 
 export const REFERENCES: Reference[] = [
   {
+    id: "crossbotics", shelf: "current", name: "BIOBUZZ v8.1GB", team: "Crossbotics", number: null,
+    place: l("Turret assembly", "Узел турели", "Мұнара торабы"), evidence: "verified", why: "reserved",
+    text: l(
+      "The upper flywheel swings against a spring to admit the larger ball. An eccentric stop sets the minimum gap. The Gecko wheels here are larger than ENEL’s intake wheels.",
+      "Верхний маховик на подпружиненном рычаге отходит под большой мяч. Эксцентрик задаёт минимальный зазор. Колёса Gecko здесь крупнее, чем на захвате ENEL.",
+      "Үлкен доп өткенде серіппелі иінтіректегі үстіңгі маховик көтеріледі. Эксцентрик ең кіші саңылауды белгілейді. Мұндағы Gecko дөңгелектері ENEL қабылдағышындағыдан үлкен.",
+    ),
+    links: [
+      { label: "page", url: "https://crossbotics.com/parts/turret/" },
+      { label: "code", url: "https://github.com/crossbotics/ftc-part-designs/blob/main/2026-2027-BioBuzz/turret/turret.py" },
+    ],
+  },
+  {
+    id: "technototes", shelf: "current", name: "Technototes", team: "Technototes", number: 16750, place: US, evidence: "verified", why: "partial",
+    text: l(
+      "The team tested its control code on this turret. The test report leaves the number of consecutive turns open.",
+      "Команда испытала код управления на своей турели. В отчёте не указано, сколько оборотов подряд она может сделать.",
+      "Команда басқару кодын өз мұнарасында сынады. Есепте мұнара қатарынан қанша айналым жасай алатыны көрсетілмеген.",
+    ),
+    links: [{ label: "code", url: "https://github.com/technototes/BioBuzz2026/pull/15" }],
+  },
+  {
     id: "hornet", shelf: "current", name: "Hornet", team: "Cartesian Robotics", number: 25153, place: l("Türkiye", "Турция", "Түркия"), evidence: "verified", why: "reserved", results: "25153/2026",
     text: l(
-      "Two independent turrets, one per size of ball, each on its own servo with 700° of travel. Two crossed rollers sort: the first touches only NECTAR.",
-      "Две независимые турели, по одной на размер мяча, каждая на своём серво с ходом 700°. Сортируют два скрещённых ролика: первый касается только NECTAR.",
-      "Екі тәуелсіз турель, әр өлшемге бірден, әрқайсысы 700° жүрісі бар өз сервосында. Екі айқас ролик сұрыптайды: біріншісі тек NECTAR-ға тиеді.",
+      "One turret per size. Both travel past 360° and home on magnetic switches. Cable twist still limits their travel.",
+      "У каждого размера своя турель. Обе поворачиваются больше чем на 360° и находят ноль по магнитным датчикам. Ход ограничен скручиванием проводов.",
+      "Әр өлшемге жеке мұнара арналған. Екеуі де 360°-тан артық бұрылып, магниттік датчикпен бастапқы орнын табады. Сымдардың бұралуы жүрісін шектейді.",
     ),
     links: [{ label: "page", url: "https://team25153.com/robots/hornet" }],
   },
@@ -186,9 +208,9 @@ export const REFERENCES: Reference[] = [
   {
     id: "ghosttt", shelf: "current", name: "Ghosttt!", team: "Ghosttt!", number: 17134, place: NL, evidence: "verified", why: "partial", results: "17134/2026",
     text: l(
-      "A 3D-printed differential swerve kept breaking, so mecanum went in a week before the first scrimmage. The shooter is fixed at 74°. Only the swerve is public.",
-      "Напечатанный дифференциальный swerve всё время ломался, и за неделю до первых игр его сменили на меканум. Шутер стоит под 74°. Открыт только swerve.",
-      "Басып шығарылған дифференциалды swerve сына берген соң, алғашқы ойындарға бір апта қалғанда меканум қойылды. Атқыш 74°-та бекітілген. Тек swerve ашық.",
+      "They tested backspin with both sizes before choosing POLLEN for the first robot. A 3D-printed differential swerve kept breaking, so mecanum went in a week before the first scrimmage. The shooter is fixed at 74°. Only the swerve is public.",
+      "Обратную закрутку испытали с обоими размерами. Для первого робота выбрали POLLEN. Напечатанный дифференциальный swerve всё время ломался, и за неделю до первых игр его сменили на меканум. Шутер стоит под 74°. Открыт только swerve.",
+      "Екі өлшемді де кері айналдырып сынады. Алғашқы роботқа POLLEN таңдады. Басып шығарылған дифференциалды swerve сына берген соң, алғашқы ойындарға бір апта қалғанда меканум қойылды. Атқыш 74°-та бекітілген. Тек swerve ашық.",
     ),
     links: [
       { label: "page", url: "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966" },
@@ -198,9 +220,9 @@ export const REFERENCES: Reference[] = [
   {
     id: "pinions", shelf: "current", name: "The Pinions", team: "The Pinions", number: 23414, place: US, evidence: "verified", why: "partial", results: "23414/2026",
     text: l(
-      "A goBILDA StarterBot, improved step by step: a stiffer hood, more flywheel weight, wheels cast from silicone. A light turns green when the flywheel is up to speed.",
-      "goBILDA StarterBot, который улучшают по шагам: жёстче направляющая, тяжелее маховик, колёса отлиты из силикона. Лампа загорается зелёным, когда маховик набрал скорость.",
-      "Қадамдап жетілдірілген goBILDA StarterBot: қаттырақ бағыттауыш, ауырлау маховик, силиконнан құйылған дөңгелектер. Маховик жылдамдығын алғанда шам жасыл жанады.",
+      "Their foam-lined DECODE hood passed POLLEN but trapped NECTAR. A goBILDA StarterBot, improved step by step: a stiffer hood, more flywheel weight, wheels cast from silicone. A light turns green when the flywheel is up to speed.",
+      "В направляющей DECODE с пеной POLLEN проходил, а NECTAR застревал. goBILDA StarterBot, который улучшают по шагам: жёстче направляющая, тяжелее маховик, колёса отлиты из силикона. Лампа загорается зелёным, когда маховик набрал скорость.",
+      "Жұмсақ төсемі бар DECODE бағыттауышынан POLLEN өтті, NECTAR кептелді. Қадамдап жетілдірілген goBILDA StarterBot: қаттырақ бағыттауыш, ауырлау маховик, силиконнан құйылған дөңгелектер. Маховик жылдамдығын алғанда шам жасыл жанады.",
     ),
     links: [
       { label: "page", url: "https://www.chiefdelphi.com/t/ftc-23414-the-pinions-2026-2027-build-thread/523925/1" },

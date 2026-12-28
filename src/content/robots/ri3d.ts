@@ -19,6 +19,10 @@ export const ri3d: Robot = {
     "WXYZ построила этого робота за 72 часа после выхода правил сезона. Он берёт только POLLEN и для наводки поворачивает весь шутер. Через два месяца у той же команды была готова VESPA, и здесь видно, что она сохранила, а что изменила.",
     "WXYZ бұл роботты маусым ережелері шыққаннан кейін 72 сағатта жасады. Ол тек POLLEN алады, көздеу үшін бүкіл атқышты бұрады. Екі айдан кейін сол командада VESPA дайын болды, сондықтан мұнда не қалғаны, не өзгергені көрінеді.",
   ),
+  profile: {
+    aim: "limited", travel: { degrees: 200, source: "cad" }, launch: "pollen", hardware: ["single", "roller", "fixed"],
+    sorting: "none", storage: "queue", feed: "gate", status: "prototype", evidence: "cad",
+  },
   tags: { drive: "mecanum", launcher: "turret", hood: "fixed", intake: "roller", strategy: "one" },
   motors: 7,
   servos: 5,
@@ -153,7 +157,7 @@ export const ri3d: Robot = {
     text: l("The team writes that it has open-sourced the complete Ri3D design files to help more teams, as a place to start from. No licence is named. Take the files from the team, and ask before you publish them again.", "Команда пишет, что открыла все файлы Ri3D, чтобы помочь другим командам, как отправную точку. Лицензия не указана. Берите файлы у команды и спрашивайте, прежде чем публиковать их снова.", "Команда басқа командаларға көмектесу үшін Ri3D-нің барлық файлдарын бастау нүктесі ретінде ашқанын жазады. Лицензия аталмаған. Файлдарды командадан алыңыз, қайта жарияламас бұрын сұраңыз."),
     url: PAGE,
   },
-  shows: { "single-turret": ["turret", "shooter"], "roller-intake": ["intake"], "serial-feed": ["feed"], mecanum: ["drivetrain"] },
+  shows: { "fixed-hood": ["shooter"], "single-turret": ["turret", "shooter"], "roller-intake": ["intake"], "serial-feed": ["feed"], mecanum: ["drivetrain"] },
   sources: {
     page: { title: "Season page, Ri3D section", by: "FTC 19705 WXYZ", url: PAGE, date: "2026-11-26" },
     cad: { title: "Ri3D, STEP file", by: "FTC 19705 WXYZ", url: "https://wxyz19705.xyz/downloads/2027-ri3d.zip", date: "2026-11-26" },

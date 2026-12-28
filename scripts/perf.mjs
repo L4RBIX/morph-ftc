@@ -19,6 +19,16 @@ const PAGES = [
   ["build", "/en/build"], ["lab", "/en/lab"], ["sources", "/en/sources"],
 ];
 const STAGE = ["home", "robot", "mechanism", "compare robots", "compare principles"];
+// Keep the historical suite unchanged for before/after comparisons.
+if (process.env.PHASE3) {
+  const advanced = [
+    ["compliant", "/en/explore/soft-wheels"],
+    ["continuous", "/en/explore/endless-turret"],
+    ["compare gaps", "/en/compare?q=shooter&a=adjustable-gap&b=soft-wheels&set.ball=1"],
+  ];
+  PAGES.push(...advanced);
+  STAGE.push(...advanced.map(([name]) => name));
+}
 const kb = (n) => Math.round(n / 1024);
 const out = {}, before = loadavg()[0];
 const soft = mode === "soft", slow = mode === "slow";

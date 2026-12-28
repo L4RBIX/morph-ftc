@@ -1,6 +1,7 @@
 import { byId, inFamily } from "@/content/architectures";
 import { ROBOTS, type GroupId, type Robot } from "@/content/robots";
-import { FAMILIES, type Architecture } from "@/content/types";
+import { FAMILIES, type Architecture, type Family } from "@/content/types";
+import { TUNE, type TuneId } from "@/content/tune";
 import { VIEW_IDS, type Look, type Question } from "./address";
 
 /** One side. A robot asked about a mechanism brings the architecture it uses and the groups to look at. */
@@ -25,7 +26,16 @@ export function readPair(q: Query): { question: Question; a: Pick; b: Pick } {
   const [wantA, wantB, wantQ] = [one(q, "a"), one(q, "b"), one(q, "q")];
   const named = [...FAMILIES, "robots" as const].find((f) => f === wantQ);
   const guess = byId(String(wantA))?.family ?? byId(String(wantB))?.family ?? "robots";
-  const question: Question = named ?? guess;
+  // Aiming and shooter were one question until December 2026. Old links name it and still have to work.
+  let question: Question = named ?? guess;
+  if (named === "shooter") {
+    const ids = [wantA, wantB].filter(Boolean);
+    const fits = (family: Family) => {
+      const available = choices(family);
+      return ids.every((id) => available.some((pick) => pick.id === id));
+    };
+    if (guess === "aiming" || (!fits("shooter") && fits("aiming"))) question = "aiming";
+  }
   const all = choices(question);
   const a = all.find((x) => x.id === wantA) ?? all.find((x) => x.id !== wantB)!;
   const wanted = all.find((x) => x.id === wantB && x.id !== a.id);
@@ -41,7 +51,18 @@ export function readLook(q: Query): Look {
     apart: one(q, "apart") === "1",
     open: one(q, "open") === "1",
     show: robotGroup(one(q, "show")),
+    tune: readTune(q),
   };
+}
+/** Settings from a link, kept inside what the controls allow. */
+function readTune(q: Query) {
+  const out: Record<string, number> = {};
+  if (one(q, "set.ball") === "1") out.ball = 1;
+  for (const id of Object.keys(TUNE) as Exclude<TuneId, "ball">[]) {
+    const raw = one(q, `set.${id}`), v = Number(raw), { min, max } = TUNE[id];
+    if (raw && Number.isFinite(v)) out[id] = Math.min(max, Math.max(min, min + Math.round((v - min) / TUNE[id].step) * TUNE[id].step));
+  }
+  return Object.keys(out).length ? out : undefined;
 }
 const GROUPS = new Set(ROBOTS.flatMap((r) => r.groups.map((g) => g.id as string)));
 const robotGroup = (v: string | undefined) => (v && GROUPS.has(v) ? v : "");

@@ -1,3 +1,4 @@
+import { profileRows } from "@/content/robots/profile";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -12,7 +13,8 @@ import { creditOf, CYCLE, DRIVE, factsOf, framed, GROUP, HOOD, INTAKE, LAUNCHER,
 import { FAMILIES, type Architecture, type Claim } from "@/content/types";
 import { UI } from "@/content/ui";
 import { formatNumber, isLocale, resolve } from "@/lib/i18n";
-import type { Question } from "@/lib/address";
+import { pairHref, type Question } from "@/lib/address";
+import { SCENARIOS } from "@/content/scenarios";
 import { choices, readLook, readPair, type Pick } from "@/lib/pair";
 import { pageMeta } from "@/lib/site";
 import { sideBySide } from "@/three/robot/still";
@@ -89,6 +91,7 @@ export default async function Page({ params, searchParams }: Props) {
           [ui.robots.drive, DRIVE[r.tags.drive][lang]],
           [ui.robots.intake, INTAKE[r.tags.intake][lang]],
           [ui.robot.holds, r.holds[lang]],
+          ...profileRows(r, lang).slice(0, 2),
           [ui.robots.launcher, r.tags.launcher === "none" ? LAUNCHER.none[lang] : `${LAUNCHER[r.tags.launcher][lang]}. ${HOOD[r.tags.hood][lang]}`],
         ];
         return (
@@ -147,7 +150,7 @@ export default async function Page({ params, searchParams }: Props) {
 
   return (
     <>
-      <Compare key={question} a={side(a)} b={side(b)} question={questions.find((q) => q.id === question)!} questions={questions} look={readLook(query)} />
+      <Compare key={JSON.stringify([question, readLook(query)])} a={side(a)} b={side(b)} question={questions.find((q) => q.id === question)!} questions={questions} look={readLook(query)} />
       <section data-theme="light" className="wrap sec" style={{ paddingTop: 40 }}>
         <div className="t-note fg-3" style={{ display: "grid", gap: 4, maxWidth: "80ch", paddingBottom: 40 }}>
           <p>{ui.compare.sync}</p>
@@ -156,6 +159,13 @@ export default async function Page({ params, searchParams }: Props) {
             {ui.arch.qualitative}: {ui.arch.mechanical.toLocaleLowerCase(lang)}, {ui.arch.software.toLocaleLowerCase(lang)}
           </p>
         </div>
+        <nav className={s.scenarios} aria-label={ui.home.compareBody}>
+          {SCENARIOS.map(({ a, b, name, q, tune, view }) => (
+            <Link key={name.en} prefetch={false} className="lk" href={pairHref(lang, q, a, b, { t: 0.72, view, apart: false, open: false, show: "", tune })}>
+              {name[lang]}
+            </Link>
+          ))}
+        </nav>
         <div className={s.heads}>
           {[a, b].map((x) => (
             <p key={x.id} className="t-md">
