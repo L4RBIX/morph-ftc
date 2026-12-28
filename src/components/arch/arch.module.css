@@ -216,7 +216,8 @@
 
 @media (max-width: 860px) {
   .hero {
-    grid-template-rows: auto max(62svh, 300px) auto auto;
+    /* What is left after the name, the caption and the line, so Play is on the first screen. */
+    grid-template-rows: auto max(260px, min(100svh - 384px, 110vw)) auto auto;
     min-height: 0;
   }
   .title,
@@ -283,5 +284,24 @@
     display: block;
     padding-block: 16px;
     border-top: 1px solid var(--line);
+  }
+}
+
+/* A phone held sideways: the mechanism takes the whole height beside its name. */
+@media (max-width: 860px) and (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .hero {
+    overflow-x: clip;
+    grid-template-rows: max(220px, 100svh - var(--nav) - 20px) auto auto auto;
+  }
+  .title {
+    position: absolute;
+    grid-area: 1 / 1;
+    top: 12px;
+    left: var(--edge);
+    max-width: 36vw;
+    padding: 0;
+  }
+  .view {
+    margin: 0 -6vw 0 14vw;
   }
 }

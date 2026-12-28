@@ -539,3 +539,37 @@ test.describe("accessibility", () => {
       expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${v.id}: ${v.nodes.slice(0, 4).map((n) => n.target.join(" ")).join(" | ")}`)).toEqual([]);
     });
 });
+
+test.describe("on a phone", () => {
+  test.use({ viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true });
+  for (const path of ["/ru/robots/enel-32717", "/kk/robots/dino-buzz-27572", "/ru/explore/single-turret", "/kk/compare"])
+    test(`Play is on the first screen: ${path}`, async ({ page }) => {
+      await page.goto(path);
+      const play = page.locator('button[class*="play"]').first();
+      await expect(play).toBeInViewport({ ratio: 1 });
+    });
+  test("Compare shows numbers when asked", async ({ page }) => {
+    await page.goto("/en/compare");
+    const labels = page.getByRole("button", { name: "Labels" }), list = page.locator('ol[class*="legend"]').first();
+    await expect(labels).toHaveAttribute("aria-pressed", "false");
+    await expect(list).toBeHidden();
+    await labels.tap();
+    await expect(labels).toHaveAttribute("aria-pressed", "true");
+    await expect(list).toBeVisible();
+  });
+});
+
+test.describe("on a phone held sideways", () => {
+  test.use({ viewport: { width: 844, height: 340 }, isMobile: true, hasTouch: true });
+  test("Compare stands side by side, names stay below the menu", async ({ page }) => {
+    await page.goto("/ru/compare");
+    const [a, b] = await page.locator("[data-robot]").evaluateAll((all) => all.map((e) => e.getBoundingClientRect().toJSON() as DOMRect));
+    expect(b.left).toBeGreaterThanOrEqual(a.right - 1);
+    expect(b.bottom).toBeLessThanOrEqual(340);
+    for (const path of ["/ru/robots/enel-32717", "/ru/explore/single-turret"]) {
+      await page.goto(path);
+      const bar = await page.locator("header").first().boundingBox(), name = await page.locator("h1").first().boundingBox();
+      expect(name!.y).toBeGreaterThanOrEqual(bar!.y + bar!.height - 2);
+    }
+  });
+});

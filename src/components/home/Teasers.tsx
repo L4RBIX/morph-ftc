@@ -33,8 +33,10 @@ function useNear<T extends HTMLElement>(margin = "400px") {
 }
 
 /** Two robots on one timeline. It runs one cycle by itself the first time it is seen. */
-export function Pair({ a, b, stages }: { a: Side; b: Side; stages: string[] }) {
-  const [ref, near] = useNear<HTMLDivElement>();
+export function Pair({ a, b, stages, first = false }: { a: Side; b: Side; stages: string[]; first?: boolean }) {
+  const [ref, close] = useNear<HTMLDivElement>();
+  // At the top of a page the photographs belong to the first paint.
+  const near = close || first;
   const player = usePlayer();
   const { toggle } = player;
   // Runs one cycle the first time it is really in view, so the idea explains itself.
@@ -57,7 +59,7 @@ export function Pair({ a, b, stages }: { a: Side; b: Side; stages: string[] }) {
       <div className={s.duo}>
         {[a, b].map((x) => (
           <div key={x.id}>
-            {near && <Stage subject={{ robot: x.id }} id={`home-${x.id}`} name={x.name} kind={x.kind} parts={[]} player={player} tone="dark" fit={x.fit} compact drag={false} zoom={false} />}
+            {near && <Stage subject={{ robot: x.id }} id={`home-${x.id}`} name={x.name} kind={x.kind} parts={[]} player={player} tone="dark" fit={x.fit} compact drag={false} zoom={false} priority={first} />}
             <p>
               <b>{x.name}</b>
               <span className="fg-3">{x.kind}</span>

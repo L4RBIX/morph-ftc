@@ -312,7 +312,14 @@
     font-size: 1.375rem;
   }
   .view {
-    inset: 22px 0 74px;
+    inset: 16px 0 74px;
+  }
+  /* Without the numbers the robots get their row too. */
+  .side:has(.legend[data-on="false"]) .view {
+    bottom: 48px;
+  }
+  .legend[data-on="false"] {
+    display: none;
   }
   .now {
     gap: 4px;
@@ -346,5 +353,85 @@
   /* Two columns on a phone: a long Kazakh word has to fit into 150 pixels. */
   .choices h3 {
     font-size: 1.0625rem;
+  }
+}
+
+/* A phone held sideways: side by side, each robot with the whole height, the line just below. */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .compare {
+    height: max(100svh, 400px);
+    min-height: 0;
+  }
+  .question {
+    flex-wrap: nowrap;
+    gap: 24px;
+    padding-block: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+  .question > *,
+  .cameras {
+    flex: none;
+    flex-wrap: nowrap;
+  }
+  .sides {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .side[data-theme="dark"] {
+    background: radial-gradient(70% 62% at 50% 54%, #45423b 0%, #24231f 54%, #0e0e0d 100%) var(--bg);
+  }
+  .name {
+    max-width: none;
+    padding-top: 2px;
+  }
+  .name p,
+  .legend[data-on="false"] {
+    display: none;
+  }
+  .name select {
+    font-size: 1.25rem;
+  }
+  .view,
+  .side:has(.legend[data-on="false"]) .view {
+    inset: 10px 0 34px;
+  }
+  .side:has(.legend[data-on="true"]) .view {
+    bottom: 54px;
+  }
+  .now {
+    max-width: none;
+    gap: 2px;
+    padding-bottom: 8px;
+    font-size: var(--t-note);
+    line-height: 1.35;
+  }
+  .now > p {
+    max-width: none;
+  }
+  .legend {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+    pointer-events: auto;
+  }
+  .legend li {
+    flex: none;
+  }
+  .controls {
+    padding-block: 0 6px;
+  }
+  .tools {
+    flex-wrap: nowrap;
+    margin-top: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+  .tools > * {
+    flex: none;
+    flex-wrap: nowrap;
   }
 }

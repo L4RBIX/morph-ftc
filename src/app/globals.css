@@ -175,6 +175,13 @@
 .lk:hover {
   text-decoration-color: var(--accent);
 }
+/* A finger needs more than a line of small text. The room it adds does not move anything. */
+@media (pointer: coarse) {
+  .lk {
+    padding-block: 10px;
+    margin-block: -10px;
+  }
+}
 
 /* Buttons: machined blocks, small radius */
 .btn {

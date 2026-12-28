@@ -345,7 +345,8 @@
     height: auto;
     min-height: 0;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto max(300px, min(56svh, 100vw)) auto auto;
+    /* What is left after the name, the caption and the line, so Play is on the first screen. */
+    grid-template-rows: auto max(260px, min(100svh - 376px, 100vw)) auto auto;
     background: linear-gradient(#0e0e0d, #34322d 24%, #1c1b19 48%, #0e0e0d 70%) var(--bg);
   }
   .title {
@@ -386,5 +387,43 @@
   }
   .duo figure:nth-child(even) {
     margin-top: 0;
+  }
+}
+
+/* A phone held sideways: the robot takes the whole height beside its name. */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .viewer {
+    overflow-x: clip;
+    height: auto;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: max(220px, 100svh - var(--nav) - 20px) auto auto;
+  }
+  .title {
+    position: absolute;
+    grid-area: 1 / 1;
+    top: 12px;
+    left: var(--edge);
+    max-width: 38vw;
+    padding: 0;
+  }
+  .title h1 {
+    font-size: 1.75rem;
+  }
+  .title p {
+    font-size: var(--t-body);
+  }
+  .view,
+  .viewer[data-large] .view {
+    grid-area: 1 / 1;
+    margin: 0 -6vw 0 14vw;
+  }
+  .controls {
+    grid-area: 2 / 1;
+  }
+  .parts {
+    grid-area: 3 / 1;
+    overflow: visible;
+    padding: 24px var(--edge) 32px;
   }
 }

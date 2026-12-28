@@ -64,6 +64,16 @@ A 1366 × 768 screen never gives a page all 768 rows. Tabs and address bar take 
 - Low robots had their name across the picture on their own page.
 - The descriptions of robots without a model were missing from the page until their shelf was opened, so search engines and the link check could not see them.
 
+## Phones, 28 December 2026
+
+Checked at 390 × 700, 360 × 640 and, held sideways, 667 × 331, 844 × 340 and 915 × 380, all emulated in desktop Chrome. Eleven page types upright, four sideways: nothing wider than the screen, no errors.
+
+- On robot and mechanism pages the Play button was below the first screen. The robot's height now depends on what the words and the line leave over.
+- In Compare seven numbers covered a robot 170 px wide. On phones they now wait for the Labels button, and the robots are larger.
+- Held sideways, Compare put the robots one above the other and showed only the first. They now stand side by side. Robot and mechanism pages show the whole robot beside its name.
+- ARTEMIS and VESPA were an empty space until their photographs came. They now load with the page.
+- Small links were 20 px high to a finger. They now take 40 px.
+
 ## How it was checked
 
 - In the installed Chrome, on the running site, by looking at screenshots of every page. Main sizes: 390 × 844, 820 × 1180, 1280 × 720, 1366 × 768, 1440 × 900, 1920 × 1080. Browser windows on laptops: 1366 × 625, 1280 × 600. The home page and Compare also at 1180 × 820, 1024 × 768, 1000 × 900, 1024 × 1366, 768 × 1024, 600 × 960, and on sideways phones.
@@ -118,7 +128,7 @@ A 1366 × 768 screen never gives a page all 768 rows. Tabs and address bar take 
 | Check | Result |
 |---|---|
 | Unit tests | 157 of 157 |
-| Browser tests | 63 of 63 |
+| Browser tests | 69 of 69, 28 December, with six new ones for phones |
 | The same without a graphics chip | 63 of 63. Run just before the last two changes, which moved the camera on phones and shortened the tank's path |
 | Fresh copy from git, 26 December, not repeated since | installs and builds. All 96 pages, 56 pictures and films open |
 | Types and lint | no complaints |

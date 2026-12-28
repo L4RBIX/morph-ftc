@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useRef, useState, useSyncExternalStore } from "react";
 import { useLocale } from "@/components/kit/Locale";
 import { Scrub, Transport } from "@/components/kit/Scrub";
 import { Stage, type StagePart, type Subject } from "@/components/kit/Stage";
@@ -28,6 +28,13 @@ export type Side = {
 export type QuestionChoice = { id: Question; name: string; stages: string[]; options: { id: string; name: string; real: boolean }[] };
 type Props = { a: Side; b: Side; question: QuestionChoice; questions: QuestionChoice[]; look: Look };
 
+const PHONE = "(max-width: 760px), (max-height: 480px) and (min-aspect-ratio: 1/1)";
+const onPhone = (changed: () => void) => {
+  const m = matchMedia(PHONE);
+  m.addEventListener("change", changed);
+  return () => m.removeEventListener("change", changed);
+};
+
 /** Two robots or mechanisms, one playhead, one pair of cameras. */
 export function Compare({ a, b, question, questions, look }: Props) {
   const { locale, ui } = useLocale();
@@ -35,7 +42,10 @@ export function Compare({ a, b, question, questions, look }: Props) {
   const root = useRef<HTMLElement>(null);
   const player = usePlayer(() => count("comparison_complete", `${a.id}:${b.id}`), { p: look.t, explode: look.apart ? 1 : 0, cutaway: look.open || question.id !== "robots" ? 1 : 0 });
   const full = useFullscreen(root);
-  const [labels, setLabels] = useState(true);
+  // Seven numbers cover a robot the size of a phone's half screen. There they wait for the Labels button.
+  const phone = useSyncExternalStore(onPhone, () => matchMedia(PHONE).matches, () => false);
+  const [asked, setAsked] = useState<boolean | null>(null);
+  const labels = asked ?? !phone;
   const [view, setView] = useState({ name: look.view, key: 0 });
   const [linked, setLinked] = useState(true);
   const link = useRef(cameraLink());
@@ -176,7 +186,7 @@ export function Compare({ a, b, question, questions, look }: Props) {
         <Scrub player={player} stages={question.stages} />
         <div className={s.tools}>
           <Transport player={player} open={whole ? ui.viewer.open : undefined}>
-            <button type="button" className={s.tool} aria-pressed={labels} onClick={() => setLabels(!labels)}>
+            <button type="button" className={s.tool} aria-pressed={labels} onClick={() => setAsked(!labels)}>
               {ui.viewer.labels}
             </button>
           </Transport>

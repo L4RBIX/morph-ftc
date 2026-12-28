@@ -35,7 +35,7 @@ export default async function Page({ params }: Props) {
           <Title text={E.title[lang]} tail={E.tail[lang]} />
           <p className="fg-2">{E.intro[lang]}</p>
         </header>
-        <Pair a={a} b={b} stages={CYCLE.map((t) => t[lang])} />
+        <Pair a={a} b={b} stages={CYCLE.map((t) => t[lang])} first />
         <p className="wrap" style={{ paddingTop: 24 }}>
           <Link className="btn" href={pairHref(lang, "robots", E.from, E.to)}>
             {E.open[lang]}
