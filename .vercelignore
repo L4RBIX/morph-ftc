@@ -1,0 +1,27 @@
+# Only what the site is built from goes to Vercel. Original CAD, Blender files and tests stay here.
+.git
+.next
+.next-*
+.agents
+.claude
+.cursor
+.opencode
+.vscode
+.idea
+.env*
+.DS_Store
+node_modules
+/build
+/cad
+/data
+/docs
+/scripts
+/tests
+/out
+/dist
+/playwright-report
+/test-results
+/*.md
+*.tsbuildinfo
+Dockerfile*
+docker-compose.yml

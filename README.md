@@ -78,9 +78,9 @@ With neither set, the feedback form says so and offers to copy the text and open
 
 ## Deploy
 
-Nothing has been deployed. Before the site goes public, ask the teams listed under "Permissions still open" in the research report. Then:
+The site runs on Vercel, project `morphftc`, at https://morphftc.vercel.app. The teams listed under "Permissions still open" in the research report have not been asked yet.
 
-- **Vercel:** import the repository, set `NEXT_PUBLIC_SITE_URL` and `MORPH_WEBHOOK_URL`, deploy. Files written on Vercel do not last, so do not use `MORPH_DATA_DIR` there.
+- **Vercel:** `vercel deploy --prod` from this folder. `.vercelignore` keeps CAD originals, tests and documents out of the upload. `NEXT_PUBLIC_SITE_URL` is set in the project. `MORPH_WEBHOOK_URL` is not, so forms offer to copy the text until it is. After connecting your own domain, change `NEXT_PUBLIC_SITE_URL` and deploy again. Files written on Vercel do not last, so do not use `MORPH_DATA_DIR` there.
 - **Own server:** `docker compose up -d --build app`. Mount a folder and point `MORPH_DATA_DIR` at it. Put HTTPS and a request limit on `/api/` in front, because the app has no rate limit of its own.
 
 ## Change the content

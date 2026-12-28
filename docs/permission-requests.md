@@ -1,6 +1,6 @@
 # Permission requests, ready to send
 
-Nothing here has been sent. Send these before MORPH goes public. Until a team says yes, its robot is easy to take down: remove its line in `src/content/robots/index.ts` (see the README).
+The site went public on 28 December 2026 at https://morphftc.vercel.app. Nothing here has been sent yet, so send these now, Kaboom first. Until a team says yes, its robot is easy to take down: remove its line in `src/content/robots/index.ts` (see the README).
 
 Why they are needed: these teams publish their CAD and invite others to use it, but none of them names a licence or says anything about showing a converted copy on another site. A public file is not the same as permission to repost it. If a team or its school wants a formal agreement, let an adult mentor handle it, and a lawyer if money or a contract comes up.
 
