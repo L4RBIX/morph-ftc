@@ -1,0 +1,3 @@
+# Phase III · architectures · local only
+Keep inherited changes. Baseline e5e6bc1 built separately, screenshots and measurements in docs/baseline-phase3. Twelve real CADs, new profiles separate handling from shooting. STEP shows both Gecko and Vector intake components. Research, mechanism and Lab/Build integration in progress. Next run production check and Playwright, inspect responsive captures, rerun scripts/perf.mjs and scripts/memory.mjs. No production release.
+Integration finished. VESPA paired flywheel mapping and old URLs fixed. Full final checks pending. Use npm run check then serve locally. Final evidence belongs in docs/final-phase3.

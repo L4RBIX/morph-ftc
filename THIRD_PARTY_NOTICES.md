@@ -180,6 +180,10 @@ GSAP is free under its [standard licence](https://gsap.com/standard-license), bu
 
 Test tools stay on the developer's computer: Playwright (Apache 2.0), axe-core (MPL 2.0), Vitest and ESLint (MIT), TypeScript (Apache 2.0).
 
+## Phase III research references
+
+The [engineering notes](ADVANCED_ARCHITECTURES_RESEARCH.md) credit Crossbotics, Cartesian Robotics, Ghosttt!, Technototes and BSRKR and link to the original sources. These references supply no new distributed geometry or media. Crossbotics reserves rights in its [design files](https://github.com/crossbotics/ftc-part-designs#license). The interactive teaching mechanisms are independent illustrations. See the external references in [the manifest](CAD_SOURCE_MANIFEST.json).
+
 ## Trademarks
 
 FIRST, FIRST Tech Challenge, BIOBUZZ, DECODE and POWERPLAY are trademarks of FIRST (For Inspiration and Recognition of Science and Technology). MORPH is an independent student project. FIRST does not sponsor or endorse it.

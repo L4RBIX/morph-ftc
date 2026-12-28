@@ -1,0 +1,53 @@
+# BIOBUZZ launch and aim • 28 December 2026
+
+Team reports describe the revision named. CAD describes design intent. The calculations and proposed experiments below are MORPH teaching models. No launch accuracy, durability, inspection approval or match readiness follows from a render.
+
+## ENEL intake identification
+
+The original ThunderBolts `enel+v1.stp` in Downloads matches the [manifest](CAD_SOURCE_MANIFEST.json) SHA-256, 411,662,179 bytes. Checked its assembly occurrences including #95454–56 (48 mm), #94949 (32 mm), #94914/16 and #94932/33 (mirrored Vector parts). In the local conversion `cad/work/enel-32717/parts.json`, filter by `occ` under `enel v1 v11 / enel 1 stage v1`. Match the following groups against the [assembly rules](cad/robots/enel-32717.json). Dimensions in mm.
+
+| Group | Occurrences | Geometry and purpose |
+|---|---|---|
+| Shaft0 intake | 353–355, 428–429 | Five goBILDA 3613-4008-0048 v1, each Ø48 × 16 on the same axis at x = −210, y = 32. These grip the ball. |
+| Shaft0 intake | 356–427 | Left and right vectorwheel v2 assemblies with Vector Wheel Gen2 halves, locknuts, screws and angled rollers. Outer group bounding spans about 49 × 46 × 60 and 49 × 46 × 62 at the exported orientation. These are assembly envelopes, not individual roller diameters. Likely function is lateral guidance, direction depends on rotation. |
+| Shaft1 and Shaft2 feed | 987–988, 431 | Three more 48 mm wheels. |
+| Shaft3 and Shaft4 feed | 435–436, 438–439 | Four goBILDA 3613-4008-0032 v1, nominal Ø32 × 16 by name and bounds. |
+
+[goBILDA intake catalogue](https://www.gobilda.com/intake-wheels) describes grippy 30A silicone rubber. The [48 mm listing](https://core-electronics.com.au/3613-series-gecko-wheel-8mm-rex-bore-48mm-diameter.html) confirms the Gecko series and 8 mm REX bore. The vector assemblies' maker, SKU, polymer and hardness are unknown. Render surfaces (including Tread) are appearance assignments. The separate drive mecanums have their own roller groups. A vectored roller redirects force, an omni wheel permits lateral motion, and a compliant tread yields under load. Those properties cannot be substituted for each other.
+
+**The teammate's exact intended part remains ambiguous.** A credible family match exists. [Crossbotics source](https://github.com/crossbotics/ftc-part-designs/blob/main/2026-2027-BioBuzz/turret/turret.py) lines 217–221 and 2263–64 specify stacks of three 30A GripForce Geckos each, 3613-0014-0096 and 3613-0014-0072, in a dual-size launcher. These larger wheels work with a moving upper shaft. There is no evidence here that ENEL's 48 mm intake wheels alone can absorb the diameter change or that its Vector rollers are shooter wheels.
+
+## Ball envelope and inspection boundaries
+
+Downloaded the [official competition manual](https://ftc-resources.firstinspires.org/ftc/game/manual/) on 28 December. The returned PDF identifies itself as TU15, SHA-256 `71a969bda47e476d7c2881070cea3d50c642a6c108f3a269c69455e75d8beb6a`.
+
+- §9.8 gives approximate diameters of 2.8 in for yellow POLLEN and 3.6 in for red/blue NECTAR, polyethylene Gopher ResisDent balls. Converting the inch nominal values gives 71.12 and 91.44 mm. Shape and size vary. Mass, stiffness, wear distribution and rebound for the test pieces are unknown.
+- R503 limits a robot to eight motors and eight servos, counted separately. R612 requires unmodified commercial interfaces for slip rings and other dynamic interfaces on its listed power paths. It prohibits custom versions there. This condition alone cannot establish compliance of a device, sensor wiring, motor, actuator arrangement or whole robot. Check later updates and applicable electrical and mechanical rules before competition.
+
+## Evidence by architecture
+
+| Source | What the team actually established |
+|---|---|
+| [The Pinions 23414](https://www.chiefdelphi.com/t/ftc-23414-the-pinions-2026-2027-build-thread/523925) | Their foam-backed DECODE hood passed POLLEN and trapped NECTAR. This is a useful failure case for a shared gap. It does not rule out softer or moving systems. |
+| [Ghosttt! 17134](https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966) | Tested a backspin prototype for both sizes alongside side and front spin. Chose POLLEN for the first robot. A bench prototype is insufficient evidence of a dual-size chassis-aimed competition robot. |
+| [Prototype 12527 and Fat Dragon 16095](https://www.chiefdelphi.com/t/ftc-12527-16095-build-thread-2027-biobuzz/525608) | Planned POLLEN first at qualifiers and investigated forward spin after concerns about backspin. The site's [Overturn](src/content/robots/overturn.ts) is a chassis-aimed POLLEN example. A larger sphere in CAD does not establish launch compatibility. |
+| [Escape Velocity 14343](https://www.chiefdelphi.com/t/ftc-14343-escape-velocity-biobuzz-build-thread/524080) | Described an adjustable-hood turret for both sizes, experimenting with a sprung system and considering active adjustment. This is a development goal. |
+| [Crossbotics turret](https://github.com/crossbotics/ftc-part-designs/blob/main/2026-2027-BioBuzz/turret/turret.py) | Single swivel, central feed, spring-loaded upper flywheel, eccentric minimum-gap stop, adjustable hood. Lower shaft drives a jackshaft at the swing pivot, so the upper gear mesh can maintain centre distance while swinging. The 32:24 gearing reverses rotation and nominally matches rim speeds for 96:72 diameters. The code retains ±190° service-loop parameters but disables cable geometry with CABLES = False. Treat 380° as a design envelope. |
+| [Cartesian 25153 Hornet](https://team25153.com/robots/hornet) | Team describes a competition machine with mechanical separation after a common entrance, two dedicated lanes, doors, adjustable hoods and independently aimed turrets. Travel exceeds 360° with homing and cable protection. Exact stops unknown. This is separate from the site's Kaboom. |
+| [Technototes 16750 snapshot](https://www.youtube.com/watch?v=4harx_P8CMo) and [turret validation PR](https://github.com/technototes/BioBuzz2026/pull/15) | Servo drive is described. The [Oriole interview description](https://www.youtube.com/watch?v=_ZPR-xGtloI) reports 360° without a wired cable chain. A software option or continuous servo specification alone cannot verify repeated physical turns. Cumulative travel, power path and dual-size capability unconfirmed in these sources. |
+| [BSRKR Infinite Turret](https://bsrkrbotics.com/products/infinite-turret) | Vendor claims indefinitely repeated rotation. Independent validation, internal transmission, legality and deployment by a particular team remain unknown. |
+
+## What to model and test
+
+The following are deductions from geometry and ideal kinematics. A chassis-fixed shared launcher and a continuous dual-size turret are **educational combinations** here. No identified team is credited with these combinations without direct evidence.
+
+1. **Spacing.** For opposed circular wheels of radii r₁ and r₂ and shaft separation c, the narrowest unloaded gap is g = c − r₁ − r₂. Required combined deformation is max(0, D − g). With 66 mm clearance, the nominal requirements are 5.12 and 25.44 mm. Holding the deformation constant requires 20.32 mm extra opening at the nip. Linkage travel depends on pivot geometry. A hood pivot changes exit direction and can also change clearance. Measure both.
+2. **Compliance.** Tire, ball, mount and spring share displacement. Durometer alone gives no load–deflection curve. Measure force against gap for fresh and worn samples, then check release speed and motor recovery. An actuated gap requires size identification and a settling interlock. A floating shaft needs preload, stops and clearance during recoil. A fixed chassis can carry either, at the cost of turning the drive to change aim.
+3. **Spin.** With contact velocities signed forward, v = πDn/60 (D in metres, n in rpm). No slip at two opposed contacts gives centre speed (v₁ + v₂)/2 and angular speed (v₁ − v₂)/Dball in rad/s, positive backspin for lower contact first and forward motion to the right. A stationary hood has zero surface speed. Ignoring slip, impact, compression, inertia and air means these values cannot predict scoring. Record measured spin with marked balls and slow motion.
+4. **Feed.** A passive slot between nominal diameters can separate sizes only if tolerances, loading and orientation preserve clearance. An active gate must finish switching before the next arrival. A common lane avoids a diverter if the launcher accepts either size. Centre the rising ball on the yaw axis and check the largest ball's swept path past guides, belts, bearing and wires. Hold back the following ball until the throat clears.
+5. **Rotation.** A chassis-mounted pinion can yaw a ring without twisting its own cable. Delivering power to a moving shooter is a second problem. A concentric mechanical drive can transmit torque across yaw while leaving an annular opening around the feed. The driven speed relative to the carrier depends on relative angular velocity. A powered hood or camera can still impose a limit. Budget every crossing. A finite loop needs a home, cumulative angle, hard clearance and a controlled unwind. A rotary connection needs validated ratings and routing.
+6. **Tracking.** Subtract chassis yaw from target bearing. Equivalent targets differ by 360k degrees. Select the nearest reachable equivalent, respecting both stops. Going from 179° to −179° needs +2° if available. Wrapping the display must never erase cumulative cable travel. With reduction G = driven teeth / driver teeth, ideal speed is 6n/G degrees per second. Time = absolute travel / speed neglects acceleration and load. A zero speed cannot execute a nonzero move.
+
+## Acquisition record
+
+Checked [FTC CAD Base](https://www.cadbaseftc.com/season/biobuzz), existing [Onshape leads](docs/permission-requests.md), team posts and [Crossbotics releases](https://github.com/crossbotics/ftc-part-designs/blob/main/2026-2027-BioBuzz/turret/README.md). The [repository licence section](https://github.com/crossbotics/ftc-part-designs#license) reserves rights. The inspected raw generator had SHA-256 `dc7b29da551bb8ea51fae78004108f6f59ada004e44e0fa75fe1fabb4f0abf85`. No source, vendor parts, render or mesh copied into MORPH. The other leads did not establish both an exportable new assembly and redistribution rights for these architectures. No additional Kazakhstan release was verified. The twelve existing models retain their original attribution. See [notices](THIRD_PARTY_NOTICES.md) and [manifest](CAD_SOURCE_MANIFEST.json).

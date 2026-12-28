@@ -1,0 +1,32 @@
+[
+  {
+    "by": "Crossbotics • spring-loaded dual-size turret",
+    "url": "https://github.com/crossbotics/ftc-part-designs/blob/main/2026-2027-BioBuzz/turret/turret.py",
+    "rights": "All rights reserved per repository README.",
+    "imported": false
+  },
+  {
+    "by": "Cartesian Robotics 25153 • Hornet",
+    "url": "https://team25153.com/robots/hornet",
+    "rights": "Team description and render. No redistribution grant verified for Hornet.",
+    "imported": false
+  },
+  {
+    "by": "Ghosttt! 17134 • backspin prototype",
+    "url": "https://www.chiefdelphi.com/t/ftc-17134-ghosttt-build-thread-open-alliance-2026-27/523966",
+    "rights": "Team prototype report. No redistribution grant verified.",
+    "imported": false
+  },
+  {
+    "by": "Technototes 16750 • turret control",
+    "url": "https://github.com/technototes/BioBuzz2026/pull/15",
+    "rights": "Software reference. No physical assembly imported.",
+    "imported": false
+  },
+  {
+    "by": "BSRKR • Infinite Turret",
+    "url": "https://bsrkrbotics.com/products/infinite-turret",
+    "rights": "Vendor description only. No redistribution grant verified.",
+    "imported": false
+  }
+]
