@@ -1,8 +1,10 @@
+import { BALL_MM } from "@/lib/gamePieces";
+import { PieceSymbol } from "@/components/kit/PieceSymbol";
 import type { Config } from "@/lib/builder";
 import s from "./build.module.css";
 
 const G = 372;
-const ball = (x: number, y: number, r = 21, cls = s.pollen) => <circle key={`${x}-${y}`} cx={x} cy={y} r={r} className={cls} />;
+const ball = (x: number, y: number, r = 21) => <PieceSymbol key={`${x}-${y}`} x={x} y={y} r={r} />;
 
 function Flywheel({ x, y, hood, small = false }: { x: number; y: number; hood: boolean; small?: boolean }) {
   const k = small ? 0.72 : 1;
@@ -63,7 +65,7 @@ export function RobotSketch({ config: c, label }: { config: Config; label: strin
       {c.sorting === "passive-sorting" && (
         <g>
           <path d="M432 300 350 214M412 318 330 232" className={s.accent} />
-          <circle cx="430" cy="262" r="27" className={s.nectar} />
+          <PieceSymbol kind="nectarRed" x={430} y={262} r={21 * BALL_MM.nectar / BALL_MM.pollen} />
         </g>
       )}
       {c.sorting === "active-sorting" && (

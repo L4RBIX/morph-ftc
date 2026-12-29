@@ -8,6 +8,8 @@ import { Stage, type StagePart } from "@/components/kit/Stage";
 import { usePlayer } from "@/components/kit/usePlayer";
 import { Tuner, TuneReadout } from "@/components/kit/Tuner";
 import { Views } from "@/components/kit/Views";
+import { INSPECT, inspectionBench } from "@/content/inspection";
+import { requestDraw } from "@/three/playhead";
 import { hang } from "@/lib/optical";
 import type { ArchitectureId, Family } from "@/content/types";
 import type { View } from "@/three/Director";
@@ -21,7 +23,9 @@ type Props = { id: ArchitectureId; family: Family; name: string; thesis: string;
 export function ArchitectureStage({ id, family, name, thesis, parts, stageNames, stageTexts, examples }: Props) {
   const { locale, ui } = useLocale();
   const player = usePlayer();
-  const [shown, setShown] = useState(examples[0]?.slug ?? "");
+  const [shown, setShown] = useState(inspectionBench(id) ? "" : examples[0]?.slug ?? "");
+  const [highlight, setHighlight] = useState("");
+  const [removed, setRemoved] = useState(false);
   const [wanted, setLabels] = useState<boolean | null>(null);
   const [view, setView] = useState<{ name: View; key: number }>({ name: "hero", key: 0 });
   const real = examples.find((e) => e.slug === shown);
@@ -92,7 +96,26 @@ export function ArchitectureStage({ id, family, name, thesis, parts, stageNames,
               {ui.viewer.labels}
             </button>
           </Transport>
-          <Views view={view.name} onView={(v) => setView((o) => ({ name: v, key: o.key + 1 }))} />
+          <div className={s.inspection}>
+            <Views view={view.name} onView={(v) => setView((o) => ({ name: v, key: o.key + 1 }))} />
+            {!real && inspectionBench(id) && (
+              <>
+                <select aria-label={INSPECT.highlight[locale]} value={highlight} onChange={e => {
+                  player.head.current.highlight = e.target.value;
+                  setHighlight(e.target.value);
+                  requestDraw();
+                }}>
+                  <option value="">{INSPECT.highlight[locale]}</option>
+                  {parts.map(part => <option key={part.id} value={part.id}>{part.name}</option>)}
+                </select>
+                <button type="button" className={s.tool} aria-pressed={removed} onClick={() => {
+                  player.head.current.panelOff = !removed;
+                  setRemoved(!removed);
+                  requestDraw();
+                }}>{(removed ? INSPECT.restore : INSPECT.panel)[locale]}</button>
+              </>
+            )}
+          </div>
         </div>
         <div>
           <p className={s.now} aria-live="polite">

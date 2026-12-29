@@ -30,18 +30,6 @@
   text-decoration-thickness: 2px;
   text-underline-offset: 7px;
 }
-/* The two balls at one scale: 71 and 91 mm. */
-.balls i {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: #e3ab12;
-}
-.balls i[data-ball="1"] {
-  width: 18px;
-  height: 18px;
-  background: #b3271e;
-}
 .reads {
   display: flex;
   flex-wrap: wrap;

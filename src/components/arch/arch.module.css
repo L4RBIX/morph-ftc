@@ -326,3 +326,20 @@
     display: block;
   }
 }
+
+.inspection {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  min-width: 0;
+}
+.inspection select {
+  background: transparent;
+  color: var(--fg-2);
+  font-size: var(--t-sm);
+  max-width: min(100%, 15rem);
+  min-height: 44px;
+  field-sizing: content;
+  text-overflow: ellipsis;
+}

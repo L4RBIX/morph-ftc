@@ -1,5 +1,7 @@
 "use client";
 
+import { BALL_MM } from "@/lib/gamePieces";
+import { PieceSymbol } from "@/components/kit/PieceSymbol";
 import { useMemo } from "react";
 import { Dial } from "@/components/lab/Module";
 import { TUNE, TUNE_WORDS, TUNES, type TuneId } from "@/content/tune";
@@ -26,7 +28,7 @@ export function TuneReadout({ id, tune }: { id: ArchitectureId; tune: Tune }) {
     const run = follow(at(tune, "turns"), id === "endless-turret" ? null : at(tune, "travel"), at(tune, "heading"));
     rows.push([w.unwinds, run.unwinds ? w.times.replace("{n}", n(run.unwinds)) : w.never], [w.lost, run.lost ? w.ofRun.replace("{n}", n(Math.max(1, run.lost * 100))) : w.never]);
   } else if (TUNES[id] && id !== "catapult" && id !== "adjustable-hood") {
-    const ball = tune.ball ? "nectar" : "pollen", size = ball === "nectar" ? 91.44 : 71.12;
+    const ball = tune.ball ? "nectar" : "pollen", size = BALL_MM[ball];
     const press = at(tune, "squeeze"), own = id === "adjustable-gap" || id === "floating-wheel";
     const gap = id === "fixed-hood" && tune.paths === 2 ? size - 5.12 : own ? size - press : at(tune, "gap");
     const rpm = id === "twin-wheels" ? at(tune, "low") : at(tune, "rpm");
@@ -68,7 +70,7 @@ export function Tuner({ ids, player, children }: { ids: ArchitectureId[]; player
         <div className={s.balls} role="group" aria-label={w.ball}>
           {(["POLLEN", "NECTAR"] as const).map((name, i) => (
             <button key={name} type="button" aria-pressed={(tune.ball ?? 0) === i} onClick={() => setTune("ball", i)}>
-              <i data-ball={i} aria-hidden="true" />
+              <svg width={i ? 18 : 14} height={i ? 18 : 14} viewBox="-1 -1 2 2" aria-hidden="true"><PieceSymbol r={1} kind={i ? "nectarRed" : "pollen"} /></svg>
               {name}
             </button>
           ))}

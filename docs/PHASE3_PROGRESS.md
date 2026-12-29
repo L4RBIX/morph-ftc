@@ -14,3 +14,8 @@
 - Visual inspection verified phone canvas fix, desktop labels and 44 route checks. Extended existing numbered labels to portrait tablets. Added equal-roller shaft spacing and removed unsupported assumptions about where compression occurs. 217 unit tests pass. Final build and browser check next.
 - Checkpoint 51affef combines the inherited implementation and completed local changes. Final npm run check passed lint, typecheck, 217 tests and production build. All 71 browser tests passed against the completed build. An intermediate rerun against a stale standalone server failed during a concurrent rebuild. See PHASE3_QA.md. Focused 20/20 checks passed, including updated tablet labels and shaft spacing. Final reporting complete.
 - Remaining external limitations are geometry permissions, confirmation of the teammate’s intended part and physical validation. No deployment. User approval is required to release.
+
+# Visual fidelity release • resumed from Codex, 2026-12-29
+- Deployment is now authorized. Rollback: `vercel rollback dpl_Fz942tU9iv2Mw7uFjuD8LN8y6geQ` (morphftc-qh1sgqcks, live since 2026-12-28 14:59 +05). Existing project morphftc, deploy with `vercel deploy --prod`, no git remote.
+- Recovered uncommitted work: src/lib/gamePieces.ts, src/three/gamePieces.ts (26 real bores, hollow shell), launcher.ts, benchParts.ts, bench.ts, inspection controls (highlight, remove side panel), M4 screw from ENEL, scripts/studio/mechanisms.{mjs,py}, scripts/fidelity.mjs, "before" captures in docs/fidelity/before.
+- State at takeover: typecheck clean, 232/233 unit tests (soft wheels NECTAR overlap 7.87 mm > 5), 2 lint errors in ArchitectureStage.tsx (player.head mutation). Codex background processes were idle dev servers on 3685, 3691, 3692, not renders.

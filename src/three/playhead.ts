@@ -1,5 +1,5 @@
 /** Shared, mutable playback state. The scrub line writes it, every scene reads it. */
-export type Playhead = { p: number; explode: number; cutaway: number; tune?: Tune };
+export type Playhead = { p: number; explode: number; cutaway: number; highlight?: string; panelOff?: boolean; tune?: Tune };
 
 /** Settings a visitor can change on a mechanism, by name. Both sides of a comparison read the same ones. */
 export type Tune = Readonly<Record<string, number>>;

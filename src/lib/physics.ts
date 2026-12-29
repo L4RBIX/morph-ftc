@@ -99,8 +99,7 @@ export function tipping(com: { x: number; y: number }, base: number) {
 export const compression = (diameter: number, gap: number) => Math.max(0, (diameter - gap) / diameter);
 
 /** Scoring elements, manual section 9.8, in millimetres. */
-export const BALL_MM = { pollen: 71.12, nectar: 91.44 } as const;
-export type BallSize = keyof typeof BALL_MM;
+export { BALL_MM, type BallSize } from "./gamePieces";
 
 /** How far a ball has to give way in a gap, in mm. Zero when it does not touch both sides. */
 export const squeeze = (diameterMm: number, gapMm: number) => Math.max(0, diameterMm - gapMm);

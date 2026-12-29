@@ -1,5 +1,6 @@
 "use client";
 
+import { PieceSymbol } from "@/components/kit/PieceSymbol";
 import { useMemo, useState } from "react";
 import { useLocale } from "@/components/kit/Locale";
 import { LAB } from "@/content/lab";
@@ -33,7 +34,7 @@ export function Shot() {
   const midX = q.distance + (mid - CELL.bottom) * Math.tan(deg(CELL.tilt));
   const need = speedFor(midX, mid - RELEASE, a);
   const needRpm = need && Math.round(radToRpm((need * 2) / r / (q.transfer / 100)) / 50) * 50;
-  const edge = 0.0356;
+  const edge = BALL_MM.pollen / 2000;
   const margin = Math.min(hit.y - CELL.bottom, CELL.top - hit.y);
   const ok = hit.hit && margin > edge;
   const word = ok ? t.shot.in : hit.hit || (hit.below && CELL.bottom - hit.y < edge) ? t.shot.rim : hit.below ? t.shot.short : t.shot.over;
@@ -307,8 +308,8 @@ export function Gap() {
   const n = useNum();
   const [q, set] = useState(GAP);
   const balls = [
-    { name: "POLLEN", d: BALL_MM.pollen, x: 250, cls: s.pollen },
-    { name: "NECTAR", d: BALL_MM.nectar, x: 650, cls: s.nectar },
+    { name: "POLLEN", d: BALL_MM.pollen, x: 250 },
+    { name: "NECTAR", d: BALL_MM.nectar, x: 650 },
   ];
   const K = 2;
   const Y = 450;
@@ -332,8 +333,8 @@ export function Gap() {
             return (
               <g key={b.name}>
                 <circle cx={b.x} cy={cy} r={rr} className={s.roller} />
-                <circle cx={b.x} cy={Y - br} r={br} className={b.cls} />
-                {/* Overlap is the material the soft roller has to give up. */}
+                <PieceSymbol x={b.x} y={Y - br} r={br} kind={i ? "nectarRed" : "pollen"} />
+                {/* Combined deformation required at the nip. */}
                 <clipPath id={`clip${i}`}>
                   <circle cx={b.x} cy={cy} r={rr} />
                 </clipPath>
@@ -394,7 +395,7 @@ export function Spin() {
                   </g>
                 );
               })}
-              <circle r={d * 0.7} className={i ? s.nectar : s.pollen} />
+              <PieceSymbol r={d * 0.7} kind={i ? "nectarRed" : "pollen"} />
               {v1 !== v2 && <g transform={v1 > v2 ? undefined : "scale(-1 1)"}>
                 <path d="M-25 0a25 25 0 1 1 25 25" fill="none" stroke="white" strokeWidth="3" />
                 <path d="M-9 25l12 -7v14z" fill="white" />
@@ -469,7 +470,7 @@ export function Budget() {
         <svg className={s.svg} viewBox="0 0 640 340" role="img" aria-label={word}>
           {Array.from({ length: cells }, (_, i) => (
             <g key={i} transform={`translate(${54 + (i % 8) * 76} ${top + Math.floor(i / 8) * 76})`}>
-              <circle r="30" className={i >= q.available ? s.nectar : i >= used ? s.thin : s.roller} />
+              <circle r="30" className={i >= q.available ? s.overBudget : i >= used ? s.thin : s.roller} />
               <circle r="8" className={i < used ? s.hub : s.thin} />
             </g>
           ))}

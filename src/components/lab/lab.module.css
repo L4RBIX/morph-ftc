@@ -211,14 +211,7 @@
   stroke: var(--accent);
   stroke-width: 2;
 }
-.svg .ball,
-.svg .pollen {
-  fill: #e3ab12;
-}
-.svg .ball {
-  stroke: var(--bg);
-}
-.svg .nectar {
+.svg .overBudget {
   fill: #b3271e;
 }
 .svg .roller {

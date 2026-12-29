@@ -1,0 +1,219 @@
+{
+ "fast": {
+  "date": "2026-12-29T10:38:52.223Z",
+  "power": "battery",
+  "loadBefore": 2.8,
+  "pages": {
+   "robot": {
+    "readyMs": 915,
+    "lcpMs": 80,
+    "cls": 0,
+    "blockingMs": 0,
+    "kb": {
+     "scriptFirst": 224,
+     "script": 589,
+     "model": 1624,
+     "font": 99,
+     "image": 248,
+     "other": 107
+    },
+    "idleDrawCalls": 0,
+    "motion": {
+     "medianFps": 60,
+     "p95FrameMs": 16.8,
+     "frames": 240,
+     "drawCallsPerFrame": 92
+    }
+   },
+   "compare gaps": {
+    "readyMs": 590,
+    "lcpMs": 320,
+    "cls": 0,
+    "blockingMs": 60,
+    "kb": {
+     "scriptFirst": 557,
+     "script": 566,
+     "model": 0,
+     "font": 99,
+     "image": 47,
+     "other": 81
+    },
+    "idleDrawCalls": 0,
+    "motion": {
+     "medianFps": 60,
+     "p95FrameMs": 16.7,
+     "frames": 241,
+     "drawCallsPerFrame": 117
+    }
+   },
+   "adjustable-hood": {
+    "readyMs": 1752,
+    "lcpMs": 1148,
+    "cls": 0.03,
+    "blockingMs": 34,
+    "kb": {
+     "scriptFirst": 597,
+     "script": 607,
+     "model": 1272,
+     "font": 99,
+     "image": 230,
+     "other": 110
+    },
+    "idleDrawCalls": 0,
+    "motion": {
+     "medianFps": 60,
+     "p95FrameMs": 16.8,
+     "frames": 240,
+     "drawCallsPerFrame": 99
+    }
+   },
+   "fixed-hood": {
+    "readyMs": 1462,
+    "lcpMs": 836,
+    "cls": 0.03,
+    "blockingMs": 0,
+    "kb": {
+     "scriptFirst": 597,
+     "script": 610,
+     "model": 821,
+     "font": 99,
+     "image": 220,
+     "other": 102
+    },
+    "idleDrawCalls": 0,
+    "motion": {
+     "medianFps": 60,
+     "p95FrameMs": 16.8,
+     "frames": 240,
+     "drawCallsPerFrame": 44
+    }
+   },
+   "soft-wheels": {
+    "readyMs": 918,
+    "lcpMs": 536,
+    "cls": 0,
+    "blockingMs": 5,
+    "kb": {
+     "scriptFirst": 226,
+     "script": 565,
+     "model": 0,
+     "font": 99,
+     "image": 22,
+     "other": 93
+    },
+    "idleDrawCalls": 0,
+    "motion": {
+     "medianFps": 60,
+     "p95FrameMs": 16.8,
+     "frames": 241,
+     "drawCallsPerFrame": 46
+    }
+   },
+   "adjustable-gap": {
+    "readyMs": 625,
+    "lcpMs": 260,
+    "cls": 0,
+    "blockingMs": 2,
+    "kb": {
+     "scriptFirst": 556,
+     "script": 565,
+     "model": 0,
+     "font": 99,
+     "image": 25,
+     "other": 93
+    },
+    "idleDrawCalls": 0,
+    "motion": {
+     "medianFps": 60,
+     "p95FrameMs": 16.8,
+     "frames": 240,
+     "drawCallsPerFrame": 71
+    }
+   },
+   "floating-wheel": {
+    "readyMs": 887,
+    "lcpMs": 88,
+    "cls": 0,
+    "blockingMs": 0,
+    "kb": {
+     "scriptFirst": 226,
+     "script": 565,
+     "model": 0,
+     "font": 99,
+     "image": 25,
+     "other": 94
+    },
+    "idleDrawCalls": 0,
+    "motion": {
+     "medianFps": 60,
+     "p95FrameMs": 16.7,
+     "frames": 241,
+     "drawCallsPerFrame": 67
+    }
+   },
+   "twin-wheels": {
+    "readyMs": 1537,
+    "lcpMs": 44,
+    "cls": 0,
+    "blockingMs": 0,
+    "kb": {
+     "scriptFirst": 597,
+     "script": 610,
+     "model": 1561,
+     "font": 99,
+     "image": 269,
+     "other": 102
+    },
+    "idleDrawCalls": 0,
+    "motion": {
+     "medianFps": 60,
+     "p95FrameMs": 16.7,
+     "frames": 241,
+     "drawCallsPerFrame": 62
+    }
+   },
+   "endless-turret": {
+    "readyMs": 574,
+    "lcpMs": 248,
+    "cls": 0,
+    "blockingMs": 30,
+    "kb": {
+     "scriptFirst": 556,
+     "script": 563,
+     "model": 0,
+     "font": 99,
+     "image": 22,
+     "other": 94
+    },
+    "idleDrawCalls": 0,
+    "motion": {
+     "medianFps": 60,
+     "p95FrameMs": 16.7,
+     "frames": 240,
+     "drawCallsPerFrame": 115
+    }
+   },
+   "catapult": {
+    "readyMs": 1476,
+    "lcpMs": 56,
+    "cls": 0,
+    "blockingMs": 5,
+    "kb": {
+     "scriptFirst": 597,
+     "script": 610,
+     "model": 1570,
+     "font": 61,
+     "image": 235,
+     "other": 103
+    },
+    "idleDrawCalls": 0,
+    "motion": {
+     "medianFps": 60,
+     "p95FrameMs": 16.7,
+     "frames": 241,
+     "drawCallsPerFrame": 67
+    }
+   }
+  }
+ }
+}

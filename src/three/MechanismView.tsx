@@ -14,6 +14,7 @@ export function MechanismModel({ mech, head }: { mech: Mechanism; head: RefObjec
   useFrame(() => {
     const h = head.current;
     mech.update(h.p, h.explode, h.cutaway, h.tune);
+    mech.inspect(h.highlight, h.panelOff);
   });
   return <primitive object={mech.root} />;
 }

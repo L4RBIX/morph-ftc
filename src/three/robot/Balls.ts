@@ -1,10 +1,9 @@
 import * as THREE from "three";
+import { PieceLibrary, pieceMaterial } from "../gamePieces";
 import type { BallKind } from "./moves/common";
 
-/** Scoring elements, scene units. POLLEN 2.8 in and NECTAR 3.6 in (BIOBUZZ manual 9.8), DECODE artifacts 5 in. */
-const LOOK: Record<BallKind, { r: number; color: string; hole: number }> = {
-  pollen: { r: 0.3556, color: "#e3ab12", hole: 0.051 },
-  nectar: { r: 0.4572, color: "#1f4f9e", hole: 0.076 },
+/** Historical DECODE artifacts keep their own 5-inch dimensions, colours and pattern. */
+const LOOK = {
   purple: { r: 0.635, color: "#6a3fa8", hole: 0.115 },
   green: { r: 0.635, color: "#2f8f4b", hole: 0.115 },
 };
@@ -17,8 +16,21 @@ export class Balls {
   private trash: { dispose(): void }[] = [];
 
   constructor(kinds: readonly BallKind[]) {
+    const pieces = new PieceLibrary("robot");
     const made = new Map<BallKind, () => THREE.Group>();
     for (const kind of kinds) {
+      if (kind === "pollen" || kind === "nectar") {
+        const id = kind === "pollen" ? "pollen" : "nectarBlue";
+        const geometry = pieces.geometry(id);
+        const material = pieceMaterial(id);
+        const mesh = new THREE.Mesh(geometry, material);
+        // Entering and leaving the demonstration fades the shell at full diameter.
+        mesh.scale.setScalar(0.1);
+        this.root.add(mesh);
+        if (!this.trash.includes(geometry)) this.trash.push(geometry);
+        this.trash.push(material);
+        continue;
+      }
       if (!made.has(kind)) {
         const { r, color, hole } = LOOK[kind];
         const skin = new THREE.MeshPhysicalMaterial({ color, roughness: 0.42, clearcoat: 0.25, clearcoatRoughness: 0.4 });
@@ -56,7 +68,16 @@ export class Balls {
     if (!b) return;
     b.visible = size > 0.02;
     b.position.copy(at);
-    b.scale.setScalar(size * 0.1);
+    if (b instanceof THREE.Mesh && b.material instanceof THREE.MeshPhysicalMaterial) {
+      const fade = size < 1;
+      if (b.material.transparent !== fade) {
+        b.material.transparent = fade;
+        b.material.needsUpdate = true;
+      }
+      b.material.opacity = Math.min(1, Math.max(0, size));
+    } else {
+      b.scale.setScalar(size * 0.1);
+    }
     b.rotation.z = -at.x * 14 + at.y * 9;
   }
 

@@ -1,10 +1,13 @@
 import * as THREE from "three";
+import socket from "./socket.json";
 import { createFinishes, type Finish } from "./materials";
+import { PieceLibrary } from "./gamePieces";
+import { BALL_MM, type PieceKind } from "@/lib/gamePieces";
 import type { Tune } from "./playhead";
 
 /** Scoring element radii in scene units (1 unit = 100 mm). Manual section 9.8: 2.8 in. and 3.6 in. */
-export const POLLEN_R = 0.3556;
-export const NECTAR_R = 0.4572;
+export const POLLEN_R = BALL_MM.pollen / 200;
+export const NECTAR_R = BALL_MM.nectar / 200;
 
 export const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 /** Smoothstep progress of `p` across [a, b]. */
@@ -15,13 +18,8 @@ export const seg = (p: number, a: number, b: number) => {
 export const lin = (p: number, a: number, b: number) => clamp01((p - a) / (b - a));
 export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
-export type BallKind = "pollen" | "nectarRed" | "nectarBlue";
+export type BallKind = PieceKind;
 type XY = [number, number];
-
-/** 26 perforations: face, edge and corner directions of a cube. */
-const HOLES: THREE.Vector3[] = [];
-for (let x = -1; x <= 1; x++)
-  for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) if (x || y || z) HOLES.push(new THREE.Vector3(x, y, z).normalize());
 
 /** Builds machine parts and owns everything it allocates. Rotating parts spin about z. */
 export class Kit {
@@ -102,13 +100,13 @@ export class Kit {
   }
 
   /** Compliant wheel: soft fins around a hub. */
-  compliant(r: number, w = 0.24) {
+  compliant(r: number, w = 0.24, smooth = false) {
     const group = new THREE.Group();
     const fins = 10;
     const s = new THREE.Shape();
     for (let i = 0; i <= fins * 8; i++) {
       const a = (i / (fins * 8)) * Math.PI * 2;
-      const rr = r * (0.93 + 0.07 * Math.cos(a * fins));
+      const rr = smooth ? r - 0.01 + 0.005 * Math.cos(a * fins) : r * (0.93 + 0.07 * Math.cos(a * fins));
       if (i) s.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
       else s.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
     }
@@ -116,6 +114,7 @@ export class Kit {
       const a = ((i + 0.5) / fins) * Math.PI * 2;
       s.holes.push(new THREE.Path().absellipse(Math.cos(a) * r * 0.62, Math.sin(a) * r * 0.62, r * 0.2, r * 0.095, 0, Math.PI * 2, true, a));
     }
+    if (smooth) s.holes.push(new THREE.Path().absarc(0, 0, r * 0.27, 0, Math.PI * 2, true));
     const geo = new THREE.ExtrudeGeometry(s, { depth: w, bevelEnabled: true, bevelSize: 0.01, bevelThickness: 0.01, bevelSegments: 1, curveSegments: 10 });
     geo.translate(0, 0, -w / 2);
     group.add(this.mesh(geo, this.m.rubber), this.disc(r * 0.27, w + 0.05, this.m.brushed));
@@ -127,7 +126,7 @@ export class Kit {
    * direction; the fins between rim and hub share the movement, the hub stays round.
    */
   soft(r: number, w = 0.2) {
-    const group = this.compliant(r, w);
+    const group = this.compliant(r, w, true);
     const pos = (group.children[0] as THREE.Mesh).geometry.getAttribute("position") as THREE.BufferAttribute;
     const rest = Float32Array.from(pos.array);
     const hub = r * 0.3;
@@ -170,12 +169,37 @@ export class Kit {
     return group;
   }
 
+  private screw?: THREE.BufferGeometry;
+  private batches = new Set<THREE.InstancedMesh>();
+
+  /** ENEL Socket M4x20. Coordinates mark the bearing surface under each head. */
+  socketSet(positions: XYZ[], sign: 1 | -1 = 1) {
+    this.screw ??= this.g(new THREE.BufferGeometry()
+      .setAttribute("position", new THREE.Float32BufferAttribute(socket.position.map(x => x / 100000), 3))
+      .setAttribute("normal", new THREE.Int8BufferAttribute(socket.normal, 3, true))
+      .setIndex(socket.index));
+    const batch = new THREE.InstancedMesh(this.screw, this.m.gunmetal, positions.length);
+    const matrix = new THREE.Matrix4().makeRotationY(sign < 0 ? Math.PI : 0);
+    positions.forEach(([x, y, z], i) => batch.setMatrixAt(i, matrix.setPosition(x, y, z)));
+    this.batches.add(batch);
+    return batch;
+  }
+
   flywheel(r: number, w: number) {
     const group = new THREE.Group();
     group.add(this.disc(r, w, this.m.rubber));
     for (const s of [-1, 1]) {
       const d = this.disc(r * 0.86, 0.07, this.m.brushed, 0, 6);
-      d.position.z = s * (w / 2 + 0.05);
+      d.position.z = s * (w / 2 + 0.035);
+      if (r >= 0.32) {
+        const face = w / 2 + 0.082;
+        const collar = this.bar(0.05, r * 0.22, this.m.gunmetal, 32);
+        collar.position.z = s * (face + 0.025);
+        group.add(collar, this.socketSet(Array.from({length: 3}, (_, i): XYZ => {
+          const a = i * Math.PI * 2 / 3 + Math.PI / 6;
+          return [r * 0.386 * Math.cos(a), r * 0.386 * Math.sin(a), s * face];
+        }), s > 0 ? 1 : -1));
+      }
       group.add(d);
     }
     return group;
@@ -193,7 +217,15 @@ export class Kit {
     cyl(len * 0.34, r * 1.01, len * 0.03, this.m.brushed);
     cyl(len * 0.08, r * 1.04, len * 0.24, this.m.gunmetal);
     cyl(len * 0.08, r * 0.92, -len * 0.73, this.m.housing);
-    cyl(0.24, 0.035, len * 0.38, this.m.brushed);
+    // Bearing boss, output shaft and the four gearbox through screws.
+    const face = len * 0.28;
+    cyl(0.24, 0.035, face + 0.12, this.m.brushed);
+    cyl(0.036, r * 0.44, face + 0.018, this.m.brushed);
+    cyl(0.012, r * 0.32, face + 0.038, this.m.housing);
+    if (r >= 0.15 && len >= 0.6) {
+      const d = r * 0.75;
+      g.add(this.socketSet([[d, 0, face], [-d, 0, face], [0, d, face], [0, -d, face]]));
+    }
     return g;
   }
 
@@ -221,20 +253,11 @@ export class Kit {
     return g;
   }
 
+  private pieces = new PieceLibrary();
+
   ball(kind: BallKind = "pollen") {
-    const r = kind === "pollen" ? POLLEN_R : NECTAR_R;
     const g = new THREE.Group();
-    g.add(this.mesh(new THREE.SphereGeometry(r, 40, 28), this.m[kind]));
-    const hole = this.g(new THREE.CircleGeometry(kind === "pollen" ? 0.051 : 0.076, 18));
-    const inst = new THREE.InstancedMesh(hole, this.m.hole, HOLES.length);
-    const o = new THREE.Object3D();
-    HOLES.forEach((h, i) => {
-      o.position.copy(h).multiplyScalar(r * 1.0015);
-      o.lookAt(h.x * 9, h.y * 9, h.z * 9);
-      o.updateMatrix();
-      inst.setMatrixAt(i, o.matrix);
-    });
-    g.add(inst);
+    g.add(this.mesh(this.pieces.geometry(kind), this.m[kind]));
     return g;
   }
 
@@ -286,6 +309,7 @@ export class Kit {
   }
 
   dispose() {
+    this.batches.forEach(batch => batch.dispose());
     this.geos.forEach((g) => g.dispose());
     Object.values(this.m).forEach((m) => m.dispose());
   }
@@ -343,6 +367,35 @@ export abstract class Mechanism {
     }
   }
 
+  private highlighted = "";
+  private marked = new Map<THREE.Mesh, THREE.Material>();
+  private accent = new Map<THREE.MeshStandardMaterial, THREE.MeshStandardMaterial>();
+
+  /** Replace only the chosen part's finish. Never tint a shared material in place. */
+  inspect(id = "", panelOff = false) {
+    for (const panel of this.covers) panel.visible = !panelOff;
+    if (id === this.highlighted) return;
+    this.highlighted = id;
+    for (const [mesh, original] of this.marked) mesh.material = original;
+    this.marked.clear();
+    if (!id) return;
+    const node = this.parts.find(p => p.id === id)?.node;
+    node?.traverse(o => {
+      if (!(o instanceof THREE.Mesh) || !(o.material instanceof THREE.MeshStandardMaterial)
+        || this.covers.includes(o) || [this.kit.m.pollen, this.kit.m.nectarRed, this.kit.m.nectarBlue].includes(o.material as THREE.MeshPhysicalMaterial)) return;
+      const original = o.material;
+      let warm = this.accent.get(original);
+      if (!warm) {
+        warm = original.clone();
+        warm.color.set("#edbc5a");
+        warm.emissive.set("#6d4007");
+        this.accent.set(original, warm);
+      }
+      this.marked.set(o, original);
+      o.material = warm;
+    });
+  }
+
   anchor = (id: string, out: THREE.Vector3) => {
     const part = this.parts.find((x) => x.id === id);
     if (!part || !part.node.visible) return false;
@@ -352,6 +405,7 @@ export abstract class Mechanism {
   };
 
   dispose() {
+    this.accent.forEach(m => m.dispose());
     this.kit.dispose();
     this.coverMat?.dispose();
   }

@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { at, base, bearing, drive, fasten, land, plate, rigid, rotor, support } from "./benchParts";
 import { BALL_MM, pinch, rimSpeed, squeeze } from "@/lib/physics";
 import { lin, Mechanism, mix, seg, type XYZ } from "../parts";
 import { GIVE, type Wheel } from "@/lib/bench";
@@ -24,7 +25,7 @@ const rolled = (p: number, pass: number) => {
 abstract class Bench extends Mechanism {
   protected balls = { pollen: this.kit.ball("pollen"), nectar: this.kit.ball("nectarRed") };
   protected touch = [this.dot(), this.dot()];
-  view = { camera: [2.2, 3.1, 8.8] as XYZ, target: [0, 1.45, 0] as XYZ };
+  view = { camera: [-3.9, 3.8, 8.6] as XYZ, target: [0, 1.45, 0] as XYZ };
 
   constructor() {
     super();
@@ -68,16 +69,66 @@ abstract class Bench extends Mechanism {
     });
   }
 
-  protected stand(points: [number, number][], height: number, z = 0.62) {
-    const g = new THREE.Group(), k = this.kit;
-    for (const s of [-1, 1]) {
-      const side = k.plate(points, 0.05, k.m.frame);
-      side.position.z = s * z;
-      g.add(s > 0 ? this.cover(side) : side);
+  // The stop pin translates along its own axis. Its sleeve is bolted to the rear cheek.
+  // A sectioned bracket keeps the feed throat open to the viewer.
+  protected gate = new THREE.Group();
+  private pin = this.kit.bar(1.12, 0.046, this.kit.m.brass, 18);
+
+  protected gateMount(parent: THREE.Object3D, left: number, z: number) {
+    const k = this.kit, body = new THREE.Group();
+    at(body, k.bar(0.91, 0.084, k.m.gunmetal, 24), 0, 0, -1.039);
+    at(body, k.bar(0.056, 0.105, k.m.brushed, 24), 0, 0, -0.61);
+    at(body, k.bar(0.056, 0.105, k.m.brushed, 24), 0, 0, -1.483);
+    const dir = Math.sign(left);
+    at(body, plate(k, [[0.12*dir,-0.13],[left,-0.068],[left,0.068],[0.12*dir,0.13],[-0.105*dir,0.1],[-0.105*dir,-0.1]],
+      [], [[0,0,0.085]], 0.04, k.m.gunmetal), 0, 0, -z);
+    fasten(k, body, left - 0.07 * dir, 0, -z - 0.026, -1);
+    this.gate.add(rigid(k,body), this.pin);
+    parent.add(this.gate);
+  }
+
+  protected slidePin(x: number, y: number, p: number) {
+    this.gate.position.set(x, y, 0);
+    this.pin.position.z = -0.41 - 0.69 * seg(p, OPEN - 0.05, OPEN);
+  }
+
+  private near: THREE.Group[] = [];
+
+  /** A complete cheek comes off with its own hardware. Shaft and wheel remain mounted on the motor. */
+  protected cheek(parent: THREE.Group, side: THREE.Group, sign: number) {
+    parent.add(rigid(this.kit, side));
+    if (sign > 0) this.near.push(side);
+  }
+
+  update(p: number, explode: number, cutaway: number, tune: Readonly<Record<string, number>> = {}) {
+    super.update(p, explode, cutaway, tune);
+    for (const g of this.near) {
+      g.visible = cutaway < 0.98;
+      g.position.z = 1.15 * explode + 0.24 * cutaway;
     }
-    const foot = k.box(2.9, 0.07, 2 * z + 0.4, k.m.frame);
-    foot.position.set(0, -height + 0.035, 0);
-    g.add(foot);
+  }
+
+  protected stand(height: number, z = 0.62) {
+    const g = new THREE.Group(), k = this.kit;
+    g.add(base(k, z, 3.24, -height));
+    for (const s of [-1, 1]) {
+      const cheek = new THREE.Group(), h = s * z;
+      // Two offset webs carry the drive and the replaceable return track. The throat stays open.
+      at(cheek, plate(k, [
+        [-1.52,-1.54],[1.42,-1.54],[1.42,-1.24],[0.16,0.15],[-0.09,0.18],[-0.215,0],
+        [-0.17,-0.16],[0.85,-1.39],[-1.24,-1.39],[-1.24,-0.18],[-0.99,-0.18],[-0.99,0.06],[-1.52,0.06],
+      ],[
+        [[0.28,-0.4],[0.33,-0.29],[1.21,-1.24],[1.1,-1.35]],
+        [[-1.46,-0.32],[-1.32,-0.32],[-1.32,-1.27],[-1.46,-1.27]],
+        [[-1.46,-0.105],[-1.07,-0.105],[-1.07,-0.025],[-1.46,-0.025]],
+      ], [[0,0,0.134]]), 0, 0, h);
+      bearing(k, cheek, 0, 0, h);
+      land(k, cheek, h, [[-1.4,-0.23],[1.28,-1.32],[0.18,-0.2]]);
+      this.cheek(g, cheek, s);
+      const fix = new THREE.Group();
+      land(k, fix, s * (z + 0.055), [[-0.77,-1.5],[0.77,-1.5],[-1.35,-1.5],[1.3,-1.5]]);
+      g.add(rigid(k, fix));
+    }
     return g;
   }
 }
@@ -92,27 +143,26 @@ class Hooded extends Bench {
   private rotor = new THREE.Group();
   private hood = new THREE.Group();
   private lane = new THREE.Group();
-  private gate: THREE.Object3D;
   private drawn = 0;
   private sheet: THREE.Mesh[] = [];
 
   constructor(private kind: Wheel, private gap0: number) {
     super();
     const k = this.kit;
-    this.part("frame", this.stand([[-1.35, -1.62], [1.3, -1.62], [1.3, -0.95], [0.5, 0.42], [-0.5, 0.72], [-1.35, 0.5]], HUB), [0, HUB, 0], [0, -0.5, 0], [0.9, -1.1, 0.62]);
+    this.part("frame", this.stand(HUB), [0, HUB, 0], [0, -0.5, 0], [0.9, -1.1, 0.62]);
     this.wheels = kind === "soft" ? [-0.19, 0.19].map((z) => {
       const w = k.soft(R, 0.26);
+      at(w.group, k.bar(0.05, 0.108, k.m.brass, 24), 0, 0, Math.sign(z) * 0.18);
       w.group.position.z = z;
       return w;
-    }) : [{ group: k.flywheel(R, 0.5) }];
+    }) : [{ group: rotor(k, R) }];
     this.rotor.add(k.bar(1.5, 0.04), ...this.wheels.map((w) => w.group));
     this.part("wheel", this.rotor, [0, HUB, 0], [0, 0, 1.7], [0, 0, 0.36]);
-    const motor = k.motor(0.9, 0.185);
-    this.part("motor", motor, [0, HUB, -1.1], [0, 0, -0.8], [0, 0, -0.3]);
+    const motor = drive(k);
+    this.part("motor", motor, [0, HUB, -0.944], [0, 0, -0.8], [0, 0, -0.3]);
     this.part("hood", this.hood, [0, HUB, 0], [-1.0, 0.2, 0], [-1.12, 0.12, 0.3]);
     this.part("lane", this.lane, [0, HUB, 0], [0.7, -0.3, 0], [1.5, -1.14, 0.3]);
-    this.gate = k.bar(0.7, 0.045, k.m.brass, 20);
-    this.root.add(this.gate);
+    this.gateMount(this.root, 0.81, 0.68);
     this.shape(gap0);
   }
 
@@ -144,7 +194,20 @@ class Hooded extends Bench {
       this.sheet.push(m);
     };
     strip(ro, ro + 0.03, 1.0, 0, k.m.clear, this.hood);
-    for (const z of [-0.46, 0.46]) strip(ro, ro + 0.12, 0.05, z, k.m.brass, this.hood);
+    // Both ribs follow the outside of the clear guide, leaving the ball envelope free.
+    for (const s of [-1, 1]) {
+      const z = s * 0.50;
+      strip(ro, ro + 0.11, 0.05, z, k.m.brass, this.hood);
+      strip(ro + 0.03, ro + 0.07, 0.026, s * 0.533, k.m.gunmetal, this.hood);
+      for (let i = 0; i <= 6; i++) {
+        const [x, y] = arc(ro + 0.055, mix(IN - 0.05, OUT + 0.05, i / 6));
+        const screw = at(this.hood, k.bar(0.04, 0.03, k.m.brushed, 10), x, y, s * 0.554);
+        this.sheet.push(screw);
+      }
+      const bolt = at(this.hood, k.bar(0.16, 0.034, k.m.brushed, 16), -ro - 0.05, -0.065, s * 0.59);
+      const cap = at(this.hood, k.bar(0.035, 0.05, k.m.gunmetal), -ro - 0.05, -0.065, s * 0.68);
+      this.sheet.push(bolt, cap);
+    }
     // The lane runs straight on from where the hood begins.
     const [x, y] = arc(ro, IN), len = 1.9;
     const floor = k.box(len, 0.03, 1.0, k.m.brushed);
@@ -153,6 +216,12 @@ class Hooded extends Bench {
     floor.position.addScaledVector(new THREE.Vector3(Math.cos(IN), Math.sin(IN), 0), 0.015);
     this.lane.add(floor);
     this.sheet.push(floor);
+    for (const s of [-1, 1]) {
+      const edge = at(this.lane, k.box(len, 0.095, 0.037, k.m.gunmetal), floor.position.x, floor.position.y, s * 0.487);
+      edge.rotation.z = floor.rotation.z;
+      edge.position.addScaledVector(new THREE.Vector3(Math.cos(IN), Math.sin(IN), 0), -0.027);
+      this.sheet.push(edge);
+    }
   }
 
   protected animate(p: number) {
@@ -171,16 +240,18 @@ class Hooded extends Bench {
     const lane = (s: number): [number, number] => [out.x * rest + back.x * s, HUB + out.y * rest + back.y * s];
     // Where wheel and floor first touch it on both sides.
     const mouth = need > 0 ? Math.sqrt(Math.max(0, (R + r) ** 2 - rest ** 2)) : 0;
-    const wait = mouth + 0.42;
+    const wait = 0.60 + r + 0.056;
     this.gate.visible = true;
-    const g = lane(wait - r - 0.06);
-    this.gate.position.set(g[0], g[1] + 0.62 * seg(p, OPEN - 0.03, OPEN + 0.02), 0);
+    const g = lane(0.60);
+    this.slidePin(g[0], g[1], p);
+    // The return guide is cut to the selected gap. The rear feed bracket moves with it.
+    this.gate.rotation.z = -0.42;
     let hold: THREE.Group["parent"] | null = null;
     const press = (x: number, y: number) => {
       const a = -this.rotor.rotation.z, dx = x, dy = y - HUB;
       for (const w of this.wheels) w.press?.({ x: dx * Math.cos(a) - dy * Math.sin(a), y: dx * Math.sin(a) + dy * Math.cos(a), r });
     };
-    if (p < OPEN) hold = this.at(lane(mix(wait + 0.75, wait, seg(p, 0, 0.18))), -mix(0.75, 0, seg(p, 0, 0.18)) / r);
+    if (p < OPEN) hold = this.at(lane(mix(wait + 0.56, wait, seg(p, 0, 0.18))), -mix(0.56, 0, seg(p, 0, 0.18)) / r);
     else if (p < HOLD || stuck || loose) {
       const s = mix(wait, stuck || loose ? mouth : 0, lin(p, OPEN, HOLD)), [x0, y0] = lane(s);
       // From the first touch on, wheel and ball give way little by little.
@@ -248,40 +319,49 @@ const TILT = THREE.MathUtils.degToRad(38);
 /** Two driven wheels with the ball between them. Equal speeds throw it without spin; a difference makes it spin. */
 export class TwinWheel extends Bench {
   private deck = new THREE.Group();
-  private low = this.kit.flywheel(R, 0.5);
-  private top = this.kit.flywheel(R, 0.5);
+  private low = rotor(this.kit, R);
+  private top = rotor(this.kit, R);
   private slide = [new THREE.Group(), new THREE.Group()];
   private rails = [this.kit.box(1.7, 0.03, 0.9, this.kit.m.brushed), this.kit.box(1.7, 0.03, 0.9, this.kit.m.clear)];
-  private gate = this.kit.bar(0.7, 0.045, this.kit.m.brass, 20);
 
   constructor() {
     super();
     const k = this.kit;
-    this.view = { camera: [2.3, 3.4, 9.6], target: [0, 1.65, 0] };
+    this.view = { camera: [-3.3, 3.5, 9.35], target: [0, 1.65, 0] };
     this.part("frame", this.deck, [0, 1.85, 0], [0, 0, 0], [-1.5, -0.55, 0.62]);
     this.deck.rotation.z = TILT;
-    const slot: [number, number][] = [[-1.75, -0.62], [0.55, -1.2], [0.85, -0.7], [0.85, 0.7], [0.55, 1.2], [-1.75, 0.62]];
-    for (const s of [-1, 1]) {
-      const side = k.plate(slot, 0.05, k.m.frame);
-      side.position.z = s * 0.62;
-      this.deck.add(s > 0 ? this.cover(side) : side);
-    }
-    const foot = k.box(2.9, 0.07, 1.64, k.m.frame);
-    foot.position.y = 0.035;
-    this.root.add(foot);
-    for (const s of [-1, 1]) {
-      const leg = k.plate([[-1.2, 0], [0.3, 0], [0.1, 1.15], [-0.75, 1.15]], 0.05, k.m.frame);
-      leg.position.set(0, 0.05, s * 0.68);
-      this.root.add(s > 0 ? this.cover(leg) : leg);
+    this.root.add(base(k, 0.68));
+    for (const s of [-1,1]) {
+      const z = s * 0.62, wall = new THREE.Group();
+      // Open C-frame leaves the entire pinch visible. The two bearing blocks slide in milled slots.
+      at(wall, plate(k, [
+        [-1.78,-0.78],[-0.18,-1.18],[0.22,-1.11],[0.22,-0.61],[-1.54,-0.43],
+        [-1.54,0.43],[0.22,0.61],[0.22,1.11],[-0.18,1.18],[-1.78,0.78],
+      ],[
+        [[-1.51,0.58],[-0.28,0.74],[-0.28,1.03],[-1.51,0.73]],
+        [[-1.51,-0.58],[-0.28,-0.74],[-0.28,-1.03],[-1.51,-0.73]],
+        ...[-1,1].map((sign): [number,number][] => [[-0.09,0.68*sign],[0.09,0.68*sign],[0.09,1.03*sign],[-0.09,1.03*sign]]),
+      ]), 0, 0, z);
+      land(k, wall, z, [[-1.65,0.47],[-1.65,-0.47],[-1.64,0.69],[-1.64,-0.69]]);
+      this.cheek(this.deck, wall, s);
+      this.cheek(this.root, support(k, s * 0.68), s);
     }
     [this.low, this.top].forEach((w, i) => {
-      const m = k.motor(0.9, 0.185);
-      m.position.z = -1.1;
-      this.slide[i].add(w, m, k.bar(1.5, 0.04));
+      const m = drive(k);
+      m.position.z = -0.99;
+      this.slide[i].add(w, m, k.bar(1.58, 0.04));
+      for (const s of [-1,1]) {
+        const carrier = new THREE.Group(), z = s * 0.685;
+        at(carrier, plate(k, [[-0.2,-0.17],[0.2,-0.17],[0.2,0.17],[-0.2,0.17]], [], [[0,0,0.137]], 0.055, k.m.gunmetal), 0, 0, z);
+        bearing(k, carrier, 0, 0, z);
+        land(k, carrier, z, [[-0.145,-0.11],[0.145,0.11]]);
+        this.cheek(this.slide[i], carrier, s);
+      }
       this.part(i ? "top" : "wheel", this.slide[i], [0, 0, 0], [0, i ? 0.9 : -0.9, 0.5], [0, 0, 0.36], this.deck);
     });
     this.part("lane", this.rails[0], [-1.35, 0, 0], [-0.7, -0.4, 0], [-0.6, 0, 0.4], this.deck);
-    this.deck.add(this.rails[1], this.gate);
+    this.deck.add(this.rails[1]);
+    this.gateMount(this.deck, -1.15, 0.68);
     // Balls and marks live in the tilted axes too.
     this.deck.add(this.balls.pollen.parent!, this.balls.nectar.parent!, ...this.touch);
   }
@@ -295,11 +375,11 @@ export class TwinWheel extends Bench {
     this.slide[1].position.y += R + h;
     this.rails[0].position.y += -r - 0.015;
     this.rails[1].position.set(-1.35, r + 0.03, 0);
-    const mouth = need > 0 ? Math.sqrt((R + r) ** 2 - (R + h) ** 2) : 0, wait = mouth + 0.42, pass = 1.3, v = pass / (FREE - HOLD);
+    const mouth = need > 0 ? Math.sqrt((R + r) ** 2 - (R + h) ** 2) : 0, wait = 0.60 + r + 0.056, pass = 1.3, v = pass / (FREE - HOLD);
     const go = rolled(stuck ? Math.min(p, HOLD) : p, pass);
     this.low.rotation.z = (-go * (v1 / speed)) / R;
     this.top.rotation.z = (go * (v2 / speed)) / R;
-    this.gate.position.set(-(wait - r - 0.06), 0.75 * seg(p, OPEN - 0.03, OPEN + 0.02), 0);
+    this.slidePin(-0.60, 0, p);
     let hold;
     if (p < OPEN) {
       const s = mix(0.45, 0, seg(p, 0, 0.18));
@@ -355,12 +435,15 @@ export function hornFor(a: number) {
  */
 class SwingArm extends Bench {
   private deck = new THREE.Group();
-  private low = this.kit.flywheel(R, 0.5);
-  private top = this.kit.flywheel(R2, 0.5);
+  private low = rotor(this.kit, R);
+  private top = rotor(this.kit, R2);
   private arm = new THREE.Group();
-  private gears = [this.kit.gear(0.28, 28, 0.07), this.kit.gear(0.36, 36, 0.07), this.kit.gear(0.28, 28, 0.07)];
-  private rail = this.kit.box(1.75, 0.03, 0.9, this.kit.m.brushed);
-  private gate = this.kit.bar(0.7, 0.045, this.kit.m.brass, 20);
+  private gears = [
+    this.kit.gear(0.24, 24, 0.067, this.kit.m.brass),
+    this.kit.gear(0.27, 27, 0.067, this.kit.m.gunmetal),
+    this.kit.gear(0.24, 24, 0.067, this.kit.m.brass),
+  ];
+  private rail = this.kit.box(1.64, 0.03, 0.96, this.kit.m.brushed);
   private rod = this.kit.bar(1, 0.03, this.kit.m.brushed, 12);
   private horn = new THREE.Group();
   private coil: THREE.Mesh | null = null;
@@ -368,51 +451,73 @@ class SwingArm extends Bench {
   constructor(private by: "spring" | "servo") {
     super();
     const k = this.kit;
-    this.view = { camera: [2.3, 3.4, 9.6], target: [0, 1.65, 0] };
+    this.view = { camera: [-3.3, 3.5, 9.35], target: [0, 1.65, 0] };
     this.part("frame", this.deck, [0.1, 1.4, 0], [0, 0, 0], [-1.6, 0.2, 0.62]);
     this.deck.rotation.z = TILT;
+    this.root.add(base(k, 0.8));
     for (const s of [-1, 1]) {
-      const side = k.plate([[-1.8, -0.35], [0.1, -0.98], [0.62, -0.62], [0.72, 1.1], [0.15, 1.75], [-0.95, 1.95], [-1.8, 1.2]], 0.05, k.m.frame);
-      side.position.z = s * 0.74;
-      const leg = k.plate([[-1.2, 0], [0.4, 0], [0.2, 0.95], [-0.8, 0.95]], 0.05, k.m.frame);
-      leg.position.set(0, 0.05, s * 0.8);
-      this.deck.add(s > 0 ? this.cover(side) : side);
-      this.root.add(s > 0 ? this.cover(leg) : leg);
-      const bar = k.plate([[-0.12, -0.09], [ARM, -0.09], [ARM + 0.09, 0], [ARM, 0.09], [-0.12, 0.09]], 0.05, k.m.brass);
-      bar.position.z = s * 0.54;
-      this.arm.add(bar);
+      const wall = new THREE.Group(), z = s * 0.74;
+      // Cut the front plate back to its two bearing seats, rear motor web and the upper actuator bracket.
+      at(wall, plate(k, [
+        [-1.81,-0.47],[-0.12,-0.77],[0.19,-0.65],[0.21,-0.42],[0.08,-0.29],[-1.6,-0.12],
+        [-1.6,0.91],[-0.94,0.91],[-0.79,1.08],[-0.37,1.56],[-0.22,1.6],[-0.22,1.9],[-1.02,1.9],[-1.81,1.21],
+      ],[
+        [[-1.52,-0.29],[-0.24,-0.4],[-0.24,-0.61],[-1.52,-0.42]],
+        [[-1.57,1.13],[-1.22,1.13],[-0.79,1.67],[-0.99,1.67]],
+      ], [[0,-R,0.137],[-1.02,1.06,0.137]]), 0, 0, z);
+      bearing(k, wall, 0, -R, z);
+      bearing(k, wall, PIVOT.x, PIVOT.y, z);
+      land(k, wall, z, [[-1.7,1.1],[-1.7,-0.32],[-0.91,1.78],[-0.32,1.72]]);
+      this.cheek(this.deck, wall, s);
+      this.cheek(this.root, support(k, s * 0.80), s);
+      const link = new THREE.Group();
+      at(link, plate(k, [[-0.14,-0.113],[ARM + 0.09,-0.113],[ARM + 0.15,0],[ARM+0.09,0.113],[-0.14,0.113]],
+        [[[0.15,-0.048],[0.43,-0.048],[0.43,0.048],[0.15,0.048]]],
+        [[0,0,0.052],[ARM,0,0.054]], 0.045, k.m.brass), 0, 0, s * 0.54);
+      land(k, link, s * 0.54, [[0.51,0],[0.8,0]]);
+      this.arm.add(rigid(k, link));
     }
-    const foot = k.box(2.9, 0.07, 1.9, k.m.frame);
-    foot.position.y = 0.035;
-    this.root.add(foot);
-    const motor = k.motor(0.9, 0.185), wheel = new THREE.Group();
-    motor.position.z = -1.12;
-    wheel.add(this.low, motor, k.bar(1.5, 0.04));
+    const motor = drive(k), wheel = new THREE.Group();
+    motor.position.z = -1.04;
+    at(this.deck, drive(k), PIVOT.x, PIVOT.y, -1.04);
+    wheel.add(this.low, motor, k.bar(1.72, 0.04));
     this.part("wheel", wheel, [0, -R, 0], [0, -0.8, 0.5], [0, 0, 0.36], this.deck);
     this.top.position.x = ARM;
     // Three gears in a row on the arm carry the drive from the pivot to the wheel, so the arm can swing while they mesh.
     this.gears.forEach((g, i) => {
-      g.position.set([0, 0.52, ARM][i], 0, -0.63);
-      g.scale.setScalar([0.88, 0.72, 0.88][i]);
+      g.position.set(i * ARM / 2, 0, 0.63);
+      const hub = new THREE.Group();
+      at(hub, k.bar(i === 1 ? 0.23 : 0.046, 0.056, k.m.brushed, 22), i * ARM / 2, 0, i === 1 ? 0.58 : 0.687);
+      if (i !== 0) fasten(k, hub, i * ARM / 2, 0, 0.706);
+      this.arm.add(rigid(k,hub));
       this.arm.add(g);
     });
-    const shaft = k.bar(1.35, 0.04);
+    const shaft = k.bar(1.4, 0.04);
     shaft.position.x = ARM;
-    this.arm.add(this.top, shaft, k.bar(1.5, 0.05, k.m.brushed, 20));
+    this.arm.add(this.top, shaft, k.bar(1.72, 0.05, k.m.brushed, 20));
     this.part("arm", this.arm, [PIVOT.x, PIVOT.y, 0], [0, 0.9, 0.3], [ARM, 0, 0.36], this.deck);
     this.part("lane", this.rail, [-1.0, -0.015, 0], [-0.7, -0.5, 0], [-0.7, 0, 0.4], this.deck);
     if (by === "servo") {
       const servo = k.servo(), tip = k.plate([[-0.05, -0.05], [HORN, -0.04], [HORN, 0.04], [-0.05, 0.05]], 0.05, k.m.brass);
-      servo.position.set(-0.1, 0, -0.18);
+      servo.position.set(-0.1, 0, -0.20);
       this.horn.add(tip);
+      at(this.horn, k.bar(0.078, 0.046, k.m.brushed, 18), HORN, 0, 0.033);
+      fasten(k, this.horn, HORN, 0, 0.072);
+      fasten(k, this.horn, 0, 0, 0.034);
+      at(this.arm, k.bar(0.45, 0.034, k.m.brushed, 18), GRIP, 0, 0.79);
+      fasten(k, this.arm, GRIP, 0, 1.02);
       const holder = new THREE.Group();
       holder.add(servo, this.horn);
-      this.part("servo", holder, [SERVO.x, SERVO.y, 0.6], [-0.3, 0.6, 0.4], [0, 0, 0.1], this.deck);
+      this.part("servo", holder, [SERVO.x, SERVO.y, 0.98], [-0.3, 0.6, 0.4], [0, 0, 0.1], this.deck);
       this.deck.add(this.rod);
     } else {
       this.coil = k.mesh(new THREE.TubeGeometry(new Helix(0.07, 13), 260, 0.014, 8), k.m.brushed);
       const holder = new THREE.Group();
       holder.add(this.coil);
+      at(holder, k.bar(0.17, 0.043, k.m.brushed, 18), -0.42, 1.78, 0.84);
+      fasten(k, holder, -0.42, 1.78, 0.93);
+      at(this.arm, k.bar(0.36, 0.035, k.m.brushed, 18), GRIP, 0.075, 0.745);
+      fasten(k, this.arm, GRIP, 0.075, 0.93);
       this.part("spring", holder, [0, 0, 0], [0.2, 0.9, 0.3], [0, 0.5, 0], this.deck);
       const stop = new THREE.Group();
       for (const s of [-1, 1]) {
@@ -422,7 +527,8 @@ class SwingArm extends Bench {
       }
       this.part("stop", stop, [0, 0, 0], [0.3, -0.2, 0.4], [0, 0, 0.6], this.deck);
     }
-    this.deck.add(this.gate, this.balls.pollen.parent!, this.balls.nectar.parent!, ...this.touch);
+    this.gateMount(this.deck, -1.15, 0.8);
+    this.deck.add(this.balls.pollen.parent!, this.balls.nectar.parent!, ...this.touch);
   }
 
   protected animate(p: number) {
@@ -433,20 +539,20 @@ class SwingArm extends Bench {
     const gap = spring ? BALL_MM.pollen - press : mix(other, d - press, seg(p, 0.2, 0.38));
     const rest = armFor(mm(gap)), reach = R2 + r;
     // The ball rolls in along the floor. It meets the upper wheel where their distance equals the two radii.
-    const home = wheelAt(rest), mouth = Math.max(0.05, Math.sqrt(Math.max(0, reach ** 2 - (home.y - r) ** 2)) - home.x), wait = mouth + 0.42;
+    const home = wheelAt(rest), mouth = Math.max(0.05, Math.sqrt(Math.max(0, reach ** 2 - (home.y - r) ** 2)) - home.x), wait = 0.60 + r + 0.056;
     const pass = 1.0, v = pass / (FREE - HOLD), go = rolled(stuck ? Math.min(p, HOLD) : p, pass);
     this.low.rotation.z = -go / R;
     this.top.rotation.z = go / R2;
-    this.gears[2].rotation.z = go / R2;
-    this.gears[1].rotation.z = (-go / R2) * (0.28 * 0.88) / (0.36 * 0.72);
+    this.gears[2].rotation.z = go / R2 + Math.PI / 24;
+    this.gears[1].rotation.z = (-go / R2) * (24 / 27) + Math.PI / 27;
     this.gears[0].rotation.z = go / R2;
     let x: number;
     if (p < OPEN) x = -wait - mix(0.4, 0, seg(p, 0, 0.18));
     else if (p < HOLD || stuck || loose) x = -mix(wait, mouth, lin(p, OPEN, HOLD));
     else x = -mouth + v * (p - HOLD);
     const inside = p >= HOLD && !stuck && !loose, sink = mm(press) / 2;
-    // The gate rises out of the way before the ball moves.
-    this.gate.position.set(-(wait - r - 0.06), r + 0.52 * seg(p, OPEN - 0.03, OPEN + 0.02), 0);
+    // The gate retracts into the rear sleeve before the ball moves.
+    this.slidePin(-0.60, r, p);
     const from = -wait, before = (Math.min(x, -mouth) - from) / r;
     const a = spring && inside ? lifted(rest, new THREE.Vector2(x, r - sink), r, sink) : rest;
     this.arm.rotation.z = a;
@@ -463,13 +569,13 @@ class SwingArm extends Bench {
     if (this.by === "servo") {
       const { turn, at, end } = hornFor(a);
       this.horn.rotation.z = turn;
-      this.rod.position.set((at.x + end.x) / 2, (at.y + end.y) / 2, 0.6);
+      this.rod.position.set((at.x + end.x) / 2, (at.y + end.y) / 2, 1.013);
       this.rod.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(at.x - end.x, at.y - end.y, 0).normalize());
       this.rod.scale.set(1, 1, at.distanceTo(end));
     } else if (this.coil) {
       const top = new THREE.Vector2(-0.42, 1.78), at = new THREE.Vector2(PIVOT.x + GRIP * Math.cos(a), PIVOT.y + GRIP * Math.sin(a) + 0.09);
       const len = at.distanceTo(top);
-      this.coil.position.set(at.x, at.y, 0.54);
+      this.coil.position.set(at.x, at.y, 0.875);
       this.coil.rotation.z = Math.atan2(top.y - at.y, top.x - at.x) - Math.PI / 2;
       this.coil.scale.set(1, len, 1);
       const stop = this.parts.find((q) => q.id === "stop")!.node;
@@ -509,21 +615,43 @@ export class Catapult extends Mechanism {
   private arm = new THREE.Group();
   private sets = { pollen: [-1.14, -0.38, 0.38, 1.14].map((z) => ({ z, ball: this.kit.ball("pollen") })), nectar: [-0.98, 0, 0.98].map((z) => ({ z, ball: this.kit.ball("nectarRed") })) };
   private bands = [-1, 1].map(() => this.kit.bar(1, 0.035, this.kit.m.cable, 10));
-  view = { camera: [5.2, 4.2, 9.4] as XYZ, target: [0, 1.5, 0] as XYZ };
+  view = { camera: [-9.5, 6.1, 4.7] as XYZ, target: [0, 1.5, 0] as XYZ };
 
   constructor() {
     super();
     const k = this.kit, frame = new THREE.Group();
     for (const s of [-1, 1]) {
-      const side = k.plate([[-1.7, 0], [1.5, 0], [1.5, 0.5], [0.35, 2.5], [-0.05, 2.5], [-0.5, 0.75], [-1.7, 0.6]], 0.06, k.m.frame);
+      const side = plate(k, [
+        [-1.7,0.08],[1.5,0.08],[1.5,0.35],[0.84,1.18],[0.35,2.52],[-0.05,2.52],
+        [-0.71,0.47],[-1.61,0.35],
+      ],[
+        [[-0.49,0.42],[0.26,0.42],[0.33,1.03],[0.1,1.94]],
+        [[0.48,0.42],[1.19,0.33],[0.74,0.86],[0.53,0.81]],
+      ], [[PIN.x, PIN.y, 0.136]], 0.05);
       side.position.z = s * 1.78;
       frame.add(s > 0 ? this.cover(side) : side);
+      const cheek = new THREE.Group();
+      bearing(k, cheek, PIN.x, PIN.y, s * 1.78);
+      land(k, cheek, s * 1.78, [[-1.5,0.2],[1.35,0.2],[0.15,2.42],[0.04,2.25],[0.38,0.31],[-0.57,0.34]]);
+      at(cheek, k.bar(0.19, 0.055, k.m.brushed, 18), 0.15, 2.42, s * 1.72);
+      at(cheek, k.bar(0.05, 0.084, k.m.brass, 20), 0.15, 2.42, s * 1.63);
+      at(cheek, k.box(3.24,0.08,0.23,k.m.gunmetal), -0.1,0.04,s*1.78);
+      frame.add(rigid(k,cheek));
       const stop = k.bar(0.3, 0.07, k.m.gunmetal, 24);
       stop.position.set(PIN.x - Math.cos(UP) * 1.15 + Math.sin(UP) * 0.17, PIN.y + Math.sin(UP) * 1.15 + Math.cos(UP) * 0.17, s * 1.62);
       frame.add(stop);
-      const bar = k.plate([[0.18, -0.1], [-REACH - 0.14, -0.1], [-REACH - 0.14, 0.1], [0.18, 0.1]], 0.05, k.m.brass);
+      const bar = plate(k, [[0.13,-0.11],[-REACH-0.115,-0.11],[-REACH-0.115,0.11],[0.13,0.11]],
+        [[[-1.12,-0.05],[-0.73,-0.05],[-0.73,0.05],[-1.12,0.05]],
+          [[-0.48,-0.05],[-0.16,-0.05],[-0.16,0.05],[-0.48,0.05]]],
+        [[0,0,0.062],[-REACH,0,0.036],[-REACH+0.52,0,0.036]], 0.05, k.m.brass);
       bar.position.z = s * 1.62;
       this.arm.add(bar);
+      const hub = new THREE.Group();
+      at(hub, k.bar(0.15, 0.04, k.m.brushed, 18), -0.6, 0, s * 1.675);
+      at(hub, k.bar(0.036, 0.068, k.m.gunmetal, 16), -0.6, 0, s * 1.74);
+      at(hub, k.bar(0.08, 0.12, k.m.gunmetal, 24), 0, 0, s * 1.679);
+      land(k, hub, s * 1.62, [[-REACH,0],[-REACH+0.52,0]]);
+      this.arm.add(rigid(k, hub));
     }
     for (const x of [-1.5, 1.35]) {
       const b = k.bar(3.56, 0.05, k.m.brass, 16);
@@ -537,12 +665,12 @@ export class Catapult extends Mechanism {
       rod.position.x = x;
       this.arm.add(rod);
     }
-    this.arm.add(k.bar(3.5, 0.06, k.m.brushed, 6));
+    this.arm.add(k.bar(3.75, 0.06, k.m.brushed, 6));
     this.part("arm", this.arm, [PIN.x, PIN.y, 0], [-0.4, 1.1, 0], [-REACH, 0, 1.4]);
     const motors = new THREE.Group();
     for (const s of [-1, 1]) {
-      const m = k.motor(0.9, 0.185);
-      m.position.z = s * 2.3;
+      const m = drive(k);
+      m.position.z = s * 2.104;
       if (s > 0) m.rotation.y = Math.PI;
       motors.add(m);
     }
@@ -575,8 +703,8 @@ export class Catapult extends Mechanism {
       const v = held(1).sub(held(0.98)).multiplyScalar(1 / 0.02 / 0.16);
       at = held(1).add(v.multiplyScalar(p - 0.8));
     }
-    // They roll down on to the rods while the arm is at rest.
-    const drop = 1.1 * (1 - seg(p, 0.02, 0.2));
+    // Settle the last few millimetres onto the rods before the release.
+    const drop = 0.048 * (1 - seg(p, 0.02, 0.2));
     for (const [name, set] of Object.entries(this.sets))
       for (const { z, ball } of set) {
         ball.visible = name === kind;

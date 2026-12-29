@@ -1,3 +1,5 @@
+import { BALL_MM } from "@/lib/gamePieces";
+import { PieceSymbol } from "@/components/kit/PieceSymbol";
 import { useLocale } from "@/components/kit/Locale";
 import { LAB } from "@/content/lab";
 import { formatNumber } from "@/lib/i18n";
@@ -13,7 +15,7 @@ const X0 = 100;
 const HEAD = 30;
 export const RELEASE = 0.35;
 /** Radius of a POLLEN, m. */
-const BALL = 0.0356;
+const BALL = BALL_MM.pollen / 2000;
 
 /** Distance along the leaning opening where the ball centre crosses it, or null. */
 export function crossing(distance: number, v: number, angle: number) {
@@ -88,8 +90,8 @@ export function ShotFigure({ v, angle, distance, ok, label }: { v: number; angle
         <text x={Number(pts[pts.length - 1].split(",")[0]) + 16} y={HEAD + 5} className={s.txt}>{`↑ ${metres(peak, 1)}`}</text>
       )}
       {pts.filter((_, i) => i % 9 === 0).map((p) => {
-        const [x, y] = p.split(",");
-        return <circle key={p} cx={x} cy={y} r={ball} className={s.ball} />;
+        const [x, y] = p.split(",").map(Number);
+        return <PieceSymbol key={p} x={x} y={y} r={ball} />;
       })}
     </svg>
   );

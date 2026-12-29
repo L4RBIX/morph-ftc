@@ -29,6 +29,11 @@ if (process.env.PHASE3) {
   PAGES.push(...advanced);
   STAGE.push(...advanced.map(([name]) => name));
 }
+if (process.env.FIDELITY) {
+  const subjects = ["adjustable-hood", "fixed-hood", "soft-wheels", "adjustable-gap", "floating-wheel", "twin-wheels", "endless-turret", "catapult"];
+  PAGES.push(...subjects.map(id => [id, "/en/explore/" + id]));
+  STAGE.push(...subjects);
+}
 const kb = (n) => Math.round(n / 1024);
 const out = {}, before = loadavg()[0];
 const soft = mode === "soft", slow = mode === "slow";
@@ -67,6 +72,14 @@ for (const [name, path] of PAGES.filter(([n]) => (only ? only.includes(n) : !sof
   const first = bytes.script;
   // On the home page a photograph stands in front until the first scroll; "ready" means the model behind it can take over.
   if (has3d) await page.waitForSelector('[data-state="ready"]', { state: "attached" });
+  if (process.env.FIDELITY && path === "/en/explore/" + name) {
+    const label = "The principle, drawn";
+    const button = page.getByRole("button", { name: label, exact: true });
+    const select = page.locator("select").filter({ has: page.locator("option", { hasText: label }) });
+    if (await button.count()) await button.click();
+    if (await select.count()) await select.selectOption({ label });
+    await page.locator('[data-state="ready"] canvas').first().waitFor();
+  }
   const readyMs = has3d ? Date.now() - t0 : null;
   if (name.startsWith("compare")) await page.waitForFunction(() => document.querySelectorAll('[data-state="ready"]').length > 1);
   await page.waitForTimeout(1500);
