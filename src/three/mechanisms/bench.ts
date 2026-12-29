@@ -92,6 +92,21 @@ abstract class Bench extends Mechanism {
     this.pin.position.z = -0.41 - 0.69 * seg(p, OPEN - 0.05, OPEN);
   }
 
+  /** Two ears per side carry a rail and reach out to the bolts in the cheeks. `down` is -1 for a rail below the ball. */
+  protected hang(rail: THREE.Object3D, z: number, cheek: number, ears: [number, number][], down: 1 | -1 = -1) {
+    const k = this.kit, g = new THREE.Group();
+    for (const s of [-1, 1])
+      for (const [x, y] of ears) {
+        at(g, k.box(0.17, y + 0.06, 0.03, k.m.gunmetal), x, (down * (y + 0.06)) / 2, s * z);
+        at(g, k.bar(cheek - z + 0.04, 0.032, k.m.brushed, 16), x, down * y, (s * (z + cheek + 0.04)) / 2);
+      }
+    rail.add(rigid(k, g));
+  }
+  /** A point on the near rail of the base, for a label, in the axes of a tilted deck. */
+  protected onBase(deck: THREE.Object3D, x: number, z: number): XYZ {
+    return new THREE.Vector3(x, 0.05, z).sub(deck.position).applyAxisAngle(new THREE.Vector3(0, 0, 1), -TILT).toArray() as XYZ;
+  }
+
   private near: THREE.Group[] = [];
 
   /** A complete cheek comes off with its own hardware. Shaft and wheel remain mounted on the motor. */
@@ -149,7 +164,7 @@ class Hooded extends Bench {
   constructor(private kind: Wheel, private gap0: number) {
     super();
     const k = this.kit;
-    this.part("frame", this.stand(HUB), [0, HUB, 0], [0, -0.5, 0], [0.9, -1.1, 0.62]);
+    this.part("frame", this.stand(HUB), [0, HUB, 0], [0, -0.5, 0], [1.15, 0.06 - HUB, 0.72]);
     this.wheels = kind === "soft" ? [-0.19, 0.19].map((z) => {
       const w = k.soft(R, 0.26);
       at(w.group, k.bar(0.05, 0.108, k.m.brass, 24), 0, 0, Math.sign(z) * 0.18);
@@ -210,17 +225,22 @@ class Hooded extends Bench {
     }
     // The lane runs straight on from where the hood begins.
     const [x, y] = arc(ro, IN), len = 1.9;
-    const floor = k.box(len, 0.03, 1.0, k.m.brushed);
+    const floor = k.box(len, 0.03, 1.0, k.m.gunmetal);
     floor.position.set(x + (Math.sin(IN) * -len) / 2, y + (Math.cos(IN) * len) / 2, 0);
     floor.rotation.z = Math.atan2(Math.cos(IN), -Math.sin(IN));
     floor.position.addScaledVector(new THREE.Vector3(Math.cos(IN), Math.sin(IN), 0), 0.015);
     this.lane.add(floor);
     this.sheet.push(floor);
     for (const s of [-1, 1]) {
-      const edge = at(this.lane, k.box(len, 0.095, 0.037, k.m.gunmetal), floor.position.x, floor.position.y, s * 0.487);
+      const edge = at(this.lane, k.box(len, 0.095, 0.037, k.m.frame), floor.position.x, floor.position.y, s * 0.487);
       edge.rotation.z = floor.rotation.z;
       edge.position.addScaledVector(new THREE.Vector3(Math.cos(IN), Math.sin(IN), 0), -0.027);
       this.sheet.push(edge);
+      // A post on the cross bar of the base carries the lane, cut to length for the gap.
+      const under = floor.position.y + Math.tan(floor.rotation.z) * (0.77 - floor.position.x) - 0.03, foot = 0.12 - HUB;
+      const post = at(this.lane, k.box(0.09, under - foot, 0.05, k.m.brushed), 0.77, (under + foot) / 2, s * 0.32);
+      const clamp = at(this.lane, k.box(0.15, 0.13, 0.11, k.m.gunmetal), 0.77, foot, s * 0.32);
+      this.sheet.push(post, clamp);
     }
   }
 
@@ -328,7 +348,8 @@ export class TwinWheel extends Bench {
     super();
     const k = this.kit;
     this.view = { camera: [-3.3, 3.5, 9.35], target: [0, 1.65, 0] };
-    this.part("frame", this.deck, [0, 1.85, 0], [0, 0, 0], [-1.5, -0.55, 0.62]);
+    this.deck.position.set(0, 1.85, 0);
+    this.part("frame", this.deck, [0, 1.85, 0], [0, 0, 0], this.onBase(this.deck, -1.1, 0.78));
     this.deck.rotation.z = TILT;
     this.root.add(base(k, 0.68));
     for (const s of [-1,1]) {
@@ -361,6 +382,8 @@ export class TwinWheel extends Bench {
     });
     this.part("lane", this.rails[0], [-1.35, 0, 0], [-0.7, -0.4, 0], [-0.6, 0, 0.4], this.deck);
     this.deck.add(this.rails[1]);
+    this.hang(this.rails[0], 0.465, 0.62, [[-0.05, 0.1], [0.8, 0.17]]);
+    this.hang(this.rails[1], 0.465, 0.62, [[-0.05, 0.1], [0.8, 0.17]], 1);
     this.gateMount(this.deck, -1.15, 0.68);
     // Balls and marks live in the tilted axes too.
     this.deck.add(this.balls.pollen.parent!, this.balls.nectar.parent!, ...this.touch);
@@ -452,7 +475,8 @@ class SwingArm extends Bench {
     super();
     const k = this.kit;
     this.view = { camera: [-3.3, 3.5, 9.35], target: [0, 1.65, 0] };
-    this.part("frame", this.deck, [0.1, 1.4, 0], [0, 0, 0], [-1.6, 0.2, 0.62]);
+    this.deck.position.set(0.1, 1.4, 0);
+    this.part("frame", this.deck, [0.1, 1.4, 0], [0, 0, 0], this.onBase(this.deck, -1.1, 0.9));
     this.deck.rotation.z = TILT;
     this.root.add(base(k, 0.8));
     for (const s of [-1, 1]) {
@@ -497,6 +521,7 @@ class SwingArm extends Bench {
     this.arm.add(this.top, shaft, k.bar(1.72, 0.05, k.m.brushed, 20));
     this.part("arm", this.arm, [PIVOT.x, PIVOT.y, 0], [0, 0.9, 0.3], [ARM, 0, 0.36], this.deck);
     this.part("lane", this.rail, [-1.0, -0.015, 0], [-0.7, -0.5, 0], [-0.7, 0, 0.4], this.deck);
+    this.hang(this.rail, 0.495, 0.74, [[-0.45, 0.19], [0.55, 0.27]]);
     if (by === "servo") {
       const servo = k.servo(), tip = k.plate([[-0.05, -0.05], [HORN, -0.04], [HORN, 0.04], [-0.05, 0.05]], 0.05, k.m.brass);
       servo.position.set(-0.1, 0, -0.20);

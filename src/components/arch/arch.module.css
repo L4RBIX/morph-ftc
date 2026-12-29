@@ -334,6 +334,11 @@
   gap: 0 20px;
   min-width: 0;
 }
+.pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
 .inspection select {
   background: transparent;
   color: var(--fg-2);

@@ -77,16 +77,17 @@ abstract class Ring extends Aiming {
   protected run!: Run;
   protected abstract travel(): number | null;
 
-  constructor() {
+  /** `lift` raises the ring above the deck to make room for what sits under it. */
+  constructor(lift = 0) {
     super();
-    const k = this.kit;
+    const k = this.kit, ringY = RING_Y + lift;
     this.part("chassis", chassis(k, [[0, 0, 0.62]]), [0, 0, 0], [0, -0.1, 0], [1.6, 0.6, 1.47], this.base);
-    this.part("ring", this.turret, [RING_X, RING_Y, 0], [0, 0.8, 0], [0.7, 0.05, 0.7], this.base);
+    this.part("ring", this.turret, [RING_X, ringY, 0], [0, 0.8, 0], [0.7, 0.05, 0.7], this.base);
     this.turret.add(turretBase(k));
     // A thin section annular bearing supports the gear above the cable/brush tray.
     for (const [radius, bore, y, width] of [
       [0.81, 0.597, 1.031, 0.05],
-      [0.697, 0.6, 1.132, 0.14],
+      [0.697, 0.6, 1.132 + lift / 2, 0.14 + lift],
     ]) {
       put(this.base, k.disc(radius, width, k.m.brushed, bore), 0, y, 0).rotation.x = Math.PI / 2;
     }
@@ -98,7 +99,7 @@ abstract class Ring extends Aiming {
       explode: new THREE.Vector3(0, 0, 1.3),
       anchor: new THREE.Vector3(0, 0, 0.2),
     });
-    this.part("pinion", this.drive, [-1 - 24 / 84, RING_Y, 0], [-0.9, 0.3, 0], [0, 0.06, 0], this.base);
+    this.part("pinion", this.drive, [-1 - 24 / 84, ringY, 0], [-0.9, 0.3, 0], [0, 0.06, 0], this.base);
     this.cam = k.camera(3);
     put(this.cam, k.box(0.144, 0.2, 0.266, k.m.brushed), 0, -0.206, 0);
     this.part("camera", this.cam, [0.31, 0.35, 0.769], [0.7, 0.2, 0.3], [0, 0.1, 0], this.turret);
@@ -180,34 +181,49 @@ export class SingleTurret extends Ring {
     super.dispose();
   }
 }
-/** Concept only. A stationary brush and annular track represent a rotary interface.
- * Conductors and internal contacts are omitted. No inspection eligibility is assumed. */
-export class EndlessTurret extends Ring {
-  constructor() {
-    super();
-    const k = this.kit;
-    const joint = new THREE.Group();
-    const carrier = k.disc(1.029, 0.039, k.m.frame, 0.804);
-    carrier.rotation.x = Math.PI / 2;
-    joint.add(carrier);
-    for (const r of [0.914, 1.007]) {
-      const track = k.disc(r, 0.035, k.m.brass, r - 0.059);
-      put(joint, track, 0, -0.045, 0).rotation.x = Math.PI / 2;
-    }
-    this.part("joint", rigid(k, joint), [0, -0.148, 0], [0, -0.36, 0], [0, -0.045, 0.983], this.turret);
+/** Height of each copper band under the ring gear. */
+const BANDS = [-0.25, -0.35, -0.45],
+  LIFT = 0.42;
 
-    // Section of a rotary contact, shown enlarged to distinguish the two paths.
-    const holder = new THREE.Group();
-    put(holder, k.box(0.33, 0.082, 0.27, k.m.frame), 0, 0, 0.182);
-    put(holder, k.box(0.36, 0.032, 0.318, k.m.brushed), 0, -0.047, 0.182);
-    for (const s of [-1, 1]) {
-      const x = s * 0.087,
-        r = s > 0 ? -0.038 : 0.054;
-      put(holder, k.box(0.049, 0.038, 0.248 - r, k.m.brass), x, 0.017, (r + 0.248) / 2);
-      put(holder, k.box(0.054, 0.043, 0.042, k.m.gunmetal), x, 0.029, r);
-      put(holder, k.bar(0.033, 0.042, k.m.brass), x, 0.055, 0.234).rotation.x = Math.PI / 2;
+/**
+ * Concept only. A slip ring with a hollow bore: a drum with copper bands turns with the ring, brushes on the chassis
+ * press against it, and the balls come up through the middle. No cable crosses the joint, so nothing can wind up.
+ * Drawn large to be seen. R612 asks for an unmodified commercial slip ring on a real robot.
+ */
+export class EndlessTurret extends Ring {
+  view = { camera: [0.1, 4.9, 12.1] as XYZ, target: [1.15, 2.0, -0.4] as XYZ };
+  constructor() {
+    super(LIFT);
+    const k = this.kit;
+    const drum = new THREE.Group();
+    const flat = (r: number, w: number, bore: number, y: number, mat: THREE.Material) => (put(drum, k.disc(r, w, mat, bore), 0, y, 0).rotation.x = Math.PI / 2);
+    flat(0.845, 0.36, 0.74, -0.35, k.m.housing);
+    for (const y of BANDS) flat(0.873, 0.036, 0.8, y, k.m.brass);
+    for (const y of [-0.175, -0.53]) flat(0.92, 0.012, 0.74, y, k.m.brushed);
+    this.part("joint", rigid(k, drum), [0, 0, 0], [0, -0.3, 0], [0.61, -0.35, 0.63], this.turret);
+
+    // One spring finger per band, held by a block that is bolted to the deck.
+    const holder = new THREE.Group(), mid = RING_Y + LIFT - 0.35;
+    put(holder, k.box(0.26, 0.38, 0.1, k.m.housing), 0, mid, 1.14);
+    put(holder, k.box(0.3, mid - 0.79, 0.035, k.m.brushed), 0, (mid + 1.19) / 2, 1.208);
+    put(holder, k.box(0.3, 0.035, 0.2, k.m.brushed), 0, 1.012, 1.29);
+    for (const x of [-0.09, 0.09]) put(holder, k.bar(0.03, 0.03, k.m.gunmetal), x, 1.043, 1.31).rotation.x = Math.PI / 2;
+    for (const y of BANDS) {
+      const at = RING_Y + LIFT + y;
+      put(holder, k.box(0.09, 0.014, 0.17, k.m.brass), 0, at, 1.01);
+      put(holder, k.box(0.12, 0.05, 0.034, k.m.gunmetal), 0, at, 0.905);
+      // The lead stays on the robot.
+      const x = (y - BANDS[1]) * 0.8;
+      const lead = new THREE.CatmullRomCurve3([[x, at, 1.22], [x, at - 0.02, 1.31], [x * 1.4, 1.2, 1.37], [x * 1.6, 0.98, 1.36]].map((q) => new THREE.Vector3(...q)));
+      put(holder, k.mesh(new THREE.TubeGeometry(lead, 16, 0.018, 7), k.m.cable), 0, 0, 0);
     }
-    this.part("brush", rigid(k, holder), [0, 1.056, 0.92], [0, 0, 0.4], [0, 0.03, 0.179], this.base);
+    this.part("brush", rigid(k, holder), [0, 0, 0], [0, 0, 0.5], [0, mid + 0.1, 1.19], this.base);
+
+    // The raised pinion motor stands in a clamp on three posts.
+    const mount = new THREE.Group(), px = -1 - 24 / 84;
+    for (const y of [1.02, RING_Y + LIFT - 0.17]) put(mount, k.disc(0.3, 0.03, k.m.gunmetal, 0.075 + (y < 1.1 ? 0.12 : 0)), px, y, 0).rotation.x = Math.PI / 2;
+    for (const a of [90, 180, 270]) put(mount, k.bar(LIFT + 0.12, 0.028, k.m.brushed, 14), px + 0.25 * Math.cos(a * DEG), 1.02 + (LIFT + 0.12) / 2, 0.25 * Math.sin(a * DEG)).rotation.x = Math.PI / 2;
+    this.base.add(rigid(k, mount));
   }
   protected travel() {
     return null;

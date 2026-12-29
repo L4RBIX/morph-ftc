@@ -96,13 +96,13 @@ export function ArchitectureStage({ id, family, name, thesis, parts, stageNames,
           <div className={s.inspection}>
             <Views view={view.name} onView={(v) => setView((o) => ({ name: v, key: o.key + 1 }))} />
             {!real && inspectionBench(id) && (
-              <>
+              <span className={s.pick}>
                 <select aria-label={INSPECT.highlight[locale]} value={player.highlight} onChange={(e) => player.setHighlight(e.target.value)}>
                   <option value="">{INSPECT.highlight[locale]}</option>
                   {parts.map(part => <option key={part.id} value={part.id}>{part.name}</option>)}
                 </select>
                 <button type="button" className={s.tool} aria-pressed={player.panelOff} onClick={() => player.setPanelOff(!player.panelOff)}>{(player.panelOff ? INSPECT.restore : INSPECT.panel)[locale]}</button>
-              </>
+              </span>
             )}
           </div>
         </div>
