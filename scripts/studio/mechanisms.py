@@ -1,21 +1,27 @@
-"""Render teaching models with MORPH's original Cycles rig, one unit = 100 mm."""
+"""Render teaching models with MORPH's original Cycles rig, one unit = 100 mm.
+
+    node --experimental-transform-types scripts/studio/mechanisms.mjs [id ...]
+    Blender -b --factory-startup -P scripts/studio/mechanisms.py -- <draft|final> [id ...]
+    cad/venv/bin/python -I scripts/studio/publish_mechanisms.py [id ...]
+"""
 import bpy, pathlib, sys, json, numpy as np
 from mathutils import Vector
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import studio
 
 work = pathlib.Path(__file__).resolve().parents[2]/"cad/work/teaching"
-ids = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
+mode, *ids = sys.argv[sys.argv.index('--')+1:]
+SIZE = {'draft': (480, 360, 16, .08), 'final': (1600, 1200, 96, .02)}[mode]
 for name in ids or sorted(f.stem for f in work.glob('*.json')):
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    studio.engine(1200,900,24,.035)
+    studio.engine(*SIZE)
     scene=bpy.context.scene
     meta=json.loads((work/(name+'.json')).read_text())
     raw=(work/(name+'.bin')).read_bytes()
     mats={}
     points=[]
     for item in meta['meshes']:
-        key=tuple(item['color'])+(item['rough'],item['metal'])
+        key=tuple(item['color'])+(item['rough'],item['metal'],item['alpha'])
         if key not in mats:
             mat=bpy.data.materials.new('finish')
             mat.use_nodes=True
@@ -23,6 +29,7 @@ for name in ids or sorted(f.stem for f in work.glob('*.json')):
             ins['Base Color'].default_value=(*item['color'],1)
             ins['Metallic'].default_value=item['metal']
             ins['Roughness'].default_value=item['rough']
+            ins['Alpha'].default_value=item['alpha']
             mats[key]=mat
         off,n,f=item['offset'],item['count'],int(item['faces'])
         data=np.frombuffer(raw,np.float32,n*6,off).reshape(2,n,3)
@@ -53,4 +60,4 @@ for name in ids or sorted(f.stem for f in work.glob('*.json')):
     cam.location=mid+direction*float(distance)
     studio.rig('light',tuple(mid))
     studio.floor(float(cloud[:,2].min()))
-    studio.shoot(work/(name+'.png'))
+    studio.shoot(work/(name+('.png' if mode=='final' else '-draft.png')))
