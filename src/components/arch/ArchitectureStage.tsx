@@ -9,7 +9,6 @@ import { usePlayer } from "@/components/kit/usePlayer";
 import { Tuner, TuneReadout } from "@/components/kit/Tuner";
 import { Views } from "@/components/kit/Views";
 import { INSPECT, inspectionBench } from "@/content/inspection";
-import { requestDraw } from "@/three/playhead";
 import { hang } from "@/lib/optical";
 import type { ArchitectureId, Family } from "@/content/types";
 import type { View } from "@/three/Director";
@@ -24,8 +23,6 @@ export function ArchitectureStage({ id, family, name, thesis, parts, stageNames,
   const { locale, ui } = useLocale();
   const player = usePlayer();
   const [shown, setShown] = useState(inspectionBench(id) ? "" : examples[0]?.slug ?? "");
-  const [highlight, setHighlight] = useState("");
-  const [removed, setRemoved] = useState(false);
   const [wanted, setLabels] = useState<boolean | null>(null);
   const [view, setView] = useState<{ name: View; key: number }>({ name: "hero", key: 0 });
   const real = examples.find((e) => e.slug === shown);
@@ -100,19 +97,11 @@ export function ArchitectureStage({ id, family, name, thesis, parts, stageNames,
             <Views view={view.name} onView={(v) => setView((o) => ({ name: v, key: o.key + 1 }))} />
             {!real && inspectionBench(id) && (
               <>
-                <select aria-label={INSPECT.highlight[locale]} value={highlight} onChange={e => {
-                  player.head.current.highlight = e.target.value;
-                  setHighlight(e.target.value);
-                  requestDraw();
-                }}>
+                <select aria-label={INSPECT.highlight[locale]} value={player.highlight} onChange={(e) => player.setHighlight(e.target.value)}>
                   <option value="">{INSPECT.highlight[locale]}</option>
                   {parts.map(part => <option key={part.id} value={part.id}>{part.name}</option>)}
                 </select>
-                <button type="button" className={s.tool} aria-pressed={removed} onClick={() => {
-                  player.head.current.panelOff = !removed;
-                  setRemoved(!removed);
-                  requestDraw();
-                }}>{(removed ? INSPECT.restore : INSPECT.panel)[locale]}</button>
+                <button type="button" className={s.tool} aria-pressed={player.panelOff} onClick={() => player.setPanelOff(!player.panelOff)}>{(player.panelOff ? INSPECT.restore : INSPECT.panel)[locale]}</button>
               </>
             )}
           </div>

@@ -101,6 +101,21 @@ export function usePlayer(onComplete?: () => void, start: Partial<Playhead> = {}
     requestDraw();
   }, []);
 
-  return { head, tune, setTune, playing, speed, setSpeed, stage, seek, toggle, replay, listen, explode, setExplode, cutaway, setCutaway };
+  const [highlight, setHighlightState] = useState("");
+  const [panelOff, setPanelState] = useState(false);
+  /** Marks one named part of a teaching model. */
+  const setHighlight = useCallback((id: string) => {
+    head.current.highlight = id;
+    setHighlightState(id);
+    requestDraw();
+  }, []);
+  /** Takes the near side panel off a teaching model, or puts it back. */
+  const setPanelOff = useCallback((off: boolean) => {
+    head.current.panelOff = off;
+    setPanelState(off);
+    requestDraw();
+  }, []);
+
+  return { head, highlight, setHighlight, panelOff, setPanelOff, tune, setTune, playing, speed, setSpeed, stage, seek, toggle, replay, listen, explode, setExplode, cutaway, setCutaway };
 }
 export type Player = ReturnType<typeof usePlayer>;

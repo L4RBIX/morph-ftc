@@ -100,13 +100,13 @@ export class Kit {
   }
 
   /** Compliant wheel: soft fins around a hub. */
-  compliant(r: number, w = 0.24, smooth = false) {
+  compliant(r: number, w = 0.24) {
     const group = new THREE.Group();
     const fins = 10;
     const s = new THREE.Shape();
     for (let i = 0; i <= fins * 8; i++) {
       const a = (i / (fins * 8)) * Math.PI * 2;
-      const rr = smooth ? r - 0.01 + 0.005 * Math.cos(a * fins) : r * (0.93 + 0.07 * Math.cos(a * fins));
+      const rr = r * (0.93 + 0.07 * Math.cos(a * fins));
       if (i) s.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
       else s.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
     }
@@ -114,19 +114,60 @@ export class Kit {
       const a = ((i + 0.5) / fins) * Math.PI * 2;
       s.holes.push(new THREE.Path().absellipse(Math.cos(a) * r * 0.62, Math.sin(a) * r * 0.62, r * 0.2, r * 0.095, 0, Math.PI * 2, true, a));
     }
-    if (smooth) s.holes.push(new THREE.Path().absarc(0, 0, r * 0.27, 0, Math.PI * 2, true));
     const geo = new THREE.ExtrudeGeometry(s, { depth: w, bevelEnabled: true, bevelSize: 0.01, bevelThickness: 0.01, bevelSegments: 1, curveSegments: 10 });
     geo.translate(0, 0, -w / 2);
     group.add(this.mesh(geo, this.m.rubber), this.disc(r * 0.27, w + 0.05, this.m.brushed));
     return group;
   }
 
+  /** Tread and spokes of a soft wheel. Every edge is short, so a dent bends the faces and never cuts across them. */
+  private softShape(r: number, w: number) {
+    const spokes = 10, wide = (Math.PI * 2) / spokes, bore = r * 0.27, lip = r - 0.012, steps = 5;
+    const pos: number[] = [], index: number[] = [];
+    const add = (x: number, y: number, z: number) => pos.push(x, y, z) / 3 - 1;
+    const strip = (rows: number[][], closed: boolean) => {
+      for (let j = 1; j < rows.length; j++) {
+        const n = rows[j].length;
+        for (let i = 0; i < (closed ? n : n - 1); i++) {
+          const q = (i + 1) % n, [a, b] = [rows[j - 1], rows[j]];
+          index.push(a[i], a[q], b[q], a[i], b[q], b[i]);
+        }
+      }
+    };
+    for (let k = 0; k < spokes; k++) {
+      const mid = (k + 0.5) * wide, edge: XY[] = [];
+      const polar = (q: number, a: number) => edge.push([Math.cos(a) * q, Math.sin(a) * q]);
+      for (let i = 0; i < 10; i++) polar(lip, mid + wide * (i / 10 - 0.5));
+      for (let i = 0; i < 6; i++) polar(mix(lip, bore, i / 6), mid + wide / 2);
+      for (let i = 0; i < 4; i++) polar(bore, mid + wide * (0.5 - i / 4));
+      for (let i = 0; i < 6; i++) polar(mix(bore, lip, i / 6), mid - wide / 2);
+      // The slot between two spokes, long side across the radius.
+      const [cx, cy] = [Math.cos(mid) * r * 0.62, Math.sin(mid) * r * 0.62];
+      const slot = edge.map(([x, y]): XY => {
+        const dx = x - cx, dy = y - cy, u = dx * Math.cos(mid) + dy * Math.sin(mid), v = -dx * Math.sin(mid) + dy * Math.cos(mid);
+        const t = 1 / Math.hypot(u / (r * 0.2), v / (r * 0.095));
+        return [cx + dx * t, cy + dy * t];
+      });
+      for (const s of [1, -1]) {
+        const rows = Array.from({ length: steps + 1 }, (_, j) => edge.map(([x, y], i) => add(mix(x, slot[i][0], j / steps), mix(y, slot[i][1], j / steps), (s * w) / 2)));
+        strip(s > 0 ? rows : rows.reverse(), true);
+      }
+      strip([w / 2, -w / 2].map((z) => slot.map(([x, y]) => add(x, y, z))), true);
+    }
+    // One closed tread around all spokes, with a small chamfer on both sides.
+    strip(([[lip, -w / 2], [r, 0.012 - w / 2], [r, w / 2 - 0.012], [lip, w / 2]] as XY[]).map(([q, z]) => Array.from({ length: 120 }, (_, i) => add(Math.cos((i * Math.PI) / 60) * q, Math.sin((i * Math.PI) / 60) * q, z))), true);
+    const geo = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)).setIndex(index);
+    geo.computeVertexNormals();
+    return geo;
+  }
+
   /**
-   * A compliant wheel whose tread really gives way. `press(angle, depth, half)` pushes the rim in by `depth` around a
-   * direction; the fins between rim and hub share the movement, the hub stays round.
+   * A compliant wheel whose tread gives way where the ball is. The spokes between rim and hub share the movement, the
+   * hub stays round. Drawn from the ball's outline, not from a material model.
    */
   soft(r: number, w = 0.2) {
-    const group = this.compliant(r, w, true);
+    const group = new THREE.Group();
+    group.add(this.mesh(this.softShape(r, w), this.m.rubber), this.disc(r * 0.27, w + 0.05, this.m.brushed));
     const pos = (group.children[0] as THREE.Mesh).geometry.getAttribute("position") as THREE.BufferAttribute;
     const rest = Float32Array.from(pos.array);
     const hub = r * 0.3;
