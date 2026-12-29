@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import * as THREE from "three";
 import { ARCHITECTURES } from "@/content/architectures";
 import { inspectionBench } from "@/content/inspection";
+import { UI } from "@/content/ui";
 import { BALL_MM, PIECES } from "@/lib/gamePieces";
 import { loadMechanism } from "@/three/mechanisms";
 
@@ -72,4 +73,10 @@ it("the source manifest and the drawing agree about the scoring elements", () =>
     const file = files.find((f: { file: string }) => f.file.startsWith(piece.sku));
     expect([file.diameterMm, file.wallMm, file.boreMm]).toEqual([piece.cadDiameterMm, piece.wallMm, piece.holeMm]);
   }
+});
+
+it("the Mechanisms headline counts what the page lists", () => {
+  expect(ARCHITECTURES).toHaveLength(22);
+  expect(JSON.stringify(UI)).not.toMatch(/fifteen|пятнадцат|он бес/i);
+  expect(JSON.stringify(UI)).toContain("Twenty-two mechanisms");
 });

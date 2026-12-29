@@ -10,7 +10,7 @@ MORPH takes real competition robots apart, using CAD their own teams published. 
 |---|---|
 | Home | A studio photograph of ENEL turns into the live 3D model and comes apart as you scroll |
 | Robots | Real robots at one scale on three shelves: this season, starter and concept, archive. Each has a 3D model to run, open and take apart, the decisions behind it, what the team learned, results and terms. Then robots we may only link to, one team across two seasons (`/robots/evolution`), and short lessons from other teams |
-| Mechanisms | Fifteen mechanisms: how they work, gains, costs, failure modes, and which real robot shows them |
+| Mechanisms | Twenty-two mechanisms: how they work, gains, costs, failure modes, and which real robot shows them |
 | Submit | Other teams send in a robot, its CAD link and their permission |
 | Compare | Two robots or two mechanisms on one timeline, with linked cameras and an address you can share |
 | Build | Eight questions, a suggested robot, real examples of it, conflicts, version B, a summary to download or print |
