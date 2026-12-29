@@ -22,3 +22,5 @@
 - Done since takeover: soft wheel mesh, inspection controls in usePlayer, slip ring on the endless turret (LIFT, BANDS in aiming.ts), lane mounts, frame labels, docs/BIOBUZZ_GAME_PIECES.md, notices, manifest, tests/inspection.test.ts. 252 unit tests, lint and types clean.
 - Browser stills redrawn with scripts/posters.mjs (in zsh pass ids as an array, a plain $VAR is not split).
 - Next, needs mains power: Cycles stills with scripts/studio/mechanisms.{mjs,py}, production build in .next-prod, 71+ browser tests, "after" captures with scripts/fidelity.mjs, FIDELITY=1 performance run, `vercel deploy --prod`, live check.
+- Finished on mains power: Cycles stills of the eight benches, labels and goal clear of long Russian and Kazakh headings, headline counts 22 mechanisms, hood hardware merged. 253 unit and 75 browser tests pass.
+- Deployed 17:22 +05 as dpl_FKiNYBEoaJAbDHBsMmFYyUCbK1RH and checked on the live site. Report: docs/PHASE3_FIDELITY.md.
