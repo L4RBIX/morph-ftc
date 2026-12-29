@@ -16,6 +16,7 @@ export function at<T extends THREE.Object3D>(parent: THREE.Object3D, node: T, x:
 export function rigid(k: Kit, g: THREE.Group) {
   const bolts = g.children.filter((o) => o instanceof THREE.InstancedMesh);
   const batches = new Map<THREE.Material, THREE.BufferGeometry[]>();
+  const spent = new Set<THREE.BufferGeometry>();
   g.updateMatrixWorld(true);
   const inverse = g.matrixWorld.clone().invert();
   g.traverse((part) => {
@@ -26,8 +27,10 @@ export function rigid(k: Kit, g: THREE.Group) {
     const batch = batches.get(part.material) ?? [];
     batches.set(part.material, batch);
     batch.push(item);
+    spent.add(geo);
   });
   g.clear();
+  for (const geo of spent) k.release(geo);
   for (const bolt of bolts) g.add(bolt);
   for (const [mat, batch] of batches) {
     const joined = mergeGeometries(batch);

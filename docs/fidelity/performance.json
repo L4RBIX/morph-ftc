@@ -1,0 +1,219 @@
+{
+ "fast": {
+  "date": "2026-12-29T12:17:49.591Z",
+  "power": "mains",
+  "loadBefore": 5.6,
+  "pages": {
+   "robot": {
+    "readyMs": 1378,
+    "lcpMs": 1408,
+    "cls": 0.001,
+    "blockingMs": 0,
+    "kb": {
+     "scriptFirst": 593,
+     "script": 593,
+     "model": 1624,
+     "font": 99,
+     "image": 248,
+     "other": 107
+    },
+    "idleDrawCalls": 0,
+    "motion": {
+     "medianFps": 60,
+     "p95FrameMs": 16.8,
+     "frames": 229,
+     "drawCallsPerFrame": 85
+    }
+   },
+   "compare gaps": {
+    "readyMs": 630,
+    "lcpMs": 328,
+    "cls": 0.001,
+    "blockingMs": 90,
+    "kb": {
+     "scriptFirst": 560,
+     "script": 579,
+     "model": 0,
+     "font": 99,
+     "image": 68,
+     "other": 82
+    },
+    "idleDrawCalls": 0,
+    "motion": {
+     "medianFps": 60,
+     "p95FrameMs": 16.7,
+     "frames": 241,
+     "drawCallsPerFrame": 308
+    }
+   },
+   "adjustable-hood": {
+    "readyMs": 645,
+    "lcpMs": 248,
+    "cls": 0,
+    "blockingMs": 9,
+    "kb": {
+     "scriptFirst": 559,
+     "script": 574,
+     "model": 0,
+     "font": 99,
+     "image": 34,
+     "other": 101
+    },
+    "idleDrawCalls": 0,
+    "motion": {
+     "medianFps": 60,
+     "p95FrameMs": 16.7,
+     "frames": 241,
+     "drawCallsPerFrame": 86
+    }
+   },
+   "fixed-hood": {
+    "readyMs": 521,
+    "lcpMs": 264,
+    "cls": 0,
+    "blockingMs": 2,
+    "kb": {
+     "scriptFirst": 559,
+     "script": 578,
+     "model": 0,
+     "font": 99,
+     "image": 34,
+     "other": 95
+    },
+    "idleDrawCalls": 0,
+    "motion": {
+     "medianFps": 60,
+     "p95FrameMs": 16.8,
+     "frames": 240,
+     "drawCallsPerFrame": 134
+    }
+   },
+   "soft-wheels": {
+    "readyMs": 645,
+    "lcpMs": 260,
+    "cls": 0,
+    "blockingMs": 3,
+    "kb": {
+     "scriptFirst": 559,
+     "script": 578,
+     "model": 0,
+     "font": 99,
+     "image": 33,
+     "other": 94
+    },
+    "idleDrawCalls": 0,
+    "motion": {
+     "medianFps": 60,
+     "p95FrameMs": 16.8,
+     "frames": 241,
+     "drawCallsPerFrame": 134
+    }
+   },
+   "adjustable-gap": {
+    "readyMs": 525,
+    "lcpMs": 248,
+    "cls": 0,
+    "blockingMs": 5,
+    "kb": {
+     "scriptFirst": 559,
+     "script": 578,
+     "model": 0,
+     "font": 99,
+     "image": 35,
+     "other": 94
+    },
+    "idleDrawCalls": 0,
+    "motion": {
+     "medianFps": 60,
+     "p95FrameMs": 16.7,
+     "frames": 241,
+     "drawCallsPerFrame": 173
+    }
+   },
+   "floating-wheel": {
+    "readyMs": 637,
+    "lcpMs": 260,
+    "cls": 0,
+    "blockingMs": 6,
+    "kb": {
+     "scriptFirst": 559,
+     "script": 578,
+     "model": 0,
+     "font": 99,
+     "image": 35,
+     "other": 94
+    },
+    "idleDrawCalls": 0,
+    "motion": {
+     "medianFps": 60,
+     "p95FrameMs": 16.7,
+     "frames": 241,
+     "drawCallsPerFrame": 163
+    }
+   },
+   "twin-wheels": {
+    "readyMs": 677,
+    "lcpMs": 264,
+    "cls": 0,
+    "blockingMs": 6,
+    "kb": {
+     "scriptFirst": 559,
+     "script": 578,
+     "model": 0,
+     "font": 99,
+     "image": 33,
+     "other": 94
+    },
+    "idleDrawCalls": 0,
+    "motion": {
+     "medianFps": 60,
+     "p95FrameMs": 16.7,
+     "frames": 241,
+     "drawCallsPerFrame": 126
+    }
+   },
+   "endless-turret": {
+    "readyMs": 686,
+    "lcpMs": 248,
+    "cls": 0,
+    "blockingMs": 47,
+    "kb": {
+     "scriptFirst": 559,
+     "script": 576,
+     "model": 0,
+     "font": 99,
+     "image": 34,
+     "other": 94
+    },
+    "idleDrawCalls": 0,
+    "motion": {
+     "medianFps": 60,
+     "p95FrameMs": 16.8,
+     "frames": 241,
+     "drawCallsPerFrame": 163
+    }
+   },
+   "catapult": {
+    "readyMs": 644,
+    "lcpMs": 268,
+    "cls": 0,
+    "blockingMs": 0,
+    "kb": {
+     "scriptFirst": 559,
+     "script": 578,
+     "model": 0,
+     "font": 61,
+     "image": 46,
+     "other": 93
+    },
+    "idleDrawCalls": 0,
+    "motion": {
+     "medianFps": 60,
+     "p95FrameMs": 16.7,
+     "frames": 241,
+     "drawCallsPerFrame": 103
+    }
+   }
+  }
+ }
+}

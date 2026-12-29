@@ -197,6 +197,8 @@ class Hooded extends Bench {
     }
     this.sheet.length = 0;
     const k = this.kit, ro = R + mm(gap);
+    // Everything that keeps still together becomes one mesh per finish.
+    const hood = new THREE.Group(), lane = new THREE.Group();
     const arc = (r: number, a: number): [number, number] => [Math.cos(a) * r, Math.sin(a) * r];
     const strip = (r0: number, r1: number, depth: number, z: number, mat: THREE.Material, parent: THREE.Object3D) => {
       const s = new THREE.Shape();
@@ -206,22 +208,20 @@ class Hooded extends Bench {
       geo.translate(0, 0, z - depth / 2);
       const m = k.mesh(geo, mat);
       parent.add(m);
-      this.sheet.push(m);
+      return m;
     };
-    strip(ro, ro + 0.03, 1.0, 0, k.m.clear, this.hood);
+    this.sheet.push(strip(ro, ro + 0.03, 1.0, 0, k.m.clear, this.hood));
     // Both ribs follow the outside of the clear guide, leaving the ball envelope free.
     for (const s of [-1, 1]) {
       const z = s * 0.50;
-      strip(ro, ro + 0.11, 0.05, z, k.m.brass, this.hood);
-      strip(ro + 0.03, ro + 0.07, 0.026, s * 0.533, k.m.gunmetal, this.hood);
+      strip(ro, ro + 0.11, 0.05, z, k.m.brass, hood);
+      strip(ro + 0.03, ro + 0.07, 0.026, s * 0.533, k.m.gunmetal, hood);
       for (let i = 0; i <= 6; i++) {
         const [x, y] = arc(ro + 0.055, mix(IN - 0.05, OUT + 0.05, i / 6));
-        const screw = at(this.hood, k.bar(0.04, 0.03, k.m.brushed, 10), x, y, s * 0.554);
-        this.sheet.push(screw);
+        at(hood, k.bar(0.04, 0.03, k.m.brushed, 10), x, y, s * 0.554);
       }
-      const bolt = at(this.hood, k.bar(0.16, 0.034, k.m.brushed, 16), -ro - 0.05, -0.065, s * 0.59);
-      const cap = at(this.hood, k.bar(0.035, 0.05, k.m.gunmetal), -ro - 0.05, -0.065, s * 0.68);
-      this.sheet.push(bolt, cap);
+      at(hood, k.bar(0.16, 0.034, k.m.brushed, 16), -ro - 0.05, -0.065, s * 0.59);
+      at(hood, k.bar(0.035, 0.05, k.m.gunmetal), -ro - 0.05, -0.065, s * 0.68);
     }
     // The lane runs straight on from where the hood begins.
     const [x, y] = arc(ro, IN), len = 1.9;
@@ -229,18 +229,20 @@ class Hooded extends Bench {
     floor.position.set(x + (Math.sin(IN) * -len) / 2, y + (Math.cos(IN) * len) / 2, 0);
     floor.rotation.z = Math.atan2(Math.cos(IN), -Math.sin(IN));
     floor.position.addScaledVector(new THREE.Vector3(Math.cos(IN), Math.sin(IN), 0), 0.015);
-    this.lane.add(floor);
-    this.sheet.push(floor);
+    lane.add(floor);
     for (const s of [-1, 1]) {
-      const edge = at(this.lane, k.box(len, 0.095, 0.037, k.m.gunmetal), floor.position.x, floor.position.y, s * 0.487);
+      const edge = at(lane, k.box(len, 0.095, 0.037, k.m.gunmetal), floor.position.x, floor.position.y, s * 0.487);
       edge.rotation.z = floor.rotation.z;
       edge.position.addScaledVector(new THREE.Vector3(Math.cos(IN), Math.sin(IN), 0), -0.027);
-      this.sheet.push(edge);
       // A post on the cross bar of the base carries the lane, cut to length for the gap.
       const under = floor.position.y + Math.tan(floor.rotation.z) * (0.77 - floor.position.x) - 0.03, foot = 0.12 - HUB;
-      const post = at(this.lane, k.box(0.09, under - foot, 0.05, k.m.brushed), 0.77, (under + foot) / 2, s * 0.32);
-      const clamp = at(this.lane, k.box(0.15, 0.13, 0.11, k.m.gunmetal), 0.77, foot, s * 0.32);
-      this.sheet.push(post, clamp);
+      at(lane, k.box(0.09, under - foot, 0.05, k.m.brushed), 0.77, (under + foot) / 2, s * 0.32);
+      at(lane, k.box(0.15, 0.13, 0.11, k.m.gunmetal), 0.77, foot, s * 0.32);
+    }
+    for (const [part, home] of [[hood, this.hood], [lane, this.lane]]) {
+      const joined = [...rigid(k, part).children] as THREE.Mesh[];
+      home.add(...joined);
+      this.sheet.push(...joined);
     }
   }
 
