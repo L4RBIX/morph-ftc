@@ -31,7 +31,7 @@ export function ArchitectureStage({ id, family, name, thesis, parts, stageNames,
   const labels = wanted ?? !(real && family === "drivetrain");
   return (
     <section className={s.hero} data-theme="light">
-      <header className={s.title}>
+      <header className={s.title} data-keep-clear="left">
         <h1 className="t-lg" style={hang(name)}>{name}</h1>
         <p className="t-md fg-3">{thesis}</p>
       </header>
@@ -51,7 +51,7 @@ export function ArchitectureStage({ id, family, name, thesis, parts, stageNames,
           fine
         />
       </div>
-      <div className={s.kind}>
+      <div className={s.kind} data-keep-clear="right">
         {examples.length > 1 && (
           <select className={s.pick} aria-label={ui.arch.shownOn} value={shown} onChange={(e) => setShown(e.target.value)}>
             {examples.map((e) => (
@@ -96,7 +96,7 @@ export function ArchitectureStage({ id, family, name, thesis, parts, stageNames,
           <div className={s.inspection}>
             <Views view={view.name} onView={(v) => setView((o) => ({ name: v, key: o.key + 1 }))} />
             {!real && inspectionBench(id) && (
-              <span className={s.pick}>
+              <span className={s.bench}>
                 <select aria-label={INSPECT.highlight[locale]} value={player.highlight} onChange={(e) => player.setHighlight(e.target.value)}>
                   <option value="">{INSPECT.highlight[locale]}</option>
                   {parts.map(part => <option key={part.id} value={part.id}>{part.name}</option>)}

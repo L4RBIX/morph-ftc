@@ -1,0 +1,58 @@
+[
+ {
+  "width": 820,
+  "id": "adjustable-hood",
+  "status": 200,
+  "overflow": 0,
+  "errors": []
+ },
+ {
+  "width": 820,
+  "id": "fixed-hood",
+  "status": 200,
+  "overflow": 0,
+  "errors": []
+ },
+ {
+  "width": 820,
+  "id": "soft-wheels",
+  "status": 200,
+  "overflow": 0,
+  "errors": []
+ },
+ {
+  "width": 820,
+  "id": "adjustable-gap",
+  "status": 200,
+  "overflow": 0,
+  "errors": []
+ },
+ {
+  "width": 820,
+  "id": "floating-wheel",
+  "status": 200,
+  "overflow": 0,
+  "errors": []
+ },
+ {
+  "width": 820,
+  "id": "twin-wheels",
+  "status": 200,
+  "overflow": 0,
+  "errors": []
+ },
+ {
+  "width": 820,
+  "id": "endless-turret",
+  "status": 200,
+  "overflow": 0,
+  "errors": []
+ },
+ {
+  "width": 820,
+  "id": "catapult",
+  "status": 200,
+  "overflow": 0,
+  "errors": []
+ }
+]

@@ -52,13 +52,16 @@ export function Leaders({ container, anchor }: { container: RefObject<HTMLElemen
       const place = (side: "left" | "right", rows: typeof list) => {
         rows.sort((a, b) => a.py - b.py);
         const h = rows.map((r) => r.entry.el.offsetHeight);
-        const free = inner.height - h.reduce((a, b) => a + b, 0);
+        // Headings stand over the stage and grow with the language. The column starts below them.
+        const words = root.closest("section")?.querySelector(`[data-keep-clear="${side}"]`)?.getBoundingClientRect();
+        const first = Math.min(inner.height / 2, Math.max(0, words ? words.bottom + 16 - inner.top : 0));
+        const free = inner.height - first - h.reduce((a, b) => a + b, 0);
         const gap = Math.max(2, Math.min(GAP, free / Math.max(1, h.length - 1)));
         const tops: number[] = [];
-        rows.forEach((r, i) => tops.push(Math.max(i ? tops[i - 1] + h[i - 1] + gap : 0, r.py - h[i] / 2)));
+        rows.forEach((r, i) => tops.push(Math.max(i ? tops[i - 1] + h[i - 1] + gap : first, r.py - h[i] / 2)));
         // Push back up from the bottom edge when the column runs out of room.
         for (let i = rows.length - 1, limit = inner.height; i >= 0; i--) {
-          tops[i] = Math.max(0, Math.min(tops[i], limit - h[i]));
+          tops[i] = Math.max(first, Math.min(tops[i], limit - h[i]));
           limit = tops[i] - gap;
         }
         rows.forEach((r, i) => {

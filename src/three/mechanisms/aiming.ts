@@ -18,6 +18,8 @@ const distance = Math.hypot(TARGET.x, TARGET.z);
 abstract class Aiming extends Shooter {
   protected l = launcher(this.kit, this.near);
   protected turret = new THREE.Group();
+  /** Height at which the small goal is drawn. */
+  protected high = TARGET.y;
   /** Moment the ball leaves. It waits if the shooter does not face the target then. */
   protected shoot(p: number, facing: (p: number) => boolean) {
     const ready = facing(0.74) && facing(0.8);
@@ -25,7 +27,7 @@ abstract class Aiming extends Shooter {
   }
   protected bearing() {
     const angle = this.tune.heading ?? TUNE.heading.start;
-    this.target.position.set(distance * Math.cos(angle * DEG), TARGET.y, -distance * Math.sin(angle * DEG));
+    this.target.position.set(distance * Math.cos(angle * DEG), this.high, -distance * Math.sin(angle * DEG));
     this.target.rotation.y = Math.PI / 2 + angle * DEG;
     return angle;
   }
@@ -191,6 +193,7 @@ const BANDS = [-0.25, -0.35, -0.45],
  * Drawn large to be seen. R612 asks for an unmodified commercial slip ring on a real robot.
  */
 export class EndlessTurret extends Ring {
+  protected high = 2.7;
   view = { camera: [0.1, 4.9, 12.1] as XYZ, target: [1.15, 2.0, -0.4] as XYZ };
   constructor() {
     super(LIFT);

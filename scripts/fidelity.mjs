@@ -1,3 +1,4 @@
+// node scripts/fidelity.mjs <base> <folder>      WIDTH=1366 takes one screen size, so three can run side by side.
 import {chromium} from "@playwright/test";
 import {mkdirSync,writeFileSync} from "node:fs";
 import assert from "node:assert/strict";
@@ -8,13 +9,13 @@ const ids=["adjustable-hood","fixed-hood","soft-wheels","adjustable-gap","floati
 const records=[];
 try {
  for(const [width,height,lang] of [[1366,768,"en"],[390,844,"ru"],[820,1180,"kk"]]){
+  if (process.env.WIDTH && +process.env.WIDTH!==width) continue;
   const p=await browser.newPage({viewport:{width,height},hasTouch:width<1000});
   const errors=[];
   p.on("pageerror",e=>errors.push(e.message));
   p.on("response",r=>{if(r.status()>=400) errors.push([r.status(),r.url()])});
   for(const id of ids){
     const label={en:"The principle, drawn",ru:"Принцип на схеме",kk:"Принцип сызбада"}[lang];
-    if (process.env.TABLET && width!==820) continue;
     const result=await p.goto(base+"/"+lang+"/explore/"+id);
     const ready=()=>p.locator('[data-state=ready] canvas').first().waitFor({timeout:25000});
     await ready();
@@ -41,7 +42,7 @@ try {
     }
     const row={width,id,status:result.status(),overflow:await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),errors:errors.splice(0)};
     records.push(row);console.log(JSON.stringify(row));
-    writeFileSync(dir+(process.env.TABLET?"/tablet.json":"/checks.json"),JSON.stringify(records,null,1));
+    writeFileSync(dir+"/checks"+(process.env.WIDTH?"-"+process.env.WIDTH:"")+".json",JSON.stringify(records,null,1));
   }
   await p.close();
  }

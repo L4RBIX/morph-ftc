@@ -284,8 +284,8 @@ export class AdjustableHood extends Shooter {
     }
     for (const x of [-1.235, 0.765]) put(frame, k.bar(1.09, 0.07, k.m.brushed, 24), x, 0.14, 0);
     this.part("chassis", rigid(k, frame), [0, 0, 0], [0, -0.2, 0], [0.5, 0.14, 0.5], this.base);
-    this.target.position.set(2.36, 2.2, 0);
-    this.target.scale.setScalar(0.96);
+    this.target.position.set(2.36, 1.62, 0);
+    this.target.scale.setScalar(0.7);
     this.target.rotation.y = Math.PI / 2;
     this.parts.find((part) => part.id === "target")!.home.copy(this.target.position);
     this.part("shooter", this.l.body, [0, 0.348, 0], [0, 1.1, 0], [0.2, 1.2, 0.48], this.base);
