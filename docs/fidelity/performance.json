@@ -1,16 +1,16 @@
 {
  "fast": {
-  "date": "2026-12-29T12:17:49.591Z",
+  "date": "2026-12-29T12:21:38.813Z",
   "power": "mains",
-  "loadBefore": 5.6,
+  "loadBefore": 5.8,
   "pages": {
    "robot": {
-    "readyMs": 1378,
-    "lcpMs": 1408,
+    "readyMs": 910,
+    "lcpMs": 92,
     "cls": 0.001,
     "blockingMs": 0,
     "kb": {
-     "scriptFirst": 593,
+     "scriptFirst": 225,
      "script": 593,
      "model": 1624,
      "font": 99,
@@ -21,15 +21,15 @@
     "motion": {
      "medianFps": 60,
      "p95FrameMs": 16.8,
-     "frames": 229,
+     "frames": 240,
      "drawCallsPerFrame": 85
     }
    },
    "compare gaps": {
-    "readyMs": 630,
-    "lcpMs": 328,
-    "cls": 0.001,
-    "blockingMs": 90,
+    "readyMs": 706,
+    "lcpMs": 268,
+    "cls": 0,
+    "blockingMs": 80,
     "kb": {
      "scriptFirst": 560,
      "script": 579,
@@ -41,16 +41,16 @@
     "idleDrawCalls": 0,
     "motion": {
      "medianFps": 60,
-     "p95FrameMs": 16.7,
-     "frames": 241,
-     "drawCallsPerFrame": 308
+     "p95FrameMs": 16.8,
+     "frames": 240,
+     "drawCallsPerFrame": 261
     }
    },
    "adjustable-hood": {
-    "readyMs": 645,
-    "lcpMs": 248,
+    "readyMs": 653,
+    "lcpMs": 256,
     "cls": 0,
-    "blockingMs": 9,
+    "blockingMs": 10,
     "kb": {
      "scriptFirst": 559,
      "script": 574,
@@ -68,10 +68,10 @@
     }
    },
    "fixed-hood": {
-    "readyMs": 521,
-    "lcpMs": 264,
+    "readyMs": 638,
+    "lcpMs": 248,
     "cls": 0,
-    "blockingMs": 2,
+    "blockingMs": 3,
     "kb": {
      "scriptFirst": 559,
      "script": 578,
@@ -83,16 +83,16 @@
     "idleDrawCalls": 0,
     "motion": {
      "medianFps": 60,
-     "p95FrameMs": 16.8,
-     "frames": 240,
-     "drawCallsPerFrame": 134
+     "p95FrameMs": 16.7,
+     "frames": 241,
+     "drawCallsPerFrame": 88
     }
    },
    "soft-wheels": {
-    "readyMs": 645,
-    "lcpMs": 260,
+    "readyMs": 646,
+    "lcpMs": 256,
     "cls": 0,
-    "blockingMs": 3,
+    "blockingMs": 2,
     "kb": {
      "scriptFirst": 559,
      "script": 578,
@@ -104,16 +104,16 @@
     "idleDrawCalls": 0,
     "motion": {
      "medianFps": 60,
-     "p95FrameMs": 16.8,
+     "p95FrameMs": 16.7,
      "frames": 241,
-     "drawCallsPerFrame": 134
+     "drawCallsPerFrame": 88
     }
    },
    "adjustable-gap": {
-    "readyMs": 525,
+    "readyMs": 527,
     "lcpMs": 248,
     "cls": 0,
-    "blockingMs": 5,
+    "blockingMs": 6,
     "kb": {
      "scriptFirst": 559,
      "script": 578,
@@ -125,16 +125,16 @@
     "idleDrawCalls": 0,
     "motion": {
      "medianFps": 60,
-     "p95FrameMs": 16.7,
+     "p95FrameMs": 16.8,
      "frames": 241,
      "drawCallsPerFrame": 173
     }
    },
    "floating-wheel": {
-    "readyMs": 637,
-    "lcpMs": 260,
+    "readyMs": 633,
+    "lcpMs": 256,
     "cls": 0,
-    "blockingMs": 6,
+    "blockingMs": 7,
     "kb": {
      "scriptFirst": 559,
      "script": 578,
@@ -152,10 +152,10 @@
     }
    },
    "twin-wheels": {
-    "readyMs": 677,
-    "lcpMs": 264,
+    "readyMs": 678,
+    "lcpMs": 256,
     "cls": 0,
-    "blockingMs": 6,
+    "blockingMs": 4,
     "kb": {
      "scriptFirst": 559,
      "script": 578,
@@ -167,35 +167,35 @@
     "idleDrawCalls": 0,
     "motion": {
      "medianFps": 60,
-     "p95FrameMs": 16.7,
+     "p95FrameMs": 16.8,
      "frames": 241,
      "drawCallsPerFrame": 126
     }
    },
    "endless-turret": {
-    "readyMs": 686,
+    "readyMs": 1110,
     "lcpMs": 248,
     "cls": 0,
-    "blockingMs": 47,
+    "blockingMs": 50,
     "kb": {
      "scriptFirst": 559,
      "script": 576,
      "model": 0,
      "font": 99,
      "image": 34,
-     "other": 94
+     "other": 95
     },
     "idleDrawCalls": 0,
     "motion": {
      "medianFps": 60,
-     "p95FrameMs": 16.8,
+     "p95FrameMs": 16.7,
      "frames": 241,
      "drawCallsPerFrame": 163
     }
    },
    "catapult": {
-    "readyMs": 644,
-    "lcpMs": 268,
+    "readyMs": 547,
+    "lcpMs": 260,
     "cls": 0,
     "blockingMs": 0,
     "kb": {
@@ -209,7 +209,7 @@
     "idleDrawCalls": 0,
     "motion": {
      "medianFps": 60,
-     "p95FrameMs": 16.7,
+     "p95FrameMs": 16.8,
      "frames": 241,
      "drawCallsPerFrame": 103
     }
