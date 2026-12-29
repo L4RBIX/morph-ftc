@@ -52,6 +52,12 @@ The MIT licence in [LICENSE](LICENSE) covers the program code: it began as [ai-w
 
 The robots contain bought parts, drawn by their makers or by the teams: controllers, motors, servos, wheels and channels by REV Robotics, goBILDA, AndyMark, Axon and others. Names and shapes belong to those companies.
 
+## BIOBUZZ scoring elements
+
+POLLEN and NECTAR are drawn by MORPH from published dimensions and from measurements of AndyMark's STEP files. The files themselves are not redistributed, because we found no terms that allow it. The shapes belong to their makers, and neither FIRST nor AndyMark has endorsed MORPH. Numbers, hashes and reasoning: [docs/BIOBUZZ_GAME_PIECES.md](docs/BIOBUZZ_GAME_PIECES.md).
+
+The socket head screw in the mechanism models comes from ThunderBolts' own ENEL assembly.
+
 ## Text and data
 
 - Facts about teams come from their own pages and carry a link where they are used. Quotes are short and marked.

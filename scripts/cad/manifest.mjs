@@ -69,6 +69,6 @@ const missing = ROBOTS.filter((r) => !robots.some((x) => x.slug === r.slug)).map
 if (missing.length) throw new Error(`no entry in cad/sources.json: ${missing}`);
 writeFileSync(
   join(ROOT, "CAD_SOURCE_MANIFEST.json"),
-  JSON.stringify({ about: "Origin, conversion and output of every robot model in MORPH. Written by scripts/cad/manifest.mjs. The original files are not in the repository.", written: new Date().toISOString().slice(0, 10), robots, externalReferences: read("cad/phase3-references.json") }, null, 2) + "\n",
+  JSON.stringify({ about: "Origin, conversion and output of every robot model in MORPH. Written by scripts/cad/manifest.mjs. The original files are not in the repository.", written: new Date().toISOString().slice(0, 10), robots, scoringElements: read("cad/biobuzz-pieces.json"), externalReferences: read("cad/phase3-references.json") }, null, 2) + "\n",
 );
 console.log(robots.map((r) => `${r.slug.padEnd(22)} ${r.onSite ? `${r.assets.length} files, ${(r.assets.reduce((s, a) => s + a.bytes, 0) / 1e6).toFixed(1)} MB` : "not on the site"}`).join("\n"));

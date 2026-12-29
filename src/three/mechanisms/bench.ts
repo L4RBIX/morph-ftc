@@ -225,14 +225,14 @@ class Hooded extends Bench {
     }
     // The lane runs straight on from where the hood begins.
     const [x, y] = arc(ro, IN), len = 1.9;
-    const floor = k.box(len, 0.03, 1.0, k.m.gunmetal);
+    const floor = k.box(len, 0.03, 1.0, k.m.frame);
     floor.position.set(x + (Math.sin(IN) * -len) / 2, y + (Math.cos(IN) * len) / 2, 0);
     floor.rotation.z = Math.atan2(Math.cos(IN), -Math.sin(IN));
     floor.position.addScaledVector(new THREE.Vector3(Math.cos(IN), Math.sin(IN), 0), 0.015);
     this.lane.add(floor);
     this.sheet.push(floor);
     for (const s of [-1, 1]) {
-      const edge = at(this.lane, k.box(len, 0.095, 0.037, k.m.frame), floor.position.x, floor.position.y, s * 0.487);
+      const edge = at(this.lane, k.box(len, 0.095, 0.037, k.m.gunmetal), floor.position.x, floor.position.y, s * 0.487);
       edge.rotation.z = floor.rotation.z;
       edge.position.addScaledVector(new THREE.Vector3(Math.cos(IN), Math.sin(IN), 0), -0.027);
       this.sheet.push(edge);
@@ -543,7 +543,7 @@ class SwingArm extends Bench {
       fasten(k, holder, -0.42, 1.78, 0.93);
       at(this.arm, k.bar(0.36, 0.035, k.m.brushed, 18), GRIP, 0.075, 0.745);
       fasten(k, this.arm, GRIP, 0.075, 0.93);
-      this.part("spring", holder, [0, 0, 0], [0.2, 0.9, 0.3], [0, 0.5, 0], this.deck);
+      this.part("spring", holder, [0, 0, 0], [0.2, 0.9, 0.3], [-0.43, 1.45, 0.94], this.deck);
       const stop = new THREE.Group();
       for (const s of [-1, 1]) {
         const stud = k.bar(0.16, 0.055, k.m.gunmetal, 24);

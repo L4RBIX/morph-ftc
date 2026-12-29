@@ -1,0 +1,35 @@
+{
+  "by": "AndyMark",
+  "page": "https://ftc.andymark.com/products/biobuzz-scoring-elements",
+  "retrieved": "2026-12-29",
+  "rights": "No redistribution terms found. Files kept locally, not published.",
+  "published": "Independent parametric model, src/three/gamePieces.ts",
+  "nominalMm": {
+    "pollen": 71.12,
+    "nectar": 91.44
+  },
+  "nominalFrom": "FIRST Competition Manual TU15, section 9.8",
+  "files": [
+    {
+      "file": "am-5851_yellow Pollen.STEP",
+      "sha256": "3876dea7b683c2085286da2899504555aab1a13720ab8c02c1d0107e1095f445",
+      "diameterMm": 71.12,
+      "wallMm": 1.778,
+      "boreMm": 11.176
+    },
+    {
+      "file": "am-5852_blue Blue Alliance Nectar.STEP",
+      "sha256": "d085dfaa85e816f8f80b1e667b3d94f4c10d7fff3e2194cf48bec6ab628e9c15",
+      "diameterMm": 91.948,
+      "wallMm": 2.159,
+      "boreMm": 16.129
+    },
+    {
+      "file": "am-5852_red Red Alliance Nectar.STEP",
+      "sha256": "d25b13b0bcf422196f68afb374a823209ace6f3609b9b4c99b55b8617cb04610",
+      "diameterMm": 91.948,
+      "wallMm": 2.159,
+      "boreMm": 16.129
+    }
+  ]
+}

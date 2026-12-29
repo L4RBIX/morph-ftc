@@ -56,6 +56,7 @@ export const KITS = {
     l("The ENEL model belongs to ThunderBolts 32717. Ask us before reusing it.", "Модель ENEL принадлежит ThunderBolts 32717. Спросите нас перед использованием.", "ENEL моделі ThunderBolts 32717 командасына тиесілі. Қолданар алдында бізден сұраңыз."),
     l("The other robots belong to the teams that drew them.", "Остальные роботы принадлежат командам, которые их нарисовали.", "Басқа роботтар оларды сызған командаларға тиесілі."),
     l("Concept models, diagrams and text: ThunderBolts 32717.", "Концепты, схемы и тексты: ThunderBolts 32717.", "Концепттер, сызбалар, мәтіндер: ThunderBolts 32717."),
+    l("POLLEN and NECTAR: our own drawing, from the manual's sizes and the hole pattern measured in AndyMark's CAD.", "POLLEN и NECTAR нарисованы нами: размеры из правил, расположение отверстий измерено по CAD AndyMark.", "POLLEN мен NECTAR-ды өзіміз сыздық: өлшемдері ережеден, тесіктердің орны AndyMark CAD-ынан өлшенген."),
     l("Typefaces: Geologica and Martian Mono, SIL Open Font License.", "Шрифты: Geologica и Martian Mono, SIL Open Font License.", "Қаріптер: Geologica және Martian Mono, SIL Open Font License."),
     l("No FIRST logos, field CAD or photographs by other teams are used.", "Логотипы FIRST, CAD поля и фотографии других команд не используются.", "FIRST логотиптері, алаң CAD-ы және басқа командалардың фотосуреттері қолданылмаған."),
   ],
