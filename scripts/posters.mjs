@@ -8,8 +8,8 @@ import { mkdirSync } from "node:fs";
 import sharp from "sharp";
 
 const CONCEPT = ["endless-turret", "soft-wheels", "fixed-hood", "adjustable-gap", "floating-wheel", "twin-wheels", "catapult", "fixed-shooter", "single-turret", "dual-turret", "adjustable-hood", "roller-intake", "deployable-intake", "flower-intake", "passive-sorting", "active-sorting", "serial-feed", "indexed-feed", "direct-feed", "mecanum", "tank", "swerve"];
-/** Moment of the mechanism's own five stages at which it says most. Drivetrains stand still. */
-const REAL = { "fixed-shooter": 0.05, "single-turret": 0.5, "adjustable-hood": 0.62, "roller-intake": 0.46, "deployable-intake": 0.3, "flower-intake": 0.05, "passive-sorting": 0.5, "active-sorting": 0.5, "serial-feed": 0.5, "indexed-feed": 0.5, "direct-feed": 0.5, mecanum: 0, tank: 0, swerve: 0 };
+/** Moment of the five stages at which a real robot says most. Mechanisms with an inspection bench are not here: see src/content/inspection.ts. */
+const REAL = { "fixed-shooter": 0.05, "single-turret": 0.5, "roller-intake": 0.46, "deployable-intake": 0.3, "flower-intake": 0.05, "passive-sorting": 0.5, "active-sorting": 0.5, "serial-feed": 0.5, "indexed-feed": 0.5, "direct-feed": 0.5, mecanum: 0, tank: 0, swerve: 0 };
 const jobs = process.argv.length > 2 ? process.argv.slice(2) : [...CONCEPT, ...CONCEPT.map((id) => `index:${id}`), "og"];
 const base = process.env.BASE ?? "http://localhost:3000";
 mkdirSync("public/posters/index", { recursive: true });
